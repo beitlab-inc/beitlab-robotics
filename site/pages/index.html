@@ -146,13 +146,15 @@ section: home
         <p class="arch-label">C906 RISC-V · FreeRTOS</p>
         <div class="block hot"><span class="rate">400 Hz</span><h4>Balance task</h4><p>State estimate, gain-scheduled LQR, yaw and height control, watchdog kick.</p></div>
         <div class="block hot"><span class="rate">10 kHz</span><h4>Fast ISR</h4><p>SPI angle frames, voltage-mode FOC with SVPWM for both wheels.</p></div>
-        <div class="block"><span class="rate">async</span><h4>I²C task</h4><p>BMI323 bursts, ADS1115 rails and PCA9685 servo writes, double-buffered.</p></div>
+        <div class="block"><span class="rate">async</span><h4>I²C task</h4><p>BMI323 bursts, ADS1115 rails and PCA9685 servo writes, double-buffered; then one short slot for the head and the charger.</p></div>
+        <div class="block"><span class="rate">50 Hz</span><h4>Face task</h4><p>Animated OLED eyes, the knob's menu (hostname, IP, battery, settings) and the charger's status.</p></div>
       </div>
       <div class="arch-link"><span>PWM<br>SPI · I²C<br>GPIO</span></div>
       <div class="arch-col">
         <p class="arch-label">Robotics Board v0.11</p>
         <div class="block"><h4>Drive</h4><p>2 × DRV8313 → GM4108H wheels; 2 × DS3240 hip servos on 6 V / 8 A; head servos on J27 and J28.</p></div>
         <div class="block"><h4>Sensing</h4><p>4 × AS5048A (rotors and knees), BMI323 IMU, rail monitor.</p></div>
+        <div class="block"><h4>Head chain on J23</h4><p>2 × OLED eye screens, the menu knob board and the charger's battery monitor, all on one I²C cable.</p></div>
         <div class="block hot"><h4>Safety chain</h4><p>Latched E-stop cuts VMOT, 10 ms watchdog one-shot, enable gate.</p></div>
       </div>
     </div>
@@ -164,14 +166,21 @@ section: home
     <div class="section-head">
       <span class="eyebrow">Film</span>
       <h2>Balance Robot v1 in motion.</h2>
-      <p>Rendered from the production CAD: every part, screw and cable is the one in the assembly model.</p>
+      <p>Rendered from the production CAD: every part, screw and cable is the one in the assembly model. The eyes are
+        the firmware's own frames: the same code that will run on the robot draws its moods and its menu.</p>
     </div>
     <div class="film">
       <video controls preload="none" playsinline poster="assets/img/promo-poster.jpg">
         <source src="{{root}}assets/video/beitlab_balance_robot_v1_promo.mp4" type="video/mp4">
       </video>
     </div>
-    <div class="film-cap"><span>Promo film · 61 s · 20.6 MB</span><a href="{{linkedin}}" target="_blank" rel="noopener">Connect with Beitlab on LinkedIn →</a></div>
+    <div class="film-cap"><span>Promo film · 75 s · 25.0 MB</span><a href="{{linkedin}}" target="_blank" rel="noopener">Connect with Beitlab on LinkedIn →</a></div>
+    <div class="film" style="margin-top:34px">
+      <video controls preload="none" playsinline poster="assets/img/assembly-poster.jpg">
+        <source src="{{root}}assets/video/beitlab_balance_robot_v1_assembly_guide.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="film-cap"><span>Assembly guide · 3 min 34 s · 62.9 MB · 16 steps, from the bare base to the eye screens, the menu knob and first power-up</span></div>
   </div>
 </section>
 
