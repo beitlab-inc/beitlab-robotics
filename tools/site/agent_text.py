@@ -63,6 +63,9 @@ class _MD(HTMLParser):
             return href
         full = urljoin(self.page_url, href) if self.page_url else href
         path, hash_, frag = full.partition("#")
+        site = self.page_url.split("/", 3)[0] + "//" + self.page_url.split("/", 3)[2] if self.page_url else ""
+        if site and path.startswith(site + "/studio/"):
+            return path + hash_ + frag  # the Studio app has no Markdown copy: keep its HTML address
         if self.local_md and path.endswith(".html") and self.page_url and \
                 path.startswith(self.page_url.split("/", 3)[0] + "//" + self.page_url.split("/", 3)[2]):
             path = path[:-5] + ".md"

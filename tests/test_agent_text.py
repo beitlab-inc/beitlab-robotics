@@ -31,6 +31,10 @@ class AgentText(unittest.TestCase):
         self.assertIn('[s](https://example.com/docs/getting-started.md#a)', out)
         self.assertIn('[e](https://x.org/p.html)', out)
 
+    def test_studio_app_links_stay_html(self):
+        out = self.md('<p><a href="../../studio/index.html">Open Studio</a></p>')
+        self.assertIn('[Open Studio](https://example.com/studio/index.html)', out)
+
     def test_chrome_is_dropped(self):
         out = self.md('<p class="kicker">K</p><div class="share-row"><a href="/s">Share</a></div><p>Body</p>')
         self.assertNotIn('Share', out)
