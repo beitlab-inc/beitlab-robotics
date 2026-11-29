@@ -460,10 +460,12 @@ class Builder:
 
 
 def make_posters() -> None:
-    """Refresh the video stills in site/assets/img from the videos in site/assets/video (needs opencv)."""
+    """Refresh the video stills in site/assets/img from the renders in ROBOT_ROOT (needs opencv).
+
+    The films themselves are published on YouTube, not with the site."""
     import cv2
 
-    video = SITE / "assets" / "video"
+    video = ROBOT_ROOT / "design/body_v1/out/video"
     img = SITE / "assets/img"
     jobs = [  # (video, second, crop x0, y0, x1, y1 in 1920x1080, width, output)
         ("beitlab_balance_robot_v1_promo.mp4", 67.0, 360, 30, 1560, 990, 1200, "hero-robot.jpg"),       # hero (61.5-68.5 s), front view

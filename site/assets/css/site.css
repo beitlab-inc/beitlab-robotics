@@ -292,6 +292,20 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* film */
 .film { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line-2); background: #000; box-shadow: var(--shadow); }
 .film video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+/* YouTube, click to load: the poster is local; the iframe is added only on click (site.js). */
+.film.yt { aspect-ratio: 16 / 9; }
+.film.yt img, .film.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.yt-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.yt-play[hidden] { display: none; }
+.yt-play svg { width: 72px; height: 51px; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45)); transition: transform 0.15s ease; }
+.yt-play .yt-bg { fill: #212121; fill-opacity: 0.82; transition: fill 0.15s ease, fill-opacity 0.15s ease; }
+.yt-play .yt-tri { fill: #fff; }
+.yt-play:hover .yt-bg, .yt-play:focus-visible .yt-bg { fill: #f00; fill-opacity: 1; }
+.yt-play:hover svg, .yt-play:focus-visible svg { transform: scale(1.06); }
+.yt-play:focus-visible { outline: 3px solid var(--accent); outline-offset: -6px; }
+.yt-soon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; padding: 10px 16px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4); border-radius: 999px; background: rgba(10, 12, 16, 0.78); color: #fff; font: 500 0.8rem/1 var(--mono); letter-spacing: 0.02em; }
+.film.yt.ready .yt-soon, .film.yt.playing .yt-soon { display: none; }
+.film-note { margin: 16px 0 0; }
 .film-cap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 14px; color: var(--muted); font-size: 0.9rem; }
 
 /* timeline */

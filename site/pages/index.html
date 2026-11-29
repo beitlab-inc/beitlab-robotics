@@ -1,6 +1,6 @@
 <!--meta
 title: Beitlab Robotics Studio: design, simulate, control and deploy robots with AI
-description: Beitlab Studio takes a robot from a conversation with Beitlab AI to CAD, electronics, a simulation model, a controller tested in MuJoCo and firmware for the board. The Balance Robot is the first robot designed entirely in Studio.
+description: Beitlab Studio takes a robot from a conversation with Beitlab AI to CAD, electronics, a simulation model, a controller tested in MuJoCo and firmware for the board. The Balance Robot is the first robot designed in Studio: its 3D design was made there, and its control and firmware move into Studio next.
 layout: home
 section: home
 -->
@@ -18,10 +18,10 @@ section: home
       <div class="hero-cta">
         <a class="btn primary" href="studio/index.html">Open Studio
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn" href="#workflow">See how it works</a>
+        <a class="btn" href="{{linkedin}}" target="_blank" rel="noopener">Request a demo</a>
       </div>
-      <p class="hero-note">Studio is in pilot with classes: log in with the account from your class or your Beitlab
-        invitation. Nothing to install.</p>
+      <p class="hero-note">The first robot designed in Studio is the <a href="#robot">Balance Robot</a>: its 3D design
+        was made in Studio, and its control and firmware move into Studio next. Nothing to install.</p>
     </div>
     <figure class="shot studio-hero-shot">
       <img src="{{root}}assets/img/studio-cad.jpg" width="1600" height="1067" alt="The Studio robot workspace: the Beitlab AI chat on the left, a robot's parametric CAD in the 3D view, its parameters on the right, and the stage tabs from Overview to Versions along the bottom.">
@@ -101,10 +101,10 @@ section: home
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Built in Studio</span>
-      <h2>The first robot designed entirely in Studio: the Balance Robot.</h2>
-      <p>A two-wheeled biped with four-bar legs. In Studio it is one project: parametric CAD, URDF and MuJoCo
-        model, analysis, five template controllers checked in SIL, and generated firmware for the C906 core. Copy it in
-        Studio and make it your own.</p>
+      <h2>The first robot designed in Studio: the Balance Robot.</h2>
+      <p>A two-wheeled biped with four-bar legs. Its 3D design was made in Beitlab Studio. Its control and firmware
+        are moving into Studio next: the control catalog and SIL already run on it there, in simulation. The
+        Robotics Board it runs on was designed separately, in KiCad.</p>
     </div>
   </div>
   <div class="orbit" id="balance-robot">
@@ -117,7 +117,7 @@ section: home
         <div class="orbit-beats">
           <div class="orbit-beat" data-start="0" data-end="0.2">
             <h3>Balance Robot v1.</h3>
-            <p>A wheeled biped, built as one Studio project.</p>
+            <p>A wheeled biped whose 3D design was made in Studio.</p>
           </div>
           <div class="orbit-beat" data-start="0.2" data-end="0.4">
             <h3>The wheel stays under the hip.</h3>
@@ -133,7 +133,7 @@ section: home
           </div>
           <div class="orbit-beat" data-start="0.8" data-end="1">
             <h3>Open it in Studio.</h3>
-            <p>Copy the Balance Robot example and change anything, from the wheel size to the controller.</p>
+            <p>Copy the Balance Robot example and change its design, or try a controller on it in simulation.</p>
             <div class="hero-cta">
               <a class="btn primary" href="studio/index.html">Open Studio</a>
               <a class="btn" href="docs/robot/index.html">Robot overview</a>
@@ -145,29 +145,35 @@ section: home
   </div>
   <div class="wrap" id="film">
     <div class="robot-facts">
-      <div class="block"><h3>CAD and model</h3><p>Parametric body, interference-checked across the leg sweep; URDF and MJCF generated from it.</p></div>
-      <div class="block"><h3>Controllers</h3><p>LQR, a PID cascade, a hand-written C PID, a learned policy and residual RL in the template; every catalog method's example passes the SIL suite on it.</p></div>
-      <div class="block"><h3>Firmware</h3><p>Generated for the C906 with the same safety wrapper SIL uses; deployed in shadow mode on mock boards.</p></div>
+      <div class="block"><h3>3D design: made in Studio</h3><p>The parametric body, interference-checked across the leg sweep, with the URDF and MuJoCo model generated from it.</p></div>
+      <div class="block"><h3>Control and firmware: moving in next</h3><p>The control catalog and SIL already run on the robot in Studio, in simulation. Its controller and firmware come into Studio next.</p></div>
+      <div class="block"><h3>Robotics Board: designed in KiCad</h3><p>The electronics were designed separately, outside Studio. Studio is not a board designer.</p></div>
       <div class="block hot"><h3>On hardware</h3><p>First boards in bring-up. The robot has not balanced on a real floor yet: not verified on hardware.</p></div>
     </div>
+    <!-- YouTube video ids: set data-youtube-id below to each film's 11-character id (the part after
+         "watch?v=" or "youtu.be/"). These two attributes are the only place the ids live. While an id is a
+         placeholder, the poster shows with "Film coming soon". Nothing loads from YouTube until a visitor
+         clicks play; the player then comes from youtube-nocookie.com (assets/js/site.js). -->
     <div class="films">
       <div>
-        <div class="film">
-          <video controls preload="none" playsinline poster="{{root}}assets/img/promo-poster.jpg" aria-label="Balance Robot v1 promo film">
-            <source src="{{root}}assets/video/beitlab_balance_robot_v1_promo.mp4" type="video/mp4">
-          </video>
+        <div class="film yt" data-youtube-id="PROMO_VIDEO_ID" data-title="Balance Robot v1 promo film">
+          <img src="{{root}}assets/img/promo-poster.jpg" width="1280" height="720" loading="lazy" alt="A still from the Balance Robot v1 promo film: the robot's OLED eyes and its menu.">
+          <button class="yt-play" type="button" hidden aria-label="Play the Balance Robot v1 promo film. It loads from YouTube."><svg viewBox="0 0 68 48" aria-hidden="true"><path class="yt-bg" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z"/><path class="yt-tri" d="M27 34V14l18 10-18 10Z"/></svg></button>
+          <span class="yt-soon">Film coming soon</span>
         </div>
-        <div class="film-cap"><span>Promo film · 75 s · 25.0 MB · rendered from the production CAD. The eyes are the firmware's own frames.</span></div>
+        <div class="film-cap"><span>Promo film · 75 s · rendered from the production CAD. The eyes are the firmware's own frames.</span></div>
       </div>
       <div>
-        <div class="film">
-          <video controls preload="none" playsinline poster="{{root}}assets/img/assembly-poster.jpg" aria-label="Balance Robot v1 assembly guide">
-            <source src="{{root}}assets/video/beitlab_balance_robot_v1_assembly_guide.mp4" type="video/mp4">
-          </video>
+        <div class="film yt" data-youtube-id="ASSEMBLY_VIDEO_ID" data-title="Balance Robot v1 assembly guide">
+          <img src="{{root}}assets/img/assembly-poster.jpg" width="1280" height="720" loading="lazy" alt="A still from the Balance Robot v1 assembly guide: the assembled robot at first power-up.">
+          <button class="yt-play" type="button" hidden aria-label="Play the Balance Robot v1 assembly guide. It loads from YouTube."><svg viewBox="0 0 68 48" aria-hidden="true"><path class="yt-bg" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z"/><path class="yt-tri" d="M27 34V14l18 10-18 10Z"/></svg></button>
+          <span class="yt-soon">Film coming soon</span>
         </div>
-        <div class="film-cap"><span>Assembly guide · 3 min 34 s · 62.9 MB · 16 steps, from the bare base to the eye screens, the menu knob and first power-up.</span></div>
+        <div class="film-cap"><span>Assembly guide · 3 min 34 s · 16 steps, from the bare base to the eye screens, the menu knob and first power-up.</span></div>
       </div>
     </div>
+    <p class="small muted film-note">The films play on YouTube. Clicking play loads the YouTube player
+      (youtube-nocookie.com); nothing is loaded from YouTube before that.</p>
   </div>
 </section>
 
@@ -233,7 +239,7 @@ section: home
         <div class="product-body">
           <div class="product-top"><h3>Robotics Board v0.11</h3><span class="badge wip">Working revision</span></div>
           <p>A carrier for the Milk-V Duo S that puts motor drivers, power conversion, IMU and the safety chain on one
-            4-layer PCB. No external microcontroller is needed.</p>
+            4-layer PCB. No external microcontroller is needed. Designed in KiCad, outside Studio.</p>
           <ul class="ticks">
             <li>2 × DRV8313 three-phase drivers, 5.3 V / 5 A and 6 V / 8 A bucks</li>
             <li>BMI323 IMU, ADS1115 rail monitor, four SPI angle-sensor ports</li>
@@ -302,7 +308,40 @@ section: home
   </div>
 </section>
 
-<section class="section" id="roadmap">
+<section class="section" id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we focus on</span>
+      <h2>Four engineering principles.</h2>
+      <p>Robots fail in the gaps between disciplines. Studio keeps every layer in one project and checks each one
+        automatically, so a change in one place shows up wherever it matters.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><rect x="9" y="9" width="6" height="6"/></svg></div>
+        <h3>Hard real-time on open silicon</h3>
+        <p>The C906 RISC-V core runs FreeRTOS with FOC at 10 kHz and the balance loop at 400 Hz. Linux and ROS 2 run beside it on the Cortex-A53 and only send intent.</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Safety in hardware</h3>
+        <p>Motor enable is <code>MOT_EN_REQ</code> AND a watchdog AND a latched E-stop. The E-stop also cuts the motor supply, and the board powers up safe.</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></div>
+        <h3>Everything generated, everything checked</h3>
+        <p>The URDF and MuJoCo model come from the CAD, and the controller's C from its design. Interference sweeps, SIL scenarios and timing budgets run on every change; the board gets ERC and DRC in KiCad.</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3>Simulation first</h3>
+        <p>A controller's own C runs in MuJoCo against pushes, delay and mass changes before it goes near a motor, and learned policies are compared with the LQR baseline. Hardware comes after.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="roadmap">
   <div class="wrap split">
     <div class="section-head">
       <span class="eyebrow">Roadmap</span>
@@ -332,7 +371,7 @@ section: home
   </div>
 </section>
 
-<section class="section alt" id="blog">
+<section class="section" id="blog">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Blog</span>
@@ -350,16 +389,16 @@ section: home
   </div>
 </section>
 
-<section class="section">
+<section class="section alt">
   <div class="wrap">
     <div class="cta">
       <div>
         <h2>Build your first robot in Studio.</h2>
-        <p>Log in with your class account, or talk to us about Studio for your school on LinkedIn.</p>
+        <p>Open Studio with your account, or request a demo for your class, lab or team on LinkedIn.</p>
       </div>
       <div class="hero-cta">
         <a class="btn primary" href="studio/index.html">Open Studio</a>
-        <a class="btn" href="{{linkedin}}" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn" href="{{linkedin}}" target="_blank" rel="noopener">Request a demo</a>
       </div>
     </div>
   </div>

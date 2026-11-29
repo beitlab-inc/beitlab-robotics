@@ -30,8 +30,9 @@ this repository.
 
 ## GitHub Pages
 
-The workflow checks out only this repository. The product files and videos it needs are committed
-under `site/product/` and `site/assets/video/`, so no token or product repository is required.
+The workflow checks out only this repository. The product files it needs are committed under
+`site/product/`, so no token or product repository is required. The films are embedded from YouTube
+(see [site authoring](site/README.md)).
 
 Enable Pages with GitHub Actions as the source. Push a website change, or run the workflow
 manually. Set `site/site.json`'s `base_url` when a domain is configured. Nothing is published

@@ -1,5 +1,5 @@
 # Builds the Beitlab Robotics website (tools/site/build_site.py: site/ with its product files in
-# site/product and videos in site/assets/video, link-checked) and publishes it with GitHub Pages.
+# site/product, link-checked) and publishes it with GitHub Pages.
 # The product repositories are not read here. site/product holds the published renders only.
 # One-time setup: repository Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
 # Custom domain: Settings -> Pages -> Custom domain (a CNAME file is not used with Actions deploys),

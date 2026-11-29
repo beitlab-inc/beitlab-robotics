@@ -14,11 +14,14 @@ make site-serve    # the same, then serve it on http://localhost:8000
 | `site.json` | Site name, optional `repo_url` (adds a GitHub link to the header) and `base_url`, and the docs sidebar order |
 | `_layouts/` | Page shells (`home.html`, `docs.html`) and shared fragments (`head`, `header`, `footer`) |
 | `pages/` | One HTML file per page, each starting with a `<!--meta ... -->` block (title, description, layout, section) |
-| `assets/` | CSS, JS, the favicon, the video stills and the promo film (`assets/video/`) |
+| `assets/` | CSS, JS, the favicon and the video stills (posters) |
 
-The promo film lives in `assets/video/` because the product repos are private and CI cannot read
-their `out/` folders. To refresh it, copy the new render from `Balanced_robot/design/body_v1/out/video/`
-over the file there.
+The promo film and the assembly guide are hosted on YouTube, not in this repository. The homepage shows
+each one's local poster with a play button and adds a `youtube-nocookie.com` player only when the visitor
+clicks it, so nothing is requested from YouTube before that click. **The video ids are set in one place:**
+the `data-youtube-id` attributes in `pages/index.html` (`PROMO_VIDEO_ID` and `ASSEMBLY_VIDEO_ID` until the
+films are uploaded). While an id is a placeholder, the poster shows with "Film coming soon". The site has
+no Content-Security-Policy outside the Studio app, so no CSP change is needed for the embed.
 
 `site/product/` holds the pictures the public pages show: robot renders and photographs of the
 board. A local build reads the sibling project's file when it exists, and otherwise uses the copy.
@@ -27,12 +30,14 @@ The build puts it in `build/site/files/`. Pages refer to a picture with `{{repo:
 and on a custom domain.
 
 Balance Robot v1 is a product for sale. This repository does not publish the STEP models, printed
-parts, hardware list, schematics, circuit drawings, subsystems report, engineering book, or the
-assembly film. Those stay in the private product projects.
+parts, hardware list, schematics, circuit drawings, subsystems report or engineering book. Those stay in
+the private product projects. The film files are not published here either; the assembly guide is
+watched on YouTube.
 
 The video stills in `assets/img/` (`hero-robot.jpg`, `promo-poster.jpg`)
-are cut from the promo film: refresh them with `python3 tools/site/build_site.py --posters`
-(needs opencv).
+are cut from the promo film, and `assembly-poster.jpg` from the assembly guide: refresh them with
+`python3 tools/site/build_site.py --posters` (needs opencv and the renders in
+`Balanced_robot/design/body_v1/out/video/`).
 
 The homepage robot is live: `assets/js/robot3d.js` poses the URDF with three.js (vendored in
 `assets/js/vendor/`, no CDN). The head pan and tilt servos follow the pointer, and scrolling turns
@@ -62,4 +67,4 @@ needs its copy first. Do not copy manufacturing files into this repository.
    `sitemap.xml`, `robots.txt` and the share image all use that absolute address, which LinkedIn
    needs in order to fetch `og:image`. With an Actions deploy no `CNAME` file is needed.
 
-GitHub Pages allows 1 GB per site and 100 MB per file. The promo film is the largest file published here.
+GitHub Pages allows 1 GB per site and 100 MB per file. The films are on YouTube, so the robot model is the largest file published here.

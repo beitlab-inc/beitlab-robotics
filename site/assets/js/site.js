@@ -1,4 +1,4 @@
-// Beitlab Robotics site: theme toggle, menus, copy buttons, heading anchors, TOC highlight, video chapters.
+// Beitlab Robotics site: theme toggle, menus, copy buttons, heading anchors, TOC highlight, video chapters, click-to-load films.
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -87,6 +87,28 @@
       var t = video.currentTime, current = null;
       buttons.forEach(function (b) { if (parseFloat(b.dataset.seek) <= t + 0.2) current = b; });
       buttons.forEach(function (b) { b.classList.toggle("active", b === current); });
+    });
+  });
+
+  // Films on YouTube, click to load: <div class="film yt" data-youtube-id="ID" data-title="...">.
+  // The poster is a local image. No request goes to YouTube until play is clicked; the player then
+  // comes from youtube-nocookie.com. An id that is still a placeholder keeps "Film coming soon".
+  document.querySelectorAll(".film.yt[data-youtube-id]").forEach(function (film) {
+    var id = film.dataset.youtubeId || "";
+    var play = film.querySelector(".yt-play");
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id) || !play) return;
+    film.classList.add("ready");
+    play.hidden = false;
+    play.addEventListener("click", function () {
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&modestbranding=1";
+      frame.title = film.dataset.title || "Video";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      film.classList.add("playing");
+      film.replaceChildren(frame);
+      frame.focus();
     });
   });
 
