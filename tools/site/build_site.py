@@ -28,6 +28,7 @@ agents (tools/site/agent_text.py; the intro and links come from "agents" in site
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import http.server
 import json
@@ -163,6 +164,15 @@ class Builder:
         return "files/" + rel
 
     # ---- templating ---------------------------------------------------------------------------
+    def asset_version(self, rel: str) -> str:
+        """The first 10 hex digits of the asset's SHA-256: the stylesheet and script links carry it as ?v=,
+        so a browser fetches them again after every change (GitHub Pages lets them be cached 10 minutes)."""
+        if not hasattr(self, "_versions"):
+            self._versions = {}
+        if rel not in self._versions:
+            self._versions[rel] = hashlib.sha256((SITE / "assets" / rel).read_bytes()).hexdigest()[:10]
+        return self._versions[rel]
+
     def fill(self, text: str, values: dict, root: str, where: str) -> str:
         def optional(m: re.Match) -> str:
             block = m.group(1)
@@ -291,6 +301,8 @@ class Builder:
             }
             json_ld = '<script type="application/ld+json">' + json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
         values = {
+            "css_v": self.asset_version("css/site.css"),
+            "js_v": self.asset_version("js/site.js"),
             "title": html.escape(meta["title"]),
             "description": html.escape(meta["description"]),
             "site_name": html.escape(cfg["name"]),
@@ -420,6 +432,7 @@ class Builder:
                 if not url or re.match(r"^[a-z]+:", url) or url.startswith("//"):
                     continue
                 target, _, frag = url.partition("#")
+                target = target.split("?", 1)[0]  # ?v= on the stylesheet and script links
                 dest = page if not target else (page.parent / target).resolve()
                 if target and dest.is_dir():
                     dest = dest / "index.html"
