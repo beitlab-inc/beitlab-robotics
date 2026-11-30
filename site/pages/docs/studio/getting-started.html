@@ -48,6 +48,27 @@ section: docs
   <li><strong>Review</strong>Each proposed file shows its changes, or the whole file with the changes in place. Keep or reject each change. Kept changes become one commit with you as the author.</li>
   <li><strong>Apply, and the conversation continues</strong>Studio tells Beitlab AI what you kept, the commit and the result of any build that followed. It explains what changed and what comes next, and may propose again. Nothing is applied without another click.</li>
 </ol>
+<figure class="diagram" aria-label="A turn with Beitlab AI: you ask, it reads the saved project, may try in the sandbox, proposes changes; you review in the Files tab and apply; Studio commits and builds, then Beitlab AI continues.">
+<script type="text/x-diagram">
+ask: You ask | A change, an explanation or the next step. | | client
+read: Beitlab AI reads | The saved project: the open file, the main files, records and versions. | | service
+try: Tries in the sandbox | Optional: builds with the proposed files on top of your commit. Never saved. | | runner
+propose: Proposes changes | The chat lists the changed files. | | service
+review: You review | Open a file to see its changes in the Files tab and keep or reject each one. | #edit | client
+reject: Reject all | Nothing is written. | | external
+apply: Apply what I kept | One commit with you as the author. | #version | client
+build: Studio builds | The stages you ticked run as your own builds, recorded. | | runner
+next: Beitlab AI continues | It explains what changed and the next step. | | service
+ask -> read -> propose -> review -> apply -> build -> next
+read -> try -> propose
+review -> reject
+apply -> next
+</script>
+<pre><code>You ask → Beitlab AI reads → (tries in the sandbox) → proposes changes → you review
+  → Apply what I kept → Studio commits and builds → Beitlab AI continues
+  → or Reject all: nothing is written</code></pre>
+<figcaption>One turn. Nothing is written until you choose Apply.</figcaption>
+</figure>
 <div class="callout">
   <span class="title">When something fails</span>
   <p>A failed CAD build, model, firmware build, analysis, SIL test or import shows an <strong>Ask Beitlab AI</strong> button. Beitlab AI reads that run's own errors and checks, explains the cause in plain words, and may propose a fix you can keep or reject.</p>

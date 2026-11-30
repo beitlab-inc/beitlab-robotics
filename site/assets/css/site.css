@@ -584,3 +584,41 @@ ol.steps > li > strong:first-child { display: block; font-family: var(--display)
 @media (max-width: 520px) { .catalog { grid-template-columns: 1fr; } }
 #learn .ticks { margin-top: 22px; }
 #learn .section-head { margin-bottom: 0; }
+
+/* Diagrams (site.js): drawn from the figure's source; the <pre> stays for the .md copies and without JavaScript. */
+.diagram { margin: 22px 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-2); }
+.diagram.is-drawn > pre { display: none; }
+.diagram-stage { overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 2px; }
+.diagram-svg { display: block; max-width: none; height: auto; margin: 0 auto; font-family: var(--font); }
+.diagram-info { min-height: 2.9em; margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--surface); color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+.diagram-info strong { color: var(--text); }
+.diagram figcaption { margin-top: 8px; color: var(--muted); font-size: 0.85rem; }
+.dg-box { fill: var(--surface); stroke: var(--line-2); stroke-width: 1.2; transition: fill .25s, stroke .25s; }
+.dg-text { fill: var(--text); font-size: 13px; font-weight: 600; pointer-events: none; }
+.dg-node { cursor: pointer; outline: none; transition: opacity .25s; }
+.dg-node:focus-visible .dg-box { stroke: var(--accent); stroke-width: 2.5; }
+.dg-client .dg-box { fill: var(--accent-soft); stroke: var(--accent); }
+.dg-runner .dg-box { stroke-dasharray: 5 3; }
+.dg-store .dg-box { fill: var(--surface-2); }
+.dg-external .dg-box { fill: transparent; stroke-dasharray: 2 3; }
+.dg-board .dg-box { fill: var(--ok-soft); stroke: var(--ok); }
+.dg-stage .dg-box { fill: var(--surface); stroke: var(--accent); }
+.dg-line { fill: none; stroke: var(--line-2); stroke-width: 1.5; transition: stroke .25s, opacity .25s; }
+.dg-arrowhead { fill: var(--line-2); }
+.dg-flow { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 13; opacity: .55; }
+.dg-edge-label { fill: var(--muted); font-size: 10.5px; paint-order: stroke; stroke: var(--bg-2); stroke-width: 4px; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .dg-flow { animation: dg-flow 1.6s linear infinite; }
+  .dg-edge.is-on .dg-flow { animation-duration: .7s; }
+}
+@keyframes dg-flow { to { stroke-dashoffset: -16; } }
+.has-selection .dg-node { opacity: .32; }
+.has-selection .dg-node.is-on, .has-selection .dg-node.is-down, .has-selection .dg-node.is-up { opacity: 1; }
+.dg-node.is-on .dg-box { fill: var(--accent); stroke: var(--accent); }
+.dg-node.is-on .dg-text { fill: var(--on-accent); }
+.dg-node.is-down .dg-box { fill: var(--accent-soft); stroke: var(--accent); }
+.dg-cascade .dg-node.is-down .dg-box { fill: var(--warn-soft); stroke: var(--warn); }
+.dg-node.is-up .dg-box { fill: var(--accent-soft); stroke: var(--accent); }
+.has-selection .dg-edge .dg-line, .has-selection .dg-edge .dg-flow { opacity: .18; }
+.has-selection .dg-edge.is-on .dg-line { opacity: 1; stroke: var(--accent); }
+.has-selection .dg-edge.is-on .dg-flow { opacity: 1; stroke: var(--on-accent); }

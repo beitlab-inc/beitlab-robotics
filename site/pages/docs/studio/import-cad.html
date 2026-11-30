@@ -33,6 +33,26 @@ section: docs
   <li><strong>Answer three questions</strong>Which way is up in the file (+Z for Onshape and most tools, +Y for SolidWorks' default, −Y or +X). A <strong>fixed base</strong>, bolted down like an arm, or a <strong>floating base</strong> that moves freely, like a wheeled, legged or flying robot. And confirm that you made these files, or that their licence lets you use and change them.</li>
   <li><strong>Create the robot</strong>Name it and choose <strong>Create robot</strong>. The robot opens on its Model tab and builds once with the proposed joints, so the 3D view and the simulation work right away.</li>
 </ol>
+<figure class="diagram" aria-label="Importing: a STEP assembly or a URDF ZIP is read in the sandbox and checked; you answer three questions and create the robot; a STEP import's joints are proposed and you confirm them; then the model builds and the robot can be simulated.">
+<script type="text/x-diagram">
+step: STEP assembly | From Onshape, SolidWorks or any CAD tool. Holds no joints. | #formats | client
+urdf: URDF ZIP | From onshape-to-robot, SW2URDF or your own URDF. Holds joints. | #formats | client
+read: Read in the sandbox | No internet; size, entity, part and triangle limits. | #checks | runner
+report: Report and checks | Parts, instances, triangles, unit, up axis, links and joints. | #checks | service
+answer: Your three answers | Up axis, fixed or floating base, and the files' licence. | #import | client
+create: Create robot | Opens on the Model tab. | #import | service
+propose: Joints proposed | From coaxial faces and wheels on the ground. | #joints | service
+confirm: You confirm each joint | Beitlab AI may suggest; only you confirm. | #joints | client
+model: Model builds | Exact volumes, centres of mass and inertias. | #mass | service
+simulate: Simulate | Push it, drive the actuators, try terrains. | #next | stage
+step, urdf -> read -> report -> answer -> create -> model -> simulate
+step -> propose -> confirm -> model
+create -> propose
+</script>
+<pre><code>STEP assembly or URDF ZIP → read in the sandbox → report and checks → your three answers → Create robot
+  → (STEP: joints proposed → you confirm each) → model builds → Simulate</code></pre>
+<figcaption>Select a box to follow its connections.</figcaption>
+</figure>
 
 <h3 id="checks">What the import checks</h3>
 <div class="table-wrap"><table>

@@ -10,6 +10,38 @@ section: docs
 <div class="meta-row"><span class="badge">Python services</span><span class="badge">Buildless browser app</span><span class="badge wip">Not verified on hardware</span></div>
 
 <h2 id="overview">The pieces</h2>
+<figure class="diagram" aria-label="Studio's pieces: the browser and the boards connect to Studio; the gateway routes to the services; the services use sandboxed runners and shared storage; only the agent service calls the language model.">
+<script type="text/x-diagram">
+browser: Browser (Studio) | The whole app runs in the browser: nothing to install. | | client
+board: Board | beitlab-link on the board connects out to Studio; Studio never connects in. | #boards | board
+gateway: gateway | One origin for the browser. | | service
+auth: auth-svc | Sign-in and JWTs with the user's role. | | service
+project: project-svc | The system of record: one git repository per robot, records and versions. | #projects | service
+design: design-svc | Runs the stage pipeline with its cache. | #pipeline | service
+sim: sim-svc | Live MuJoCo sessions streamed to the browser. | | service
+build: build-svc | Firmware builds, offline, from a verified package cache. | | service
+training: training-svc | Learned policies, trained on the GPU worker. | | service
+agent: agent-svc | Beitlab AI: acts only through service APIs, with the user's JWT. | #agent | service
+hub: device-hub | Boards' outbound links, allowlisted jobs and the deploy gates. | #boards | service
+git: Robot repositories | One git repository per robot. | | store
+data: Postgres · Redis · object store | Shared state: records, sessions, queues, outputs. | | store
+dr: design-runner | Sandbox: no network, no secrets, fixed entry points. | #sandboxes | runner
+sr: sim-runner | Sandboxed MuJoCo. | #sandboxes | runner
+br: build-runner | Sandboxed PlatformIO builds. | #sandboxes | runner
+gpu: training worker (GPU) | Rewards are data; no user code runs here. | #sandboxes | runner
+llm: Language model API | Outbound only; agent-svc alone holds its key. | #agent | external
+browser -> gateway : HTTPS
+gateway -> auth, project, design, sim, build, training, agent
+board -> hub : outbound HTTPS
+gateway -> hub
+project -> git
+project, agent -> data
+design -> dr
+sim -> sr
+build -> br
+training -> gpu
+agent -> llm : outbound
+</script>
 <pre><code>Browser (Studio) ──HTTPS──▶ gateway ──▶ auth · project · design · sim · build · training · agent · device-hub
                                          │        │       │       │         │        │
                                          ▼        ▼       ▼       ▼         ▼        └──▶ language model API (outbound)
@@ -17,6 +49,8 @@ section: docs
                                       repos   runner  runner  runner    worker (GPU)
                                          └── Postgres · Redis · S3-compatible object store ──┘
 Board: beitlab-link ──HTTPS, outbound only──▶ device-hub</code></pre>
+<figcaption>Select a box to follow its connections. Dashed boxes are sandboxes.</figcaption>
+</figure>
 
 <div class="table-wrap"><table>
   <thead><tr><th>Service</th><th>Role</th></tr></thead>
@@ -55,10 +89,28 @@ releases/      vN.json</code></pre>
 
 <h2 id="pipeline">The stage pipeline</h2>
 <p>Each stage declares its inputs: paths in the repository plus upstream outputs. Its cache key is the hash of those inputs, the Robot SDK version and the runner image digest, so only stages whose inputs changed run again. A result counts for a version only while the input hashes it was made from are unchanged. Otherwise it shows as "made for an older design".</p>
+<figure class="diagram" aria-label="The stage pipeline: CAD, devices and inventory feed electronics and the model; the model feeds analysis and sim checks; these feed control and firmware; electronics also feeds the self-test.">
+<script type="text/x-diagram">
+@cascade
+cad: cad | cad/params.json, cad/build.py and parts. | | stage
+devices: devices + inventory | devices/ and electronics/inventory.yaml. | | stage
+electronics: electronics | A3 brain choice, A4 pins, voltage and power. | | stage
+model: model | URDF and MJCF from the CAD and the electronics' masses. | | stage
+analysis: analysis | Kinematics and dynamics. | | stage
+sim: sim_checks | Fall, drop and terrain checks. | | stage
+selftest: self-test | Generated self-test firmware for custom hardware. | | stage
+control: control | Controller design and SIL. | | stage
+firmware: firmware | The board's build. | | stage
+cad -> model -> analysis -> control -> firmware
+devices -> electronics -> model -> sim -> control
+electronics -> selftest
+</script>
 <pre><code>cad ──▶ model ──▶ analysis (kinematics, dynamics) ──┐
 devices + inventory ──▶ electronics ──▶ model       ├──▶ control ──▶ firmware
                         electronics ──▶ self-test   │
                         model ──▶ sim_checks ───────┘</code></pre>
+<figcaption>Select a stage to see which cached results it invalidates.</figcaption>
+</figure>
 <p>A user's Build and Beitlab AI's tries use separate runner slots, so an AI try never blocks the user. Tries run proposed files on top of a commit and are never recorded.</p>
 
 <h2 id="sandboxes">Sandboxes</h2>

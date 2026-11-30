@@ -10,9 +10,28 @@ section: docs
 
 <h2 id="pipeline">How the stages connect</h2>
 <p>Each stage declares its inputs, and Studio keys its result by the hash of those inputs. Only stages whose inputs changed run again: a CAD parameter reruns everything downstream, while a comment in a controller reruns only control and firmware. A stage whose upstream changed shows as <strong>stale</strong> until it runs again.</p>
+<figure class="diagram" aria-label="How the stages connect: requirements and CAD feed electronics and the model, the model feeds analysis and the simulation checks, which feed control, then firmware and deploy.">
+<script type="text/x-diagram">
+@cascade
+requirements: Requirements | What the robot must do, from requirements.yaml. | #requirements | stage
+cad: CAD | Builds the parts from cad/params.json and cad/build.py. | #cad | stage
+electronics: Electronics | The brain, pin map, voltage levels and power budget. | #electronics | stage
+model: Model | CAD to URDF to MJCF, with its self-checks. | #model | stage
+analysis: Analysis | Kinematics, dynamics, torque and stability checks. | #analysis | stage
+sim: Sim checks | Fall, drop and terrain checks in MuJoCo. | #simulate | stage
+control: Control | Controllers designed and tested in SIL. | #control | stage
+firmware: Firmware | The board's program, built from a passed controller. | #firmware | stage
+deploy: Deploy | A teacher deploys through the gates. | #deploy | stage
+requirements -> electronics -> model
+cad -> model -> analysis -> control
+model -> sim -> control -> firmware -> deploy
+electronics -> firmware
+</script>
 <pre><code>requirements → electronics ─┐
 cad ───────────────────────→ model → analysis ─┐
                                      sim checks ┴→ control → firmware → deploy</code></pre>
+<figcaption>Select a stage: the stages after it are the ones that run again when it changes.</figcaption>
+</figure>
 <p>Every stage you build runs on Studio's servers, in a sandbox with no network access and no secrets. All results are simulation results: <strong>not verified on hardware</strong>.</p>
 
 <h2 id="requirements">Requirements</h2>

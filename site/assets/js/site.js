@@ -280,3 +280,335 @@
     update();
   }
 })();
+
+// Diagrams (docs): a figure.diagram holds its source in <script type="text/x-diagram"> and a <pre> text version
+// (kept for the .md copies and without JavaScript). The source is lines of
+//   id: Label | description | #link | kind        a node (kind: client, service, runner, store, external, stage)
+//   a, b -> c -> d : label                        edges (a chain; every edge of the line gets the label)
+//   @cascade                                      selecting a node marks everything downstream (what reruns)
+// It is drawn as an SVG in the site's colours: columns by depth, rows ordered to cut crossings, long edges
+// routed through the columns they cross. Select a node (hover, focus, tap) to follow its connections.
+(function () {
+  "use strict";
+  var figures = document.querySelectorAll("figure.diagram");
+  if (!figures.length) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var NODE_H = 38, ROW_GAP = 14, COL_GAP = 64, PAD = 10, DUMMY_H = 6;
+  var ruler = document.createElement("canvas").getContext("2d");
+
+  function svg(tag, attrs, parent) {
+    var el = document.createElementNS(NS, tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  function parse(text) {
+    var nodes = {}, order = [], edges = [], opts = {};
+    function node(id) {
+      if (!nodes[id]) { nodes[id] = { id: id, label: id, desc: "", link: "", kind: "service" }; order.push(id); }
+      return nodes[id];
+    }
+    text.split("\n").forEach(function (raw) {
+      var line = raw.trim();
+      if (!line || line.charAt(0) === "#") return;
+      if (line.charAt(0) === "@") { opts[line.slice(1).split(/\s+/)[0]] = line.slice(1).split(/\s+/).slice(1).join(" ") || true; return; }
+      if (line.indexOf("->") !== -1) {
+        var label = "", at = line.lastIndexOf(" : ");
+        if (at !== -1) { label = line.slice(at + 3).trim(); line = line.slice(0, at); }
+        var steps = line.split("->").map(function (s) { return s.split(",").map(function (x) { return x.trim(); }).filter(Boolean); });
+        for (var i = 0; i + 1 < steps.length; i++) {
+          steps[i].forEach(function (a) { steps[i + 1].forEach(function (b) { node(a); node(b); edges.push({ from: a, to: b, label: label }); }); });
+        }
+        return;
+      }
+      var colon = line.indexOf(":");
+      if (colon === -1) return;
+      var n = node(line.slice(0, colon).trim());
+      var parts = line.slice(colon + 1).split("|").map(function (s) { return s.trim(); });
+      n.label = parts[0] || n.id;
+      n.desc = parts[1] || "";
+      n.link = parts[2] || "";
+      n.kind = parts[3] || n.kind;
+    });
+    return { nodes: nodes, order: order, edges: edges, opts: opts };
+  }
+
+  // dir "LR": columns of ranks from left to right; "TB": rows of ranks from top to bottom. Positions are worked out
+  // on two axes, along the ranks (a) and across them (o), then mapped to x and y.
+  function layout(g, font, dir) {
+    var nodes = g.nodes, ids = g.order, tb = dir === "TB";
+    var RANK_GAP = tb ? 40 : COL_GAP, ITEM_GAP = tb ? 12 : ROW_GAP;
+    var rank = {}, out = {}, inn = {};
+    ids.forEach(function (id) { out[id] = []; inn[id] = []; });
+    g.edges.forEach(function (e) { out[e.from].push(e.to); inn[e.to].push(e.from); });
+    var state = {};
+    function visit(id) {
+      if (state[id] === 2) return rank[id];
+      if (state[id] === 1) return -1;
+      state[id] = 1;
+      var r = 0;
+      inn[id].forEach(function (p) { var pr = visit(p); if (pr >= 0) r = Math.max(r, pr + 1); });
+      state[id] = 2;
+      rank[id] = r;
+      return r;
+    }
+    ids.forEach(visit);
+    var cols = [], items = {};
+    function place(item) {
+      item.along = tb ? item.h : item.w;
+      item.across = tb ? item.w : item.h;
+      (cols[item.rank] = cols[item.rank] || []).push(item);
+      items[item.id] = item;
+    }
+    ruler.font = font;
+    ids.forEach(function (id) {
+      var w = Math.max(Math.ceil(ruler.measureText(nodes[id].label).width) + 28, 64);
+      place({ id: id, rank: rank[id], w: w, h: NODE_H, node: nodes[id], ups: [], downs: [] });
+    });
+    // Long edges get a waypoint in every rank they cross.
+    var routes = [];
+    g.edges.forEach(function (e, n) {
+      var a = items[e.from], b = items[e.to];
+      if (b.rank <= a.rank) { routes.push({ edge: e, path: [a, b] }); return; }
+      var path = [a];
+      for (var r = a.rank + 1; r < b.rank; r++) {
+        var d = { id: "_" + n + "_" + r, rank: r, w: tb ? DUMMY_H : 0, h: tb ? 0 : DUMMY_H, dummy: true, ups: [], downs: [] };
+        place(d);
+        path.push(d);
+      }
+      path.push(b);
+      for (var i = 0; i + 1 < path.length; i++) { path[i].downs.push(path[i + 1]); path[i + 1].ups.push(path[i]); }
+      routes.push({ edge: e, path: path });
+    });
+    cols = cols.filter(Boolean);
+    cols.forEach(function (col) { col.forEach(function (it, i) { it.pos = i; }); });
+    function sweep(list, key) {
+      list.forEach(function (col) {
+        col.forEach(function (it) {
+          var ns = it[key];
+          it.bary = ns.length ? ns.reduce(function (s, x) { return s + x.pos; }, 0) / ns.length : it.pos;
+        });
+        col.sort(function (a, b) { return a.bary - b.bary || a.pos - b.pos; });
+        col.forEach(function (it, i) { it.pos = i; });
+      });
+    }
+    for (var s = 0; s < 4; s++) { sweep(cols.slice(1), "ups"); sweep(cols.slice(0, -1).reverse(), "downs"); }
+    var spans = cols.map(function (col) {
+      return col.reduce(function (sum, it) { return sum + it.across; }, 0) + ITEM_GAP * (col.length - 1);
+    });
+    var span = Math.max.apply(null, spans), a = PAD;
+    cols.forEach(function (col, r) {
+      var thick = Math.max.apply(null, col.map(function (it) { return it.along; }).concat([12]));
+      var o = PAD + (span - spans[r]) / 2;
+      col.forEach(function (it) { it.a = a + (thick - it.along) / 2; it.mid = a + thick / 2; it.o = o; o += it.across + ITEM_GAP; });
+      a += thick + RANK_GAP;
+    });
+    // Pull each item towards its neighbours where there is room.
+    for (var pass = 0; pass < 6; pass++) {
+      cols.forEach(function (col) {
+        col.forEach(function (it, i) {
+          var ns = it.ups.concat(it.downs);
+          if (!ns.length) return;
+          var want = ns.reduce(function (sum, n) { return sum + n.o + n.across / 2; }, 0) / ns.length - it.across / 2;
+          var lo = i ? col[i - 1].o + col[i - 1].across + ITEM_GAP : PAD;
+          var hi = i + 1 < col.length ? col[i + 1].o - ITEM_GAP - it.across : PAD + span - it.across;
+          it.o = Math.max(lo, Math.min(hi, it.o + (want - it.o) * 0.5));
+        });
+      });
+    }
+    Object.keys(items).forEach(function (k) {
+      var it = items[k];
+      it.x = tb ? it.o : it.a;
+      it.y = tb ? it.a : it.o;
+    });
+    var length = a - RANK_GAP + PAD, width = span + 2 * PAD;
+    return { items: items, routes: routes, W: tb ? width : length, H: tb ? length : width, out: out, inn: inn, tb: tb };
+  }
+
+  // An edge through its waypoints: out of the source's far side, into the target's near side.
+  function curve(path, tb) {
+    var pts = [];
+    path.forEach(function (it, i) {
+      if (tb) {
+        var x = it.x + it.w / 2;
+        if (it.dummy) pts.push([x, it.mid - 6], [x, it.mid + 6]);
+        else pts.push(i === 0 ? [x, it.y + it.h] : [x, it.y]);
+      } else {
+        var y = it.y + it.h / 2;
+        if (it.dummy) pts.push([it.mid - 6, y], [it.mid + 6, y]);
+        else pts.push(i === 0 ? [it.x + it.w, y] : [it.x, y]);
+      }
+    });
+    var d = "M" + pts[0][0] + "," + pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      var p = pts[i - 1], q = pts[i];
+      var m = ((tb ? q[1] - p[1] : q[0] - p[0])) / 2;
+      if (Math.abs(m) < 13) { d += " L" + q[0] + "," + q[1]; continue; }
+      d += tb ? " C" + p[0] + "," + (p[1] + m) + " " + q[0] + "," + (q[1] - m) + " " + q[0] + "," + q[1]
+        : " C" + (p[0] + m) + "," + p[1] + " " + (q[0] - m) + "," + q[1] + " " + q[0] + "," + q[1];
+    }
+    var k = Math.floor(pts.length / 2);
+    var mid = pts.length % 2 ? pts[k] : [(pts[k - 1][0] + pts[k][0]) / 2, (pts[k - 1][1] + pts[k][1]) / 2];
+    return { d: d, mid: mid };
+  }
+
+  function reach(start, next) {
+    var seen = {}, depth = {}, queue = [start];
+    depth[start] = 0;
+    while (queue.length) {
+      var id = queue.shift();
+      next[id].forEach(function (n) { if (!(n in depth)) { depth[n] = depth[id] + 1; seen[n] = true; queue.push(n); } });
+    }
+    return { set: seen, depth: depth };
+  }
+
+  // The direction that fits: the source's @direction, else left to right when it fits the column at 85% or
+  // more, else top to bottom when that is narrower.
+  function choose(g, font, room) {
+    if (g.opts.direction === "LR" || g.opts.direction === "TB") return layout(g, font, g.opts.direction);
+    var lr = layout(g, font, "LR");
+    if (lr.W * 0.85 <= room) return lr;
+    var tb = layout(g, font, "TB");
+    return tb.W < lr.W ? tb : lr;
+  }
+
+  function draw(fig, source) {
+    var g = parse(source.textContent);
+    var font = "600 13px " + getComputedStyle(fig).getPropertyValue("--font").trim();
+    var room = (fig.clientWidth || 640) - 30;
+    var L = choose(g, font, room);
+    fig.dataset.direction = L.tb ? "TB" : "LR";
+    var cascade = Boolean(g.opts.cascade);
+    fig.classList.toggle("dg-cascade", cascade);
+    var stage = document.createElement("div");
+    stage.className = "diagram-stage";
+    var root = svg("svg", { viewBox: "0 0 " + L.W + " " + L.H, width: L.W, height: L.H, class: "diagram-svg", role: "group" });
+    root.setAttribute("aria-label", fig.getAttribute("aria-label") || "Diagram");
+    svg("defs", {}, root).innerHTML = '<marker id="dg-arrow-' + draw.n + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="dg-arrowhead"/></marker>';
+    var edgeLayer = svg("g", { class: "dg-edges" }, root), labelLayer = svg("g", { class: "dg-labels" }, root);
+    var nodeLayer = svg("g", { class: "dg-nodes" }, root);
+    var edgeEls = L.routes.map(function (rt) {
+      var c = curve(rt.path, L.tb);
+      var group = svg("g", { class: "dg-edge" }, edgeLayer);
+      svg("path", { d: c.d, class: "dg-line", "marker-end": "url(#dg-arrow-" + draw.n + ")" }, group);
+      svg("path", { d: c.d, class: "dg-flow" }, group);
+      if (rt.edge.label) {
+        var t = svg("text", L.tb ? { x: c.mid[0] + 6, y: c.mid[1] + 4, class: "dg-edge-label", "text-anchor": "start" }
+          : { x: c.mid[0], y: c.mid[1] - 6, class: "dg-edge-label", "text-anchor": "middle" }, labelLayer);
+        t.textContent = rt.edge.label;
+        group.label = t;
+      }
+      group.edge = rt.edge;
+      return group;
+    });
+    var nodeEls = {};
+    g.order.forEach(function (id) {
+      var it = L.items[id], n = it.node;
+      var el = svg("g", { class: "dg-node dg-" + n.kind, tabindex: "0", role: "button", transform: "translate(" + it.x + "," + it.y + ")" }, nodeLayer);
+      el.setAttribute("aria-label", n.label + (n.desc ? ". " + n.desc : ""));
+      svg("rect", { width: it.w, height: it.h, rx: 7, class: "dg-box" }, el);
+      var t = svg("text", { x: it.w / 2, y: it.h / 2 + 4.5, "text-anchor": "middle", class: "dg-text" }, el);
+      t.textContent = n.label;
+      el.dataset.id = id;
+      nodeEls[id] = el;
+    });
+    stage.appendChild(root);
+    var info = document.createElement("div");
+    info.className = "diagram-info";
+    info.setAttribute("aria-live", "polite");
+    var hint = cascade ? "Select a stage to see what reruns when it changes." : "Select a box to follow its connections.";
+    info.textContent = hint;
+    fig.insertBefore(stage, source);
+    fig.insertBefore(info, source);
+    fig.classList.add("is-drawn");
+
+    var current = null;
+    function select(id) {
+      current = id;
+      fig.classList.toggle("has-selection", Boolean(id));
+      if (!id) {
+        g.order.forEach(function (k) { nodeEls[k].classList.remove("is-on", "is-down", "is-up"); nodeEls[k].style.transitionDelay = ""; });
+        edgeEls.forEach(function (e) { e.classList.remove("is-on"); });
+        info.textContent = hint;
+        return;
+      }
+      var down = reach(id, L.out), up = cascade ? { set: {} } : reach(id, L.inn);
+      g.order.forEach(function (k) {
+        var el = nodeEls[k];
+        el.classList.toggle("is-on", k === id);
+        el.classList.toggle("is-down", Boolean(down.set[k]));
+        el.classList.toggle("is-up", Boolean(up.set[k]));
+        el.style.transitionDelay = down.set[k] ? (down.depth[k] * 90) + "ms" : "";
+      });
+      edgeEls.forEach(function (e) {
+        var a = e.edge.from, b = e.edge.to;
+        e.classList.toggle("is-on", (a === id || down.set[a]) && down.set[b] || (!cascade && (b === id || up.set[b]) && up.set[a]));
+      });
+      var n = g.nodes[id];
+      info.textContent = "";
+      var strong = document.createElement("strong");
+      strong.textContent = n.label;
+      info.appendChild(strong);
+      if (n.desc) info.appendChild(document.createTextNode(" " + n.desc));
+      var names = Object.keys(down.set).map(function (k) { return g.nodes[k].label; });
+      if (cascade) {
+        info.appendChild(document.createTextNode(names.length ? " Changing it reruns: " + names.join(", ") + "." : " Nothing runs after it."));
+      }
+      if (n.link) {
+        var a = document.createElement("a");
+        a.href = n.link;
+        a.textContent = "Read more";
+        info.appendChild(document.createTextNode(" "));
+        info.appendChild(a);
+      }
+    }
+    g.order.forEach(function (id) {
+      var el = nodeEls[id];
+      el.addEventListener("mouseenter", function () { if (!fig.pinned) select(id); });
+      el.addEventListener("focus", function () { select(id); });
+      el.addEventListener("click", function () { fig.pinned = fig.pinned === id ? null : id; select(fig.pinned || id); });
+      el.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); var n = g.nodes[id]; if (n.link) location.hash = n.link.replace(/^#/, ""); }
+        if (ev.key === "Escape") { fig.pinned = null; el.blur(); select(null); }
+      });
+    });
+    root.addEventListener("mouseleave", function () { if (!fig.pinned) select(null); });
+    // Fit: shrink to the column down to 70%, then scroll inside the figure.
+    function fit() {
+      var room = stage.clientWidth || fig.clientWidth;
+      var scale = Math.max(0.7, Math.min(1, room / L.W));
+      root.setAttribute("width", Math.round(L.W * scale));
+      root.setAttribute("height", Math.round(L.H * scale));
+    }
+    fit();
+    draw.n += 1;
+    return { fit: fit, stage: stage, info: info, direction: fig.dataset.direction, room: room };
+  }
+
+  function mount(fig, source) {
+    var drawn = draw(fig, source);
+    if (!window.ResizeObserver) return;
+    var last = fig.clientWidth;
+    new ResizeObserver(function () {
+      var w = fig.clientWidth;
+      if (Math.abs(w - last) < 24) { drawn.fit(); return; }
+      last = w;
+      var g = parse(source.textContent);
+      var font = "600 13px " + getComputedStyle(fig).getPropertyValue("--font").trim();
+      if ((choose(g, font, w - 30).tb ? "TB" : "LR") === drawn.direction) { drawn.fit(); return; }
+      drawn.stage.remove();
+      drawn.info.remove();
+      fig.classList.remove("has-selection");
+      fig.pinned = null;
+      drawn = draw(fig, source);
+    }).observe(fig);
+  }
+  draw.n = 0;
+
+  Array.prototype.forEach.call(figures, function (fig) {
+    var source = fig.querySelector('script[type="text/x-diagram"]');
+    if (!source) return;
+    try { mount(fig, source); } catch (err) { if (window.console) console.warn("diagram not drawn", err); }
+  });
+})();
