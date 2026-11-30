@@ -1,27 +1,30 @@
 /* Beitlab Robotics site. Dark first; light through prefers-color-scheme or the header toggle. */
+/* The Studio palette "Blueprint" (owner choice 2026-11-27; the same values as assets/studio/studio.css
+   .studio-app): steel blue-grey neutrals and a technical blue accent, which is also the logo's colour. */
 :root {
-  --bg: #0a0c11;
-  --bg-2: #0f1218;
-  --surface: #141821;
-  --surface-2: #1a1f2a;
-  --line: #242a37;
-  --line-2: #313849;
-  --text: #e9ecf3;
-  --muted: #9aa3b6;
-  --faint: #6b7387;
-  --accent: #f28c26;
-  --accent-ink: #ffa552;
-  --accent-soft: rgba(242, 140, 38, 0.12);
-  --ok: #3ecf8e;
-  --ok-soft: rgba(62, 207, 142, 0.12);
-  --warn: #f5c451;
-  --warn-soft: rgba(245, 196, 81, 0.11);
-  --danger: #ff6b6b;
-  --danger-soft: rgba(255, 107, 107, 0.11);
-  --info: #6aa8ff;
-  --info-soft: rgba(106, 168, 255, 0.11);
-  --code-bg: #0c0f15;
-  --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --bg: #141922;
+  --bg-2: #19202b;
+  --surface: #1e2632;
+  --surface-2: #26303e;
+  --line: #2a3442;
+  --line-2: #3c4859;
+  --text: #e4e9f1;
+  --muted: #93a0b4;
+  --faint: #687589;
+  --accent: #4c8dff;
+  --accent-ink: #8ab4ff;
+  --on-accent: #06142c;
+  --accent-soft: rgb(76 141 255 / 14%);
+  --ok: #34c88a;
+  --ok-soft: rgb(52 200 138 / 14%);
+  --warn: #e8b74a;
+  --warn-soft: rgb(232 183 74 / 14%);
+  --danger: #f2676a;
+  --danger-soft: rgb(242 103 106 / 14%);
+  --info: #4fd1e6;
+  --info-soft: rgb(79 209 230 / 14%);
+  --code-bg: #121822;
+  --shadow: 0 20px 60px rgb(4 8 16 / 50%);
   --radius: 14px;
   --radius-sm: 9px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -34,55 +37,57 @@
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #f6f7f9;
-    --bg-2: #eef0f4;
+    --bg: #f5f7fa;
+    --bg-2: #e9edf3;
     --surface: #ffffff;
-    --surface-2: #f3f5f8;
-    --line: #e1e5ec;
-    --line-2: #cfd5df;
-    --text: #12161f;
-    --muted: #535d70;
-    --faint: #7b8496;
-    --accent: #ee8420;
-    --accent-ink: #b45a06;
-    --accent-soft: rgba(238, 132, 32, 0.1);
-    --ok: #138a59;
-    --ok-soft: rgba(19, 138, 89, 0.09);
-    --warn: #9a6a00;
-    --warn-soft: rgba(214, 160, 20, 0.12);
-    --danger: #c53030;
-    --danger-soft: rgba(197, 48, 48, 0.08);
-    --info: #2563c9;
-    --info-soft: rgba(37, 99, 201, 0.08);
-    --code-bg: #f1f3f7;
-    --shadow: 0 18px 50px rgba(20, 30, 50, 0.12);
+    --surface-2: #eaeef4;
+    --line: #d8dee8;
+    --line-2: #bcc6d4;
+    --text: #18202c;
+    --muted: #536075;
+    --faint: #76839a;
+    --accent: #1f63e0;
+    --accent-ink: #1a55c2;
+    --on-accent: #ffffff;
+    --accent-soft: rgb(31 99 224 / 10%);
+    --ok: #117f55;
+    --ok-soft: rgb(17 127 85 / 10%);
+    --warn: #8f6100;
+    --warn-soft: rgb(143 97 0 / 10%);
+    --danger: #bf2d31;
+    --danger-soft: rgb(191 45 49 / 10%);
+    --info: #0b7d93;
+    --info-soft: rgb(11 125 147 / 10%);
+    --code-bg: #f1f4f9;
+    --shadow: 0 18px 50px rgb(20 32 52 / 14%);
     color-scheme: light;
   }
 }
 
 :root[data-theme="light"] {
-  --bg: #f6f7f9;
-  --bg-2: #eef0f4;
+  --bg: #f5f7fa;
+  --bg-2: #e9edf3;
   --surface: #ffffff;
-  --surface-2: #f3f5f8;
-  --line: #e1e5ec;
-  --line-2: #cfd5df;
-  --text: #12161f;
-  --muted: #535d70;
-  --faint: #7b8496;
-  --accent: #ee8420;
-  --accent-ink: #b45a06;
-  --accent-soft: rgba(238, 132, 32, 0.1);
-  --ok: #138a59;
-  --ok-soft: rgba(19, 138, 89, 0.09);
-  --warn: #9a6a00;
-  --warn-soft: rgba(214, 160, 20, 0.12);
-  --danger: #c53030;
-  --danger-soft: rgba(197, 48, 48, 0.08);
-  --info: #2563c9;
-  --info-soft: rgba(37, 99, 201, 0.08);
-  --code-bg: #f1f3f7;
-  --shadow: 0 18px 50px rgba(20, 30, 50, 0.12);
+  --surface-2: #eaeef4;
+  --line: #d8dee8;
+  --line-2: #bcc6d4;
+  --text: #18202c;
+  --muted: #536075;
+  --faint: #76839a;
+  --accent: #1f63e0;
+  --accent-ink: #1a55c2;
+  --on-accent: #ffffff;
+  --accent-soft: rgb(31 99 224 / 10%);
+  --ok: #117f55;
+  --ok-soft: rgb(17 127 85 / 10%);
+  --warn: #8f6100;
+  --warn-soft: rgb(143 97 0 / 10%);
+  --danger: #bf2d31;
+  --danger-soft: rgb(191 45 49 / 10%);
+  --info: #0b7d93;
+  --info-soft: rgb(11 125 147 / 10%);
+  --code-bg: #f1f4f9;
+  --shadow: 0 18px 50px rgb(20 32 52 / 14%);
   color-scheme: light;
 }
 
@@ -159,8 +164,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   transition: transform .15s ease, border-color .15s ease, background .15s ease;
 }
 .btn:hover { text-decoration: none; border-color: var(--faint); transform: translateY(-1px); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #1a0d00; }
-.btn.primary:hover { background: #ff9a3a; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
 .btn svg { width: 16px; height: 16px; }
 .badge {
   display: inline-flex; align-items: center; gap: 6px;
@@ -541,7 +546,7 @@ ol.steps > li > strong:first-child { display: block; font-family: var(--display)
 .shot { margin: 0; }
 .shot img {
   width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line-2);
-  box-shadow: var(--shadow); background: #11151d;
+  box-shadow: var(--shadow); background: #101620;
 }
 .shot figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 12px; }
 .shot-wide { margin-bottom: 40px; }
