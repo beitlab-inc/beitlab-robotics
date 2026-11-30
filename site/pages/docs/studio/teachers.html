@@ -1,0 +1,62 @@
+<!--meta
+title: Beitlab Studio for teachers · Beitlab Robotics
+description: How teachers use Beitlab Studio: read students' robots and chat sessions, follow Class progress, lock lesson steps to hints only, manage boards and Balance Robot mode, and deploy to a real robot through the safety gates.
+layout: docs
+section: docs
+-->
+<p class="kicker"><span class="eyebrow">Beitlab Studio · Teachers</span></p>
+<h1>For teachers</h1>
+<p class="lead">A teacher account reads every student's robot, follows their lessons, decides where Beitlab AI may only give hints, and is the only role that can make a real robot move.</p>
+<div class="meta-row"><span class="badge">Teacher role</span><span class="badge wip">Demo accounts</span><span class="badge todo">Deploy not verified on hardware</span></div>
+
+<h2 id="read">Read your students' work</h2>
+<ul class="ticks">
+  <li><strong>All students' robots.</strong> On My robots, set <em>Show</em> to <em>All students' robots</em>. A student's robot opens read-only, with a note saying so.</li>
+  <li><strong>Everything in one history.</strong> Open any stage, the Files, the History and the Versions. You see every edit, every change Beitlab AI proposed and the student kept, every build and test record, and every version.</li>
+  <li><strong>Chat sessions.</strong> You can read a student's sessions with Beitlab AI and their summaries, read-only. Turns in those sessions belong to the student.</li>
+  <li><strong>Ask Beitlab AI about a failure.</strong> On a student's failed run, Ask Beitlab AI explains the cause to you without changing the student's project.</li>
+</ul>
+
+<h2 id="progress">Class progress</h2>
+<p><strong>Class progress</strong> lists each student's lessons on each of their robots: the current step, the grade, the attempts and the hints used. Filter by student, or show everyone.</p>
+<ul class="ticks">
+  <li><strong>Grades come from SIL.</strong> A lesson passes when the student's saved controller passes the lesson's checks on the SIL scenario suite, the same way a controller qualifies for deploy. Studio grades by reading the SIL record back. Nothing a browser sends is graded.</li>
+  <li><strong>Hints only.</strong> Turn on <em>Hints only</em> for a lesson on a student's robot. Beitlab AI then explains and gives hints, but Studio refuses any change it proposes to the lesson's files, and any sandbox try in which those files differ from the student's own. The student cannot lift the lock.</li>
+  <li><strong>Learner profiles.</strong> Each student's profile keeps the concepts they were shown, the lessons they passed and the hints they used, with no free text about the person. You can read it and reset it.</li>
+</ul>
+<p class="small muted">Setting the way of working for a whole class comes with class management, later. Today the way of working is set per chat session, and Build for me is the default.</p>
+
+<h2 id="boards">Boards</h2>
+<p><strong>My boards</strong> lists the Milk-V Duo S boards, their status and their checks. To add one, power the board (flashed with beitlab OS 0.5.0 or newer, on Wi-Fi or Ethernet) and enter the <strong>hostname</strong> and <strong>claim code</strong> from its board card. The board connects out to Studio, so Studio never connects into the school network.</p>
+<ul class="ticks">
+  <li><strong>Inspect now</strong> runs the carrier inspection. The board's C906 program stops for a few seconds while the inspector checks the board, then loads again.</li>
+  <li><strong>Balance Robot mode</strong> (teacher only) allows deploys of robot firmware to that board. It needs the Robotics Board image. Turning it off cancels any queued deploy.</li>
+  <li><strong>Remove</strong> takes your own board out of Studio. <strong>Release</strong> does the same for a student's board, and <strong>Revoke</strong> (teacher) cuts a board's link.</li>
+  <li><strong>Offline?</strong> Check that the board is powered and on the network (the link starts about a minute after power-on), that its card was made with a Studio address, and that it runs beitlab OS 0.5.0 or newer. Some school networks block long-lived connections.</li>
+</ul>
+
+<h2 id="deploy">Deploying to a real robot</h2>
+<p>Students build firmware and test controllers in SIL. <strong>Only a teacher deploys.</strong> On the robot's Deploy tab, pick the version, a build of that version and the board. Studio shows every gate and allows <strong>Deploy</strong> only when all of them pass:</p>
+<ol class="steps">
+  <li><strong>You are a teacher</strong>and the board is claimed by the robot's owner or by you, online, with the right image.</li>
+  <li><strong>The board is checked</strong>by the Robotics Board's carrier inspection, or, on a bare Duo S, by the robot's generated self-test from the board's current boot, at most 15 minutes old, with every unverified device confirmed by the robot's owner.</li>
+  <li><strong>Robot mode is on</strong>for this board.</li>
+  <li><strong>The controller passed SIL for this design.</strong>A controller tested on an older version does not count.</li>
+  <li><strong>The robot is on its stand</strong>with its wheels off the ground, and you checked it yourself. A bare Duo S with no E-stop is allowed only when its motors draw 10 W or less together, with your hand on the motor power switch.</li>
+</ol>
+<p>Studio checks every gate again right before the board receives the program, and cancels a queued deploy if anything changes. The firmware runs inside a safety wrapper with sensor freshness checks, output clamps, rate limits, a watchdog and the E-stop. Use <strong>Watch the log</strong> to follow the board's output and the controller's torques.</p>
+<div class="callout warn">
+  <span class="title">Shadow mode today</span>
+  <p>Generated firmware runs in shadow mode: it runs the controller on the IMU and reports the torques it would apply, but drives no motor or servo. Deploy has been tested end to end against mock boards, not on a real robot.</p>
+</div>
+<div class="callout">
+  <span class="title">Flashing from the browser is different</span>
+  <p>A student can flash an Uno, Nano, ESP32 or Pico from Chrome or Edge without the deploy gates. Their own firmware drives any actuators as soon as the board starts it. If the project lists actuators, Studio asks them to confirm that the robot is on a stand first. Set class rules for this.</p>
+</div>
+
+<h2 id="data">Data and accounts</h2>
+<ul class="ticks">
+  <li>Accounts come from your class setup or a Beitlab invitation. During the demo, Studio and Beitlab AI are for demo accounts and demo projects.</li>
+  <li>Beitlab AI sends the project content of a turn to its language model through Studio's agent service only. It never sends passwords, identities or Wi-Fi credentials. Ask Beitlab for the data notice before using Studio with real student data.</li>
+  <li>Each student has one Beitlab AI turn at a time, with a daily budget per user.</li>
+</ul>

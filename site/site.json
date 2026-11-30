@@ -22,6 +22,35 @@
       ]
     },
     {
+      "title": "Beitlab Studio",
+      "items": [
+        {
+          "page": "docs/studio/index.html",
+          "label": "Studio overview"
+        },
+        {
+          "page": "docs/studio/getting-started.html",
+          "label": "Getting started"
+        },
+        {
+          "page": "docs/studio/stages.html",
+          "label": "The stages"
+        },
+        {
+          "page": "docs/studio/import-cad.html",
+          "label": "Import a CAD design"
+        },
+        {
+          "page": "docs/studio/teachers.html",
+          "label": "For teachers"
+        },
+        {
+          "page": "docs/studio/developers.html",
+          "label": "Architecture"
+        }
+      ]
+    },
+    {
       "title": "Robotics Board",
       "items": [
         {

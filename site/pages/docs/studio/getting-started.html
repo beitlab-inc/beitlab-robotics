@@ -1,0 +1,95 @@
+<!--meta
+title: Getting started with Beitlab Studio · Beitlab Robotics
+description: Sign in to Beitlab Studio, start a robot by talking to Beitlab AI or from a quick start, find your way around the robot workspace, review and apply proposals, and make a version.
+layout: docs
+section: docs
+-->
+<p class="kicker"><span class="eyebrow">Beitlab Studio · Students</span></p>
+<h1>Getting started</h1>
+<p class="lead">From signing in to your first version: start a robot with Beitlab AI, find your way around the workspace, keep or reject what the AI proposes, and save the whole robot as a version.</p>
+<div class="meta-row"><span class="badge">About 20 minutes</span><span class="badge">Any modern browser</span><span class="badge wip">Demo accounts</span></div>
+
+<h2 id="sign-in">1. Sign in</h2>
+<p>Use the account from your class or your Beitlab invitation. There is nothing to install. Studio works in any modern browser and at phone width, where the chat and the options become drawers and the stage tabs scroll sideways.</p>
+
+<h2 id="my-robots">2. My robots: start with a conversation</h2>
+<figure>
+  <img src="{{root}}assets/img/studio-home.jpg" width="1600" height="461" alt="Studio's My robots page: the prompt What robot do you want to build?, with the quick starts under it." loading="lazy">
+  <figcaption>My robots opens with one prompt for Beitlab AI, with the quick starts under it.</figcaption>
+</figure>
+<p>My robots asks <em>"What robot do you want to build?"</em> Tell Beitlab AI what the robot should do and what you already have. It asks what it needs and proposes how to start. Nothing is created until you approve.</p>
+<p>Or pick a quick start:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Quick start</th><th>What you get</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Copy the Balance Robot example</strong></td><td>Beitlab's Balance Robot: its CAD, model, controllers and a safe firmware, copied into your private project.</td></tr>
+    <tr><td><strong>Import a CAD design</strong></td><td>A robot from a STEP assembly or a URDF ZIP. See <a href="import-cad.html">Import a CAD design</a>.</td></tr>
+    <tr><td><strong>Start blank</strong></td><td>An empty robot. Tell Beitlab AI what it should do.</td></tr>
+    <tr><td><strong>Start from a board</strong></td><td>A starter program for an Arduino Uno or Nano, an ESP32 DevKit or a Raspberry Pi Pico, ready to build and flash from the browser.</td></tr>
+  </tbody>
+</table></div>
+<p><strong>New robot</strong> does the same from a form: a name, what to start from and an optional <em>first message for Beitlab AI</em>. The robot then opens with that message already sent.</p>
+<p>When a conversation on My robots creates a robot, the conversation moves with it: the robot page opens with the same session, and Beitlab AI carries on from there. A conversation without a robot is kept for 7 days after its last message.</p>
+
+<h2 id="workspace">3. The robot workspace</h2>
+<p>Each robot has one page, laid out like a CAD tool:</p>
+<ul class="ticks">
+  <li><strong>Beitlab AI, on the left.</strong> The chat, its sessions, and the way of working (Learn, Build for me, Expert).</li>
+  <li><strong>The stage, in the middle.</strong> The 3D view, an editor or the plots of the stage you have open, with its toolbar on top.</li>
+  <li><strong>Options, on the right.</strong> The current stage's parameters, parts, checks and files.</li>
+  <li><strong>Stage tabs, along the bottom.</strong> Overview, Requirements, Electronics, CAD, Model, Analysis, Simulate, Control, Firmware, Deploy, Lessons, Files, History and Versions. A dot on each tab shows its status: up to date, warning, stale (something upstream changed), failed or not started.</li>
+</ul>
+<p>The <strong>Overview</strong> tab shows the robot's README.md and a strip with the status of every stage. If there is no README yet, you can write one or ask Beitlab AI to write it. Both panels collapse, so the stage can fill the screen.</p>
+
+<h2 id="chat">4. Work with Beitlab AI</h2>
+<ol class="steps">
+  <li><strong>Ask</strong>For a change ("make the wheels 100 mm and explain what that changes"), an explanation or the next step. Beitlab AI reads the saved project: the file you have open, the project's main files, its records and versions. Save your edits first. You can attach up to two photos (PNG or JPEG, 3 MiB each), for example of your parts or a shop order.</li>
+  <li><strong>Watch it try</strong>Before it proposes, Beitlab AI may try its change in the sandbox: it builds the CAD, the model or a controller with the proposed files on top of your commit. Tries are never saved or recorded. They appear in the chat while the turn runs.</li>
+  <li><strong>Review</strong>Each proposed file shows its changes, or the whole file with the changes in place. Keep or reject each change. Kept changes become one commit with you as the author.</li>
+  <li><strong>Apply, and the conversation continues</strong>Studio tells Beitlab AI what you kept, the commit and the result of any build that followed. It explains what changed and what comes next, and may propose again. Nothing is applied without another click.</li>
+</ol>
+<div class="callout">
+  <span class="title">When something fails</span>
+  <p>A failed CAD build, model, firmware build, analysis, SIL test or import shows an <strong>Ask Beitlab AI</strong> button. Beitlab AI reads that run's own errors and checks, explains the cause in plain words, and may propose a fix you can keep or reject.</p>
+</div>
+
+<h3 id="sessions">Sessions</h3>
+<p>A robot can have several chat sessions, like conversations in a chat app, each with a title, a date and a short summary. A new session starts from the project and the summaries of the robot's recent sessions, not from old transcripts. When a session gets long, its older turns are replaced by a summary you can read, edit or delete. The stored messages themselves never change.</p>
+
+<h3 id="limits">Limits</h3>
+<p>You can have one Beitlab AI turn running at a time. An approved plan runs at most 20 steps, and a proposal can be revised up to three times. Studio and Beitlab AI answer questions about your Studio project and supported robotics hardware only.</p>
+
+<h2 id="edit">5. Edit the files yourself</h2>
+<p>Everything Beitlab AI can change, you can change too. <strong>Files</strong> shows the whole project tree in one editor. Each stage's <strong>Edit in Files</strong> opens the file behind it. <strong>Save (commit)</strong> asks for a short change note and makes a commit. <strong>Revert</strong> drops unsaved edits. You can download the project as a ZIP, or its whole history as a git bundle.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Folder</th><th>Holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>requirements.yaml</code>, <code>robot.yaml</code></td><td>What the robot must do; the manifest (name, archetype, SDK version, brain)</td></tr>
+    <tr><td><code>electronics/</code>, <code>devices/</code></td><td>Brain, inventory, pin map, power, bill of materials; custom device descriptors</td></tr>
+    <tr><td><code>cad/</code></td><td><code>params.json</code>, <code>build.py</code>, parts, joints</td></tr>
+    <tr><td><code>model/</code>, <code>analysis/</code>, <code>sim/</code></td><td>The CAD-to-URDF-to-MJCF build, analysis settings and checks, scenarios and terrains</td></tr>
+    <tr><td><code>control/&lt;name&gt;/</code></td><td>One folder per controller: <code>controller.yaml</code>, its design script and C code</td></tr>
+    <tr><td><code>firmware/</code></td><td>The board's project: generated read-only files, plus <code>main.c</code> and <code>platformio.ini</code>, which stay yours</td></tr>
+    <tr><td><code>records/</code>, <code>releases/</code></td><td>Written only by Studio: results of builds, tests, deployments and grades; version records</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="version">6. Make a version</h2>
+<p>On <strong>Versions</strong>, give the version a name and notes and choose <strong>Make version</strong>. A version tags the current state of every stage and records how far the robot got:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Level</th><th>Requires</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge ok">Design ready</span></td><td>The CAD builds, the model passes its self-checks, the MJCF compiles, the pins and power check out, the linearized model is controllable, and the torque, fall and drop checks pass</td></tr>
+    <tr><td><span class="badge ok">Control ready</span></td><td>At least one controller passes its SIL scenario suite <em>for this design</em></td></tr>
+    <tr><td><span class="badge ok">Firmware ready</span></td><td>A firmware build from this commit, with a passed controller</td></tr>
+    <tr><td><span class="badge ok">Deployed</span></td><td>A deployment of that build on a board, through the gates</td></tr>
+  </tbody>
+</table></div>
+<p><strong>History</strong> shows every change, AI suggestion, record and version, newest first. Open an entry to see what it changed.</p>
+
+<h2 id="next">Next</h2>
+<ul class="ticks">
+  <li><a href="stages.html">The stages</a>: what each tab does, from Requirements to Deploy.</li>
+  <li><a href="stages.html#lessons">Lessons</a>: learn PID and LQR on your own robot.</li>
+  <li><a href="import-cad.html">Import a CAD design</a>: bring your own robot from Onshape or SolidWorks.</li>
+</ul>

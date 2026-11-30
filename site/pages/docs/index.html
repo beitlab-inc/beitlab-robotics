@@ -1,14 +1,18 @@
 <!--meta
 title: Documentation · Beitlab Robotics
-description: Product notes for Balance Robot v1 and the Robotics Board. Design files are not published. Connect on the Beitlab LinkedIn page.
+description: Guides for Beitlab Studio, and product notes for Balance Robot v1 and the Robotics Board. Design files are not published. Connect on the Beitlab LinkedIn page.
 layout: docs
 section: docs
 -->
 <p class="kicker"><span class="eyebrow">Documentation</span></p>
 <h1>Beitlab Robotics documentation</h1>
-<p class="lead">Product notes for Balance Robot v1 and the Robotics Board: what the platform is, and how it is put together. Design files are not published.</p>
+<p class="lead">Guides for Beitlab Studio, and product notes for Balance Robot v1 and the Robotics Board: what the platform is, and how it is put together. Design files are not published.</p>
 
 <div class="docs-hero">
+  <a href="studio/index.html">
+    <img src="{{root}}assets/img/studio-balance-robot.jpg" alt="The Studio robot workspace with the Balance Robot v1 design in the Model tab" loading="lazy">
+    <div><h3>Beitlab Studio</h3><p>The browser workspace: Beitlab AI, the stages from CAD to firmware, CAD import, lessons and deploy.</p></div>
+  </a>
   <a href="robot/index.html">
     <img src="{{repo:design/body_v1/out/options/renders/3d/option_B_hip.png}}" alt="Close-up of the robot's hip: thigh on the servo clamp arm" loading="lazy">
     <div><h3>Balance Robot v1</h3><p>The wheeled biped: layout, specifications and kinematics.</p></div>
@@ -22,6 +26,7 @@ section: docs
 <h2 id="path">Where to start</h2>
 <p>These pages describe the platform. They do not include the files to manufacture it.</p>
 <ol class="steps">
+  <li><strong>Get to know Studio</strong>Start a robot with Beitlab AI, find your way around its stages, and make a version. <a href="studio/getting-started.html">Getting started →</a></li>
   <li><strong>Read the robot</strong>Layout, specifications, the four-bar legs, the head and the controller. <a href="robot/index.html">Robot overview →</a></li>
   <li><strong>Read the board</strong>Power, the safety chain, connectors and what the Robotics Board drives. <a href="board/index.html">Board overview →</a></li>
   <li><strong>Develop for it</strong>Get the open SDK, flash the Duo S over Wi-Fi, run the examples and write your own C906 code in plain C or beitlabduino. <a href="board/sdk.html">Development SDK →</a></li>
@@ -36,6 +41,7 @@ section: docs
 <div class="table-wrap"><table>
   <thead><tr><th>Item</th><th>State</th><th>Notes</th></tr></thead>
   <tbody>
+    <tr><td>Beitlab Studio</td><td><span class="badge ok">Working in sim</span></td><td>Demo accounts. Every stage from CAD to firmware works in simulation and against mock boards; firmware runs in shadow mode (motors off). Not verified on hardware.</td></tr>
     <tr><td>Robotics Board v0.11</td><td><span class="badge wip">Working</span></td><td>239 footprints, 0 DRC errors, 0 schematic mismatches. The ON/OFF master switch is a rocker in the cover, on J26, and J27/J28 are aux servo ports for the head. The last frozen release is v0.10, with the switch on the board. Bench qualification pending.</td></tr>
     <tr><td>Balance Robot v1 body</td><td><span class="badge wip">Designed</span></td><td>Four-bar legs (option B). A few dimensions still to be measured on the first physical build.</td></tr>
     <tr><td>Control firmware core</td><td><span class="badge wip">Host-tested</span></td><td>Unit tests and closed-loop plant simulation pass. The SG2000 SDK glue is still to be written.</td></tr>

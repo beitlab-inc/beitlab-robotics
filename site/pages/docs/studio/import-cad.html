@@ -1,0 +1,77 @@
+<!--meta
+title: Import a CAD design into Beitlab Studio · Beitlab Robotics
+description: Bring a robot into Beitlab Studio as a STEP assembly from Onshape or SolidWorks, or as a URDF ZIP from onshape-to-robot or SW2URDF, then confirm its joints and go on with electronics, simulation and control.
+layout: docs
+section: docs
+-->
+<p class="kicker"><span class="eyebrow">Beitlab Studio · Designers</span></p>
+<h1>Import a CAD design</h1>
+<p class="lead">Design the robot in Onshape or SolidWorks, export it, and continue in Studio with the model, simulation, electronics and control. Studio checks the file in a sandbox, proposes the joints a STEP file does not carry, and you confirm each one.</p>
+<div class="meta-row"><span class="badge">STEP AP203, AP214, AP242</span><span class="badge">URDF ZIP</span><span class="badge wip">Simulation only</span></div>
+
+<h2 id="formats">What you can upload</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>File</th><th>From</th><th>Joints</th></tr></thead>
+  <tbody>
+    <tr><td>A STEP assembly (<code>.step</code> or <code>.stp</code>, up to 32 MB), or a ZIP with one STEP assembly</td><td>Onshape, SolidWorks, or any CAD tool that writes STEP</td><td>STEP has no mates: Studio proposes them, you confirm them</td></tr>
+    <tr><td>A URDF ZIP with its meshes</td><td>onshape-to-robot, the SW2URDF exporter, or your own URDF</td><td>From the URDF</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="export">Export from your CAD tool</h2>
+<ul class="ticks">
+  <li><strong>Onshape.</strong> Right-click the assembly's tab, choose <em>Export</em>, format STEP, and keep it one file. Onshape exports Z up.</li>
+  <li><strong>SolidWorks.</strong> Open the assembly, <em>File › Save As</em>, type STEP AP214 or AP242 (<code>*.step</code>). SolidWorks exports Y up by default.</li>
+  <li><strong>With joints.</strong> onshape-to-robot or the SW2URDF exporter write a URDF with its meshes. ZIP the folder they write and upload the ZIP. Their extra files (configuration, launch files, <code>package.xml</code>) are ignored and never stored. <code>package://</code> mesh paths resolve inside the ZIP. xacro is not expanded, so upload the URDF xacro produces.</li>
+  <li><strong>Leave out screws and other fasteners.</strong> They add parts without changing the dynamics much.</li>
+</ul>
+
+<h2 id="import">Import it</h2>
+<ol class="steps">
+  <li><strong>Open the dialog</strong>On My robots, choose <strong>Import a CAD design</strong>, or ask Beitlab AI to import a design.</li>
+  <li><strong>Check the file</strong>Choose the file. Studio reads it in its sandbox and fetches nothing from the internet. A STEP assembly takes a few seconds to a minute. The report lists the parts, placed instances and triangles, the unit, the guessed up axis, the proposed links and joints, and every check.</li>
+  <li><strong>Answer three questions</strong>Which way is up in the file (+Z for Onshape and most tools, +Y for SolidWorks' default, −Y or +X). A <strong>fixed base</strong>, bolted down like an arm, or a <strong>floating base</strong> that moves freely, like a wheeled, legged or flying robot. And confirm that you made these files, or that their licence lets you use and change them.</li>
+  <li><strong>Create the robot</strong>Name it and choose <strong>Create robot</strong>. The robot opens on its Model tab and builds once with the proposed joints, so the 3D view and the simulation work right away.</li>
+</ol>
+
+<h3 id="checks">What the import checks</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Check</th><th>Limit</th></tr></thead>
+  <tbody>
+    <tr><td>The STEP header names an accepted schema</td><td>AP203, AP214 or AP242. Unknown schemas and files that reference other files are refused.</td></tr>
+    <tr><td>Entities in the file</td><td>At most 3,000,000</td></tr>
+    <tr><td>Placed instances</td><td>At most 2,000</td></tr>
+    <tr><td>Distinct parts</td><td>At most 200</td></tr>
+    <tr><td>Triangles after tessellation</td><td>At most 1,000,000</td></tr>
+    <tr><td>Joints proposed from the assembly</td><td>A warning until you confirm each one</td></tr>
+    <tr><td>URDF: XML, the link tree, joint types and limits, inertias, masses, meshes, units</td><td>A report per file, link and joint</td></tr>
+  </tbody>
+</table></div>
+<p>The Balance Robot v1 assembly, for example, imports as 67 parts and 110,910 triangles, read in about 15 seconds, with 56 joints proposed.</p>
+
+<h2 id="joints">Confirm the joints</h2>
+<p>A STEP file holds geometry, parts and their placements, but no mates. Studio drafts the joints from the geometry:</p>
+<ul class="ticks">
+  <li><strong>Links</strong> are the top-level parts or subassemblies. The root is a part named <em>base</em>, <em>chassis</em>, <em>body</em> or <em>frame</em>, otherwise the largest one.</li>
+  <li><strong>Joints</strong> come from coaxial cylindrical faces in contact across two links, such as a shaft in a hole or a bearing. They give the joint's axis and anchor.</li>
+  <li><strong>Wheels</strong> are round parts touching the lowest plane, proposed as continuous joints.</li>
+</ul>
+<p>On the Model tab, <strong>Joints from the CAD import</strong> lists each proposed joint: its type, parent and child links, axis and anchor, and why Studio proposed it. <strong>Show</strong> draws its axis in the 3D view, and <strong>Confirm</strong> marks it confirmed. You can change any joint in <code>cad/joints.yaml</code> through the Files editor, and add an anchor for a joint at a flat mate in <code>cad/step.yaml</code>. Then choose <strong>Build model</strong> again.</p>
+<div class="callout">
+  <span class="title">Only you confirm</span>
+  <p>Beitlab AI can review the proposed joints and suggest changes as a normal Keep/Reject proposal. It never confirms a joint, and never changes one you confirmed. The same rule applies to actuator limits.</p>
+</div>
+
+<h2 id="mass">Mass and axes</h2>
+<p>Studio computes each part's exact volume, centre of mass and inertia from the solids. A part's mass is its volume times the density in <code>cad/step.yaml</code>. The default is solid PLA, 1.24 g/cm³, marked <em>inferred (MEASURE)</em>, until you enter a density or a <code>mass_kg</code> for the part. A density stored in a SolidWorks file is read and marked "from the file". Weigh your parts before you design real controller gains. The up axis you chose is also stored in <code>cad/step.yaml</code>, and Studio turns the robot into its own axes: X right, Y forward, Z up.</p>
+
+<h2 id="next">After the import</h2>
+<ul class="ticks">
+  <li><strong>Simulate</strong> the robot, move its actuators with sliders, and push it on different terrains (<a href="stages.html#simulate">Simulate</a>).</li>
+  <li><strong>Electronics</strong>: choose a brain and plan its wiring (<a href="stages.html#electronics">Electronics</a>).</li>
+  <li><strong>Control</strong>: declare and confirm the actuator limits, then design and test a controller in SIL (<a href="stages.html#control">Control</a>).</li>
+</ul>
+<div class="callout warn">
+  <span class="title">Imported robots are for simulation</span>
+  <p>An imported robot keeps its original geometry: its parts stay meshes with fixed values, and its CAD is not parametric. It is for simulation until a gate set exists for its kind of robot. Deploying a robot to real hardware also needs an actuator mapping that the brain supports.</p>
+</div>
