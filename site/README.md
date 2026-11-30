@@ -19,8 +19,8 @@ make site-serve    # the same, then serve it on http://localhost:8000
 The promo film and the assembly guide are hosted on YouTube, not in this repository. The homepage shows
 each one's local poster with a play button and adds a `youtube-nocookie.com` player only when the visitor
 clicks it, so nothing is requested from YouTube before that click. **The video ids are set in one place:**
-the `data-youtube-id` attributes in `pages/index.html` (`PROMO_VIDEO_ID` and `ASSEMBLY_VIDEO_ID` until the
-films are uploaded). While an id is a placeholder, the poster shows with "Film coming soon". The site has
+the `data-youtube-id` attributes in `pages/index.html`: promo `fuwUwTmv6lM`, assembly guide `KdHs2PJQ8xY`
+(uploaded 2026-11-30). An id that is not 11 characters shows the poster with "Film coming soon". The site has
 no Content-Security-Policy outside the Studio app, so no CSP change is needed for the embed.
 
 `site/product/` holds the pictures the public pages show: robot renders and photographs of the
