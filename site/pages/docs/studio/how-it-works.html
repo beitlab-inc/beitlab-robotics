@@ -1,0 +1,95 @@
+<!--meta
+title: How Beitlab Studio works · Beitlab Robotics
+description: How a robot moves through Beitlab Studio: your robot project and its history, the stage pipeline and what makes a stage run again, Beitlab AI's role and limits, the controller contract, and how boards connect to Studio and get firmware through the safety gates.
+layout: docs
+section: docs
+-->
+<p class="kicker"><span class="eyebrow">Beitlab Studio · Concepts</span></p>
+<h1>How Studio works</h1>
+<p class="lead">You work in the browser. Studio keeps your robot as one project with a full history, runs each stage of the design for you, lets Beitlab AI propose changes you review, and reaches your board only when the board connects out to Studio.</p>
+<div class="meta-row"><span class="badge">Runs in the browser</span><span class="badge wip">Not verified on hardware</span></div>
+
+<h2 id="pieces">The pieces</h2>
+<figure class="diagram" aria-label="You work in the browser; Studio holds your robot projects, runs the stages and Beitlab AI; boards connect out to Studio; flashing a microcontroller can also happen in your browser over USB.">
+<script type="text/x-diagram">
+you: You, in the browser | Chrome or Edge. Nothing to install. | #projects | client
+studio: Beitlab Studio | Your robot projects, the stages, the checks and the safety gates. | #pipeline | service
+ai: Beitlab AI | Reads your project, tries changes and proposes them. You review. | #ai | service
+board: Your board | Connects out to Studio and accepts only Studio's fixed actions. | #boards | external
+usb: Browser flashing | Uno, Nano, ESP32 and Pico over USB from your browser. | #boards | client
+you -> studio -> board
+studio -> ai
+you -> usb -> board
+</script>
+<pre><code>You (browser) ──▶ Beitlab Studio ──▶ your board (it connects out to Studio)
+                      └──▶ Beitlab AI (proposals you review)
+You (browser) ──USB──▶ Uno, Nano, ESP32, Pico</code></pre>
+</figure>
+
+<h2 id="projects">Your robot project</h2>
+<ul class="ticks">
+  <li><strong>One project per robot</strong>, owned by you. Teachers can read their students' projects but not change them.</li>
+  <li><strong>Every change is saved in its history</strong>, with you as the author. Changes made with Beitlab AI are marked as assisted. You can download the project as a ZIP, or its whole history.</li>
+  <li><strong>Records you can trust.</strong> When a build, a test, a training run, a deployment or a lesson grade finishes, Studio checks the result itself and keeps a record of it in the project. Nobody can edit or delete a record.</li>
+  <li><strong>Versions</strong> mark the whole robot at one point in its history, with everything that was built and tested for it.</li>
+</ul>
+<pre><code>robot.yaml  requirements.yaml
+electronics/   brain, inventory, pin map, power, bill of materials, wiring
+devices/       your own sensors and actuators
+cad/           params.json  build.py  standard.yaml  joints.yaml or assembly.yaml
+model/         the URDF and MuJoCo model built from the CAD
+imported/      the original files of an imported robot (read-only)
+analysis/      kinematics, dynamics and their checks
+control/       one folder per controller
+firmware/      per board (generated/ is written by Studio)
+records/       Studio's records of builds, tests, deployments and lessons</code></pre>
+
+<h2 id="pipeline">The stage pipeline</h2>
+<p>Each stage builds from files in your project and from the stages before it. When you change something, only the stages whose inputs changed run again. A result counts for a version only while its inputs are unchanged; otherwise it shows as "made for an older design".</p>
+<figure class="diagram" aria-label="The stage pipeline: CAD, devices and inventory feed electronics and the model; the model feeds analysis and the simulation checks; these feed control and firmware; electronics also feeds the self-test.">
+<script type="text/x-diagram">
+@cascade
+cad: CAD | Parameters, code, standard parts or an assembly of your parts. | | stage
+devices: Devices and inventory | Your parts and the ones you have. | | stage
+electronics: Electronics | The brain, the pins, voltage and power. | | stage
+model: Model | URDF and MuJoCo from the CAD and the electronics' masses. | | stage
+analysis: Analysis | Kinematics and dynamics. | | stage
+sim: Simulation checks | Fall, drop and terrain. | | stage
+selftest: Self-test | A generated hardware check for custom boards. | | stage
+control: Control | Controller design and software-in-the-loop tests. | | stage
+firmware: Firmware | The build for your board. | | stage
+cad -> model -> analysis -> control -> firmware
+devices -> electronics -> model -> sim -> control
+electronics -> selftest
+</script>
+<figcaption>Select a stage to see which results it makes out of date.</figcaption>
+</figure>
+<p>Every stage runs on Studio's servers, isolated and without internet access. All results are simulation results: <strong>not verified on hardware</strong>.</p>
+
+<h2 id="contract">The controller contract</h2>
+<p>Every controller, whatever its method, lives in <code>control/&lt;name&gt;/</code> with a <code>controller.yaml</code> (its method, target core, rate, inputs and outputs with units, limits, and the specs it must meet) and compiles to one C interface, with bounded time and no memory allocation:</p>
+<pre><code>int  ctl_init (ctl_t *c, const ctl_params_t *p);
+void ctl_reset(ctl_t *c);
+void ctl_step (ctl_t *c, const float *in, float *out, float dt);
+void ctl_safe (ctl_t *c, float *out);   /* outputs for the tested safe state */</code></pre>
+<p>The controller never owns safety. The firmware wraps it with sensor freshness checks, output clamps, rate limits, a watchdog and the E-stop. A fault selects <code>ctl_safe</code> and then the robot's safe state. The software-in-the-loop tests run the same wrapper.</p>
+
+<h2 id="ai">Beitlab AI</h2>
+<ul class="ticks">
+  <li><strong>It works inside your project with your permissions</strong> and can only do what you could do in Studio.</li>
+  <li><strong>A design team.</strong> For a design change, a design manager briefs specialists (requirements, mechanical and dynamics, kinematics, electronics, control, firmware), a critic reviews the whole, and you get one proposal. It can draw on Beitlab's library of public robot designs and names the ones it followed.</li>
+  <li><strong>It tries before it proposes.</strong> It can build the CAD, the model or a controller with its changes first. Tries are never saved.</li>
+  <li><strong>You decide.</strong> Every change is a proposal you keep or reject, file by file. Accepting a version, confirming joints or actuator limits, any board action and every deploy always need your click.</li>
+  <li><strong>Limits.</strong> One turn at a time per person, with a budget your teacher or account owner can set.</li>
+  <li><strong>Data.</strong> It sends the project content of a turn to its AI model provider, and never passwords, identities or Wi-Fi details.</li>
+</ul>
+
+<h2 id="boards">Boards</h2>
+<ul class="ticks">
+  <li><strong>Boards connect out to Studio.</strong> Studio never connects into your network. A board is added to your account with a one-time claim code.</li>
+  <li><strong>A fixed set of actions.</strong> A board accepts only Studio's own actions, such as status, loading a program checked by its fingerprint, reading its log, and recovery. There is no way to run arbitrary commands on it. The browser terminal is a separate channel for a person only.</li>
+  <li><strong>An ESP32 connects over Wi-Fi.</strong> You enter the Wi-Fi details at the first flash; they and the board's secret stay between your browser and the board. Updates arrive over the air and the board goes back to its previous firmware if a new one does not check itself.</li>
+  <li><strong>Deploys pass the safety gates</strong>: a teacher, a checked board, robot mode on, a controller that passed its tests for this design, and the robot on a stand. Studio checks them again just before the board receives anything.</li>
+  <li><strong>Browser flashing</strong> (Uno, Nano, ESP32, Pico) happens over USB in your browser. Studio shows it as reported by your browser, and it never counts as a gate.</li>
+</ul>
+<p>Studio is run by Beitlab. To use it with a school, a lab or a team, <a href="{{linkedin}}" target="_blank" rel="noopener">request a demo</a>.</p>

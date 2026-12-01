@@ -43,6 +43,10 @@
         {
           "page": "docs/studio/teachers.html",
           "label": "For teachers"
+        },
+        {
+          "page": "docs/studio/how-it-works.html",
+          "label": "How Studio works"
         }
       ]
     },
