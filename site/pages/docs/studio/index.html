@@ -25,15 +25,14 @@ section: docs
   <a class="card" href="stages.html"><span class="tag">Everyone</span><h4>The stages</h4><p>Each tab from Overview to Versions: what it shows, what you can do and what it checks.</p></a>
   <a class="card" href="import-cad.html"><span class="tag">Designers</span><h4>Import a CAD design</h4><p>Bring a STEP assembly or a URDF from Onshape or SolidWorks, confirm its joints, then simulate and control it.</p></a>
   <a class="card" href="teachers.html"><span class="tag">Teachers</span><h4>For teachers</h4><p>Read students' robots, follow Class progress, lock lesson steps, and deploy through the gates.</p></a>
-  <a class="card" href="developers.html"><span class="tag">Developers</span><h4>Architecture</h4><p>Services, sandboxes, the stage pipeline, project records, the controller contract and the board link.</p></a>
 </div>
 
 <h2 id="project">One robot, one project</h2>
-<p>A robot project holds the whole robot process in one git history: requirements, electronics, CAD code and parameters, the URDF and MJCF model, analysis, controllers and their training runs, firmware, builds and deployments. The stages are views of that project, not separate tools.</p>
+<p>A robot project holds the whole robot process in one history: requirements, electronics, CAD code and parameters, the URDF and MJCF model, analysis, controllers and their training runs, firmware, builds and deployments. The stages are views of that project, not separate tools.</p>
 <ul class="ticks">
-  <li><strong>Every change is a commit.</strong> A manual Save or a kept AI proposal becomes a commit with you as its author. Changes from Beitlab AI also carry an <code>Assisted-by: Beitlab AI</code> trailer.</li>
-  <li><strong>Records.</strong> When a build, an analysis, a SIL test, a training run, a deployment or a lesson grade finishes, Studio writes a small record into <code>records/</code>. Neither you nor the AI can edit a record.</li>
-  <li><strong>Versions.</strong> A version tags the whole robot at one commit and records how far it got: Design ready, Control ready, Firmware ready, Deployed.</li>
+  <li><strong>Every change is saved in the history.</strong> A manual Save or a kept AI proposal becomes a saved change with you as its author. Changes made with Beitlab AI are marked as assisted.</li>
+  <li><strong>Records.</strong> When a build, an analysis, a SIL test, a training run, a deployment or a lesson grade finishes, Studio keeps a record of it in the project. Neither you nor the AI can edit a record.</li>
+  <li><strong>Versions.</strong> A version marks the whole robot at one saved change and records how far it got: Design ready, Control ready, Firmware ready, Deployed.</li>
   <li><strong>Made for this design.</strong> Each result remembers the inputs it was made from. Change the wheel diameter and the controllers tested on the old wheels show "made for an older design" until they run again.</li>
 </ul>
 
@@ -65,8 +64,8 @@ section: docs
 <h2 id="principles">What Studio never does</h2>
 <ul class="ticks">
   <li><strong>Nothing changes without your click.</strong> Beitlab AI proposes, you keep or reject each change. Accepting a version, choosing a controller and every deploy always need your click.</li>
-  <li><strong>The AI has no shell.</strong> Beitlab AI acts only through Studio's own services, with your login. Code it or you write (CAD, analysis, controllers, firmware) runs only in sandboxes with no network and no secrets.</li>
-  <li><strong>Studio never connects into your network.</strong> Boards connect out to Studio and run only an allowlisted set of jobs.</li>
+  <li><strong>Beitlab AI can only do what you can do.</strong> It works inside your project with your permissions, and every change it makes waits for your review. Code it or you write (CAD, analysis, controllers, firmware) runs on Studio's servers, isolated and without internet access.</li>
+  <li><strong>Studio never connects into your network.</strong> Boards connect out to Studio and accept only a fixed set of Studio actions.</li>
   <li><strong>A real robot moves only through the gates.</strong> A teacher, a checked board, robot mode on, a controller that passed SIL for this design, and the robot on a stand.</li>
   <li><strong>Nothing to install.</strong> Studio runs in the browser. Browser flashing needs Chrome or Edge on a computer.</li>
 </ul>

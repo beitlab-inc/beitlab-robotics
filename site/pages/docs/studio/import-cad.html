@@ -6,7 +6,7 @@ section: docs
 -->
 <p class="kicker"><span class="eyebrow">Beitlab Studio · Designers</span></p>
 <h1>Import a CAD design</h1>
-<p class="lead">Design the robot in Onshape or SolidWorks, export it, and continue in Studio with the model, simulation, electronics and control. Studio checks the file in a sandbox, proposes the joints a STEP file does not carry, and you confirm each one.</p>
+<p class="lead">Design the robot in Onshape or SolidWorks, export it, and continue in Studio with the model, simulation, electronics and control. Studio checks the file, proposes the joints a STEP file does not carry, and you confirm each one.</p>
 <div class="meta-row"><span class="badge">STEP AP203, AP214, AP242</span><span class="badge">URDF ZIP</span><span class="badge wip">Simulation only</span></div>
 
 <h2 id="formats">What you can upload</h2>
@@ -29,15 +29,15 @@ section: docs
 <h2 id="import">Import it</h2>
 <ol class="steps">
   <li><strong>Open the dialog</strong>On My robots, choose <strong>Import a CAD design</strong>, or ask Beitlab AI to import a design.</li>
-  <li><strong>Check the file</strong>Choose the file. Studio reads it in its sandbox and fetches nothing from the internet. A STEP assembly takes a few seconds to a minute. The report lists the parts, placed instances and triangles, the unit, the guessed up axis, the proposed links and joints, and every check.</li>
+  <li><strong>Check the file</strong>Choose the file. Studio reads it safely and fetches nothing from the internet. A STEP assembly takes a few seconds to a minute. The report lists the parts, placed instances and triangles, the unit, the guessed up axis, the proposed links and joints, and every check.</li>
   <li><strong>Answer three questions</strong>Which way is up in the file (+Z for Onshape and most tools, +Y for SolidWorks' default, −Y or +X). A <strong>fixed base</strong>, bolted down like an arm, or a <strong>floating base</strong> that moves freely, like a wheeled, legged or flying robot. And confirm that you made these files, or that their licence lets you use and change them.</li>
   <li><strong>Create the robot</strong>Name it and choose <strong>Create robot</strong>. The robot opens on its Model tab and builds once with the proposed joints, so the 3D view and the simulation work right away.</li>
 </ol>
-<figure class="diagram" aria-label="Importing: a STEP assembly or a URDF ZIP is read in the sandbox and checked; you answer three questions and create the robot; a STEP import's joints are proposed and you confirm them; then the model builds and the robot can be simulated.">
+<figure class="diagram" aria-label="Importing: a STEP assembly or a URDF ZIP is read and checked; you answer three questions and create the robot; a STEP import's joints are proposed and you confirm them; then the model builds and the robot can be simulated.">
 <script type="text/x-diagram">
 step: STEP assembly | From Onshape, SolidWorks or any CAD tool. Holds no joints. | #formats | client
 urdf: URDF ZIP | From onshape-to-robot, SW2URDF or your own URDF. Holds joints. | #formats | client
-read: Read in the sandbox | No internet; size, entity, part and triangle limits. | #checks | runner
+read: Studio reads the file | Nothing is fetched; size, part and triangle limits. | #checks | runner
 report: Report and checks | Parts, instances, triangles, unit, up axis, links and joints. | #checks | service
 answer: Your three answers | Up axis, fixed or floating base, and the files' licence. | #import | client
 create: Create robot | Opens on the Model tab. | #import | service
@@ -49,7 +49,7 @@ step, urdf -> read -> report -> answer -> create -> model -> simulate
 step -> propose -> confirm -> model
 create -> propose
 </script>
-<pre><code>STEP assembly or URDF ZIP → read in the sandbox → report and checks → your three answers → Create robot
+<pre><code>STEP assembly or URDF ZIP → Studio reads the file → report and checks → your three answers → Create robot
   → (STEP: joints proposed → you confirm each) → model builds → Simulate</code></pre>
 <figcaption>Select a box to follow its connections.</figcaption>
 </figure>

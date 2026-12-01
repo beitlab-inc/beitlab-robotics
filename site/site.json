@@ -43,10 +43,6 @@
         {
           "page": "docs/studio/teachers.html",
           "label": "For teachers"
-        },
-        {
-          "page": "docs/studio/developers.html",
-          "label": "Architecture"
         }
       ]
     },

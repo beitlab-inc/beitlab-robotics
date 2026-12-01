@@ -32,7 +32,7 @@ cad ───────────────────────→ mod
                                      sim checks ┴→ control → firmware → deploy</code></pre>
 <figcaption>Select a stage: the stages after it are the ones that run again when it changes.</figcaption>
 </figure>
-<p>Every stage you build runs on Studio's servers, in a sandbox with no network access and no secrets. All results are simulation results: <strong>not verified on hardware</strong>.</p>
+<p>Every stage you build runs on Studio's servers, isolated and without internet access. All results are simulation results: <strong>not verified on hardware</strong>.</p>
 
 <h2 id="requirements">Requirements</h2>
 <p>What the robot must do, from <code>requirements.yaml</code>: its task, size, payload, terrain, runtime and budget. Leave a value empty when it is unknown. Beitlab AI asks you about it and never invents it. Unknown values are listed in the Overview's options.</p>
