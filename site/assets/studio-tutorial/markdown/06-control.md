@@ -52,20 +52,82 @@ You still author it through the browser and can inspect every setting.
 
 1. Open [architecture.yaml](downloads/architecture.yaml). Download it or open it
    as text. Copy the **whole file**, not just its first screen.
+
+   <!-- step-shot:06-control--do-it-yourself-create-the-complete-source--1 -->
+
+   ![Copy the entire supplied architecture YAML, including components, connections and experiment.](assets/steps/06-control--do-it-yourself-create-the-complete-source--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Open your native tutorial project → **All tools → Files**.
+
+   <!-- step-shot:06-control--do-it-yourself-create-the-complete-source--2 -->
+
+   ![Open the native tutorial project’s Files stage.](assets/steps/06-control--do-it-yourself-create-the-complete-source--2.jpg)
+
+   <!-- /step-shot -->
+
 3. Click **New file**. Enter `control/architecture.yaml` in **Path in the project**
    and choose **Create**. If it already exists, inspect it before replacing it;
    use an empty tutorial project rather than overwriting another controller.
+
+   <!-- step-shot:06-control--do-it-yourself-create-the-complete-source--3 -->
+
+   ![Create control/architecture.yaml at the exact supported path.](assets/steps/06-control--do-it-yourself-create-the-complete-source--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Paste the complete supplied file into the editor.
+
+   <!-- step-shot:06-control--do-it-yourself-create-the-complete-source--4 -->
+
+   ![Paste the complete configuration, preserving YAML indentation.](assets/steps/06-control--do-it-yourself-create-the-complete-source--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Enter `Add tutorial position controller and assumed drive bench` in **Change note**,
    then click **Save (commit)**.
+
+   <!-- step-shot:06-control--do-it-yourself-create-the-complete-source--5 -->
+
+   ![Save the controller configuration as a normal manual commit.](assets/steps/06-control--do-it-yourself-create-the-complete-source--5.jpg)
+
+   <!-- /step-shot -->
+
 6. Open **Control**. You should see **Rotate the arm**. Choose **Open Rotate the arm**.
+
+   <!-- step-shot:06-control--do-it-yourself-create-the-complete-source--6 -->
+
+   ![The saved configuration exposes Rotate the arm as a named function.](assets/steps/06-control--do-it-yourself-create-the-complete-source--6.jpg)
+
+   <!-- /step-shot -->
+
 7. Open **Engineering details** to inspect the components and their interfaces.
    Read declarations and model assumptions. A valid declaration says the graph
    is consistent; it does not say a real drive exists.
+
+   <!-- step-shot:06-control--do-it-yourself-create-the-complete-source--7 -->
+
+   ![Engineering details shows the typed graph and its assumed model support.](assets/steps/06-control--do-it-yourself-create-the-complete-source--7.jpg)
+
+   <!-- /step-shot -->
+
 8. Open **Tests**, select **Arm tracks 30 degrees**, and choose **Run test**.
+
+   <!-- step-shot:06-control--do-it-yourself-create-the-complete-source--8 -->
+
+   ![Choose Arm tracks 30 degrees and run its declared test.](assets/steps/06-control--do-it-yourself-create-the-complete-source--8.jpg)
+
+   <!-- /step-shot -->
+
 9. Wait for completed output. Read both criteria and their values. If the Run
    output panel covers the result, close that panel after checking it.
+
+   <!-- step-shot:06-control--do-it-yourself-create-the-complete-source--9 -->
+
+   ![Read both criterion values after the sandbox test completes.](assets/steps/06-control--do-it-yourself-create-the-complete-source--9.jpg)
+
+   <!-- /step-shot -->
 
 ![The exact architecture file open in Studio Files](assets/06-control-file.png)
 

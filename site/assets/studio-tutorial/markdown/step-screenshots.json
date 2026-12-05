@@ -1,0 +1,1396 @@
+{
+  "01-start--sign-in-and-recognise-home--1": {
+    "chapter": "01-start.md",
+    "section": "Sign in and recognise Home",
+    "step": 1,
+    "instruction": "Open your invited Studio address in a browser and sign in.",
+    "image": "assets/steps/01-start--sign-in-and-recognise-home--1.jpg",
+    "caption": "After sign-in: My robots opens in Studio.",
+    "sha256": "5b34783d982eeb56b5a605fc5c716add79a84681b9803ba27e1a124db1249e28",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "01-start--sign-in-and-recognise-home--2": {
+    "chapter": "01-start.md",
+    "section": "Sign in and recognise Home",
+    "step": 2,
+    "instruction": "Open **My robots** from the account menu if you are elsewhere.",
+    "image": "assets/steps/01-start--sign-in-and-recognise-home--2.jpg",
+    "caption": "Open My robots from the account menu.",
+    "sha256": "858a084a52d8c6f388c0cb49ef5606a9b677cf9cfe2c39e2d3c4ee2c7136c037",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "01-start--sign-in-and-recognise-home--3": {
+    "chapter": "01-start.md",
+    "section": "Sign in and recognise Home",
+    "step": 3,
+    "instruction": "Find **What robot do you want to build?** This box sends a message when you",
+    "image": "assets/steps/01-start--sign-in-and-recognise-home--3.jpg",
+    "caption": "The idea box sends an AI request only after Send.",
+    "sha256": "a2d797f6d019ae27da4dd218ad83ac052d67876febc374cf2b5a5a4007b4e98d",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "01-start--sign-in-and-recognise-home--4": {
+    "chapter": "01-start.md",
+    "section": "Sign in and recognise Home",
+    "step": 4,
+    "instruction": "Find **Build manually**, **Try the Balance Robot**, **Import a design** and",
+    "image": "assets/steps/01-start--sign-in-and-recognise-home--4.jpg",
+    "caption": "Find manual design, example and import starts below the idea box.",
+    "sha256": "7f1483fdad1ec32f3c5689b241d216eabe593bdde7dbbf78f7628f9f10bca35d",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "01-start--sign-in-and-recognise-home--5": {
+    "chapter": "01-start.md",
+    "section": "Sign in and recognise Home",
+    "step": 5,
+    "instruction": "Open **Getting started** in the top bar if you want the short navigation tour.",
+    "image": "assets/steps/01-start--sign-in-and-recognise-home--5.jpg",
+    "caption": "Getting started opens the optional tour and course links.",
+    "sha256": "0509edf434c541ca8edb4e62bc4665c4536e2b48d5feaa3cb382d3a7ada9f905",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "01-start--do-it-yourself--1": {
+    "chapter": "01-start.md",
+    "section": "Do it yourself",
+    "step": 1,
+    "instruction": "Click **Build manually**.",
+    "image": "assets/steps/01-start--do-it-yourself--1.jpg",
+    "caption": "Build manually opens the New robot form.",
+    "sha256": "e229034fce396bcd464eece34cd0de5bdb9e2f436e62a07dd923289500b9a439",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "01-start--do-it-yourself--2": {
+    "chapter": "01-start.md",
+    "section": "Do it yourself",
+    "step": 2,
+    "instruction": "In **New robot**, enter `Tutorial arm \u2014 manual` for **Robot name**.",
+    "image": "assets/steps/01-start--do-it-yourself--2.jpg",
+    "caption": "Name the private project Tutorial arm \u2014 manual.",
+    "sha256": "c93f9940f93003f2595923dd31a11bc4c94134cebc9cf8e2671984e074fd76ff",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "01-start--do-it-yourself--3": {
+    "chapter": "01-start.md",
+    "section": "Do it yourself",
+    "step": 3,
+    "instruction": "Check that **Start from** is the manual-design choice. The form can hide",
+    "image": "assets/steps/01-start--do-it-yourself--3.jpg",
+    "caption": "Manual parts and assembly is selected; no AI message is required.",
+    "sha256": "57d1b8a306096d338bd43bf7f2bb4dd60611b4c95790db314b8365f419a603d6",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "01-start--do-it-yourself--4": {
+    "chapter": "01-start.md",
+    "section": "Do it yourself",
+    "step": 4,
+    "instruction": "Click **Create**. You should arrive in **CAD**, with **Part workshop** open.",
+    "image": "assets/steps/01-start--do-it-yourself--4.jpg",
+    "caption": "Create opens the empty Part workshop in CAD.",
+    "sha256": "73dfe8dd43994ad7f809db2d03fe38a23570591d816f4e71e18271a6ee927185",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "01-start--do-it-yourself--5": {
+    "chapter": "01-start.md",
+    "section": "Do it yourself",
+    "step": 5,
+    "instruction": "Leave the AI panel collapsed while doing the manual route. You do not need",
+    "image": "assets/steps/01-start--do-it-yourself--5.jpg",
+    "caption": "Keep the AI panel closed for the manual route.",
+    "sha256": "205999153b192424da4391849cd91b2e8b6abebf0d812465f331badbd6e9e396",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "01-start--do-it-yourself--6": {
+    "chapter": "01-start.md",
+    "section": "Do it yourself",
+    "step": 6,
+    "instruction": "Return to My robots using the account menu. Confirm your project is listed,",
+    "image": "assets/steps/01-start--do-it-yourself--6.jpg",
+    "caption": "The new private project is saved in My robots; reopen it to continue.",
+    "sha256": "cb9f1a538966aff8de0972951274666e6a440b11740524feba640cfe9af3060c",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--do-it-yourself-make-the-base--1": {
+    "chapter": "02-cad.md",
+    "section": "Do it yourself: make the base",
+    "step": 1,
+    "instruction": "In **CAD \u2192 Part workshop \u2192 Parts**, click **Add part**.",
+    "image": "assets/steps/02-cad--do-it-yourself-make-the-base--1.jpg",
+    "caption": "Add part opens the sketch editor.",
+    "sha256": "a0a5e1bc6108603f87daede5ed7a058853db93f6256fdb5eb536addde05a7db1",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--do-it-yourself-make-the-base--2": {
+    "chapter": "02-cad.md",
+    "section": "Do it yourself: make the base",
+    "step": 2,
+    "instruction": "Enter **Part name** `base`. Use lowercase names without spaces for source IDs.",
+    "image": "assets/steps/02-cad--do-it-yourself-make-the-base--2.jpg",
+    "caption": "Name the first part base.",
+    "sha256": "22b1bb983730f61cc99b1a1f0d60622857a4c680a402877cd75ca1a377e1e19a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--do-it-yourself-make-the-base--3": {
+    "chapter": "02-cad.md",
+    "section": "Do it yourself: make the base",
+    "step": 3,
+    "instruction": "Select **Profile \u2192 Rectangle** and **Sketch plane \u2192 XY**.",
+    "image": "assets/steps/02-cad--do-it-yourself-make-the-base--3.jpg",
+    "caption": "Choose Rectangle on XY.",
+    "sha256": "59072929840be38cc3b4cca58764bb6c4db2ad909193742cfff15a9d434a0c20",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--do-it-yourself-make-the-base--4": {
+    "chapter": "02-cad.md",
+    "section": "Do it yourself: make the base",
+    "step": 4,
+    "instruction": "Set **Width (mm)** `60`, **Height (mm)** `40`.",
+    "image": "assets/steps/02-cad--do-it-yourself-make-the-base--4.jpg",
+    "caption": "Enter exact base width 60 mm and height 40 mm.",
+    "sha256": "e7af609d309653a12ecc6309e98639a8855f9eaa16e6fb3c730ea5c959fea6c4",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--do-it-yourself-make-the-base--5": {
+    "chapter": "02-cad.md",
+    "section": "Do it yourself: make the base",
+    "step": 5,
+    "instruction": "Set **Offset X (mm)** `0`, **Offset Y (mm)** `0`, **Offset Z (mm)** `0`.",
+    "image": "assets/steps/02-cad--do-it-yourself-make-the-base--5.jpg",
+    "caption": "All three offsets are zero; the base profile is centred.",
+    "sha256": "b68d97b84e0e8d715fe76a09aed9e8a3956cebf0eabc880659d560548026dc4a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--do-it-yourself-make-the-base--6": {
+    "chapter": "02-cad.md",
+    "section": "Do it yourself: make the base",
+    "step": 6,
+    "instruction": "Click **Finish sketch**. Set **Tool \u2192 Extrude**, **Operation \u2192 Add material**,",
+    "image": "assets/steps/02-cad--do-it-yourself-make-the-base--6.jpg",
+    "caption": "Finish sketch, then extrude forward by 8 mm.",
+    "sha256": "66ddd0777fc97378c3b128df5744315bfa485eb29f61772a675c32a56aa3edeb",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--do-it-yourself-make-the-base--7": {
+    "chapter": "02-cad.md",
+    "section": "Do it yourself: make the base",
+    "step": 7,
+    "instruction": "Choose **Preview feature** if you want to inspect the temporary solid, close",
+    "image": "assets/steps/02-cad--do-it-yourself-make-the-base--7.jpg",
+    "caption": "Preview the actual temporary native base solid before Apply.",
+    "sha256": "74e73b19241c828928378fb0f4e75f96a71af2428fac2cd335ff26b1caaa8f70",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--cut-the-base-bore--1": {
+    "chapter": "02-cad.md",
+    "section": "Cut the base bore",
+    "step": 1,
+    "instruction": "Select `base` in Parts.",
+    "image": "assets/steps/02-cad--cut-the-base-bore--1.jpg",
+    "caption": "Select base before adding its bore feature.",
+    "sha256": "0ddeb7bd4016bdda1c6bf8167c4c7a0bf5aa1c0e49e5972d0710f4ed1e53dca9",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--cut-the-base-bore--2": {
+    "chapter": "02-cad.md",
+    "section": "Cut the base bore",
+    "step": 2,
+    "instruction": "Click **Add feature**. Select **Operation \u2192 Cut material**, **Profile \u2192 Circle**.",
+    "image": "assets/steps/02-cad--cut-the-base-bore--2.jpg",
+    "caption": "Add a Cut material feature with a Circle profile.",
+    "sha256": "7a64dc4afefa1b0d2e20576d7ece6dd330aaf6ab017fd67067b7b5a11ac105f9",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--cut-the-base-bore--3": {
+    "chapter": "02-cad.md",
+    "section": "Cut the base bore",
+    "step": 3,
+    "instruction": "Use XY, **Diameter (mm)** `8`, and all three offsets `0`.",
+    "image": "assets/steps/02-cad--cut-the-base-bore--3.jpg",
+    "caption": "Set diameter 8 mm and reset all offsets to zero.",
+    "sha256": "5028599661a1fd37b363c716d7dcbf25204c9f1fad65423ca749cbe9203f3e5a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--cut-the-base-bore--4": {
+    "chapter": "02-cad.md",
+    "section": "Cut the base bore",
+    "step": 4,
+    "instruction": "Click **Finish sketch**, set depth `8` and direction Forward, then **Apply**.",
+    "image": "assets/steps/02-cad--cut-the-base-bore--4.jpg",
+    "caption": "Cut forward through the 8 mm thickness, then Apply.",
+    "sha256": "374a4aa6ea2142406573e0ba655ed22a6d4711173d57b6f5a03a0b3e68900df3",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--cut-the-base-bore--5": {
+    "chapter": "02-cad.md",
+    "section": "Cut the base bore",
+    "step": 5,
+    "instruction": "Read the feature history: an additive rectangle comes before a cut circle.",
+    "image": "assets/steps/02-cad--cut-the-base-bore--5.jpg",
+    "caption": "The ordered base history contains Add rectangle, then Cut circle.",
+    "sha256": "a4f6c0cd9d05a04b351d6e1b75bdc2684b50140892e36af5b7f12f338875dd86",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extra-02-arm-profile": {
+    "image": "assets/steps/extra-02-arm-profile.jpg",
+    "caption": "Arm profile: width 100 mm, height 18 mm, centre X40 mm.",
+    "sha256": "d2eb765165498b6211786ecfaf4bf15f2e3cbe818a132cac99b4ae9ba2379d23",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extra-02-arm-bore": {
+    "image": "assets/steps/extra-02-arm-bore.jpg",
+    "caption": "Arm bore: diameter 8 mm at the local origin, separate from the rectangle centre.",
+    "sha256": "9b215d28734fb9db472fbeea46c8a839bedf685b3bcc669270a1f94a271646c5",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--do-it-yourself--1": {
+    "chapter": "03-assembly-model.md",
+    "section": "Do it yourself",
+    "step": 1,
+    "instruction": "Open **CAD \u2192 Part workshop \u2192 Joints \u2192 Add joint**.",
+    "image": "assets/steps/03-assembly-model--do-it-yourself--1.jpg",
+    "caption": "Add joint opens the assembly connection dialog.",
+    "sha256": "889e58756122813f34850513fb1c425014ac6637ccba36fcce3b36441f806868",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extra-02-ai-prompt": {
+    "image": "assets/steps/extra-02-ai-prompt.jpg",
+    "caption": "Send the tutorial\u2019s exact CAD brief in the separate AI project.",
+    "sha256": "bae505abed5ec90a22d5a94214773a45ad9612273c805a397d869d1dd2019638",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--do-it-yourself--2": {
+    "chapter": "03-assembly-model.md",
+    "section": "Do it yourself",
+    "step": 2,
+    "instruction": "Enter the following exact settings:",
+    "image": "assets/steps/03-assembly-model--do-it-yourself--2.jpg",
+    "caption": "Enter base \u2192 arm, +Z, parent Z10, child Z0 and \u00b160\u00b0 travel.",
+    "sha256": "f20e8702f2664f532ed78ae8db1800d3bd4602737c21e1df4673be053d40b902",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--do-it-yourself--3": {
+    "chapter": "03-assembly-model.md",
+    "section": "Do it yourself",
+    "step": 3,
+    "instruction": "If an anchor reference chooser is present, you may use a feature centre to",
+    "image": "assets/steps/03-assembly-model--do-it-yourself--3.jpg",
+    "caption": "Anchor references can copy a feature point; verify the final numeric anchors.",
+    "sha256": "ec6df6fadd3553d62016057f9191cc5112e3d3d341e0117aeaf21799a4f3ab7e",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--do-it-yourself--4": {
+    "chapter": "03-assembly-model.md",
+    "section": "Do it yourself",
+    "step": 4,
+    "instruction": "Click **Apply**, then **Save and build**. Wait for CAD's result, open its",
+    "image": "assets/steps/03-assembly-model--do-it-yourself--4.jpg",
+    "caption": "Saved CAD build checks: read the recorded result.",
+    "sha256": "1d13bedd82baebc35ab76bce370cfb3acd8233a20363f398b9afc0defdfd39b1",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--do-it-yourself--5": {
+    "chapter": "03-assembly-model.md",
+    "section": "Do it yourself",
+    "step": 5,
+    "instruction": "Inspect the arm above the plate. Orbit by dragging, zoom to see the gap and",
+    "image": "assets/steps/03-assembly-model--do-it-yourself--5.jpg",
+    "caption": "Orbit and zoom to inspect the arm 2 mm above the base.",
+    "sha256": "a8a591c8655c03dba2d0e3c96befd48738e68c05772961799a4d54d095908391",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--build-the-articulated-model--1": {
+    "chapter": "03-assembly-model.md",
+    "section": "Build the articulated model",
+    "step": 1,
+    "instruction": "Click **Open model**, then **Build model**.",
+    "image": "assets/steps/03-assembly-model--build-the-articulated-model--1.jpg",
+    "caption": "Open Model and choose Build model.",
+    "sha256": "ef5de7578902c3db92790e7843a22519a46f3d45c57dd06ad1e444023ac98218",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--build-the-articulated-model--2": {
+    "chapter": "03-assembly-model.md",
+    "section": "Build the articulated model",
+    "step": 2,
+    "instruction": "Wait for the result. Model builds the articulation and its checks; CAD success",
+    "image": "assets/steps/03-assembly-model--build-the-articulated-model--2.jpg",
+    "caption": "Wait for Model results and read its warnings independently of CAD.",
+    "sha256": "12c9f6b158c0893221c1695a54b766e7a6fd4f7e11917742f6fafc884bf8cb74",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--build-the-articulated-model--3": {
+    "chapter": "03-assembly-model.md",
+    "section": "Build the articulated model",
+    "step": 3,
+    "instruction": "Open **Options** if joint controls are hidden. Find the `pivot` slider.",
+    "image": "assets/steps/03-assembly-model--build-the-articulated-model--3.jpg",
+    "caption": "Options contains the single pivot joint slider.",
+    "sha256": "0b3bb14883f4d408111b01b24da73abd4e0df77db130699c4cf78ddcd09eef87",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--build-the-articulated-model--4": {
+    "chapter": "03-assembly-model.md",
+    "section": "Build the articulated model",
+    "step": 4,
+    "instruction": "Move from 0\u00b0 to +30\u00b0, then \u221230\u00b0, then back to 0\u00b0. If the slider displays",
+    "image": "assets/steps/03-assembly-model--build-the-articulated-model--4.jpg",
+    "caption": "Move pivot to +30\u00b0 (about 0.5236 rad).",
+    "sha256": "13b8f5113886dd184880d2e1a520fbdbe5451a41975105c7c840d12781590945",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--build-the-articulated-model--5": {
+    "chapter": "03-assembly-model.md",
+    "section": "Build the articulated model",
+    "step": 5,
+    "instruction": "Check that the base stays fixed and the bore axis does not wander. Only the",
+    "image": "assets/steps/03-assembly-model--build-the-articulated-model--5.jpg",
+    "caption": "At \u221230\u00b0, the base is still fixed and the arm rotates about the same bore.",
+    "sha256": "46ad643205850773e37e005fc907c8ef730391c3b0d33777ab32287effeaef72",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--build-the-articulated-model--6": {
+    "chapter": "03-assembly-model.md",
+    "section": "Build the articulated model",
+    "step": 6,
+    "instruction": "Leave **Stop at collisions** enabled. Its adjacent-link exclusions mean that",
+    "image": "assets/steps/03-assembly-model--build-the-articulated-model--6.jpg",
+    "caption": "Keep Stop at collisions enabled; adjacent-link exclusions are not a clearance certificate.",
+    "sha256": "6c3e3cb72e434bc68b29263061766bc07e54082b1876c8b97c5cefe421151a3f",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "03-assembly-model--build-the-articulated-model--7": {
+    "chapter": "03-assembly-model.md",
+    "section": "Build the articulated model",
+    "step": 7,
+    "instruction": "Use **Download URDF ZIP** for a portable articulated export. Keep your feature",
+    "image": "assets/steps/03-assembly-model--build-the-articulated-model--7.jpg",
+    "caption": "Download URDF ZIP exports the articulation and meshes, not sketch history.",
+    "sha256": "9397d6cf53a2a91517a02dcff04ab59ba184202d3bffb6072df5704cc5b44c42",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-it-yourself-edit-the-sketch--1": {
+    "chapter": "04-files.md",
+    "section": "Do it yourself: edit the sketch",
+    "step": 1,
+    "instruction": "In CAD open **Edit parts**, select `arm`, then its first rectangle sketch.",
+    "image": "assets/steps/04-files--do-it-yourself-edit-the-sketch--1.jpg",
+    "caption": "Edit the first arm rectangle sketch, not the circular bore.",
+    "sha256": "32f6360da9a4f1e2ef246f9add7a01681ae9968bd0418eba112b8780b5bce169",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-it-yourself-edit-the-sketch--2": {
+    "chapter": "04-files.md",
+    "section": "Do it yourself: edit the sketch",
+    "step": 2,
+    "instruction": "Change **Width (mm)** from `100` to `120`.",
+    "image": "assets/steps/04-files--do-it-yourself-edit-the-sketch--2.jpg",
+    "caption": "Change the arm length to 120 mm.",
+    "sha256": "e932d024480296e45961df183c9b54e29afaafcbcdda27e37e74a430e5c8b168",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-it-yourself-edit-the-sketch--3": {
+    "chapter": "04-files.md",
+    "section": "Do it yourself: edit the sketch",
+    "step": 3,
+    "instruction": "Change **Offset X (mm)** from `40` to `50`.",
+    "image": "assets/steps/04-files--do-it-yourself-edit-the-sketch--3.jpg",
+    "caption": "Move the rectangle centre to X50 to hold the left edge at \u221210 mm.",
+    "sha256": "ede58c12c61b104ecca3cdef799f551ca66505de1a2279d09499807e9d7eb1ea",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-it-yourself-edit-the-sketch--4": {
+    "chapter": "04-files.md",
+    "section": "Do it yourself: edit the sketch",
+    "step": 4,
+    "instruction": "Keep height `18`, depth `6`, the bore at zero and the pivot unchanged.",
+    "image": "assets/steps/04-files--do-it-yourself-edit-the-sketch--4.jpg",
+    "caption": "Keep height 18 mm, depth 6 mm, the bore and pivot unchanged.",
+    "sha256": "98cacc88df00c7c2b52a079304109ebd5292d08c72feb8d0a81d45b39d5463e9",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "06-control--do-it-yourself-create-the-complete-source--1": {
+    "chapter": "06-control.md",
+    "section": "Do it yourself: create the complete source",
+    "step": 1,
+    "instruction": "Open [architecture.yaml](downloads/architecture.yaml). Download it or open it",
+    "image": "assets/steps/06-control--do-it-yourself-create-the-complete-source--1.jpg",
+    "caption": "Copy the entire supplied architecture YAML, including components, connections and experiment.",
+    "sha256": "e22fe1a9ef1cc045c5064e9de0dad946eaa9c6613d1c1b672c51674966593728",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "06-control--do-it-yourself-create-the-complete-source--2": {
+    "chapter": "06-control.md",
+    "section": "Do it yourself: create the complete source",
+    "step": 2,
+    "instruction": "Open your native tutorial project \u2192 **All tools \u2192 Files**.",
+    "image": "assets/steps/06-control--do-it-yourself-create-the-complete-source--2.jpg",
+    "caption": "Open the native tutorial project\u2019s Files stage.",
+    "sha256": "9241856b73a4eb8f2afd6f057a528871d17e4a6736292897775deb36d5bd62bb",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "06-control--do-it-yourself-create-the-complete-source--3": {
+    "chapter": "06-control.md",
+    "section": "Do it yourself: create the complete source",
+    "step": 3,
+    "instruction": "Click **New file**. Enter `control/architecture.yaml` in **Path in the project**",
+    "image": "assets/steps/06-control--do-it-yourself-create-the-complete-source--3.jpg",
+    "caption": "Create control/architecture.yaml at the exact supported path.",
+    "sha256": "482945bd0f08dfcc252e77165272f88ad7add44695aeafa9d1ddfdfe40f0f151",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "06-control--do-it-yourself-create-the-complete-source--4": {
+    "chapter": "06-control.md",
+    "section": "Do it yourself: create the complete source",
+    "step": 4,
+    "instruction": "Paste the complete supplied file into the editor.",
+    "image": "assets/steps/06-control--do-it-yourself-create-the-complete-source--4.jpg",
+    "caption": "Paste the complete configuration, preserving YAML indentation.",
+    "sha256": "3250baecef08b4b8756ec853ff2d1b95021f513027df7212aa5232e3d7eaa864",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "06-control--do-it-yourself-create-the-complete-source--5": {
+    "chapter": "06-control.md",
+    "section": "Do it yourself: create the complete source",
+    "step": 5,
+    "instruction": "Enter `Add tutorial position controller and assumed drive bench` in **Change note**,",
+    "image": "assets/steps/06-control--do-it-yourself-create-the-complete-source--5.jpg",
+    "caption": "Save the controller configuration as a normal manual commit.",
+    "sha256": "42a4472ff1a5c7e21c9982ed4a1f9075efa69d3b4fe40b50ef46b080683d062c",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "06-control--do-it-yourself-create-the-complete-source--6": {
+    "chapter": "06-control.md",
+    "section": "Do it yourself: create the complete source",
+    "step": 6,
+    "instruction": "Open **Control**. You should see **Rotate the arm**. Choose **Open Rotate the arm**.",
+    "image": "assets/steps/06-control--do-it-yourself-create-the-complete-source--6.jpg",
+    "caption": "The saved configuration exposes Rotate the arm as a named function.",
+    "sha256": "b3814ebff5058cfd5407349c710174708f5290f6867cfaab4fe78a0d4ce1f180",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "06-control--do-it-yourself-create-the-complete-source--7": {
+    "chapter": "06-control.md",
+    "section": "Do it yourself: create the complete source",
+    "step": 7,
+    "instruction": "Open **Engineering details** to inspect the components and their interfaces.",
+    "image": "assets/steps/06-control--do-it-yourself-create-the-complete-source--7.jpg",
+    "caption": "Engineering details shows the typed graph and its assumed model support.",
+    "sha256": "69b69e8615451ee2962a02bddc7255360b409a60f589dfd1e612ad3e58153652",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "06-control--do-it-yourself-create-the-complete-source--8": {
+    "chapter": "06-control.md",
+    "section": "Do it yourself: create the complete source",
+    "step": 8,
+    "instruction": "Open **Tests**, select **Arm tracks 30 degrees**, and choose **Run test**.",
+    "image": "assets/steps/06-control--do-it-yourself-create-the-complete-source--8.jpg",
+    "caption": "Choose Arm tracks 30 degrees and run its declared test.",
+    "sha256": "7bf14352102e85e4c1d743b176df5c0dc761c92594a0f65272b47a8758ec9cc3",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "06-control--do-it-yourself-create-the-complete-source--9": {
+    "chapter": "06-control.md",
+    "section": "Do it yourself: create the complete source",
+    "step": 9,
+    "instruction": "Wait for completed output. Read both criteria and their values. If the Run",
+    "image": "assets/steps/06-control--do-it-yourself-create-the-complete-source--9.jpg",
+    "caption": "Read both criterion values after the sandbox test completes.",
+    "sha256": "e6772f381050eecbd1b867240334bd774ebda9277e30576f4182cb7a2757c2aa",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--first-read-the-baseline--1": {
+    "chapter": "07-experiments.md",
+    "section": "First read the baseline",
+    "step": 1,
+    "instruction": "In **Control**, open **Experiments**.",
+    "image": "assets/steps/07-experiments--first-read-the-baseline--1.jpg",
+    "caption": "Experiments lists declared tests and stored results.",
+    "sha256": "41164c5501b5874ddb3bac86dc24c76275356eac3290ad63f54ec6c6494e4181",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--with-beitlab-ai-reproduce-the-same-feature-source--1": {
+    "chapter": "02-cad.md",
+    "section": "With Beitlab AI: reproduce the same feature source",
+    "step": 1,
+    "instruction": "Open the proposed `cad/features.json` in the central file review.",
+    "image": "assets/steps/02-cad--with-beitlab-ai-reproduce-the-same-feature-source--1.jpg",
+    "caption": "Open the actual agent-proposed CAD file in the central review.",
+    "sha256": "7d03834fa26a6a8a3283f52c0b1d8e9729c13dc7a7ba3cbf308494bbf744a9eb",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--with-beitlab-ai-reproduce-the-same-feature-source--2": {
+    "chapter": "02-cad.md",
+    "section": "With Beitlab AI: reproduce the same feature source",
+    "step": 2,
+    "instruction": "Compare the four features with the tables above. Reject unrelated changes.",
+    "image": "assets/steps/02-cad--with-beitlab-ai-reproduce-the-same-feature-source--2.jpg",
+    "caption": "Compare the actual proposed feature values before keeping the file.",
+    "sha256": "fc45421125e500ff04a03caf8c14443c1741ea9f6263234ef8eb5b92663db4ba",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--with-beitlab-ai-reproduce-the-same-feature-source--3": {
+    "chapter": "02-cad.md",
+    "section": "With Beitlab AI: reproduce the same feature source",
+    "step": 3,
+    "instruction": "Keep the intended changes and choose the review's explicit Apply action.",
+    "image": "assets/steps/02-cad--with-beitlab-ai-reproduce-the-same-feature-source--3.jpg",
+    "caption": "Apply only the reviewed, kept file; no physical action is involved.",
+    "sha256": "a3a0428daf7e99232a190b50ccd5c9096dde5ea3e850fdd3dc5a963478dcb575",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--with-beitlab-ai-reproduce-the-same-feature-source--4": {
+    "chapter": "02-cad.md",
+    "section": "With Beitlab AI: reproduce the same feature source",
+    "step": 4,
+    "instruction": "Open CAD after applying. Leave the full CAD build until the joint is added",
+    "image": "assets/steps/02-cad--with-beitlab-ai-reproduce-the-same-feature-source--4.jpg",
+    "caption": "The applied source is saved; add the joint before the full assembly build.",
+    "sha256": "1000704e36a77e5235662120a9f9b2022ffb7fec4d51eb171ce46cdd0e2d9267",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "02-cad--with-beitlab-ai-reproduce-the-same-feature-source--5": {
+    "chapter": "02-cad.md",
+    "section": "With Beitlab AI: reproduce the same feature source",
+    "step": 5,
+    "instruction": "Open **Edit parts** to confirm you can still select `base` and `arm` and edit",
+    "image": "assets/steps/02-cad--with-beitlab-ai-reproduce-the-same-feature-source--5.jpg",
+    "caption": "The actual AI-authored part source reopens in the same editable workshop.",
+    "sha256": "31ad173964f7da069d2b889d85ddd776af6fa1d6c08a5b46289be9d0dfb74384",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-round-trip-the-urdf--1": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: round-trip the URDF",
+    "step": 1,
+    "instruction": "In the original 100 mm arm project, build Model successfully, then choose",
+    "image": "assets/steps/05-import--do-it-yourself-round-trip-the-urdf--1.jpg",
+    "caption": "Export the built 100 mm baseline as a portable URDF ZIP.",
+    "sha256": "eaa978a1d3bbe55e6287ec8baa93d8a857b64d9a1f3961f066884f693a731d26",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-round-trip-the-urdf--2": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: round-trip the URDF",
+    "step": 2,
+    "instruction": "Go to **My robots \u2192 Import a design**.",
+    "image": "assets/steps/05-import--do-it-yourself-round-trip-the-urdf--2.jpg",
+    "caption": "My robots \u2192 Import a design opens the reviewed upload form.",
+    "sha256": "15d295e2e1480abe1762ffaaaae8716b789b124c0b717bde0e2121b41a2aa454",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-round-trip-the-urdf--3": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: round-trip the URDF",
+    "step": 3,
+    "instruction": "Under **CAD file (STEP or ZIP)**, choose that ZIP. Keep its folder structure;",
+    "image": "assets/steps/05-import--do-it-yourself-round-trip-the-urdf--3.jpg",
+    "caption": "Upload the ZIP containing the URDF and all its meshes.",
+    "sha256": "f7f6e20b53c0a7da9c7375b1537757270104fb01aa6a5584f492348f68d3d68b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-round-trip-the-urdf--4": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: round-trip the URDF",
+    "step": 4,
+    "instruction": "Wait for the import checks. Read errors, warnings and any inferred values.",
+    "image": "assets/steps/05-import--do-it-yourself-round-trip-the-urdf--4.jpg",
+    "caption": "Read the actual URDF import checks, warnings and inferred values.",
+    "sha256": "b159fffc2815cc94c9b89fbdc297a6ab822bd5bbeb464af9491036147d5d793b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-round-trip-the-urdf--5": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: round-trip the URDF",
+    "step": 5,
+    "instruction": "Name the new project `Tutorial arm \u2014 URDF import`.",
+    "image": "assets/steps/05-import--do-it-yourself-round-trip-the-urdf--5.jpg",
+    "caption": "Give the imported copy its own name.",
+    "sha256": "9c2b6eb06b7a06c31b28b6d9d80599f2b7c74a6095f90bb5d2f4a7cacccb6e61",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-round-trip-the-urdf--6": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: round-trip the URDF",
+    "step": 6,
+    "instruction": "Choose **Fixed base**: our base is attached to the workbench, not free-falling.",
+    "image": "assets/steps/05-import--do-it-yourself-round-trip-the-urdf--6.jpg",
+    "caption": "Choose Fixed base for the table-mounted tutorial arm.",
+    "sha256": "98ec4f535e2cbab182583d7b8c60b904f6ffda9fd2b73da87c8963adb742de7a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-round-trip-the-urdf--7": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: round-trip the URDF",
+    "step": 7,
+    "instruction": "Read the ownership/license declaration and choose the statement that is",
+    "image": "assets/steps/05-import--do-it-yourself-round-trip-the-urdf--7.jpg",
+    "caption": "Confirm the source-rights declaration truthfully before creation.",
+    "sha256": "b635bb5f7b94a6b2b2093c7270dcd37f80bf91cd790c81975246d7b46d4afa81",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-round-trip-the-urdf--8": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: round-trip the URDF",
+    "step": 8,
+    "instruction": "Click **Create robot**. Let its model build and inspect the result.",
+    "image": "assets/steps/05-import--do-it-yourself-round-trip-the-urdf--8.jpg",
+    "caption": "Create imports a separate project and builds its articulated model.",
+    "sha256": "7b292361f83566f2877f0a5359852790ea4a1774fa0450b0f5e11cb2f539f7a9",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-round-trip-the-urdf--9": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: round-trip the URDF",
+    "step": 9,
+    "instruction": "Move the `pivot` joint, check the \u00b160\u00b0 range and compare the zero pose with",
+    "image": "assets/steps/05-import--do-it-yourself-round-trip-the-urdf--9.jpg",
+    "caption": "Check the imported pivot and \u00b160\u00b0 range against the native design.",
+    "sha256": "1c2ed0b56c0aa46995d817a9f3d420f3e88c1c8b9dec257b24211b496334d458",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-import-the-step-assembly--1": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: import the STEP assembly",
+    "step": 1,
+    "instruction": "Download **STEP** from the successful CAD result, or use",
+    "image": "assets/steps/05-import--do-it-yourself-import-the-step-assembly--1.jpg",
+    "caption": "Export exact solids from the successful baseline CAD result.",
+    "sha256": "b17e3233913bc156f2355b0ff27875d792d8ae5d42eb4e2cb6cc0f4f81d5c4d1",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-import-the-step-assembly--2": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: import the STEP assembly",
+    "step": 2,
+    "instruction": "In My robots choose **Import a design**, select this STEP file, and wait for",
+    "image": "assets/steps/05-import--do-it-yourself-import-the-step-assembly--2.jpg",
+    "caption": "The tutorial STEP report should identify two placed solids.",
+    "sha256": "e959b15dbf13021794f20da1235d2056eac0f0a41d14a4ae6686cdb346cf7daf",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-import-the-step-assembly--3": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: import the STEP assembly",
+    "step": 3,
+    "instruction": "Inspect the reported units and choose **+Z up** for this file. Choose a fixed",
+    "image": "assets/steps/05-import--do-it-yourself-import-the-step-assembly--3.jpg",
+    "caption": "Verify the units and +Z up orientation, then select fixed base.",
+    "sha256": "d993c9cdddb2a493eb3e78430f40d51d2716814dbdb4d03512076de09e0bdc89",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-import-the-step-assembly--4": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: import the STEP assembly",
+    "step": 4,
+    "instruction": "Read and complete the actual source-rights declaration, then **Create robot**.",
+    "image": "assets/steps/05-import--do-it-yourself-import-the-step-assembly--4.jpg",
+    "caption": "Create only after reviewing geometry, orientation and source rights.",
+    "sha256": "d21c1249412311ade100213b9bfb2d96febab7d34d54ffb6355d59dc81fa1144",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-import-the-step-assembly--5": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: import the STEP assembly",
+    "step": 5,
+    "instruction": "In Model, review **Joints from the CAD import**, if offered. Use **Show** on",
+    "image": "assets/steps/05-import--do-it-yourself-import-the-step-assembly--5.jpg",
+    "caption": "Review any inferred STEP joints; CAD geometry alone does not confirm articulation.",
+    "sha256": "44e6458cd32a0d1f40fdc7f4eebb812e6297ccb17234a13fce9038242c13fcdb",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-import-the-step-assembly--6": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: import the STEP assembly",
+    "step": 6,
+    "instruction": "Compare the draft with the known design: base \u2192 arm, local anchors",
+    "image": "assets/steps/05-import--do-it-yourself-import-the-step-assembly--6.jpg",
+    "caption": "Compare the imported joint definition with the known parent, axis and travel before confirming.",
+    "sha256": "a07b6aa5f34ac93adefa183e8e8b44a547e4dae04015f191ee9223feeca3d717",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--do-it-yourself-import-the-step-assembly--7": {
+    "chapter": "05-import.md",
+    "section": "Do it yourself: import the STEP assembly",
+    "step": 7,
+    "instruction": "Only then **Confirm** the reviewed joint and build Model again. A confirmed",
+    "image": "assets/steps/05-import--do-it-yourself-import-the-step-assembly--7.jpg",
+    "caption": "Use Confirm only after checking the actual draft; then rebuild Model.",
+    "sha256": "28f3953d8be074bdf5dbb8a5785ad1389dba51491d7cf1c8df3fd9f4f505be27",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-it-yourself-edit-the-sketch--5": {
+    "chapter": "04-files.md",
+    "section": "Do it yourself: edit the sketch",
+    "step": 5,
+    "instruction": "Apply and **Save and build**. Rebuild **Model** too if its result is stale.",
+    "image": "assets/steps/04-files--do-it-yourself-edit-the-sketch--5.jpg",
+    "caption": "Save and rebuild CAD and Model for the revised source.",
+    "sha256": "f960f09b165aabf8c62dfd90f4073be359970f707150d0f03d6cc991f885f90f",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-it-yourself-edit-the-sketch--6": {
+    "chapter": "04-files.md",
+    "section": "Do it yourself: edit the sketch",
+    "step": 6,
+    "instruction": "Pose the arm at zero and at \u00b130\u00b0. Its left end remains X = \u221210 mm in the",
+    "image": "assets/steps/04-files--do-it-yourself-edit-the-sketch--6.jpg",
+    "caption": "The longer arm still pivots about its original bore.",
+    "sha256": "b5fdccee7e6643f880d06b0de4f2d769c47afecfc39d9ce0fb2f48d1919f5ba5",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-the-same-edit-in-files--1": {
+    "chapter": "04-files.md",
+    "section": "Do the same edit in Files",
+    "step": 1,
+    "instruction": "Open **All tools \u2192 Files** and select `cad/features.json`.",
+    "image": "assets/steps/04-files--do-the-same-edit-in-files--1.jpg",
+    "caption": "Open Files and select cad/features.json.",
+    "sha256": "69cb59ec03d87de768f6198b04c704d8b43f36c114ca9e95a4244ddf982c0e9a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-the-same-edit-in-files--2": {
+    "chapter": "04-files.md",
+    "section": "Do the same edit in Files",
+    "step": 2,
+    "instruction": "Find the part whose `id` is `arm`, then its first additive rectangle.",
+    "image": "assets/steps/04-files--do-the-same-edit-in-files--2.jpg",
+    "caption": "Find the arm and its first additive rectangle.",
+    "sha256": "254b1fb02270a953b865351c1b74d78a07adbe53761401c639627e1122fffe7c",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-the-same-edit-in-files--3": {
+    "chapter": "04-files.md",
+    "section": "Do the same edit in Files",
+    "step": 3,
+    "instruction": "Change only its `size_mm` and first `offset_mm` number:",
+    "image": "assets/steps/04-files--do-the-same-edit-in-files--3.jpg",
+    "caption": "Change only the rectangle size to [120,18] and offset to [50,0,0].",
+    "sha256": "74d63696264264d348528cc9b4ecc7362274c3d124a8db318b2526e6d705f38f",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-the-same-edit-in-files--4": {
+    "chapter": "04-files.md",
+    "section": "Do the same edit in Files",
+    "step": 4,
+    "instruction": "Enter `Lengthen arm; keep pivot and left end fixed` in **Change note**,",
+    "image": "assets/steps/04-files--do-the-same-edit-in-files--4.jpg",
+    "caption": "Write the change note, then Save (commit).",
+    "sha256": "63fa17e845178afd8436f9d4c0fac4a49f660d9274fea733a7d04866420b6910",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-the-same-edit-in-files--5": {
+    "chapter": "04-files.md",
+    "section": "Do the same edit in Files",
+    "step": 5,
+    "instruction": "Open **History** and inspect that saved change. It should contain two numeric",
+    "image": "assets/steps/04-files--do-the-same-edit-in-files--5.jpg",
+    "caption": "History records the manual arm edit with its note.",
+    "sha256": "75ce59862fd5c6be3464b68bc0323ce8227d45ac3b8a9889d385ff09b993eb01",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "04-files--do-the-same-edit-in-files--6": {
+    "chapter": "04-files.md",
+    "section": "Do the same edit in Files",
+    "step": 6,
+    "instruction": "Return to CAD, reload the saved source if asked, and rebuild CAD and Model.",
+    "image": "assets/steps/04-files--do-the-same-edit-in-files--6.jpg",
+    "caption": "Rebuild the saved file change; earlier results retain their original inputs.",
+    "sha256": "b8ffbbe74f3b00f0a2f5d3f077875e566538d25e9c0ed32d43a511e56a9f1299",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extra-04-version": {
+    "image": "assets/steps/extra-04-version.jpg",
+    "caption": "Versions names a checkpoint; read readiness independently of the name.",
+    "sha256": "46d249339ea31d242db462f7b78ff2cfbcdcf4295f2804cc5cff07ad01f1212d",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--first-read-the-baseline--2": {
+    "chapter": "07-experiments.md",
+    "section": "First read the baseline",
+    "step": 2,
+    "instruction": "Choose **Arm tracks 30 degrees**. If it has a saved result, its latest plots",
+    "image": "assets/steps/07-experiments--first-read-the-baseline--2.jpg",
+    "caption": "Choose Arm tracks 30 degrees to open its latest saved evidence.",
+    "sha256": "12cec837739c302e54108095793c599be020c1ac513935542184982325945867",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--first-read-the-baseline--3": {
+    "chapter": "07-experiments.md",
+    "section": "First read the baseline",
+    "step": 3,
+    "instruction": "On **Plots**, inspect the legend and selected **Recorded signal**. The main",
+    "image": "assets/steps/07-experiments--first-read-the-baseline--3.jpg",
+    "caption": "Select target and measured position response in radians.",
+    "sha256": "243052aa8afadeb6e7d727a0b4942b21c7449b8866e9c8ecfca28de30cdac158",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--first-read-the-baseline--4": {
+    "chapter": "07-experiments.md",
+    "section": "First read the baseline",
+    "step": 4,
+    "instruction": "Find the step at 0.5 s and the eventual position near 0.5236 rad.",
+    "image": "assets/steps/07-experiments--first-read-the-baseline--4.jpg",
+    "caption": "The target steps at 0.5 s; the response approaches 0.5236 rad.",
+    "sha256": "2ddd33679bf03842f6981517ebcdd0717dced805ee8f7acab5ac8f1fce2d0903",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--first-read-the-baseline--5": {
+    "chapter": "07-experiments.md",
+    "section": "First read the baseline",
+    "step": 5,
+    "instruction": "Open **Specifications**. Confirm this saved result used 6 s, the same target",
+    "image": "assets/steps/07-experiments--first-read-the-baseline--5.jpg",
+    "caption": "Specifications belongs to this saved execution, including its source settings.",
+    "sha256": "441c804b213c0ed919b53d1cd12aeb45e50555bca8f1353b454a882d9f67b3d9",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--first-read-the-baseline--6": {
+    "chapter": "07-experiments.md",
+    "section": "First read the baseline",
+    "step": 6,
+    "instruction": "Open **Logs** to inspect saved process output. **Open Run output** opens the",
+    "image": "assets/steps/07-experiments--first-read-the-baseline--6.jpg",
+    "caption": "Logs preserves this run\u2019s process output; detailed output is a separate control.",
+    "sha256": "e56a3fe51af059a80ba89c63efd07b4a68f1bec1ba19661633064e1ceac236d7",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--first-read-the-baseline--7": {
+    "chapter": "07-experiments.md",
+    "section": "First read the baseline",
+    "step": 7,
+    "instruction": "Open **More details: metrics, parameters and files** for metric values,",
+    "image": "assets/steps/07-experiments--first-read-the-baseline--7.jpg",
+    "caption": "More details exposes recorded parameters, metrics and output artifacts.",
+    "sha256": "c32a2236ca1cf76d8b8d86fcce1404aef7e7b689f380b21109b1a07508520f2e",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--do-it-yourself-make-the-low-gain-run--1": {
+    "chapter": "07-experiments.md",
+    "section": "Do it yourself: make the low-gain run",
+    "step": 1,
+    "instruction": "Write down the baseline run date, the proportional gain 4.0 and its two",
+    "image": "assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--1.jpg",
+    "caption": "Keep the baseline and record its date and kp4 parameters before editing.",
+    "sha256": "c32a2236ca1cf76d8b8d86fcce1404aef7e7b689f380b21109b1a07508520f2e",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--do-it-yourself-make-the-low-gain-run--2": {
+    "chapter": "07-experiments.md",
+    "section": "Do it yourself: make the low-gain run",
+    "step": 2,
+    "instruction": "In **Files \u2192 control/architecture.yaml**, find component `position_pi`.",
+    "image": "assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--2.jpg",
+    "caption": "Find component position_pi in the saved YAML.",
+    "sha256": "c9a801c0a091a8c16fc321680ceb29a4d19fa80dace462411ec85fa0b5074a25",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--do-it-yourself-make-the-low-gain-run--3": {
+    "chapter": "07-experiments.md",
+    "section": "Do it yourself: make the low-gain run",
+    "step": 3,
+    "instruction": "Change only its `kp` list from `[4.0]` to `[1.0]`. In the supplied YAML,",
+    "image": "assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--3.jpg",
+    "caption": "Change the single kp list value from 4.0 to 1.0.",
+    "sha256": "5d06733f816af730caa1c365599a2d13bcf4ab658df58b08e611c7e828fa6a14",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--do-it-yourself-make-the-low-gain-run--4": {
+    "chapter": "07-experiments.md",
+    "section": "Do it yourself: make the low-gain run",
+    "step": 4,
+    "instruction": "Leave `ki`, velocity limits, `tau_s`, target, duration and criteria unchanged.",
+    "image": "assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--4.jpg",
+    "caption": "Keep integral gain, limits, stimulus, duration and criteria unchanged.",
+    "sha256": "e52b7c81db42b380a7c8e60c51682ab109858347206e1097036a8b70a5edffbf",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--do-it-yourself-make-the-low-gain-run--5": {
+    "chapter": "07-experiments.md",
+    "section": "Do it yourself: make the low-gain run",
+    "step": 5,
+    "instruction": "Save with note `Lower proportional gain to 1; keep the same test`.",
+    "image": "assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--5.jpg",
+    "caption": "Save the one-parameter change with an explanatory note.",
+    "sha256": "bc4dc9ce54b4b9b8a9ee052c51bd6b00cfed5fd82b5ad4e30fe55ef3f118132b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--do-it-yourself-make-the-low-gain-run--6": {
+    "chapter": "07-experiments.md",
+    "section": "Do it yourself: make the low-gain run",
+    "step": 6,
+    "instruction": "Return to **Control \u2192 Robot functions \u2192 Rotate the arm \u2192 Tests**. An older result may now say",
+    "image": "assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--6.jpg",
+    "caption": "The older baseline now needs a rerun for the new inputs.",
+    "sha256": "aab1d67d07dd6e53e0cabb96e51e1f2cde901ebb4565252c848dff3498bc2418",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--do-it-yourself-make-the-low-gain-run--7": {
+    "chapter": "07-experiments.md",
+    "section": "Do it yourself: make the low-gain run",
+    "step": 7,
+    "instruction": "After completion, reopen **Experiments \u2192 Arm tracks 30 degrees**.",
+    "image": "assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--7.jpg",
+    "caption": "Open the new low-gain result; failed criteria are preserved as evidence.",
+    "sha256": "7c5a94d0d84822d3a4bfadbbffb9741c571f5d5ee746c2aeef6fcad0514c199b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--do-it-yourself-make-the-low-gain-run--8": {
+    "chapter": "07-experiments.md",
+    "section": "Do it yourself: make the low-gain run",
+    "step": 8,
+    "instruction": "Open **Saved runs**. Expect two executions with distinct dates/results.",
+    "image": "assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--8.jpg",
+    "caption": "Saved runs retains the passing baseline and failed low-gain run separately.",
+    "sha256": "c098626a1fb4920e3e41596dee9373327714bc1e235bec52d157afa863f7bbd4",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "07-experiments--do-it-yourself-make-the-low-gain-run--9": {
+    "chapter": "07-experiments.md",
+    "section": "Do it yourself: make the low-gain run",
+    "step": 9,
+    "instruction": "Select both runs using their comparison checkboxes and choose the offered",
+    "image": "assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--9.jpg",
+    "caption": "Compare measured errors and the changed position_pi.params.kp[0] value.",
+    "sha256": "89d2dce2093a8d0d34bca238c145ac5706d787a45551b499248d33c7dedf56c9",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--loose-parts-assembly-practice--1": {
+    "chapter": "05-import.md",
+    "section": "Loose parts: assembly practice",
+    "step": 1,
+    "instruction": "Choose **Import a design \u2192 Loose parts**. Select `base.stl` and `arm.stl`, or",
+    "image": "assets/steps/05-import--loose-parts-assembly-practice--1.jpg",
+    "caption": "Choose Loose parts and upload the two tutorial STL parts together.",
+    "sha256": "fd7380879a2700c548cd5c11df004b3eea9cb5342b99d39ec48639a2c4462589",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--loose-parts-assembly-practice--2": {
+    "chapter": "05-import.md",
+    "section": "Loose parts: assembly practice",
+    "step": 2,
+    "instruction": "Wait for part checks. Confirm **mm** for these exported STLs; STL itself has",
+    "image": "assets/steps/05-import--loose-parts-assembly-practice--2.jpg",
+    "caption": "Confirm millimetres for both exported meshes and read the material-density assumption.",
+    "sha256": "48622ad449511a3cd50124c14f330438acb795ab5b63d9a6c3eb4d62f6fbf5c3",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--loose-parts-assembly-practice--3": {
+    "chapter": "05-import.md",
+    "section": "Loose parts: assembly practice",
+    "step": 3,
+    "instruction": "Create a named fixed-base copy with the appropriate source declaration.",
+    "image": "assets/steps/05-import--loose-parts-assembly-practice--3.jpg",
+    "caption": "Create a separate fixed-base assembly project after source review.",
+    "sha256": "39295f9a36ce7abc782832c9a9b4aae0d9baf4f00b12226e89adea1b1c150e77",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--loose-parts-assembly-practice--4": {
+    "chapter": "05-import.md",
+    "section": "Loose parts: assembly practice",
+    "step": 4,
+    "instruction": "In CAD open **Assemble**. Keep the base in the root link. Give the moving",
+    "image": "assets/steps/05-import--loose-parts-assembly-practice--4.jpg",
+    "caption": "Assemble shows imported parts and link groups; the moving arm needs its own link.",
+    "sha256": "62cb2571d011768c7d28e682b5b0ef42f80e2dfad04e50a3cecc5a636b9cb453",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--loose-parts-assembly-practice--5": {
+    "chapter": "05-import.md",
+    "section": "Loose parts: assembly practice",
+    "step": 5,
+    "instruction": "Use feature lists or 3D picks to align the two bore axes concentrically.",
+    "image": "assets/steps/05-import--loose-parts-assembly-practice--5.jpg",
+    "caption": "Clear the imported staging move. The bore mate and bottom/top face mate with offset2 now give the intended zero pose.",
+    "sha256": "042310dbde416d6ed03b5c0fba8813b3f022097ebfa90a0e425c0f0409b34957",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--draw-instead-of-typing-a-primitive--1": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Draw instead of typing a primitive",
+    "step": 1,
+    "instruction": "Add a practice part and choose **Draw center rectangle**.",
+    "image": "assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--1.jpg",
+    "caption": "Add a practice part and choose the centre-rectangle drawing tool.",
+    "sha256": "63cb908a7ff46e85c595bba550a733f2e0c8a57fd09728d77fcd41ca32c8cda6",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--draw-instead-of-typing-a-primitive--2": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Draw instead of typing a primitive",
+    "step": 2,
+    "instruction": "Click a centre, then an opposite corner. Set width and height numerically to",
+    "image": "assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--2.jpg",
+    "caption": "Draw approximately, then enter exact 60 \u00d7 40 mm dimensions.",
+    "sha256": "c9145c6369fd266500e1e0f164cf6ed4ebb72c379fe5e84ebb740a772d07e68b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--draw-instead-of-typing-a-primitive--3": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Draw instead of typing a primitive",
+    "step": 3,
+    "instruction": "Click **Dimension** (shortcut D where available), select a dimension and set",
+    "image": "assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--3.jpg",
+    "caption": "Set a precise dimension and keep it fixed against dragging.",
+    "sha256": "d2504c006d57b4c414ecb504e105c0cbe9b5540f5b84f39b472384f6a76b3c2a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--draw-instead-of-typing-a-primitive--4": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Draw instead of typing a primitive",
+    "step": 4,
+    "instruction": "Try dragging a handle, then **Undo sketch** and **Redo sketch**.",
+    "image": "assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--4.jpg",
+    "caption": "Sketch Undo/Redo works inside the active sketch before Apply.",
+    "sha256": "b1b6e2d7b1353b2ecc8ec9bb0a5eb53bc3f871e40ff085c8c8340544edd605fd",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--draw-instead-of-typing-a-primitive--5": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Draw instead of typing a primitive",
+    "step": 5,
+    "instruction": "Finish sketch, extrude 8 mm and Apply. Workshop Undo/Redo now refers to applied",
+    "image": "assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--5.jpg",
+    "caption": "Apply the 8 mm extrusion; workshop Undo/Redo is a separate draft history.",
+    "sha256": "266bc6f17bab7ab955d00129cd2525caa6ae5ed135c4d614ef36557f65673568",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Outline, polygon and horizontal/vertical constraints",
+    "step": 1,
+    "instruction": "In another practice sketch choose **Draw line outline**. Click four corners",
+    "image": "assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1.jpg",
+    "caption": "Finish a closed four-edge outline; aligned edges infer H/V constraints.",
+    "sha256": "83ebda27bb596e9a25e5ae8c15f27aa303800c2b56571160961b99d3bb4293ca",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--loose-parts-assembly-practice--6": {
+    "chapter": "05-import.md",
+    "section": "Loose parts: assembly practice",
+    "step": 6,
+    "instruction": "Concentric and coincident placement can leave a free turn. If the solver",
+    "image": "assets/steps/05-import--loose-parts-assembly-practice--6.jpg",
+    "caption": "The actual solver reports the remaining free turn and offers Add an angle mate.",
+    "sha256": "65812fc52c916f2c336cedbdf0254b5c0c28f13d757d887aa18572ffbd80a0c9",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--loose-parts-assembly-practice--7": {
+    "chapter": "05-import.md",
+    "section": "Loose parts: assembly practice",
+    "step": 7,
+    "instruction": "With `arm` selected, choose **New link from this part**, name it `arm_link`,",
+    "image": "assets/steps/05-import--loose-parts-assembly-practice--7.jpg",
+    "caption": "Revolute: base_link \u2192 arm_link about base.h0, \u221260\u00b0 to +60\u00b0, passive joint; inspect the aligned zero pose.",
+    "sha256": "740941bfbe11b09e9577dce66b8202afea867bea2ddc25d74a0d09c5afb93f78",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "05-import--loose-parts-assembly-practice--8": {
+    "chapter": "05-import.md",
+    "section": "Loose parts: assembly practice",
+    "step": 8,
+    "instruction": "Save `cad/assembly.yaml`, explicitly confirm the joint and **Build model**.",
+    "image": "assets/steps/05-import--loose-parts-assembly-practice--8.jpg",
+    "caption": "CAD reports mesh-derived estimates; Model passes with the confirmed revolute joint and aligned bores.",
+    "sha256": "b6fda2b5b0e16081d45eb5d0ca3084922fe4b071487eb20aa2d058bc5bf3e72f",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Outline, polygon and horizontal/vertical constraints",
+    "step": 2,
+    "instruction": "Select an edge and add **Horizontal** or **Vertical** as appropriate.",
+    "image": "assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2.jpg",
+    "caption": "Select an edge and apply the supported horizontal constraint.",
+    "sha256": "9cc32c071515f2b159bf854237419b9dab4c972190e31c4f23091258d273a248",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Outline, polygon and horizontal/vertical constraints",
+    "step": 3,
+    "instruction": "Move a corner: connected constrained edges should retain the equal coordinate.",
+    "image": "assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3.jpg",
+    "caption": "Moving a vertex propagates equal coordinates along constrained edges.",
+    "sha256": "c0d2916ae9e4425f878fedf2c01c57d50aafaa390d8600be445a1a9c6eee643f",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Outline, polygon and horizontal/vertical constraints",
+    "step": 4,
+    "instruction": "Enter exact vertex coordinates in the inspector for a controlled shape.",
+    "image": "assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4.jpg",
+    "caption": "Enter numeric vertices for an exact closed profile.",
+    "sha256": "ded1d11fc47dd932673a4f49dfe8b1ab5f8a601fede1d0ad53c5daea45bb5816",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Outline, polygon and horizontal/vertical constraints",
+    "step": 5,
+    "instruction": "Undo a change, redo it, then finish and extrude.",
+    "image": "assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5.jpg",
+    "caption": "Finish the constrained profile and apply its solid feature.",
+    "sha256": "9115a27041888c04e149eb7d9abe999f2212c9a2213ba66d49e2c864f5fbc9da",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--linear-and-circular-patterns--1": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Linear and circular patterns",
+    "step": 1,
+    "instruction": "Make one diameter-4 cut in a 60\u00d740\u00d78 mm practice plate at (\u221220,\u221210,0).",
+    "image": "assets/steps/09-cad-recipes--linear-and-circular-patterns--1.jpg",
+    "caption": "Make a diameter-4 through cut at (\u221220,\u221210) on the 8 mm practice plate.",
+    "sha256": "f28df8d6ede353d60e15545fa375d0fda04155af3e808a510b30b6ab6681d358",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--linear-and-circular-patterns--2": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Linear and circular patterns",
+    "step": 2,
+    "instruction": "Add a **linear pattern** to that feature with count 2 and 40 mm spacing along",
+    "image": "assets/steps/09-cad-recipes--linear-and-circular-patterns--2.jpg",
+    "caption": "Linear pattern: two instances, 40 mm step along sketch U (X).",
+    "sha256": "e79dde97d98d773ded7011c98e324a9a92e597ab64a268cf0f156fa74d599184",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--linear-and-circular-patterns--3": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Linear and circular patterns",
+    "step": 3,
+    "instruction": "For a circular exercise use a separate plate and a diameter-4 bore at radius",
+    "image": "assets/steps/09-cad-recipes--linear-and-circular-patterns--3.jpg",
+    "caption": "Circular pattern: four holes about the origin, giving 90\u00b0 spacing.",
+    "sha256": "ff981978fd9fe5cc066ae8095359b0f95e6eec9ee98bbbbdd8957e5421ceffe9",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "08-analysis-simulation--do-it-yourself-inspect-the-arm--1": {
+    "chapter": "08-analysis-simulation.md",
+    "section": "Do it yourself: inspect the arm",
+    "step": 1,
+    "instruction": "Build the current **Model** before entering Simulate. Check whether its result",
+    "image": "assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--1.jpg",
+    "caption": "The current arm model is built; review the actual model checks and passive-joint warning.",
+    "sha256": "04573ee93eef7716a15fe316221eca52fefd772f4fa27713f3e538564395091d",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "08-analysis-simulation--do-it-yourself-inspect-the-arm--2": {
+    "chapter": "08-analysis-simulation.md",
+    "section": "Do it yourself: inspect the arm",
+    "step": 2,
+    "instruction": "Move `pivot` in Model. Confirm fixed base, travel and clearance as in lesson 3.",
+    "image": "assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--2.jpg",
+    "caption": "Pose pivot at +30\u00b0 to inspect the joint geometry; this slider does not execute the PI bench.",
+    "sha256": "5a70132f6713a72e5e3aa0ac428cc6273e972ae2ba81620f2da33f59655e8126",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "08-analysis-simulation--do-it-yourself-inspect-the-arm--3": {
+    "chapter": "08-analysis-simulation.md",
+    "section": "Do it yourself: inspect the arm",
+    "step": 3,
+    "instruction": "Open **Analysis** from All tools. Review available settings and supported",
+    "image": "assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--3.jpg",
+    "caption": "Read the analysis scope and settings before choosing Build analysis.",
+    "sha256": "9934be816b625c1ca529be9e8f9953ea93e1cfe9ea46308831844a729fbdf174",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "08-analysis-simulation--do-it-yourself-inspect-the-arm--4": {
+    "chapter": "08-analysis-simulation.md",
+    "section": "Do it yourself: inspect the arm",
+    "step": 4,
+    "instruction": "Read every PASS/WARN/FAIL and its scope. An unsupported analysis should remain",
+    "image": "assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--4.jpg",
+    "caption": "Read the actual analysis outcome for this generic arm; balance-specific checks must remain explicitly unsupported.",
+    "sha256": "84c59b58b61d2f3f3cfb48bde15298b25264fc33c9ce2c0b491495d84a1f33c0",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "08-analysis-simulation--do-it-yourself-inspect-the-arm--5": {
+    "chapter": "08-analysis-simulation.md",
+    "section": "Do it yourself: inspect the arm",
+    "step": 5,
+    "instruction": "Open **Simulate** and its start action for the current model. Read the session",
+    "image": "assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--5.jpg",
+    "caption": "Start the current arm model in the actual server MuJoCo session and review its mode.",
+    "sha256": "fdee73e644b8fb65b9c57ef19e7fdf534ccf1a5dc1fec0de9ff7d2bcb682766b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "08-analysis-simulation--do-it-yourself-inspect-the-arm--6": {
+    "chapter": "08-analysis-simulation.md",
+    "section": "Do it yourself: inspect the arm",
+    "step": 6,
+    "instruction": "Choose **Play**, observe the simulation clock, then pause. With this course's",
+    "image": "assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--6.jpg",
+    "caption": "The real simulation clock has advanced, then paused. This passive arm has no bound PI drive.",
+    "sha256": "8c348ffd20da2abdb4ca8602d4ffde4b065cd68f4651a927f9bba40347afef82",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "08-analysis-simulation--do-it-yourself-inspect-the-arm--7": {
+    "chapter": "08-analysis-simulation.md",
+    "section": "Do it yourself: inspect the arm",
+    "step": 7,
+    "instruction": "Use **End simulation** when finished, especially before leaving the computer.",
+    "image": "assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--7.jpg",
+    "caption": "End simulation closes the server session; the stopped state remains visible.",
+    "sha256": "a1af159fa124db6f2fe38d582c10f14336361291a5d2c380de5337f9081789c7",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "11-hardware--connect-and-deploy-through-the-normal-gates--1": {
+    "chapter": "11-hardware.md",
+    "section": "Connect and deploy through the normal gates",
+    "step": 1,
+    "instruction": "A teacher/operator role with permission to deploy.",
+    "image": "assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--1.jpg",
+    "caption": "Deploy is blocked for this student tutorial: the required operator permission is a separate prerequisite.",
+    "sha256": "97b836c52e6baee27f232ff33452d371b337bbcc093a9b88a671cd9be48862c2",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "11-hardware--connect-and-deploy-through-the-normal-gates--2": {
+    "chapter": "11-hardware.md",
+    "section": "Connect and deploy through the normal gates",
+    "step": 2,
+    "instruction": "The relevant board inspection, or required generated self-test on custom hardware.",
+    "image": "assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--2.jpg",
+    "caption": "This arm has no inspected or self-tested real board. Read the actual blocked deployment state.",
+    "sha256": "97b836c52e6baee27f232ff33452d371b337bbcc093a9b88a671cd9be48862c2",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "11-hardware--connect-and-deploy-through-the-normal-gates--3": {
+    "chapter": "11-hardware.md",
+    "section": "Connect and deploy through the normal gates",
+    "step": 3,
+    "instruction": "Robot mode enabled.",
+    "image": "assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--3.jpg",
+    "caption": "No robot mode is enabled for this software-only tutorial; do not bypass its deployment blockers.",
+    "sha256": "97b836c52e6baee27f232ff33452d371b337bbcc093a9b88a671cd9be48862c2",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "11-hardware--connect-and-deploy-through-the-normal-gates--4": {
+    "chapter": "11-hardware.md",
+    "section": "Connect and deploy through the normal gates",
+    "step": 4,
+    "instruction": "A passed evaluation for this actual design, controller and supported path.",
+    "image": "assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--4.jpg",
+    "caption": "The assumed-drive bench pass does not qualify a real controller or satisfy the deployment evaluation.",
+    "sha256": "97b836c52e6baee27f232ff33452d371b337bbcc093a9b88a671cd9be48862c2",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "11-hardware--connect-and-deploy-through-the-normal-gates--5": {
+    "chapter": "11-hardware.md",
+    "section": "Connect and deploy through the normal gates",
+    "step": 5,
+    "instruction": "The required stand confirmation and current fault/E-stop checks.",
+    "image": "assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--5.jpg",
+    "caption": "No stand or E-stop check has been performed. This screenshot illustrates blocked prerequisites only.",
+    "sha256": "97b836c52e6baee27f232ff33452d371b337bbcc093a9b88a671cd9be48862c2",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "12-teaching--questions-that-reveal-understanding--1": {
+    "chapter": "12-teaching.md",
+    "section": "Questions that reveal understanding",
+    "step": 1,
+    "instruction": "Why is the arm sketch centred at X40 while its hole is at X0?",
+    "image": "assets/steps/12-teaching--questions-that-reveal-understanding--1.jpg",
+    "caption": "Question context: the 100 mm arm profile is centred at X40, leaving its left edge at \u221210 and bore at X0.",
+    "sha256": "78037a52afbb36878940629728051d91195a6be3f0d9438489c3f899b0c7ce00",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "12-teaching--questions-that-reveal-understanding--2": {
+    "chapter": "12-teaching.md",
+    "section": "Questions that reveal understanding",
+    "step": 2,
+    "instruction": "Why do parent Z10 and child Z0 create a 2 mm gap?",
+    "image": "assets/steps/12-teaching--questions-that-reveal-understanding--2.jpg",
+    "caption": "Question context: parent Z10 and child Z0 place the arm bottom at Z10, 2 mm above the 8 mm base.",
+    "sha256": "701fc2c0532a62e6d87e26efce3308248df2b2b45187f6804017c8fbef9e57bd",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "12-teaching--questions-that-reveal-understanding--3": {
+    "chapter": "12-teaching.md",
+    "section": "Questions that reveal understanding",
+    "step": 3,
+    "instruction": "How can CAD build successfully while Model reports disconnected parts?",
+    "image": "assets/steps/12-teaching--questions-that-reveal-understanding--3.jpg",
+    "caption": "Question context: valid solids still need a connected joint tree; this built result includes pivot.",
+    "sha256": "b0cc00ae6806aa4f2f8f481c35104eca05806558295374edf30612b721bee7af",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "12-teaching--questions-that-reveal-understanding--4": {
+    "chapter": "12-teaching.md",
+    "section": "Questions that reveal understanding",
+    "step": 4,
+    "instruction": "What changes if you lengthen the arm to 120 but leave its centre at X40?",
+    "image": "assets/steps/12-teaching--questions-that-reveal-understanding--4.jpg",
+    "caption": "Question context: the saved revision uses width120 and centreX50; keeping X40 would move the left edge.",
+    "sha256": "c76a140389c71d32b49c56926d770b3d3d0e3bccfcffad7eaf102b5acbd27663",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "12-teaching--questions-that-reveal-understanding--5": {
+    "chapter": "12-teaching.md",
+    "section": "Questions that reveal understanding",
+    "step": 5,
+    "instruction": "Does an 8 mm modelled bore guarantee an 8 mm shaft will fit after printing?",
+    "image": "assets/steps/12-teaching--questions-that-reveal-understanding--5.jpg",
+    "caption": "Question context: diameter8 is nominal CAD geometry, with no measured printed-fit evidence.",
+    "sha256": "07a9158580a9da5ff2460482e38fe70fdb099d1e1a2a5334bfe0934d7525f2ee",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "12-teaching--questions-that-reveal-understanding--6": {
+    "chapter": "12-teaching.md",
+    "section": "Questions that reveal understanding",
+    "step": 6,
+    "instruction": "Why does naming a resource `pivot_axis` not connect this unbound bench to a MuJoCo motor?",
+    "image": "assets/steps/12-teaching--questions-that-reveal-understanding--6.jpg",
+    "caption": "Question context: pivot_axis has no physical joint binding; a name alone cannot connect the bench to MuJoCo.",
+    "sha256": "ca2c375e2e887fec39a8b0362526ab94eb3b31ef5e7dcb392167e778ed8b481e",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "12-teaching--questions-that-reveal-understanding--7": {
+    "chapter": "12-teaching.md",
+    "section": "Questions that reveal understanding",
+    "step": 7,
+    "instruction": "How can a test process complete successfully and still report failed criteria?",
+    "image": "assets/steps/12-teaching--questions-that-reveal-understanding--7.jpg",
+    "caption": "Question context: the kp1 process completed, but its recorded criteria failed.",
+    "sha256": "b7fe8f75a3d93eb4c91408f7c06822039d5b710e085c46e7329929d940ac135b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "12-teaching--questions-that-reveal-understanding--8": {
+    "chapter": "12-teaching.md",
+    "section": "Questions that reveal understanding",
+    "step": 8,
+    "instruction": "Why does an old saved run keep kp4 after you change the current file to kp1?",
+    "image": "assets/steps/12-teaching--questions-that-reveal-understanding--8.jpg",
+    "caption": "Question context: each saved run retains the parameters and evidence of its own execution.",
+    "sha256": "f372cd6836f159e98414781995894f7c6f056b63f8db3c625b4dd1b606a3f9a4",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "12-teaching--questions-that-reveal-understanding--9": {
+    "chapter": "12-teaching.md",
+    "section": "Questions that reveal understanding",
+    "step": 9,
+    "instruction": "What information does STEP omit compared with the editable feature source?",
+    "image": "assets/steps/12-teaching--questions-that-reveal-understanding--9.jpg",
+    "caption": "Question context: imported STEP requires a separate joint description and does not recreate native sketch history.",
+    "sha256": "a07b6aa5f34ac93adefa183e8e8b44a547e4dae04015f191ee9223feeca3d717",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "12-teaching--questions-that-reveal-understanding--10": {
+    "chapter": "12-teaching.md",
+    "section": "Questions that reveal understanding",
+    "step": 10,
+    "instruction": "What would you have to measure before treating tau0.08 as identified drive data?",
+    "image": "assets/steps/12-teaching--questions-that-reveal-understanding--10.jpg",
+    "caption": "Question context: tau_s0.08 is explicitly assumed; identification requires a measured drive response and setup.",
+    "sha256": "8cb249f920040cf221ea6799ac79e1c986875678100cd678c19db2c24e8cd76b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "09-cad-recipes--linear-and-circular-patterns--4": {
+    "chapter": "09-cad-recipes.md",
+    "section": "Linear and circular patterns",
+    "step": 4,
+    "instruction": "Inspect every copy and the native solid preview, then save/build.",
+    "image": "assets/steps/09-cad-recipes--linear-and-circular-patterns--4.jpg",
+    "caption": "Inspect the four holes in the circular-pattern plate. Keep each independent exercise in its own project before a full build.",
+    "sha256": "0698e9911ab00f6cd1b2fe8500a0cbe14774d356f40ac3b6c4889ebc5d9186fd",
+    "capture": "actual Studio browser; orange outline marks the control"
+  }
+}

@@ -21,21 +21,69 @@ question. Neither makes missing drive data or electronic wiring appear.
 
 1. Build the current **Model** before entering Simulate. Check whether its result
    is current and whether it has warnings, such as passive joints/no actuators.
+
+   <!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--1 -->
+
+   ![The current arm model is built; review the actual model checks and passive-joint warning.](assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Move `pivot` in Model. Confirm fixed base, travel and clearance as in lesson 3.
+
+   <!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--2 -->
+
+   ![Pose pivot at +30° to inspect the joint geometry; this slider does not execute the PI bench.](assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--2.jpg)
+
+   <!-- /step-shot -->
+
 3. Open **Analysis** from All tools. Review available settings and supported
    checks. Choose its build/run action only after reading what it will analyse.
+
+   <!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--3 -->
+
+   ![Read the analysis scope and settings before choosing Build analysis.](assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Read every PASS/WARN/FAIL and its scope. An unsupported analysis should remain
    explicit; do not expect a custom arm to inherit balance-robot controllability
    or a ready LQR controller.
+
+   <!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--4 -->
+
+   ![Read the actual analysis outcome for this generic arm; balance-specific checks must remain explicitly unsupported.](assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Open **Simulate** and its start action for the current model. Read the session
    mode and controls. A live session uses server computation after you start it.
+
+   <!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--5 -->
+
+   ![Start the current arm model in the actual server MuJoCo session and review its mode.](assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--5.jpg)
+
+   <!-- /step-shot -->
+
 6. Choose **Play**, observe the simulation clock, then pause. With this course's
    passive joint and no bound actuator, do not expect the PI bench to drive the
    arm in this session. A Z-axis flat arm may remain still without a disturbance. Imported descriptions
    can receive simulation-only position drives; these are separate from our PI bench
    and are not physical motor drivers.
+
+   <!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--6 -->
+
+   ![The real simulation clock has advanced, then paused. This passive arm has no bound PI drive.](assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--6.jpg)
+
+   <!-- /step-shot -->
+
 7. Use **End simulation** when finished, especially before leaving the computer.
    Keep any useful recorded output or notes about the exact model revision.
+
+   <!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--7 -->
+
+   ![End simulation closes the server session; the stopped state remains visible.](assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--7.jpg)
+
+   <!-- /step-shot -->
 
 If the interface refuses to start, read the actual diagnostic in Run output.
 A current model, appropriate scenario and supported compute path are prerequisites,

@@ -7,13 +7,47 @@ account ready. Do not use a real robot for this course.
 ## Sign in and recognise Home
 
 1. Open your invited Studio address in a browser and sign in.
+
+   <!-- step-shot:01-start--sign-in-and-recognise-home--1 -->
+
+   ![After sign-in: My robots opens in Studio.](assets/steps/01-start--sign-in-and-recognise-home--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Open **My robots** from the account menu if you are elsewhere.
+
+   <!-- step-shot:01-start--sign-in-and-recognise-home--2 -->
+
+   ![Open My robots from the account menu.](assets/steps/01-start--sign-in-and-recognise-home--2.jpg)
+
+   <!-- /step-shot -->
+
 3. Find **What robot do you want to build?** This box sends a message when you
    submit it. Typing alone does not ask the agent to work.
+
+   <!-- step-shot:01-start--sign-in-and-recognise-home--3 -->
+
+   ![The idea box sends an AI request only after Send.](assets/steps/01-start--sign-in-and-recognise-home--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Find **Build manually**, **Try the Balance Robot**, **Import a design** and
    **More ways to start** below it. You can use the manual route without AI.
+
+   <!-- step-shot:01-start--sign-in-and-recognise-home--4 -->
+
+   ![Find manual design, example and import starts below the idea box.](assets/steps/01-start--sign-in-and-recognise-home--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Open **Getting started** in the top bar if you want the short navigation tour.
    You can skip and replay it. A tour explains controls; it does not build a robot.
+
+   <!-- step-shot:01-start--sign-in-and-recognise-home--5 -->
+
+   ![Getting started opens the optional tour and course links.](assets/steps/01-start--sign-in-and-recognise-home--5.jpg)
+
+   <!-- /step-shot -->
 
 ![My robots with the idea box, Build manually, import and example cards](assets/01-home.png)
 
@@ -24,15 +58,56 @@ also show a Continue card.*
 ## Do it yourself
 
 1. Click **Build manually**.
+
+   <!-- step-shot:01-start--do-it-yourself--1 -->
+
+   ![Build manually opens the New robot form.](assets/steps/01-start--do-it-yourself--1.jpg)
+
+   <!-- /step-shot -->
+
 2. In **New robot**, enter `Tutorial arm — manual` for **Robot name**.
+
+   <!-- step-shot:01-start--do-it-yourself--2 -->
+
+   ![Name the private project Tutorial arm — manual.](assets/steps/01-start--do-it-yourself--2.jpg)
+
+   <!-- /step-shot -->
+
 3. Check that **Start from** is the manual-design choice. The form can hide
    optional description fields for this start; you only need the name.
+
+   <!-- step-shot:01-start--do-it-yourself--3 -->
+
+   ![Manual parts and assembly is selected; no AI message is required.](assets/steps/01-start--do-it-yourself--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Click **Create**. You should arrive in **CAD**, with **Part workshop** open.
+
+   <!-- step-shot:01-start--do-it-yourself--4 -->
+
+   ![Create opens the empty Part workshop in CAD.](assets/steps/01-start--do-it-yourself--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Leave the AI panel collapsed while doing the manual route. You do not need
    to send any messages or select an AI mode.
+
+   <!-- step-shot:01-start--do-it-yourself--5 -->
+
+   ![Keep the AI panel closed for the manual route.](assets/steps/01-start--do-it-yourself--5.jpg)
+
+   <!-- /step-shot -->
+
 6. Return to My robots using the account menu. Confirm your project is listed,
    then reopen it. This checks that you created a saved private project rather
    than only opening an example preview.
+
+   <!-- step-shot:01-start--do-it-yourself--6 -->
+
+   ![The new private project is saved in My robots; reopen it to continue.](assets/steps/01-start--do-it-yourself--6.jpg)
+
+   <!-- /step-shot -->
 
 ## With Beitlab AI
 
@@ -75,6 +150,19 @@ Search commands in the top bar can help you find navigation actions.
 You have two independently named projects. Both open in CAD and neither has a
 selected physical board. You can navigate back to each from My robots. Opening
 the assistant or choosing a chat mode has not itself designed anything.
+
+## If AI credits or an AI budget are used up
+
+A refused AI attempt opens a modal with the reason and a link to credit options.
+Close it with Escape, the close button or **Continue manually**. Your message stays
+available, and the next refused AI attempt opens the message again. Nothing is
+purchased automatically. In the current demo the modal clearly explains that
+sandbox test credits cannot pay for AI; an account owner must review a budget limit.
+
+![AI usage limit modal with Continue manually and View credit options](assets/ai-credit-limit.png)
+
+*The actual modal UI, exercised with a refused request in browser acceptance;
+no model call or payment was made for this example.*
 
 ## If something differs
 

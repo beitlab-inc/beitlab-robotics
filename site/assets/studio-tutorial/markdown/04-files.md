@@ -18,12 +18,53 @@ the same as an unsaved preview.
 ## Do it yourself: edit the sketch
 
 1. In CAD open **Edit parts**, select `arm`, then its first rectangle sketch.
+
+   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--1 -->
+
+   ![Edit the first arm rectangle sketch, not the circular bore.](assets/steps/04-files--do-it-yourself-edit-the-sketch--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Change **Width (mm)** from `100` to `120`.
+
+   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--2 -->
+
+   ![Change the arm length to 120 mm.](assets/steps/04-files--do-it-yourself-edit-the-sketch--2.jpg)
+
+   <!-- /step-shot -->
+
 3. Change **Offset X (mm)** from `40` to `50`.
+
+   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--3 -->
+
+   ![Move the rectangle centre to X50 to hold the left edge at −10 mm.](assets/steps/04-files--do-it-yourself-edit-the-sketch--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Keep height `18`, depth `6`, the bore at zero and the pivot unchanged.
+
+   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--4 -->
+
+   ![Keep height 18 mm, depth 6 mm, the bore and pivot unchanged.](assets/steps/04-files--do-it-yourself-edit-the-sketch--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Apply and **Save and build**. Rebuild **Model** too if its result is stale.
+
+   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--5 -->
+
+   ![Save and rebuild CAD and Model for the revised source.](assets/steps/04-files--do-it-yourself-edit-the-sketch--5.jpg)
+
+   <!-- /step-shot -->
+
 6. Pose the arm at zero and at ±30°. Its left end remains X = −10 mm in the
    arm frame, while the right end moves from +90 to +110 mm.
+
+   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--6 -->
+
+   ![The longer arm still pivots about its original bore.](assets/steps/04-files--do-it-yourself-edit-the-sketch--6.jpg)
+
+   <!-- /step-shot -->
 
 Why two values? A centred rectangle's left edge is `centre − width/2`.
 Before: `40 − 100/2 = −10`. After: `50 − 120/2 = −10`.
@@ -35,8 +76,28 @@ You can use this route instead of the sketch editor. To practise both, restore
 the baseline through the normal editor first; do not lengthen it twice.
 
 1. Open **All tools → Files** and select `cad/features.json`.
+
+   <!-- step-shot:04-files--do-the-same-edit-in-files--1 -->
+
+   ![Open Files and select cad/features.json.](assets/steps/04-files--do-the-same-edit-in-files--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Find the part whose `id` is `arm`, then its first additive rectangle.
+
+   <!-- step-shot:04-files--do-the-same-edit-in-files--2 -->
+
+   ![Find the arm and its first additive rectangle.](assets/steps/04-files--do-the-same-edit-in-files--2.jpg)
+
+   <!-- /step-shot -->
+
 3. Change only its `size_mm` and first `offset_mm` number:
+
+   <!-- step-shot:04-files--do-the-same-edit-in-files--3 -->
+
+   ![Change only the rectangle size to (120,18) and offset to (50,0,0).](assets/steps/04-files--do-the-same-edit-in-files--3.jpg)
+
+   <!-- /step-shot -->
 
 ```json
 "size_mm": [120, 18],
@@ -45,15 +106,41 @@ the baseline through the normal editor first; do not lengthen it twice.
 
 4. Enter `Lengthen arm; keep pivot and left end fixed` in **Change note**,
    then click **Save (commit)**.
+
+   <!-- step-shot:04-files--do-the-same-edit-in-files--4 -->
+
+   ![Write the change note, then Save (commit).](assets/steps/04-files--do-the-same-edit-in-files--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Open **History** and inspect that saved change. It should contain two numeric
    edits, not a new unrelated robot.
+
+   <!-- step-shot:04-files--do-the-same-edit-in-files--5 -->
+
+   ![History records the manual arm edit with its note.](assets/steps/04-files--do-the-same-edit-in-files--5.jpg)
+
+   <!-- /step-shot -->
+
 6. Return to CAD, reload the saved source if asked, and rebuild CAD and Model.
+
+   <!-- step-shot:04-files--do-the-same-edit-in-files--6 -->
+
+   ![Rebuild the saved file change; earlier results retain their original inputs.](assets/steps/04-files--do-the-same-edit-in-files--6.jpg)
+
+   <!-- /step-shot -->
 
 **New file** creates a path in the project. Use it for a note such as
 `docs/tutorial-notes.md`, then save its content. To discard an unsaved file edit, reopen the file and confirm the
 **Discard your unsaved changes** prompt. This does not undo an already saved commit. For a saved mistake, edit the
 values back and save a new corrective change, or use a restore action only when
 its review shows exactly what will be restored.
+
+<!-- step-shot:extra-04-version -->
+
+![Versions names a checkpoint; read readiness independently of the name.](assets/steps/extra-04-version.jpg)
+
+<!-- /step-shot -->
 
 ## With Beitlab AI
 

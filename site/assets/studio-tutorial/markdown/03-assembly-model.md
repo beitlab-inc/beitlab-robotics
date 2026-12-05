@@ -18,7 +18,20 @@ The arm turns in XY. It does not pitch up from the table.
 ## Do it yourself
 
 1. Open **CAD → Part workshop → Joints → Add joint**.
+
+   <!-- step-shot:03-assembly-model--do-it-yourself--1 -->
+
+   ![Add joint opens the assembly connection dialog.](assets/steps/03-assembly-model--do-it-yourself--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Enter the following exact settings:
+
+   <!-- step-shot:03-assembly-model--do-it-yourself--2 -->
+
+   ![Enter base → arm, +Z, parent Z10, child Z0 and ±60° travel.](assets/steps/03-assembly-model--do-it-yourself--2.jpg)
+
+   <!-- /step-shot -->
 
 | Field | Value |
 | --- | --- |
@@ -34,10 +47,30 @@ The arm turns in XY. It does not pitch up from the table.
 3. If an anchor reference chooser is present, you may use a feature centre to
    populate fields, then enter the exact numbers above. References copy numbers;
    moving that feature later means checking or picking its anchor again.
+
+   <!-- step-shot:03-assembly-model--do-it-yourself--3 -->
+
+   ![Anchor references can copy a feature point; verify the final numeric anchors.](assets/steps/03-assembly-model--do-it-yourself--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Click **Apply**, then **Save and build**. Wait for CAD's result, open its
    checks, and investigate any failure. A spinner shows work, not completion.
+
+   <!-- step-shot:03-assembly-model--do-it-yourself--4 -->
+
+   ![Saved CAD build checks: read the recorded result.](assets/steps/03-assembly-model--do-it-yourself--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Inspect the arm above the plate. Orbit by dragging, zoom to see the gap and
    use the viewer's fit action if the object has moved out of view.
+
+   <!-- step-shot:03-assembly-model--do-it-yourself--5 -->
+
+   ![Orbit and zoom to inspect the arm 2 mm above the base.](assets/steps/03-assembly-model--do-it-yourself--5.jpg)
+
+   <!-- /step-shot -->
 
 ![The pivot dialog with parent and child, local anchors and travel limits](assets/03-pivot-joint.png)
 
@@ -52,19 +85,67 @@ the base's bore, with a 2 mm geometric gap.*
 ## Build the articulated model
 
 1. Click **Open model**, then **Build model**.
+
+   <!-- step-shot:03-assembly-model--build-the-articulated-model--1 -->
+
+   ![Open Model and choose Build model.](assets/steps/03-assembly-model--build-the-articulated-model--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Wait for the result. Model builds the articulation and its checks; CAD success
    alone is not Model success.
+
+   <!-- step-shot:03-assembly-model--build-the-articulated-model--2 -->
+
+   ![Wait for Model results and read its warnings independently of CAD.](assets/steps/03-assembly-model--build-the-articulated-model--2.jpg)
+
+   <!-- /step-shot -->
+
 3. Open **Options** if joint controls are hidden. Find the `pivot` slider.
+
+   <!-- step-shot:03-assembly-model--build-the-articulated-model--3 -->
+
+   ![Options contains the single pivot joint slider.](assets/steps/03-assembly-model--build-the-articulated-model--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Move from 0° to +30°, then −30°, then back to 0°. If the slider displays
    radians, 30° is `0.5235987756` rad. Read the actual label instead of entering
    `30` in a field marked rad.
+
+   <!-- step-shot:03-assembly-model--build-the-articulated-model--4 -->
+
+   ![Move pivot to +30° (about 0.5236 rad).](assets/steps/03-assembly-model--build-the-articulated-model--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Check that the base stays fixed and the bore axis does not wander. Only the
    arm should rotate.
+
+   <!-- step-shot:03-assembly-model--build-the-articulated-model--5 -->
+
+   ![At −30°, the base is still fixed and the arm rotates about the same bore.](assets/steps/03-assembly-model--build-the-articulated-model--5.jpg)
+
+   <!-- /step-shot -->
+
 6. Leave **Stop at collisions** enabled. Its adjacent-link exclusions mean that
    directly joint-connected parts are not a certified clearance test. Inspect
    the local pivot and gap yourself too.
+
+   <!-- step-shot:03-assembly-model--build-the-articulated-model--6 -->
+
+   ![Keep Stop at collisions enabled; adjacent-link exclusions are not a clearance certificate.](assets/steps/03-assembly-model--build-the-articulated-model--6.jpg)
+
+   <!-- /step-shot -->
+
 7. Use **Download URDF ZIP** for a portable articulated export. Keep your feature
    source; a URDF ZIP is not an editable sketch document.
+
+   <!-- step-shot:03-assembly-model--build-the-articulated-model--7 -->
+
+   ![Download URDF ZIP exports the articulation and meshes, not sketch history.](assets/steps/03-assembly-model--build-the-articulated-model--7.jpg)
+
+   <!-- /step-shot -->
 
 ![The built Model with a single pivot joint and the arm posed](assets/05-model-30-degrees.png)
 

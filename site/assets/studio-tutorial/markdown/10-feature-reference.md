@@ -187,6 +187,7 @@ disabled or unsupported action is not made available merely by asking AI.
 | Browser flashing | Supported boards and browser protocols only; does not qualify wiring/motion |
 | Human terminal | Owner-authorized human-only channel; not an agent shell |
 | Credits / billing | Inspect the environment label and actual credit/payment capability |
+| Exhausted AI allowance | Each refused AI-spending attempt opens the credit-options dialog again; dismiss it to keep working manually |
 | Sandbox purchase | Test credits/test-card behavior is not live payment or funded production AI |
 | Teacher views | Inspect permitted student work and lesson progress; not ownership of another student's design |
 | Example licenses | Read actual source and redistribution terms before sharing copied assets |

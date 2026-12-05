@@ -73,13 +73,17 @@ source too: exchanging geometry does not preserve the sketch history.
 
 ## How to read the pictures and AI prompts
 
-Pictures are actual Studio screenshots, with captions explaining what to inspect.
+The course includes 158 actual Studio screenshots, including one directly below
+each of its 137 numbered instructions and teaching checkpoints. Captions explain
+what to inspect.
 Click a picture on the website to open its full resolution. The AI text blocks
-are prompts to send yourself, not transcripts of a completed AI session. During
-documentation verification we ran the manual browser steps and model experiments
-without a paid AI request. The AI route is a guided procedure with the same
-review criteria; its exact replies and proposals can vary. Check each proposed
-file instead of expecting a word-for-word response.
+are prompts to send yourself. The CAD proposal/review screenshots now show a real
+Beitlab AI turn on a disposable demo project; its applied feature file was checked
+against the same manual reference. Other prompts remain instructional examples.
+Orange outlines identify the control or value discussed in a step. Each numbered
+action has its own screenshot directly below it; click to inspect full resolution.
+Exact AI replies can vary, so compare the proposed file and shared checkpoints
+instead of expecting word-for-word responses.
 
 Reading this course sends no AI requests. Sending a message uses your account's
 AI allowance. Previewing, applying, saving, building and making a version are

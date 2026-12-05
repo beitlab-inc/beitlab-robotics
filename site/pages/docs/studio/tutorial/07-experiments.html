@@ -41,20 +41,40 @@ An <strong>experiment</strong> is a named test specification; a <strong>run</str
 of it with its own inputs, result and output.</p>
 <h2 id="first-read-the-baseline">First read the baseline</h2>
 <ol>
-<li>In <strong>Control</strong>, open <strong>Experiments</strong>.</li>
-<li>Choose <strong>Arm tracks 30 degrees</strong>. If it has a saved result, its latest plots
-open directly. A never-run test shows its settings and a review/run action.</li>
-<li>On <strong>Plots</strong>, inspect the legend and selected <strong>Recorded signal</strong>. The main
+<li><p>In <strong>Control</strong>, open <strong>Experiments</strong>.</p>
+<!-- step-shot:07-experiments--first-read-the-baseline--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--1.jpg" aria-label="Open screenshot: Experiments lists declared tests and stored results."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--1.jpg" alt="Experiments lists declared tests and stored results." loading="lazy" decoding="async"></a><figcaption>Experiments lists declared tests and stored results.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Choose <strong>Arm tracks 30 degrees</strong>. If it has a saved result, its latest plots
+open directly. A never-run test shows its settings and a review/run action.</p>
+<!-- step-shot:07-experiments--first-read-the-baseline--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--2.jpg" aria-label="Open screenshot: Choose Arm tracks 30 degrees to open its latest saved evidence."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--2.jpg" alt="Choose Arm tracks 30 degrees to open its latest saved evidence." loading="lazy" decoding="async"></a><figcaption>Choose Arm tracks 30 degrees to open its latest saved evidence.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>On <strong>Plots</strong>, inspect the legend and selected <strong>Recorded signal</strong>. The main
 tracking view overlays target and response. A dashed target is a request;
-the measured response is what the mathematical model produced.</li>
-<li>Find the step at 0.5 s and the eventual position near 0.5236 rad.</li>
-<li>Open <strong>Specifications</strong>. Confirm this saved result used 6 s, the same target
+the measured response is what the mathematical model produced.</p>
+<!-- step-shot:07-experiments--first-read-the-baseline--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--3.jpg" aria-label="Open screenshot: Select target and measured position response in radians."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--3.jpg" alt="Select target and measured position response in radians." loading="lazy" decoding="async"></a><figcaption>Select target and measured position response in radians.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Find the step at 0.5 s and the eventual position near 0.5236 rad.</p>
+<!-- step-shot:07-experiments--first-read-the-baseline--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--4.jpg" aria-label="Open screenshot: The target steps at 0.5 s; the response approaches 0.5236 rad."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--4.jpg" alt="The target steps at 0.5 s; the response approaches 0.5236 rad." loading="lazy" decoding="async"></a><figcaption>The target steps at 0.5 s; the response approaches 0.5236 rad.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Open <strong>Specifications</strong>. Confirm this saved result used 6 s, the same target
 and the criteria from lesson 6. Saved specifications belong to the run;
-they are not necessarily the current editor contents.</li>
-<li>Open <strong>Logs</strong> to inspect saved process output. <strong>Open Run output</strong> opens the
-detailed process console when available.</li>
-<li>Open <strong>More details: metrics, parameters and files</strong> for metric values,
-saved parameters and output artifacts. You can download a saved artifact.</li>
+they are not necessarily the current editor contents.</p>
+<!-- step-shot:07-experiments--first-read-the-baseline--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--5.jpg" aria-label="Open screenshot: Specifications belongs to this saved execution, including its source settings."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--5.jpg" alt="Specifications belongs to this saved execution, including its source settings." loading="lazy" decoding="async"></a><figcaption>Specifications belongs to this saved execution, including its source settings.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Open <strong>Logs</strong> to inspect saved process output. <strong>Open Run output</strong> opens the
+detailed process console when available.</p>
+<!-- step-shot:07-experiments--first-read-the-baseline--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--6.jpg" aria-label="Open screenshot: Logs preserves this run’s process output; detailed output is a separate control."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--6.jpg" alt="Logs preserves this run’s process output; detailed output is a separate control." loading="lazy" decoding="async"></a><figcaption>Logs preserves this run’s process output; detailed output is a separate control.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Open <strong>More details: metrics, parameters and files</strong> for metric values,
+saved parameters and output artifacts. You can download a saved artifact.</p>
+<!-- step-shot:07-experiments--first-read-the-baseline--7 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--7.jpg" aria-label="Open screenshot: More details exposes recorded parameters, metrics and output artifacts."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--first-read-the-baseline--7.jpg" alt="More details exposes recorded parameters, metrics and output artifacts." loading="lazy" decoding="async"></a><figcaption>More details exposes recorded parameters, metrics and output artifacts.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <figure><a href="{{root}}assets/studio-tutorial/assets/08-control-result.png" aria-label="Open screenshot: A completed control-model run with its pass criteria"><img src="{{root}}assets/studio-tutorial/assets/08-control-result.png" alt="A completed control-model run with its pass criteria" loading="lazy" decoding="async"></a><figcaption>A completed control-model run with its pass criteria</figcaption></figure>
 <p><em>Read the numerical evidence and the stated model scope. A green criterion is
@@ -64,21 +84,47 @@ about this declared test; it is not a certificate for a physical robot.</em></p>
 Do not compare a velocity trace with a position threshold.</em></p>
 <h2 id="do-it-yourself-make-the-low-gain-run">Do it yourself: make the low-gain run</h2>
 <ol>
-<li>Write down the baseline run date, the proportional gain 4.0 and its two
-criterion values. Keep that run; do not overwrite its evidence.</li>
-<li>In <strong>Files → control/architecture.yaml</strong>, find component <code>position_pi</code>.</li>
-<li>Change only its <code>kp</code> list from <code>[4.0]</code> to <code>[1.0]</code>. In the supplied YAML,
-this appears as <code>kp:</code> followed by an indented <code>- 4.0</code>; change that number.</li>
-<li>Leave <code>ki</code>, velocity limits, <code>tau_s</code>, target, duration and criteria unchanged.</li>
-<li>Save with note <code>Lower proportional gain to 1; keep the same test</code>.</li>
-<li>Return to <strong>Control → Robot functions → Rotate the arm → Tests</strong>. An older result may now say
-<strong>Result needs a rerun</strong>. Select the same test and choose <strong>Rerun test</strong> (or <strong>Run test</strong> if no result is present).</li>
-<li>After completion, reopen <strong>Experiments → Arm tracks 30 degrees</strong>.</li>
-<li>Open <strong>Saved runs</strong>. Expect two executions with distinct dates/results.
+<li><p>Write down the baseline run date, the proportional gain 4.0 and its two
+criterion values. Keep that run; do not overwrite its evidence.</p>
+<!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--1.jpg" aria-label="Open screenshot: Keep the baseline and record its date and kp4 parameters before editing."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--1.jpg" alt="Keep the baseline and record its date and kp4 parameters before editing." loading="lazy" decoding="async"></a><figcaption>Keep the baseline and record its date and kp4 parameters before editing.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>In <strong>Files → control/architecture.yaml</strong>, find component <code>position_pi</code>.</p>
+<!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--2.jpg" aria-label="Open screenshot: Find component position_pi in the saved YAML."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--2.jpg" alt="Find component position_pi in the saved YAML." loading="lazy" decoding="async"></a><figcaption>Find component position_pi in the saved YAML.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Change only its <code>kp</code> list from <code>[4.0]</code> to <code>[1.0]</code>. In the supplied YAML,
+this appears as <code>kp:</code> followed by an indented <code>- 4.0</code>; change that number.</p>
+<!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--3.jpg" aria-label="Open screenshot: Change the single kp list value from 4.0 to 1.0."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--3.jpg" alt="Change the single kp list value from 4.0 to 1.0." loading="lazy" decoding="async"></a><figcaption>Change the single kp list value from 4.0 to 1.0.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Leave <code>ki</code>, velocity limits, <code>tau_s</code>, target, duration and criteria unchanged.</p>
+<!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--4.jpg" aria-label="Open screenshot: Keep integral gain, limits, stimulus, duration and criteria unchanged."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--4.jpg" alt="Keep integral gain, limits, stimulus, duration and criteria unchanged." loading="lazy" decoding="async"></a><figcaption>Keep integral gain, limits, stimulus, duration and criteria unchanged.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Save with note <code>Lower proportional gain to 1; keep the same test</code>.</p>
+<!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--5.jpg" aria-label="Open screenshot: Save the one-parameter change with an explanatory note."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--5.jpg" alt="Save the one-parameter change with an explanatory note." loading="lazy" decoding="async"></a><figcaption>Save the one-parameter change with an explanatory note.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Return to <strong>Control → Robot functions → Rotate the arm → Tests</strong>. An older result may now say
+<strong>Result needs a rerun</strong>. Select the same test and choose <strong>Rerun test</strong> (or <strong>Run test</strong> if no result is present).</p>
+<!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--6.jpg" aria-label="Open screenshot: The older baseline now needs a rerun for the new inputs."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--6.jpg" alt="The older baseline now needs a rerun for the new inputs." loading="lazy" decoding="async"></a><figcaption>The older baseline now needs a rerun for the new inputs.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>After completion, reopen <strong>Experiments → Arm tracks 30 degrees</strong>.</p>
+<!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--7 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--7.jpg" aria-label="Open screenshot: Open the new low-gain result; failed criteria are preserved as evidence."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--7.jpg" alt="Open the new low-gain result; failed criteria are preserved as evidence." loading="lazy" decoding="async"></a><figcaption>Open the new low-gain result; failed criteria are preserved as evidence.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Open <strong>Saved runs</strong>. Expect two executions with distinct dates/results.
 <strong>View result</strong> opens a particular saved run. <strong>Show parameter and metric
-columns</strong> exposes extra comparison details without replacing the result.</li>
-<li>Select both runs using their comparison checkboxes and choose the offered
-<strong>Compare</strong> action. Read the recorded parameters as well as the pass/fail.</li>
+columns</strong> exposes extra comparison details without replacing the result.</p>
+<!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--8 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--8.jpg" aria-label="Open screenshot: Saved runs retains the passing baseline and failed low-gain run separately."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--8.jpg" alt="Saved runs retains the passing baseline and failed low-gain run separately." loading="lazy" decoding="async"></a><figcaption>Saved runs retains the passing baseline and failed low-gain run separately.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Select both runs using their comparison checkboxes and choose the offered
+<strong>Compare</strong> action. Read the recorded parameters as well as the pass/fail.</p>
+<!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--9 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--9.jpg" aria-label="Open screenshot: Compare measured errors and the changed position_pi.params.kp(0) value."><img src="{{root}}assets/studio-tutorial/assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--9.jpg" alt="Compare measured errors and the changed position_pi.params.kp(0) value." loading="lazy" decoding="async"></a><figcaption>Compare measured errors and the changed position_pi.params.kp(0) value.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <figure><a href="{{root}}assets/studio-tutorial/assets/10-experiment-comparison.png" aria-label="Open screenshot: Two saved runs selected for comparison in the experiment library"><img src="{{root}}assets/studio-tutorial/assets/10-experiment-comparison.png" alt="Two saved runs selected for comparison in the experiment library" loading="lazy" decoding="async"></a><figcaption>Two saved runs selected for comparison in the experiment library</figcaption></figure>
 <p><em>The history retains both the original passing inputs and the changed run. A

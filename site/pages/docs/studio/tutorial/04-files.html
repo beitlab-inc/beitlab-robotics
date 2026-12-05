@@ -48,13 +48,30 @@ inputs. A <strong>version</strong> names a checkpoint of the whole project. None
 the same as an unsaved preview.</p>
 <h2 id="do-it-yourself-edit-the-sketch">Do it yourself: edit the sketch</h2>
 <ol>
-<li>In CAD open <strong>Edit parts</strong>, select <code>arm</code>, then its first rectangle sketch.</li>
-<li>Change <strong>Width (mm)</strong> from <code>100</code> to <code>120</code>.</li>
-<li>Change <strong>Offset X (mm)</strong> from <code>40</code> to <code>50</code>.</li>
-<li>Keep height <code>18</code>, depth <code>6</code>, the bore at zero and the pivot unchanged.</li>
-<li>Apply and <strong>Save and build</strong>. Rebuild <strong>Model</strong> too if its result is stale.</li>
-<li>Pose the arm at zero and at ±30°. Its left end remains X = −10 mm in the
-arm frame, while the right end moves from +90 to +110 mm.</li>
+<li><p>In CAD open <strong>Edit parts</strong>, select <code>arm</code>, then its first rectangle sketch.</p>
+<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--1.jpg" aria-label="Open screenshot: Edit the first arm rectangle sketch, not the circular bore."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--1.jpg" alt="Edit the first arm rectangle sketch, not the circular bore." loading="lazy" decoding="async"></a><figcaption>Edit the first arm rectangle sketch, not the circular bore.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Change <strong>Width (mm)</strong> from <code>100</code> to <code>120</code>.</p>
+<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--2.jpg" aria-label="Open screenshot: Change the arm length to 120 mm."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--2.jpg" alt="Change the arm length to 120 mm." loading="lazy" decoding="async"></a><figcaption>Change the arm length to 120 mm.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Change <strong>Offset X (mm)</strong> from <code>40</code> to <code>50</code>.</p>
+<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--3.jpg" aria-label="Open screenshot: Move the rectangle centre to X50 to hold the left edge at −10 mm."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--3.jpg" alt="Move the rectangle centre to X50 to hold the left edge at −10 mm." loading="lazy" decoding="async"></a><figcaption>Move the rectangle centre to X50 to hold the left edge at −10 mm.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Keep height <code>18</code>, depth <code>6</code>, the bore at zero and the pivot unchanged.</p>
+<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--4.jpg" aria-label="Open screenshot: Keep height 18 mm, depth 6 mm, the bore and pivot unchanged."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--4.jpg" alt="Keep height 18 mm, depth 6 mm, the bore and pivot unchanged." loading="lazy" decoding="async"></a><figcaption>Keep height 18 mm, depth 6 mm, the bore and pivot unchanged.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Apply and <strong>Save and build</strong>. Rebuild <strong>Model</strong> too if its result is stale.</p>
+<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--5.jpg" aria-label="Open screenshot: Save and rebuild CAD and Model for the revised source."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--5.jpg" alt="Save and rebuild CAD and Model for the revised source." loading="lazy" decoding="async"></a><figcaption>Save and rebuild CAD and Model for the revised source.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Pose the arm at zero and at ±30°. Its left end remains X = −10 mm in the
+arm frame, while the right end moves from +90 to +110 mm.</p>
+<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--6.jpg" aria-label="Open screenshot: The longer arm still pivots about its original bore."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--6.jpg" alt="The longer arm still pivots about its original bore." loading="lazy" decoding="async"></a><figcaption>The longer arm still pivots about its original bore.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <p>Why two values? A centred rectangle's left edge is <code>centre − width/2</code>.
 Before: <code>40 − 100/2 = −10</code>. After: <code>50 − 120/2 = −10</code>.
@@ -63,26 +80,43 @@ Changing only width gives <code>40 − 120/2 = −20</code>: the wrong left end.
 <p>You can use this route instead of the sketch editor. To practise both, restore
 the baseline through the normal editor first; do not lengthen it twice.</p>
 <ol>
-<li>Open <strong>All tools → Files</strong> and select <code>cad/features.json</code>.</li>
-<li>Find the part whose <code>id</code> is <code>arm</code>, then its first additive rectangle.</li>
-<li>Change only its <code>size_mm</code> and first <code>offset_mm</code> number:</li>
+<li><p>Open <strong>All tools → Files</strong> and select <code>cad/features.json</code>.</p>
+<!-- step-shot:04-files--do-the-same-edit-in-files--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--1.jpg" aria-label="Open screenshot: Open Files and select cad/features.json."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--1.jpg" alt="Open Files and select cad/features.json." loading="lazy" decoding="async"></a><figcaption>Open Files and select cad/features.json.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Find the part whose <code>id</code> is <code>arm</code>, then its first additive rectangle.</p>
+<!-- step-shot:04-files--do-the-same-edit-in-files--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--2.jpg" aria-label="Open screenshot: Find the arm and its first additive rectangle."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--2.jpg" alt="Find the arm and its first additive rectangle." loading="lazy" decoding="async"></a><figcaption>Find the arm and its first additive rectangle.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Change only its <code>size_mm</code> and first <code>offset_mm</code> number:</p>
+<!-- step-shot:04-files--do-the-same-edit-in-files--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--3.jpg" aria-label="Open screenshot: Change only the rectangle size to (120,18) and offset to (50,0,0)."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--3.jpg" alt="Change only the rectangle size to (120,18) and offset to (50,0,0)." loading="lazy" decoding="async"></a><figcaption>Change only the rectangle size to (120,18) and offset to (50,0,0).</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <pre><code class="language-json">"size_mm": [120, 18],
 "offset_mm": [50, 0, 0]
 </code></pre>
 <ol start="4">
-<li>Enter <code>Lengthen arm; keep pivot and left end fixed</code> in <strong>Change note</strong>,
-then click <strong>Save (commit)</strong>.</li>
-<li>Open <strong>History</strong> and inspect that saved change. It should contain two numeric
-edits, not a new unrelated robot.</li>
-<li>Return to CAD, reload the saved source if asked, and rebuild CAD and Model.</li>
+<li><p>Enter <code>Lengthen arm; keep pivot and left end fixed</code> in <strong>Change note</strong>,
+then click <strong>Save (commit)</strong>.</p>
+<!-- step-shot:04-files--do-the-same-edit-in-files--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--4.jpg" aria-label="Open screenshot: Write the change note, then Save (commit)."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--4.jpg" alt="Write the change note, then Save (commit)." loading="lazy" decoding="async"></a><figcaption>Write the change note, then Save (commit).</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Open <strong>History</strong> and inspect that saved change. It should contain two numeric
+edits, not a new unrelated robot.</p>
+<!-- step-shot:04-files--do-the-same-edit-in-files--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--5.jpg" aria-label="Open screenshot: History records the manual arm edit with its note."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--5.jpg" alt="History records the manual arm edit with its note." loading="lazy" decoding="async"></a><figcaption>History records the manual arm edit with its note.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Return to CAD, reload the saved source if asked, and rebuild CAD and Model.</p>
+<!-- step-shot:04-files--do-the-same-edit-in-files--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--6.jpg" aria-label="Open screenshot: Rebuild the saved file change; earlier results retain their original inputs."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--6.jpg" alt="Rebuild the saved file change; earlier results retain their original inputs." loading="lazy" decoding="async"></a><figcaption>Rebuild the saved file change; earlier results retain their original inputs.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <p><strong>New file</strong> creates a path in the project. Use it for a note such as
 <code>docs/tutorial-notes.md</code>, then save its content. To discard an unsaved file edit, reopen the file and confirm the
 <strong>Discard your unsaved changes</strong> prompt. This does not undo an already saved commit. For a saved mistake, edit the
 values back and save a new corrective change, or use a restore action only when
 its review shows exactly what will be restored.</p>
-<h2 id="with-beitlab-ai">With Beitlab AI</h2>
+<!-- step-shot:extra-04-version --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/extra-04-version.jpg" aria-label="Open screenshot: Versions names a checkpoint; read readiness independently of the name."><img src="{{root}}assets/studio-tutorial/assets/steps/extra-04-version.jpg" alt="Versions names a checkpoint; read readiness independently of the name." loading="lazy" decoding="async"></a><figcaption>Versions names a checkpoint; read readiness independently of the name.</figcaption></figure>
+<!-- /step-shot --><h2 id="with-beitlab-ai">With Beitlab AI</h2>
 <p>Save any manual draft before asking the assistant to read it. Send:</p>
 <blockquote>
 <p>In <code>cad/features.json</code>, lengthen only <code>arm</code> from 100 to 120 mm. Keep the

@@ -41,15 +41,84 @@ robot, ask the learner to identify the mismatch before applying it.
 ## Questions that reveal understanding
 
 1. Why is the arm sketch centred at X40 while its hole is at X0?
+
+   <!-- step-shot:12-teaching--questions-that-reveal-understanding--1 -->
+
+   ![Question context: the 100 mm arm profile is centred at X40, leaving its left edge at −10 and bore at X0.](assets/steps/12-teaching--questions-that-reveal-understanding--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Why do parent Z10 and child Z0 create a 2 mm gap?
+
+   <!-- step-shot:12-teaching--questions-that-reveal-understanding--2 -->
+
+   ![Question context: parent Z10 and child Z0 place the arm bottom at Z10, 2 mm above the 8 mm base.](assets/steps/12-teaching--questions-that-reveal-understanding--2.jpg)
+
+   <!-- /step-shot -->
+
 3. How can CAD build successfully while Model reports disconnected parts?
+
+   <!-- step-shot:12-teaching--questions-that-reveal-understanding--3 -->
+
+   ![Question context: valid solids still need a connected joint tree; this built result includes pivot.](assets/steps/12-teaching--questions-that-reveal-understanding--3.jpg)
+
+   <!-- /step-shot -->
+
 4. What changes if you lengthen the arm to 120 but leave its centre at X40?
+
+   <!-- step-shot:12-teaching--questions-that-reveal-understanding--4 -->
+
+   ![Question context: the saved revision uses width120 and centreX50; keeping X40 would move the left edge.](assets/steps/12-teaching--questions-that-reveal-understanding--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Does an 8 mm modelled bore guarantee an 8 mm shaft will fit after printing?
+
+   <!-- step-shot:12-teaching--questions-that-reveal-understanding--5 -->
+
+   ![Question context: diameter8 is nominal CAD geometry, with no measured printed-fit evidence.](assets/steps/12-teaching--questions-that-reveal-understanding--5.jpg)
+
+   <!-- /step-shot -->
+
 6. Why does naming a resource `pivot_axis` not connect this unbound bench to a MuJoCo motor?
+
+   <!-- step-shot:12-teaching--questions-that-reveal-understanding--6 -->
+
+   ![Question context: pivot_axis has no physical joint binding; a name alone cannot connect the bench to MuJoCo.](assets/steps/12-teaching--questions-that-reveal-understanding--6.jpg)
+
+   <!-- /step-shot -->
+
 7. How can a test process complete successfully and still report failed criteria?
+
+   <!-- step-shot:12-teaching--questions-that-reveal-understanding--7 -->
+
+   ![Question context: the kp1 process completed, but its recorded criteria failed.](assets/steps/12-teaching--questions-that-reveal-understanding--7.jpg)
+
+   <!-- /step-shot -->
+
 8. Why does an old saved run keep kp4 after you change the current file to kp1?
+
+   <!-- step-shot:12-teaching--questions-that-reveal-understanding--8 -->
+
+   ![Question context: each saved run retains the parameters and evidence of its own execution.](assets/steps/12-teaching--questions-that-reveal-understanding--8.jpg)
+
+   <!-- /step-shot -->
+
 9. What information does STEP omit compared with the editable feature source?
+
+   <!-- step-shot:12-teaching--questions-that-reveal-understanding--9 -->
+
+   ![Question context: imported STEP requires a separate joint description and does not recreate native sketch history.](assets/steps/12-teaching--questions-that-reveal-understanding--9.jpg)
+
+   <!-- /step-shot -->
+
 10. What would you have to measure before treating tau0.08 as identified drive data?
+
+    <!-- step-shot:12-teaching--questions-that-reveal-understanding--10 -->
+
+    ![Question context: tau_s0.08 is explicitly assumed; identification requires a measured drive response and setup.](assets/steps/12-teaching--questions-that-reveal-understanding--10.jpg)
+
+    <!-- /step-shot -->
 
 Expected reasoning: centred profiles and local coordinates; different local
 anchors; connected model tree; fixed left-edge arithmetic; fabrication tolerances;
@@ -67,8 +136,8 @@ final check and explanation questions.
 When AI is unavailable, learners can complete the full core project manually and
 annotate where they would have asked for help. That is different from an executed
 AI-assisted session. Similarly, prompts printed in these docs are examples, not
-claimed transcripts. The documentation's verification record distinguishes the
-manual browser run from unexecuted paid AI paths.
+claimed transcripts. The documentation's verification record identifies the real CAD proposal/review
+run separately from the other, unexecuted AI prompt examples.
 
 ## Compact glossary
 

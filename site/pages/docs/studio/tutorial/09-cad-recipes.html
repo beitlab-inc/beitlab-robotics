@@ -41,25 +41,53 @@ Use the manual tool, then ask AI for the same smallest source change. Build and
 inspect each operation before adding the next one.</p>
 <h2 id="draw-instead-of-typing-a-primitive">Draw instead of typing a primitive</h2>
 <ol>
-<li>Add a practice part and choose <strong>Draw center rectangle</strong>.</li>
-<li>Click a centre, then an opposite corner. Set width and height numerically to
-60 and 40 mm afterward; approximate mouse placement is only the first draft.</li>
-<li>Click <strong>Dimension</strong> (shortcut D where available), select a dimension and set
-its exact number. A fixed dimension protects against accidental drag edits.</li>
-<li>Try dragging a handle, then <strong>Undo sketch</strong> and <strong>Redo sketch</strong>.</li>
-<li>Finish sketch, extrude 8 mm and Apply. Workshop Undo/Redo now refers to applied
-draft operations, which is a separate history from sketch Undo/Redo.</li>
+<li><p>Add a practice part and choose <strong>Draw center rectangle</strong>.</p>
+<!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--1.jpg" aria-label="Open screenshot: Add a practice part and choose the centre-rectangle drawing tool."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--1.jpg" alt="Add a practice part and choose the centre-rectangle drawing tool." loading="lazy" decoding="async"></a><figcaption>Add a practice part and choose the centre-rectangle drawing tool.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Click a centre, then an opposite corner. Set width and height numerically to
+60 and 40 mm afterward; approximate mouse placement is only the first draft.</p>
+<!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--2.jpg" aria-label="Open screenshot: Draw approximately, then enter exact 60 × 40 mm dimensions."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--2.jpg" alt="Draw approximately, then enter exact 60 × 40 mm dimensions." loading="lazy" decoding="async"></a><figcaption>Draw approximately, then enter exact 60 × 40 mm dimensions.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Click <strong>Dimension</strong> (shortcut D where available), select a dimension and set
+its exact number. A fixed dimension protects against accidental drag edits.</p>
+<!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--3.jpg" aria-label="Open screenshot: Set a precise dimension and keep it fixed against dragging."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--3.jpg" alt="Set a precise dimension and keep it fixed against dragging." loading="lazy" decoding="async"></a><figcaption>Set a precise dimension and keep it fixed against dragging.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Try dragging a handle, then <strong>Undo sketch</strong> and <strong>Redo sketch</strong>.</p>
+<!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--4.jpg" aria-label="Open screenshot: Sketch Undo/Redo works inside the active sketch before Apply."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--4.jpg" alt="Sketch Undo/Redo works inside the active sketch before Apply." loading="lazy" decoding="async"></a><figcaption>Sketch Undo/Redo works inside the active sketch before Apply.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Finish sketch, extrude 8 mm and Apply. Workshop Undo/Redo now refers to applied
+draft operations, which is a separate history from sketch Undo/Redo.</p>
+<!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--5.jpg" aria-label="Open screenshot: Apply the 8 mm extrusion; workshop Undo/Redo is a separate draft history."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--5.jpg" alt="Apply the 8 mm extrusion; workshop Undo/Redo is a separate draft history." loading="lazy" decoding="async"></a><figcaption>Apply the 8 mm extrusion; workshop Undo/Redo is a separate draft history.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <p>AI prompt: “Propose a 60×40 mm XY rectangle, depth 8 mm, with its width fixed
 against dragging. Explain which metadata keeps it editable; preserve other parts.”</p>
 <h2 id="outline-polygon-and-horizontalvertical-constraints">Outline, polygon and horizontal/vertical constraints</h2>
 <ol>
-<li>In another practice sketch choose <strong>Draw line outline</strong>. Click four corners
-and finish the outline. Shift aligns a line segment while drawing.</li>
-<li>Select an edge and add <strong>Horizontal</strong> or <strong>Vertical</strong> as appropriate.</li>
-<li>Move a corner: connected constrained edges should retain the equal coordinate.</li>
-<li>Enter exact vertex coordinates in the inspector for a controlled shape.</li>
-<li>Undo a change, redo it, then finish and extrude.</li>
+<li><p>In another practice sketch choose <strong>Draw line outline</strong>. Click four corners
+and finish the outline. Shift aligns a line segment while drawing.</p>
+<!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1.jpg" aria-label="Open screenshot: Finish a closed four-edge outline; aligned edges infer H/V constraints."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1.jpg" alt="Finish a closed four-edge outline; aligned edges infer H/V constraints." loading="lazy" decoding="async"></a><figcaption>Finish a closed four-edge outline; aligned edges infer H/V constraints.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Select an edge and add <strong>Horizontal</strong> or <strong>Vertical</strong> as appropriate.</p>
+<!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2.jpg" aria-label="Open screenshot: Select an edge and apply the supported horizontal constraint."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2.jpg" alt="Select an edge and apply the supported horizontal constraint." loading="lazy" decoding="async"></a><figcaption>Select an edge and apply the supported horizontal constraint.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Move a corner: connected constrained edges should retain the equal coordinate.</p>
+<!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3.jpg" aria-label="Open screenshot: Moving a vertex propagates equal coordinates along constrained edges."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3.jpg" alt="Moving a vertex propagates equal coordinates along constrained edges." loading="lazy" decoding="async"></a><figcaption>Moving a vertex propagates equal coordinates along constrained edges.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Enter exact vertex coordinates in the inspector for a controlled shape.</p>
+<!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4.jpg" aria-label="Open screenshot: Enter numeric vertices for an exact closed profile."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4.jpg" alt="Enter numeric vertices for an exact closed profile." loading="lazy" decoding="async"></a><figcaption>Enter numeric vertices for an exact closed profile.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Undo a change, redo it, then finish and extrude.</p>
+<!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5.jpg" aria-label="Open screenshot: Finish the constrained profile and apply its solid feature."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5.jpg" alt="Finish the constrained profile and apply its solid feature." loading="lazy" decoding="async"></a><figcaption>Finish the constrained profile and apply its solid feature.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <p>These are closed-profile tools with numeric locks and H/V constraints. They are
 not a general multi-entity CAD solver. Do not expect an unsupported spline,
@@ -86,13 +114,27 @@ substitute a different tool without checking what it changes.</p>
 <p>AI prompt: “Add one centred slot cut to this practice plate, preserving one
 valid solid. State its exact dimensions and offset before proposing the source.”</p>
 <h2 id="linear-and-circular-patterns">Linear and circular patterns</h2>
+<p>Use a separate project for each independent plate exercise. Parts left on top
+of one another can fail full-project collision checks even when you isolate
+one part for viewing. Isolation changes the view; it does not remove other solids.</p>
 <ol>
-<li>Make one diameter-4 cut in a 60×40×8 mm practice plate at (−20,−10,0).</li>
-<li>Add a <strong>linear pattern</strong> to that feature with count 2 and 40 mm spacing along
-X. Inspect holes at X = −20 and +20, Y = −10.</li>
-<li>For a circular exercise use a separate plate and a diameter-4 bore at radius
-12 mm from its centre. Pattern four copies at 90° about its centre.</li>
-<li>Inspect every copy and the native solid preview, then save/build.</li>
+<li><p>Make one diameter-4 cut in a 60×40×8 mm practice plate at (−20,−10,0).</p>
+<!-- step-shot:09-cad-recipes--linear-and-circular-patterns--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--1.jpg" aria-label="Open screenshot: Make a diameter-4 through cut at (−20,−10) on the 8 mm practice plate."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--1.jpg" alt="Make a diameter-4 through cut at (−20,−10) on the 8 mm practice plate." loading="lazy" decoding="async"></a><figcaption>Make a diameter-4 through cut at (−20,−10) on the 8 mm practice plate.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Add a <strong>linear pattern</strong> to that feature with count 2 and 40 mm spacing along
+X. Inspect holes at X = −20 and +20, Y = −10.</p>
+<!-- step-shot:09-cad-recipes--linear-and-circular-patterns--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--2.jpg" aria-label="Open screenshot: Linear pattern: two instances, 40 mm step along sketch U (X)."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--2.jpg" alt="Linear pattern: two instances, 40 mm step along sketch U (X)." loading="lazy" decoding="async"></a><figcaption>Linear pattern: two instances, 40 mm step along sketch U (X).</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>For a circular exercise use a separate plate and a diameter-4 bore at radius
+12 mm from its centre. Pattern four copies at 90° about its centre.</p>
+<!-- step-shot:09-cad-recipes--linear-and-circular-patterns--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--3.jpg" aria-label="Open screenshot: Circular pattern: four holes about the origin, giving 90° spacing."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--3.jpg" alt="Circular pattern: four holes about the origin, giving 90° spacing." loading="lazy" decoding="async"></a><figcaption>Circular pattern: four holes about the origin, giving 90° spacing.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Inspect every copy and the native solid preview, then save/build.</p>
+<!-- step-shot:09-cad-recipes--linear-and-circular-patterns--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--4.jpg" aria-label="Open screenshot: Inspect the four holes in the circular-pattern plate. Keep each independent exercise in its own project before a full build."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--4.jpg" alt="Inspect the four holes in the circular-pattern plate. Keep each independent exercise in its own project before a full build." loading="lazy" decoding="async"></a><figcaption>Inspect the four holes in the circular-pattern plate. Keep each independent exercise in its own project before a full build.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <p>The pattern repeats a supported extrusion feature, not the whole robot. Avoid
 copies outside the part, self-intersecting profiles and zero spacing. Counts

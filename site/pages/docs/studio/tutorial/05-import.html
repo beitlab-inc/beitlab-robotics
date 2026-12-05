@@ -76,19 +76,45 @@ arbitrary imported STL.</p>
 <h2 id="do-it-yourself-round-trip-the-urdf">Do it yourself: round-trip the URDF</h2>
 <p>This is the most direct way to reproduce the original articulation.</p>
 <ol>
-<li>In the original 100 mm arm project, build Model successfully, then choose
-<strong>Download URDF ZIP</strong>. Or use the <a href="{{root}}assets/studio-tutorial/downloads/rotary-arm-urdf.zip">course's exported URDF ZIP</a>.</li>
-<li>Go to <strong>My robots → Import a design</strong>.</li>
-<li>Under <strong>CAD file (STEP or ZIP)</strong>, choose that ZIP. Keep its folder structure;
-do not upload the URDF XML alone when it refers to separate mesh files.</li>
-<li>Wait for the import checks. Read errors, warnings and any inferred values.</li>
-<li>Name the new project <code>Tutorial arm — URDF import</code>.</li>
-<li>Choose <strong>Fixed base</strong>: our base is attached to the workbench, not free-falling.</li>
-<li>Read the ownership/license declaration and choose the statement that is
-actually true for your source. Do not claim third-party files as your own.</li>
-<li>Click <strong>Create robot</strong>. Let its model build and inspect the result.</li>
-<li>Move the <code>pivot</code> joint, check the ±60° range and compare the zero pose with
-lesson 3. You should see the same placed geometry, not the feature history.</li>
+<li><p>In the original 100 mm arm project, build Model successfully, then choose
+<strong>Download URDF ZIP</strong>. Or use the <a href="{{root}}assets/studio-tutorial/downloads/rotary-arm-urdf.zip">course's exported URDF ZIP</a>.</p>
+<!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--1.jpg" aria-label="Open screenshot: Export the built 100 mm baseline as a portable URDF ZIP."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--1.jpg" alt="Export the built 100 mm baseline as a portable URDF ZIP." loading="lazy" decoding="async"></a><figcaption>Export the built 100 mm baseline as a portable URDF ZIP.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Go to <strong>My robots → Import a design</strong>.</p>
+<!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--2.jpg" aria-label="Open screenshot: My robots → Import a design opens the reviewed upload form."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--2.jpg" alt="My robots → Import a design opens the reviewed upload form." loading="lazy" decoding="async"></a><figcaption>My robots → Import a design opens the reviewed upload form.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Under <strong>CAD file (STEP or ZIP)</strong>, choose that ZIP. Keep its folder structure;
+do not upload the URDF XML alone when it refers to separate mesh files.</p>
+<!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--3.jpg" aria-label="Open screenshot: Upload the ZIP containing the URDF and all its meshes."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--3.jpg" alt="Upload the ZIP containing the URDF and all its meshes." loading="lazy" decoding="async"></a><figcaption>Upload the ZIP containing the URDF and all its meshes.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Wait for the import checks. Read errors, warnings and any inferred values.</p>
+<!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--4.jpg" aria-label="Open screenshot: Read the actual URDF import checks, warnings and inferred values."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--4.jpg" alt="Read the actual URDF import checks, warnings and inferred values." loading="lazy" decoding="async"></a><figcaption>Read the actual URDF import checks, warnings and inferred values.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Name the new project <code>Tutorial arm — URDF import</code>.</p>
+<!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--5.jpg" aria-label="Open screenshot: Give the imported copy its own name."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--5.jpg" alt="Give the imported copy its own name." loading="lazy" decoding="async"></a><figcaption>Give the imported copy its own name.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Choose <strong>Fixed base</strong>: our base is attached to the workbench, not free-falling.</p>
+<!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--6.jpg" aria-label="Open screenshot: Choose Fixed base for the table-mounted tutorial arm."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--6.jpg" alt="Choose Fixed base for the table-mounted tutorial arm." loading="lazy" decoding="async"></a><figcaption>Choose Fixed base for the table-mounted tutorial arm.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Read the ownership/license declaration and choose the statement that is
+actually true for your source. Do not claim third-party files as your own.</p>
+<!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--7 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--7.jpg" aria-label="Open screenshot: Confirm the source-rights declaration truthfully before creation."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--7.jpg" alt="Confirm the source-rights declaration truthfully before creation." loading="lazy" decoding="async"></a><figcaption>Confirm the source-rights declaration truthfully before creation.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Click <strong>Create robot</strong>. Let its model build and inspect the result.</p>
+<!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--8 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--8.jpg" aria-label="Open screenshot: Create imports a separate project and builds its articulated model."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--8.jpg" alt="Create imports a separate project and builds its articulated model." loading="lazy" decoding="async"></a><figcaption>Create imports a separate project and builds its articulated model.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Move the <code>pivot</code> joint, check the ±60° range and compare the zero pose with
+lesson 3. You should see the same placed geometry, not the feature history.</p>
+<!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--9 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--9.jpg" aria-label="Open screenshot: Check the imported pivot and ±60° range against the native design."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-round-trip-the-urdf--9.jpg" alt="Check the imported pivot and ±60° range against the native design." loading="lazy" decoding="async"></a><figcaption>Check the imported pivot and ±60° range against the native design.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <figure><a href="{{root}}assets/studio-tutorial/assets/13-import-urdf.png" aria-label="Open screenshot: The tutorial URDF import report with fixed-base and source-rights choices"><img src="{{root}}assets/studio-tutorial/assets/13-import-urdf.png" alt="The tutorial URDF import report with fixed-base and source-rights choices" loading="lazy" decoding="async"></a><figcaption>The tutorial URDF import report with fixed-base and source-rights choices</figcaption></figure>
 <p><em>The report precedes project creation. Read the actual warnings before confirming the import.</em></p>
@@ -96,23 +122,43 @@ lesson 3. You should see the same placed geometry, not the feature history.</li>
 <p><em>The portable ZIP preserves the articulated pivot. The import may add simulation-only position drives; this does not select physical electronics.</em></p>
 <h2 id="do-it-yourself-import-the-step-assembly">Do it yourself: import the STEP assembly</h2>
 <ol>
-<li>Download <strong>STEP</strong> from the successful CAD result, or use
-<a href="{{root}}assets/studio-tutorial/downloads/rotary-arm.step">rotary-arm.step</a>.</li>
-<li>In My robots choose <strong>Import a design</strong>, select this STEP file, and wait for
+<li><p>Download <strong>STEP</strong> from the successful CAD result, or use
+<a href="{{root}}assets/studio-tutorial/downloads/rotary-arm.step">rotary-arm.step</a>.</p>
+<!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--1.jpg" aria-label="Open screenshot: Export exact solids from the successful baseline CAD result."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--1.jpg" alt="Export exact solids from the successful baseline CAD result." loading="lazy" decoding="async"></a><figcaption>Export exact solids from the successful baseline CAD result.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>In My robots choose <strong>Import a design</strong>, select this STEP file, and wait for
 its geometry report. Expect two tutorial solids. Do not accept a 1,000× scale
-difference just because the viewer can fit the object on screen.</li>
-<li>Inspect the reported units and choose <strong>+Z up</strong> for this file. Choose a fixed
-base and give the copy a different name.</li>
-<li>Read and complete the actual source-rights declaration, then <strong>Create robot</strong>.</li>
-<li>In Model, review <strong>Joints from the CAD import</strong>, if offered. Use <strong>Show</strong> on
+difference just because the viewer can fit the object on screen.</p>
+<!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--2.jpg" aria-label="Open screenshot: The tutorial STEP report should identify two placed solids."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--2.jpg" alt="The tutorial STEP report should identify two placed solids." loading="lazy" decoding="async"></a><figcaption>The tutorial STEP report should identify two placed solids.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Inspect the reported units and choose <strong>+Z up</strong> for this file. Choose a fixed
+base and give the copy a different name.</p>
+<!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--3.jpg" aria-label="Open screenshot: Verify the units and +Z up orientation, then select fixed base."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--3.jpg" alt="Verify the units and +Z up orientation, then select fixed base." loading="lazy" decoding="async"></a><figcaption>Verify the units and +Z up orientation, then select fixed base.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Read and complete the actual source-rights declaration, then <strong>Create robot</strong>.</p>
+<!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--4.jpg" aria-label="Open screenshot: Create only after reviewing geometry, orientation and source rights."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--4.jpg" alt="Create only after reviewing geometry, orientation and source rights." loading="lazy" decoding="async"></a><figcaption>Create only after reviewing geometry, orientation and source rights.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>In Model, review <strong>Joints from the CAD import</strong>, if offered. Use <strong>Show</strong> on
 each joint to inspect its axis. Geometry heuristics may suggest a different
-articulation; their output is a draft.</li>
-<li>Compare the draft with the known design: base → arm, local anchors
+articulation; their output is a draft.</p>
+<!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--5.jpg" aria-label="Open screenshot: Review any inferred STEP joints; CAD geometry alone does not confirm articulation."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--5.jpg" alt="Review any inferred STEP joints; CAD geometry alone does not confirm articulation." loading="lazy" decoding="async"></a><figcaption>Review any inferred STEP joints; CAD geometry alone does not confirm articulation.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Compare the draft with the known design: base → arm, local anchors
 (0,0,10) and (0,0,0) mm, axis +Z, revolute, limits ±60°. Correct the editable
-joint definition through its file link if it differs.</li>
-<li>Only then <strong>Confirm</strong> the reviewed joint and build Model again. A confirmed
+joint definition through its file link if it differs.</p>
+<!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--6.jpg" aria-label="Open screenshot: Compare the imported joint definition with the known parent, axis and travel before confirming."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--6.jpg" alt="Compare the imported joint definition with the known parent, axis and travel before confirming." loading="lazy" decoding="async"></a><figcaption>Compare the imported joint definition with the known parent, axis and travel before confirming.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Only then <strong>Confirm</strong> the reviewed joint and build Model again. A confirmed
 joint is your judgement, not an AI assertion. If no joint was inferred, use
-the known URDF route for an exact articulated copy rather than guessing.</li>
+the known URDF route for an exact articulated copy rather than guessing.</p>
+<!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--7 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--7.jpg" aria-label="Open screenshot: Use Confirm only after checking the actual draft; then rebuild Model."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--do-it-yourself-import-the-step-assembly--7.jpg" alt="Use Confirm only after checking the actual draft; then rebuild Model." loading="lazy" decoding="async"></a><figcaption>Use Confirm only after checking the actual draft; then rebuild Model.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <p>A STEP import's generated CAD builder may start when you open CAD as owner. Read
 its actual completion status. Merely viewing the imported assembly does not
@@ -125,24 +171,57 @@ It contains the two designed STLs; extracting a ZIP in your computer's normal fi
 manager does not require installing CAD software. This is an optional assembly
 exercise after the native joint lesson, not a way to preserve sketch history.</p>
 <ol>
-<li>Choose <strong>Import a design → Loose parts</strong>. Select <code>base.stl</code> and <code>arm.stl</code>, or
-their ZIP, using <strong>Part files (STEP, STL or OBJ, or one ZIP of them)</strong>.</li>
-<li>Wait for part checks. Confirm <strong>mm</strong> for these exported STLs; STL itself has
-no reliable unit metadata. Read the density assumption too.</li>
-<li>Create a named fixed-base copy with the appropriate source declaration.</li>
-<li>In CAD open <strong>Assemble</strong>. Keep the base in the root link. Give the moving
-arm its own child link; parts in the same link move rigidly together.</li>
-<li>Use feature lists or 3D picks to align the two bore axes concentrically.
+<li><p>Choose <strong>Import a design → Loose parts</strong>. Select <code>base.stl</code> and <code>arm.stl</code>, or
+their ZIP, using <strong>Part files (STEP, STL or OBJ, or one ZIP of them)</strong>.</p>
+<!-- step-shot:05-import--loose-parts-assembly-practice--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--1.jpg" aria-label="Open screenshot: Choose Loose parts and upload the two tutorial STL parts together."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--1.jpg" alt="Choose Loose parts and upload the two tutorial STL parts together." loading="lazy" decoding="async"></a><figcaption>Choose Loose parts and upload the two tutorial STL parts together.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Wait for part checks. Confirm <strong>mm</strong> for these exported STLs; STL itself has
+no reliable unit metadata. Read the density assumption too.</p>
+<!-- step-shot:05-import--loose-parts-assembly-practice--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--2.jpg" aria-label="Open screenshot: Confirm millimetres for both exported meshes and read the material-density assumption."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--2.jpg" alt="Confirm millimetres for both exported meshes and read the material-density assumption." loading="lazy" decoding="async"></a><figcaption>Confirm millimetres for both exported meshes and read the material-density assumption.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Create a named fixed-base copy with the appropriate source declaration.</p>
+<!-- step-shot:05-import--loose-parts-assembly-practice--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--3.jpg" aria-label="Open screenshot: Create a separate fixed-base assembly project after source review."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--3.jpg" alt="Create a separate fixed-base assembly project after source review." loading="lazy" decoding="async"></a><figcaption>Create a separate fixed-base assembly project after source review.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>In CAD open <strong>Assemble</strong>. Keep the base in the root link. Give the moving
+arm its own child link in step 7; parts in the same link move rigidly together.</p>
+<!-- step-shot:05-import--loose-parts-assembly-practice--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--4.jpg" aria-label="Open screenshot: Assemble shows imported parts and link groups; the moving arm needs its own link."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--4.jpg" alt="Assemble shows imported parts and link groups; the moving arm needs its own link." loading="lazy" decoding="async"></a><figcaption>Assemble shows imported parts and link groups; the moving arm needs its own link.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Select <code>arm</code> and choose <strong>Clear the move</strong> to remove its import-staging
+displacement. Residual moves apply after mates, so keeping that staging
+offset would separate already mated parts. Use feature lists or 3D picks
+to align the two bore axes concentrically.
 Set the arm bottom 2 mm above the base top using the face/offset mate or
-residual placement. Use the known zero pose as your reference.</li>
-<li>Concentric and coincident placement can leave a free turn. If the solver
+residual placement. For the supplied ZIP, select <code>arm</code>, add a Concentric mate
+<code>arm.h0</code> → <code>base.h0</code> with Same direction, then a Coincident mate
+<code>arm.p0</code> (bottom) → <code>base.p1</code> (top), Face to face, Offset <code>2</code> mm.
+Read the feature descriptions to verify these IDs. Use the known zero pose
+as your reference.</p>
+<!-- step-shot:05-import--loose-parts-assembly-practice--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--5.jpg" aria-label="Open screenshot: Clear the imported staging move. The bore mate and bottom/top face mate with offset2 now give the intended zero pose."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--5.jpg" alt="Clear the imported staging move. The bore mate and bottom/top face mate with offset2 now give the intended zero pose." loading="lazy" decoding="async"></a><figcaption>Clear the imported staging move. The bore mate and bottom/top face mate with offset2 now give the intended zero pose.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Concentric and coincident placement can leave a free turn. If the solver
 reports it, use its <strong>Add an angle mate</strong> action to define the zero pose.
-This placement angle is different from the model's moving-joint travel.</li>
-<li>Define a revolute joint between base and arm links along the bore axis,
-enter ±60° limits and inspect its motion preview.</li>
-<li>Save <code>cad/assembly.yaml</code>, explicitly confirm the joint and <strong>Build model</strong>.
+This placement angle is different from the model's moving-joint travel.</p>
+<!-- step-shot:05-import--loose-parts-assembly-practice--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--6.jpg" aria-label="Open screenshot: The actual solver reports the remaining free turn and offers Add an angle mate."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--6.jpg" alt="The actual solver reports the remaining free turn and offers Add an angle mate." loading="lazy" decoding="async"></a><figcaption>The actual solver reports the remaining free turn and offers Add an angle mate.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>With <code>arm</code> selected, choose <strong>New link from this part</strong>, name it <code>arm_link</code>,
+and change its proposed joint to Revolute. Keep <code>base_link</code> as parent,
+<code>arm_link</code> as child, choose the <code>base.h0</code> bore axis and enter −60° / +60°
+limits. Leave Actuator at None (a passive joint). Choose <strong>Update joint</strong>
+and inspect its motion preview.</p>
+<!-- step-shot:05-import--loose-parts-assembly-practice--7 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--7.jpg" aria-label="Open screenshot: Revolute: base_link → arm_link about base.h0, −60° to +60°, passive joint; inspect the aligned zero pose."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--7.jpg" alt="Revolute: base_link → arm_link about base.h0, −60° to +60°, passive joint; inspect the aligned zero pose." loading="lazy" decoding="async"></a><figcaption>Revolute: base_link → arm_link about base.h0, −60° to +60°, passive joint; inspect the aligned zero pose.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Save <code>cad/assembly.yaml</code>, explicitly confirm the joint and <strong>Build model</strong>.
 Correct contradictory or under-specified mate diagnostics rather than
-piling on additional mates.</li>
+piling on additional mates.</p>
+<!-- step-shot:05-import--loose-parts-assembly-practice--8 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--8.jpg" aria-label="Open screenshot: CAD reports mesh-derived estimates; Model passes with the confirmed revolute joint and aligned bores."><img src="{{root}}assets/studio-tutorial/assets/steps/05-import--loose-parts-assembly-practice--8.jpg" alt="CAD reports mesh-derived estimates; Model passes with the confirmed revolute joint and aligned bores." loading="lazy" decoding="async"></a><figcaption>CAD reports mesh-derived estimates; Model passes with the confirmed revolute joint and aligned bores.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <p>Feature IDs come from the imported geometry and can vary. Pick the features by
 what they represent, not by copying a random <code>h0</code> or <code>p3</code> from another assembly.

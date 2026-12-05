@@ -8,13 +8,47 @@ inspect each operation before adding the next one.
 ## Draw instead of typing a primitive
 
 1. Add a practice part and choose **Draw center rectangle**.
+
+   <!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--1 -->
+
+   ![Add a practice part and choose the centre-rectangle drawing tool.](assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Click a centre, then an opposite corner. Set width and height numerically to
    60 and 40 mm afterward; approximate mouse placement is only the first draft.
+
+   <!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--2 -->
+
+   ![Draw approximately, then enter exact 60 × 40 mm dimensions.](assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--2.jpg)
+
+   <!-- /step-shot -->
+
 3. Click **Dimension** (shortcut D where available), select a dimension and set
    its exact number. A fixed dimension protects against accidental drag edits.
+
+   <!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--3 -->
+
+   ![Set a precise dimension and keep it fixed against dragging.](assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Try dragging a handle, then **Undo sketch** and **Redo sketch**.
+
+   <!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--4 -->
+
+   ![Sketch Undo/Redo works inside the active sketch before Apply.](assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Finish sketch, extrude 8 mm and Apply. Workshop Undo/Redo now refers to applied
    draft operations, which is a separate history from sketch Undo/Redo.
+
+   <!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--5 -->
+
+   ![Apply the 8 mm extrusion; workshop Undo/Redo is a separate draft history.](assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--5.jpg)
+
+   <!-- /step-shot -->
 
 AI prompt: “Propose a 60×40 mm XY rectangle, depth 8 mm, with its width fixed
 against dragging. Explain which metadata keeps it editable; preserve other parts.”
@@ -23,10 +57,44 @@ against dragging. Explain which metadata keeps it editable; preserve other parts
 
 1. In another practice sketch choose **Draw line outline**. Click four corners
    and finish the outline. Shift aligns a line segment while drawing.
+
+   <!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1 -->
+
+   ![Finish a closed four-edge outline; aligned edges infer H/V constraints.](assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Select an edge and add **Horizontal** or **Vertical** as appropriate.
+
+   <!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2 -->
+
+   ![Select an edge and apply the supported horizontal constraint.](assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2.jpg)
+
+   <!-- /step-shot -->
+
 3. Move a corner: connected constrained edges should retain the equal coordinate.
+
+   <!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3 -->
+
+   ![Moving a vertex propagates equal coordinates along constrained edges.](assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Enter exact vertex coordinates in the inspector for a controlled shape.
+
+   <!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4 -->
+
+   ![Enter numeric vertices for an exact closed profile.](assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Undo a change, redo it, then finish and extrude.
+
+   <!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5 -->
+
+   ![Finish the constrained profile and apply its solid feature.](assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5.jpg)
+
+   <!-- /step-shot -->
 
 These are closed-profile tools with numeric locks and H/V constraints. They are
 not a general multi-entity CAD solver. Do not expect an unsupported spline,
@@ -63,12 +131,43 @@ valid solid. State its exact dimensions and offset before proposing the source.�
 
 ## Linear and circular patterns
 
+Use a separate project for each independent plate exercise. Parts left on top
+of one another can fail full-project collision checks even when you isolate
+one part for viewing. Isolation changes the view; it does not remove other solids.
+
 1. Make one diameter-4 cut in a 60×40×8 mm practice plate at (−20,−10,0).
+
+   <!-- step-shot:09-cad-recipes--linear-and-circular-patterns--1 -->
+
+   ![Make a diameter-4 through cut at (−20,−10) on the 8 mm practice plate.](assets/steps/09-cad-recipes--linear-and-circular-patterns--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Add a **linear pattern** to that feature with count 2 and 40 mm spacing along
    X. Inspect holes at X = −20 and +20, Y = −10.
+
+   <!-- step-shot:09-cad-recipes--linear-and-circular-patterns--2 -->
+
+   ![Linear pattern: two instances, 40 mm step along sketch U (X).](assets/steps/09-cad-recipes--linear-and-circular-patterns--2.jpg)
+
+   <!-- /step-shot -->
+
 3. For a circular exercise use a separate plate and a diameter-4 bore at radius
    12 mm from its centre. Pattern four copies at 90° about its centre.
+
+   <!-- step-shot:09-cad-recipes--linear-and-circular-patterns--3 -->
+
+   ![Circular pattern: four holes about the origin, giving 90° spacing.](assets/steps/09-cad-recipes--linear-and-circular-patterns--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Inspect every copy and the native solid preview, then save/build.
+
+   <!-- step-shot:09-cad-recipes--linear-and-circular-patterns--4 -->
+
+   ![Inspect the four holes in the circular-pattern plate. Keep each independent exercise in its own project before a full build.](assets/steps/09-cad-recipes--linear-and-circular-patterns--4.jpg)
+
+   <!-- /step-shot -->
 
 The pattern repeats a supported extrusion feature, not the whole robot. Avoid
 copies outside the part, self-intersecting profiles and zero spacing. Counts

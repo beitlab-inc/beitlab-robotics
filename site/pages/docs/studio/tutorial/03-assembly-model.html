@@ -48,8 +48,13 @@ two points; it does not require both numbers to be equal.</p>
 The arm turns in XY. It does not pitch up from the table.</p>
 <h2 id="do-it-yourself">Do it yourself</h2>
 <ol>
-<li>Open <strong>CAD → Part workshop → Joints → Add joint</strong>.</li>
-<li>Enter the following exact settings:</li>
+<li><p>Open <strong>CAD → Part workshop → Joints → Add joint</strong>.</p>
+<!-- step-shot:03-assembly-model--do-it-yourself--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--do-it-yourself--1.jpg" aria-label="Open screenshot: Add joint opens the assembly connection dialog."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--do-it-yourself--1.jpg" alt="Add joint opens the assembly connection dialog." loading="lazy" decoding="async"></a><figcaption>Add joint opens the assembly connection dialog.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Enter the following exact settings:</p>
+<!-- step-shot:03-assembly-model--do-it-yourself--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--do-it-yourself--2.jpg" aria-label="Open screenshot: Enter base → arm, +Z, parent Z10, child Z0 and ±60° travel."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--do-it-yourself--2.jpg" alt="Enter base → arm, +Z, parent Z10, child Z0 and ±60° travel." loading="lazy" decoding="async"></a><figcaption>Enter base → arm, +Z, parent Z10, child Z0 and ±60° travel.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <div class="table-wrap"><table>
 <thead>
@@ -92,13 +97,21 @@ The arm turns in XY. It does not pitch up from the table.</p>
 </tr>
 </tbody></table></div>
 <ol start="3">
-<li>If an anchor reference chooser is present, you may use a feature centre to
+<li><p>If an anchor reference chooser is present, you may use a feature centre to
 populate fields, then enter the exact numbers above. References copy numbers;
-moving that feature later means checking or picking its anchor again.</li>
-<li>Click <strong>Apply</strong>, then <strong>Save and build</strong>. Wait for CAD's result, open its
-checks, and investigate any failure. A spinner shows work, not completion.</li>
-<li>Inspect the arm above the plate. Orbit by dragging, zoom to see the gap and
-use the viewer's fit action if the object has moved out of view.</li>
+moving that feature later means checking or picking its anchor again.</p>
+<!-- step-shot:03-assembly-model--do-it-yourself--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--do-it-yourself--3.jpg" aria-label="Open screenshot: Anchor references can copy a feature point; verify the final numeric anchors."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--do-it-yourself--3.jpg" alt="Anchor references can copy a feature point; verify the final numeric anchors." loading="lazy" decoding="async"></a><figcaption>Anchor references can copy a feature point; verify the final numeric anchors.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Click <strong>Apply</strong>, then <strong>Save and build</strong>. Wait for CAD's result, open its
+checks, and investigate any failure. A spinner shows work, not completion.</p>
+<!-- step-shot:03-assembly-model--do-it-yourself--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--do-it-yourself--4.jpg" aria-label="Open screenshot: Saved CAD build checks: read the recorded result."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--do-it-yourself--4.jpg" alt="Saved CAD build checks: read the recorded result." loading="lazy" decoding="async"></a><figcaption>Saved CAD build checks: read the recorded result.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Inspect the arm above the plate. Orbit by dragging, zoom to see the gap and
+use the viewer's fit action if the object has moved out of view.</p>
+<!-- step-shot:03-assembly-model--do-it-yourself--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--do-it-yourself--5.jpg" aria-label="Open screenshot: Orbit and zoom to inspect the arm 2 mm above the base."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--do-it-yourself--5.jpg" alt="Orbit and zoom to inspect the arm 2 mm above the base." loading="lazy" decoding="async"></a><figcaption>Orbit and zoom to inspect the arm 2 mm above the base.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <figure><a href="{{root}}assets/studio-tutorial/assets/03-pivot-joint.png" aria-label="Open screenshot: The pivot dialog with parent and child, local anchors and travel limits"><img src="{{root}}assets/studio-tutorial/assets/03-pivot-joint.png" alt="The pivot dialog with parent and child, local anchors and travel limits" loading="lazy" decoding="async"></a><figcaption>The pivot dialog with parent and child, local anchors and travel limits</figcaption></figure>
 <p><em>Compare the parent Z = 10 and child Z = 0 entries. The axis belongs to the
@@ -108,20 +121,40 @@ joint definition; changing a part's camera view does not change that axis.</em><
 the base's bore, with a 2 mm geometric gap.</em></p>
 <h2 id="build-the-articulated-model">Build the articulated model</h2>
 <ol>
-<li>Click <strong>Open model</strong>, then <strong>Build model</strong>.</li>
-<li>Wait for the result. Model builds the articulation and its checks; CAD success
-alone is not Model success.</li>
-<li>Open <strong>Options</strong> if joint controls are hidden. Find the <code>pivot</code> slider.</li>
-<li>Move from 0° to +30°, then −30°, then back to 0°. If the slider displays
+<li><p>Click <strong>Open model</strong>, then <strong>Build model</strong>.</p>
+<!-- step-shot:03-assembly-model--build-the-articulated-model--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--1.jpg" aria-label="Open screenshot: Open Model and choose Build model."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--1.jpg" alt="Open Model and choose Build model." loading="lazy" decoding="async"></a><figcaption>Open Model and choose Build model.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Wait for the result. Model builds the articulation and its checks; CAD success
+alone is not Model success.</p>
+<!-- step-shot:03-assembly-model--build-the-articulated-model--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--2.jpg" aria-label="Open screenshot: Wait for Model results and read its warnings independently of CAD."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--2.jpg" alt="Wait for Model results and read its warnings independently of CAD." loading="lazy" decoding="async"></a><figcaption>Wait for Model results and read its warnings independently of CAD.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Open <strong>Options</strong> if joint controls are hidden. Find the <code>pivot</code> slider.</p>
+<!-- step-shot:03-assembly-model--build-the-articulated-model--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--3.jpg" aria-label="Open screenshot: Options contains the single pivot joint slider."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--3.jpg" alt="Options contains the single pivot joint slider." loading="lazy" decoding="async"></a><figcaption>Options contains the single pivot joint slider.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Move from 0° to +30°, then −30°, then back to 0°. If the slider displays
 radians, 30° is <code>0.5235987756</code> rad. Read the actual label instead of entering
-<code>30</code> in a field marked rad.</li>
-<li>Check that the base stays fixed and the bore axis does not wander. Only the
-arm should rotate.</li>
-<li>Leave <strong>Stop at collisions</strong> enabled. Its adjacent-link exclusions mean that
+<code>30</code> in a field marked rad.</p>
+<!-- step-shot:03-assembly-model--build-the-articulated-model--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--4.jpg" aria-label="Open screenshot: Move pivot to +30° (about 0.5236 rad)."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--4.jpg" alt="Move pivot to +30° (about 0.5236 rad)." loading="lazy" decoding="async"></a><figcaption>Move pivot to +30° (about 0.5236 rad).</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Check that the base stays fixed and the bore axis does not wander. Only the
+arm should rotate.</p>
+<!-- step-shot:03-assembly-model--build-the-articulated-model--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--5.jpg" aria-label="Open screenshot: At −30°, the base is still fixed and the arm rotates about the same bore."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--5.jpg" alt="At −30°, the base is still fixed and the arm rotates about the same bore." loading="lazy" decoding="async"></a><figcaption>At −30°, the base is still fixed and the arm rotates about the same bore.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Leave <strong>Stop at collisions</strong> enabled. Its adjacent-link exclusions mean that
 directly joint-connected parts are not a certified clearance test. Inspect
-the local pivot and gap yourself too.</li>
-<li>Use <strong>Download URDF ZIP</strong> for a portable articulated export. Keep your feature
-source; a URDF ZIP is not an editable sketch document.</li>
+the local pivot and gap yourself too.</p>
+<!-- step-shot:03-assembly-model--build-the-articulated-model--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--6.jpg" aria-label="Open screenshot: Keep Stop at collisions enabled; adjacent-link exclusions are not a clearance certificate."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--6.jpg" alt="Keep Stop at collisions enabled; adjacent-link exclusions are not a clearance certificate." loading="lazy" decoding="async"></a><figcaption>Keep Stop at collisions enabled; adjacent-link exclusions are not a clearance certificate.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Use <strong>Download URDF ZIP</strong> for a portable articulated export. Keep your feature
+source; a URDF ZIP is not an editable sketch document.</p>
+<!-- step-shot:03-assembly-model--build-the-articulated-model--7 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--7.jpg" aria-label="Open screenshot: Download URDF ZIP exports the articulation and meshes, not sketch history."><img src="{{root}}assets/studio-tutorial/assets/steps/03-assembly-model--build-the-articulated-model--7.jpg" alt="Download URDF ZIP exports the articulation and meshes, not sketch history." loading="lazy" decoding="async"></a><figcaption>Download URDF ZIP exports the articulation and meshes, not sketch history.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <figure><a href="{{root}}assets/studio-tutorial/assets/05-model-30-degrees.png" aria-label="Open screenshot: The built Model with a single pivot joint and the arm posed"><img src="{{root}}assets/studio-tutorial/assets/05-model-30-degrees.png" alt="The built Model with a single pivot joint and the arm posed" loading="lazy" decoding="async"></a><figcaption>The built Model with a single pivot joint and the arm posed</figcaption></figure>
 <p><em>The slider explores kinematics. This picture is not evidence that a motor or a

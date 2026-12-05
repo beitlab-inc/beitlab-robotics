@@ -131,22 +131,48 @@ not a qualified hardware limit.</p>
 identical components, connections and tests without needing a general block editor.
 You still author it through the browser and can inspect every setting.</p>
 <ol>
-<li>Open <a href="{{root}}assets/studio-tutorial/downloads/architecture.yaml">architecture.yaml</a>. Download it or open it
-as text. Copy the <strong>whole file</strong>, not just its first screen.</li>
-<li>Open your native tutorial project → <strong>All tools → Files</strong>.</li>
-<li>Click <strong>New file</strong>. Enter <code>control/architecture.yaml</code> in <strong>Path in the project</strong>
+<li><p>Open <a href="{{root}}assets/studio-tutorial/downloads/architecture.yaml">architecture.yaml</a>. Download it or open it
+as text. Copy the <strong>whole file</strong>, not just its first screen.</p>
+<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--1.jpg" aria-label="Open screenshot: Copy the entire supplied architecture YAML, including components, connections and experiment."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--1.jpg" alt="Copy the entire supplied architecture YAML, including components, connections and experiment." loading="lazy" decoding="async"></a><figcaption>Copy the entire supplied architecture YAML, including components, connections and experiment.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Open your native tutorial project → <strong>All tools → Files</strong>.</p>
+<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--2.jpg" aria-label="Open screenshot: Open the native tutorial project’s Files stage."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--2.jpg" alt="Open the native tutorial project’s Files stage." loading="lazy" decoding="async"></a><figcaption>Open the native tutorial project’s Files stage.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Click <strong>New file</strong>. Enter <code>control/architecture.yaml</code> in <strong>Path in the project</strong>
 and choose <strong>Create</strong>. If it already exists, inspect it before replacing it;
-use an empty tutorial project rather than overwriting another controller.</li>
-<li>Paste the complete supplied file into the editor.</li>
-<li>Enter <code>Add tutorial position controller and assumed drive bench</code> in <strong>Change note</strong>,
-then click <strong>Save (commit)</strong>.</li>
-<li>Open <strong>Control</strong>. You should see <strong>Rotate the arm</strong>. Choose <strong>Open Rotate the arm</strong>.</li>
-<li>Open <strong>Engineering details</strong> to inspect the components and their interfaces.
+use an empty tutorial project rather than overwriting another controller.</p>
+<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--3.jpg" aria-label="Open screenshot: Create control/architecture.yaml at the exact supported path."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--3.jpg" alt="Create control/architecture.yaml at the exact supported path." loading="lazy" decoding="async"></a><figcaption>Create control/architecture.yaml at the exact supported path.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Paste the complete supplied file into the editor.</p>
+<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--4.jpg" aria-label="Open screenshot: Paste the complete configuration, preserving YAML indentation."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--4.jpg" alt="Paste the complete configuration, preserving YAML indentation." loading="lazy" decoding="async"></a><figcaption>Paste the complete configuration, preserving YAML indentation.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Enter <code>Add tutorial position controller and assumed drive bench</code> in <strong>Change note</strong>,
+then click <strong>Save (commit)</strong>.</p>
+<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--5.jpg" aria-label="Open screenshot: Save the controller configuration as a normal manual commit."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--5.jpg" alt="Save the controller configuration as a normal manual commit." loading="lazy" decoding="async"></a><figcaption>Save the controller configuration as a normal manual commit.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Open <strong>Control</strong>. You should see <strong>Rotate the arm</strong>. Choose <strong>Open Rotate the arm</strong>.</p>
+<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--6.jpg" aria-label="Open screenshot: The saved configuration exposes Rotate the arm as a named function."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--6.jpg" alt="The saved configuration exposes Rotate the arm as a named function." loading="lazy" decoding="async"></a><figcaption>The saved configuration exposes Rotate the arm as a named function.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Open <strong>Engineering details</strong> to inspect the components and their interfaces.
 Read declarations and model assumptions. A valid declaration says the graph
-is consistent; it does not say a real drive exists.</li>
-<li>Open <strong>Tests</strong>, select <strong>Arm tracks 30 degrees</strong>, and choose <strong>Run test</strong>.</li>
-<li>Wait for completed output. Read both criteria and their values. If the Run
-output panel covers the result, close that panel after checking it.</li>
+is consistent; it does not say a real drive exists.</p>
+<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--7 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--7.jpg" aria-label="Open screenshot: Engineering details shows the typed graph and its assumed model support."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--7.jpg" alt="Engineering details shows the typed graph and its assumed model support." loading="lazy" decoding="async"></a><figcaption>Engineering details shows the typed graph and its assumed model support.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Open <strong>Tests</strong>, select <strong>Arm tracks 30 degrees</strong>, and choose <strong>Run test</strong>.</p>
+<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--8 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--8.jpg" aria-label="Open screenshot: Choose Arm tracks 30 degrees and run its declared test."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--8.jpg" alt="Choose Arm tracks 30 degrees and run its declared test." loading="lazy" decoding="async"></a><figcaption>Choose Arm tracks 30 degrees and run its declared test.</figcaption></figure>
+<!-- /step-shot -->
+</li>
+<li><p>Wait for completed output. Read both criteria and their values. If the Run
+output panel covers the result, close that panel after checking it.</p>
+<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--9 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--9.jpg" aria-label="Open screenshot: Read both criterion values after the sandbox test completes."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--9.jpg" alt="Read both criterion values after the sandbox test completes." loading="lazy" decoding="async"></a><figcaption>Read both criterion values after the sandbox test completes.</figcaption></figure>
+<!-- /step-shot --></li>
 </ol>
 <figure><a href="{{root}}assets/studio-tutorial/assets/06-control-file.png" aria-label="Open screenshot: The exact architecture file open in Studio Files"><img src="{{root}}assets/studio-tutorial/assets/06-control-file.png" alt="The exact architecture file open in Studio Files" loading="lazy" decoding="async"></a><figcaption>The exact architecture file open in Studio Files</figcaption></figure>
 <p><em>The YAML file defines the function, its resource, components, signal connections,

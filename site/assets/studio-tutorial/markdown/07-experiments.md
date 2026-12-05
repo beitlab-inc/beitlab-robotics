@@ -8,19 +8,67 @@ of it with its own inputs, result and output.
 ## First read the baseline
 
 1. In **Control**, open **Experiments**.
+
+   <!-- step-shot:07-experiments--first-read-the-baseline--1 -->
+
+   ![Experiments lists declared tests and stored results.](assets/steps/07-experiments--first-read-the-baseline--1.jpg)
+
+   <!-- /step-shot -->
+
 2. Choose **Arm tracks 30 degrees**. If it has a saved result, its latest plots
    open directly. A never-run test shows its settings and a review/run action.
+
+   <!-- step-shot:07-experiments--first-read-the-baseline--2 -->
+
+   ![Choose Arm tracks 30 degrees to open its latest saved evidence.](assets/steps/07-experiments--first-read-the-baseline--2.jpg)
+
+   <!-- /step-shot -->
+
 3. On **Plots**, inspect the legend and selected **Recorded signal**. The main
    tracking view overlays target and response. A dashed target is a request;
    the measured response is what the mathematical model produced.
+
+   <!-- step-shot:07-experiments--first-read-the-baseline--3 -->
+
+   ![Select target and measured position response in radians.](assets/steps/07-experiments--first-read-the-baseline--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Find the step at 0.5 s and the eventual position near 0.5236 rad.
+
+   <!-- step-shot:07-experiments--first-read-the-baseline--4 -->
+
+   ![The target steps at 0.5 s; the response approaches 0.5236 rad.](assets/steps/07-experiments--first-read-the-baseline--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Open **Specifications**. Confirm this saved result used 6 s, the same target
    and the criteria from lesson 6. Saved specifications belong to the run;
    they are not necessarily the current editor contents.
+
+   <!-- step-shot:07-experiments--first-read-the-baseline--5 -->
+
+   ![Specifications belongs to this saved execution, including its source settings.](assets/steps/07-experiments--first-read-the-baseline--5.jpg)
+
+   <!-- /step-shot -->
+
 6. Open **Logs** to inspect saved process output. **Open Run output** opens the
    detailed process console when available.
+
+   <!-- step-shot:07-experiments--first-read-the-baseline--6 -->
+
+   ![Logs preserves this run’s process output; detailed output is a separate control.](assets/steps/07-experiments--first-read-the-baseline--6.jpg)
+
+   <!-- /step-shot -->
+
 7. Open **More details: metrics, parameters and files** for metric values,
    saved parameters and output artifacts. You can download a saved artifact.
+
+   <!-- step-shot:07-experiments--first-read-the-baseline--7 -->
+
+   ![More details exposes recorded parameters, metrics and output artifacts.](assets/steps/07-experiments--first-read-the-baseline--7.jpg)
+
+   <!-- /step-shot -->
 
 ![A completed control-model run with its pass criteria](assets/08-control-result.png)
 
@@ -36,19 +84,81 @@ Do not compare a velocity trace with a position threshold.*
 
 1. Write down the baseline run date, the proportional gain 4.0 and its two
    criterion values. Keep that run; do not overwrite its evidence.
+
+   <!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--1 -->
+
+   ![Keep the baseline and record its date and kp4 parameters before editing.](assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--1.jpg)
+
+   <!-- /step-shot -->
+
 2. In **Files → control/architecture.yaml**, find component `position_pi`.
+
+   <!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--2 -->
+
+   ![Find component position_pi in the saved YAML.](assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--2.jpg)
+
+   <!-- /step-shot -->
+
 3. Change only its `kp` list from `[4.0]` to `[1.0]`. In the supplied YAML,
    this appears as `kp:` followed by an indented `- 4.0`; change that number.
+
+   <!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--3 -->
+
+   ![Change the single kp list value from 4.0 to 1.0.](assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--3.jpg)
+
+   <!-- /step-shot -->
+
 4. Leave `ki`, velocity limits, `tau_s`, target, duration and criteria unchanged.
+
+   <!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--4 -->
+
+   ![Keep integral gain, limits, stimulus, duration and criteria unchanged.](assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--4.jpg)
+
+   <!-- /step-shot -->
+
 5. Save with note `Lower proportional gain to 1; keep the same test`.
+
+   <!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--5 -->
+
+   ![Save the one-parameter change with an explanatory note.](assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--5.jpg)
+
+   <!-- /step-shot -->
+
 6. Return to **Control → Robot functions → Rotate the arm → Tests**. An older result may now say
    **Result needs a rerun**. Select the same test and choose **Rerun test** (or **Run test** if no result is present).
+
+   <!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--6 -->
+
+   ![The older baseline now needs a rerun for the new inputs.](assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--6.jpg)
+
+   <!-- /step-shot -->
+
 7. After completion, reopen **Experiments → Arm tracks 30 degrees**.
+
+   <!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--7 -->
+
+   ![Open the new low-gain result; failed criteria are preserved as evidence.](assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--7.jpg)
+
+   <!-- /step-shot -->
+
 8. Open **Saved runs**. Expect two executions with distinct dates/results.
    **View result** opens a particular saved run. **Show parameter and metric
    columns** exposes extra comparison details without replacing the result.
+
+   <!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--8 -->
+
+   ![Saved runs retains the passing baseline and failed low-gain run separately.](assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--8.jpg)
+
+   <!-- /step-shot -->
+
 9. Select both runs using their comparison checkboxes and choose the offered
    **Compare** action. Read the recorded parameters as well as the pass/fail.
+
+   <!-- step-shot:07-experiments--do-it-yourself-make-the-low-gain-run--9 -->
+
+   ![Compare measured errors and the changed position_pi.params.kp(0) value.](assets/steps/07-experiments--do-it-yourself-make-the-low-gain-run--9.jpg)
+
+   <!-- /step-shot -->
 
 ![Two saved runs selected for comparison in the experiment library](assets/10-experiment-comparison.png)
 

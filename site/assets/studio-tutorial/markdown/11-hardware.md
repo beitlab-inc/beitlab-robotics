@@ -56,10 +56,44 @@ opt-in standard flasher is a separate operator task.
 Real-robot deployment requires all of the following under the current policy:
 
 1. A teacher/operator role with permission to deploy.
+
+   <!-- step-shot:11-hardware--connect-and-deploy-through-the-normal-gates--1 -->
+
+   ![Deploy is blocked for this student tutorial: the required operator permission is a separate prerequisite.](assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--1.jpg)
+
+   <!-- /step-shot -->
+
 2. The relevant board inspection, or required generated self-test on custom hardware.
+
+   <!-- step-shot:11-hardware--connect-and-deploy-through-the-normal-gates--2 -->
+
+   ![This arm has no inspected or self-tested real board. Read the actual blocked deployment state.](assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--2.jpg)
+
+   <!-- /step-shot -->
+
 3. Robot mode enabled.
+
+   <!-- step-shot:11-hardware--connect-and-deploy-through-the-normal-gates--3 -->
+
+   ![No robot mode is enabled for this software-only tutorial; do not bypass its deployment blockers.](assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--3.jpg)
+
+   <!-- /step-shot -->
+
 4. A passed evaluation for this actual design, controller and supported path.
+
+   <!-- step-shot:11-hardware--connect-and-deploy-through-the-normal-gates--4 -->
+
+   ![The assumed-drive bench pass does not qualify a real controller or satisfy the deployment evaluation.](assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--4.jpg)
+
+   <!-- /step-shot -->
+
 5. The required stand confirmation and current fault/E-stop checks.
+
+   <!-- step-shot:11-hardware--connect-and-deploy-through-the-normal-gates--5 -->
+
+   ![No stand or E-stop check has been performed. This screenshot illustrates blocked prerequisites only.](assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--5.jpg)
+
+   <!-- /step-shot -->
 
 Read Deploy's actual blockers. A different project's passing result, an old build,
 a component-model pass or an imported simulation-only design does not satisfy
