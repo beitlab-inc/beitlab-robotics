@@ -85,7 +85,10 @@ Open the AI project and its assistant. Choose **Learn** for explanations or
 1. Open the proposed `cad/features.json` in the central file review.
 2. Compare the four features with the tables above. Reject unrelated changes.
 3. Keep the intended changes and choose the review's explicit Apply action.
-4. If the CAD build was not selected as part of applying, open CAD and build it.
+4. Open CAD after applying. Leave the full CAD build until the joint is added
+   in lesson 3: these two loose parts deliberately start at the same origin.
+   If an automatic try reports overlap now, inspect the geometry and add the
+   intended joint next; do not move the bore or change the part dimensions.
 5. Open **Edit parts** to confirm you can still select `base` and `arm` and edit
    their sketches. An image of the right shape alone is not the checkpoint.
 
