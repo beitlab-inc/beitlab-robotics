@@ -1,0 +1,116 @@
+{
+  "schema": "beitlab.feature-cad/2",
+  "parts": [
+    {
+      "id": "base",
+      "position_mm": [
+        0,
+        0,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        {
+          "op": "add",
+          "profile": "rectangle",
+          "plane": "XY",
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "depth_mm": 8,
+          "size_mm": [
+            60,
+            40
+          ]
+        },
+        {
+          "op": "cut",
+          "profile": "circle",
+          "plane": "XY",
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "depth_mm": 8,
+          "diameter_mm": 8
+        }
+      ]
+    },
+    {
+      "id": "arm",
+      "position_mm": [
+        0,
+        0,
+        0
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "features": [
+        {
+          "op": "add",
+          "profile": "rectangle",
+          "plane": "XY",
+          "offset_mm": [
+            40,
+            0,
+            0
+          ],
+          "depth_mm": 6,
+          "size_mm": [
+            100,
+            18
+          ]
+        },
+        {
+          "op": "cut",
+          "profile": "circle",
+          "plane": "XY",
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "depth_mm": 6,
+          "diameter_mm": 8
+        }
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "id": "pivot",
+      "type": "revolute",
+      "parent": "base",
+      "child": "arm",
+      "parent_anchor_mm": [
+        0,
+        0,
+        10
+      ],
+      "child_anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": [
+        -60,
+        60
+      ]
+    }
+  ]
+}

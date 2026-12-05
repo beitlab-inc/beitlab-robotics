@@ -1,0 +1,185 @@
+<!--meta
+title: 5. Import the same design · Beitlab Studio
+description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+layout: docs
+section: docs
+-->
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="04-files.html">← Previous</a><a href="index.html">Course contents</a><a href="06-control.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/05-import.md">Markdown source</a></nav><h1>5. Import the same design</h1>
+<p><strong>Goal:</strong> recognise three different import jobs and reproduce the tutorial arm
+without confusing exchanged geometry with editable sketches. Keep your original
+project. Every import below creates a separate copy.</p>
+<h2 id="choose-the-right-format">Choose the right format</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you have</th>
+<th>Use</th>
+<th>What still needs your attention</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Placed solids in one CAD assembly</td>
+<td>STEP</td>
+<td>Up axis, links, proposed joint axes and limits</td>
+</tr>
+<tr>
+<td>A robot description with its meshes</td>
+<td>URDF ZIP</td>
+<td>Fixed/floating base, mesh paths, masses and joints</td>
+</tr>
+<tr>
+<td>Separate unassembled part files</td>
+<td>Loose parts</td>
+<td>Units, placement, mates, link groups and joints</td>
+</tr>
+<tr>
+<td>Studio's editable sketch history</td>
+<td>Existing feature project / feature JSON</td>
+<td>Keep using the manual workshop; STEP does not carry this history</td>
+</tr>
+</tbody></table></div>
+<p>A STEP export keeps solid geometry and placement but does not guarantee meaningful
+robot joints. A URDF ZIP keeps a robot description but does not reconstruct a
+rectangle sketch or dimension lock. Automatic rebuilding of imported meshes into
+parametric CAD is currently disabled; do not expect an Edit sketch action on an
+arbitrary imported STL.</p>
+<h2 id="do-it-yourself-round-trip-the-urdf">Do it yourself: round-trip the URDF</h2>
+<p>This is the most direct way to reproduce the original articulation.</p>
+<ol>
+<li>In the original 100 mm arm project, build Model successfully, then choose
+<strong>Download URDF ZIP</strong>. Or use the <a href="{{root}}assets/studio-tutorial/downloads/rotary-arm-urdf.zip">course's exported URDF ZIP</a>.</li>
+<li>Go to <strong>My robots → Import a design</strong>.</li>
+<li>Under <strong>CAD file (STEP or ZIP)</strong>, choose that ZIP. Keep its folder structure;
+do not upload the URDF XML alone when it refers to separate mesh files.</li>
+<li>Wait for the import checks. Read errors, warnings and any inferred values.</li>
+<li>Name the new project <code>Tutorial arm — URDF import</code>.</li>
+<li>Choose <strong>Fixed base</strong>: our base is attached to the workbench, not free-falling.</li>
+<li>Read the ownership/license declaration and choose the statement that is
+actually true for your source. Do not claim third-party files as your own.</li>
+<li>Click <strong>Create robot</strong>. Let its model build and inspect the result.</li>
+<li>Move the <code>pivot</code> joint, check the ±60° range and compare the zero pose with
+lesson 3. You should see the same placed geometry, not the feature history.</li>
+</ol>
+<figure><a href="{{root}}assets/studio-tutorial/assets/13-import-urdf.png" aria-label="Open screenshot: The tutorial URDF import report with fixed-base and source-rights choices"><img src="{{root}}assets/studio-tutorial/assets/13-import-urdf.png" alt="The tutorial URDF import report with fixed-base and source-rights choices" loading="lazy" decoding="async"></a><figcaption>The tutorial URDF import report with fixed-base and source-rights choices</figcaption></figure>
+<p><em>The report precedes project creation. Read the actual warnings before confirming the import.</em></p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/14-imported-model.png" aria-label="Open screenshot: The imported tutorial arm after its Model build"><img src="{{root}}assets/studio-tutorial/assets/14-imported-model.png" alt="The imported tutorial arm after its Model build" loading="lazy" decoding="async"></a><figcaption>The imported tutorial arm after its Model build</figcaption></figure>
+<p><em>The portable ZIP preserves the articulated pivot. The import may add simulation-only position drives; this does not select physical electronics.</em></p>
+<h2 id="do-it-yourself-import-the-step-assembly">Do it yourself: import the STEP assembly</h2>
+<ol>
+<li>Download <strong>STEP</strong> from the successful CAD result, or use
+<a href="{{root}}assets/studio-tutorial/downloads/rotary-arm.step">rotary-arm.step</a>.</li>
+<li>In My robots choose <strong>Import a design</strong>, select this STEP file, and wait for
+its geometry report. Expect two tutorial solids. Do not accept a 1,000× scale
+difference just because the viewer can fit the object on screen.</li>
+<li>Inspect the reported units and choose <strong>+Z up</strong> for this file. Choose a fixed
+base and give the copy a different name.</li>
+<li>Read and complete the actual source-rights declaration, then <strong>Create robot</strong>.</li>
+<li>In Model, review <strong>Joints from the CAD import</strong>, if offered. Use <strong>Show</strong> on
+each joint to inspect its axis. Geometry heuristics may suggest a different
+articulation; their output is a draft.</li>
+<li>Compare the draft with the known design: base → arm, local anchors
+(0,0,10) and (0,0,0) mm, axis +Z, revolute, limits ±60°. Correct the editable
+joint definition through its file link if it differs.</li>
+<li>Only then <strong>Confirm</strong> the reviewed joint and build Model again. A confirmed
+joint is your judgement, not an AI assertion. If no joint was inferred, use
+the known URDF route for an exact articulated copy rather than guessing.</li>
+</ol>
+<p>A STEP import's generated CAD builder may start when you open CAD as owner. Read
+its actual completion status. Merely viewing the imported assembly does not
+establish that its model or a controller passed.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/13-import-step.png" aria-label="Open screenshot: STEP import report for the same two tutorial solids"><img src="{{root}}assets/studio-tutorial/assets/13-import-step.png" alt="STEP import report for the same two tutorial solids" loading="lazy" decoding="async"></a><figcaption>STEP import report for the same two tutorial solids</figcaption></figure>
+<p><em>Units, up axis and base are explicit. A geometry report does not confirm the robot joints.</em></p>
+<h2 id="loose-parts-assembly-practice">Loose parts: assembly practice</h2>
+<p>For the same geometry, download the tutorial's <strong>printable parts ZIP</strong> from CAD.
+It contains the two designed STLs; extracting a ZIP in your computer's normal file
+manager does not require installing CAD software. This is an optional assembly
+exercise after the native joint lesson, not a way to preserve sketch history.</p>
+<ol>
+<li>Choose <strong>Import a design → Loose parts</strong>. Select <code>base.stl</code> and <code>arm.stl</code>, or
+their ZIP, using <strong>Part files (STEP, STL or OBJ, or one ZIP of them)</strong>.</li>
+<li>Wait for part checks. Confirm <strong>mm</strong> for these exported STLs; STL itself has
+no reliable unit metadata. Read the density assumption too.</li>
+<li>Create a named fixed-base copy with the appropriate source declaration.</li>
+<li>In CAD open <strong>Assemble</strong>. Keep the base in the root link. Give the moving
+arm its own child link; parts in the same link move rigidly together.</li>
+<li>Use feature lists or 3D picks to align the two bore axes concentrically.
+Set the arm bottom 2 mm above the base top using the face/offset mate or
+residual placement. Use the known zero pose as your reference.</li>
+<li>Concentric and coincident placement can leave a free turn. If the solver
+reports it, use its <strong>Add an angle mate</strong> action to define the zero pose.
+This placement angle is different from the model's moving-joint travel.</li>
+<li>Define a revolute joint between base and arm links along the bore axis,
+enter ±60° limits and inspect its motion preview.</li>
+<li>Save <code>cad/assembly.yaml</code>, explicitly confirm the joint and <strong>Build model</strong>.
+Correct contradictory or under-specified mate diagnostics rather than
+piling on additional mates.</li>
+</ol>
+<p>Feature IDs come from the imported geometry and can vary. Pick the features by
+what they represent, not by copying a random <code>h0</code> or <code>p3</code> from another assembly.
+The imported mesh source is read-only; the editable assembly is separate. The
+Assemble editor is read-only on phones and for a teacher inspecting another
+user's project. Use a desktop in your own project for this optional exercise.</p>
+<h2 id="with-beitlab-ai">With Beitlab AI</h2>
+<p>Upload, choose units/base and confirm source rights yourself using the same import
+form. In the imported project send:</p>
+<blockquote>
+<p>Help me review this tutorial arm import against the original design: base
+60×40×8 mm, arm 100×18×6 mm, both bores 8 mm, arm pivot 10 mm from its
+left end. Fixed base; arm bottom 10 mm above the base origin. One revolute
+joint base→arm, +Z, ±60°. Explain the actual report and flag unknowns.
+Propose corrections only to the editable joint or assembly source. Keep
+imported originals, licenses and provenance. Leave proposed imported
+joints unconfirmed for me to inspect and confirm. Do not claim that the
+import recovers editable sketch history or a qualified actuator.</p>
+</blockquote>
+<p>Review any edits, then use exactly the same zero-pose and joint checks as the
+manual route. The agent can help interpret a refused import; it cannot remove
+the need for valid meshes, a connected tree or your joint confirmation.</p>
+<h2 id="check-your-result-and-diagnose-errors">Check your result and diagnose errors</h2>
+<ul>
+<li>A URDF round-trip shows one moving joint and the same zero pose/range.</li>
+<li>A STEP round-trip shows the same geometry; articulation is separately reviewed.</li>
+<li>A loose-parts assembly has defined placements, links and a confirmed joint.</li>
+<li><strong>Missing mesh:</strong> include every referenced mesh inside the ZIP with matching
+relative paths. The importer does not fetch arbitrary remote meshes.</li>
+<li><strong>Import huge/tiny:</strong> check mm versus m. CAD fields are mm; URDF lengths are m.</li>
+<li><strong>Mass/inertia refused:</strong> inspect positive masses, valid inertia and closed
+meshes. Do not invent a measured mass to silence a diagnostic.</li>
+<li><strong>Read-only import:</strong> edit the supported joint/assembly description, or return
+to the original editable feature project.</li>
+</ul>
+<p>Imported projects retain simulation-only deployment restrictions. Not verified
+on hardware.</p>
+<p>Next: <a href="06-control.html">create the position-control bench</a>.</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="04-files.html">← Previous</a><a href="index.html">Course contents</a><a href="06-control.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/05-import.md">Markdown source</a></nav>
+</div>

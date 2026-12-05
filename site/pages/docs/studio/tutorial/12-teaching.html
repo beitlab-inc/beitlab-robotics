@@ -1,0 +1,282 @@
+<!--meta
+title: 12. Teacher checklist and glossary · Beitlab Studio
+description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+layout: docs
+section: docs
+-->
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="11-hardware.html">← Previous</a><a href="index.html">Course contents</a><a href="{{root}}assets/studio-tutorial/markdown/12-teaching.md">Markdown source</a></nav><h1>12. Teacher checklist and glossary</h1>
+<p>Run the course as paired work: a manual project and a separate AI-assisted
+project. Learners should explain decisions in both. The AI project is not a
+shortcut around reading source, plotting results or checking units.</p>
+<h2 id="suggested-lesson-structure">Suggested lesson structure</h2>
+<p>Use lessons 1–3 for a geometry/assembly session, 4–5 for revision/import, and 6–8
+for control and experiment interpretation. The <a href="09-cad-recipes.html">CAD recipes</a>
+are extension work. Course times are estimates; allow for server builds.</p>
+<p>Before starting, confirm that the class has invited accounts, can reach Studio,
+and has the appropriate allowance if using AI. Keep demo-only data in the local
+demo. Do not put a real customer's private design into a demo AI account. Read
+any active project/lesson restrictions before requesting solutions from the agent.</p>
+<h2 id="shared-acceptance-checklist">Shared acceptance checklist</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Evidence to show in both projects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start</td>
+<td>Two named private projects, reopenable from My robots</td>
+</tr>
+<tr>
+<td>Sketch</td>
+<td>Exact base 60×40, arm 100×18, XY profiles</td>
+</tr>
+<tr>
+<td>Features</td>
+<td>Depths 8/6; 8 mm bores at local zero; editable history</td>
+</tr>
+<tr>
+<td>Assembly</td>
+<td>base→arm, one pivot, parent Z10/child Z0, +Z, ±60°</td>
+</tr>
+<tr>
+<td>CAD/Model</td>
+<td>Saved build outcomes and actual warnings; zero and ±30° poses</td>
+</tr>
+<tr>
+<td>Edit</td>
+<td>120 mm arm centre X50; left edge/pivot retained; new saved change</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>Correct source rights, fixed base, units, matching zero pose; imported joints reviewed</td>
+</tr>
+<tr>
+<td>Controller</td>
+<td>Three components, typed feedback, kp4/ki0.2, 100 Hz, assumed tau0.08</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>Actual saved RMS/final values; both declared criteria pass</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>kp1 run with other settings fixed; older baseline still readable</td>
+</tr>
+<tr>
+<td>Explanation</td>
+<td>Why low gain can fail; what the assumed drive excludes</td>
+</tr>
+<tr>
+<td>Source review</td>
+<td>Smallest intended diff; no unrelated replacements</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>No claim of hardware qualification; no complete readiness claim from the scoped test</td>
+</tr>
+</tbody></table></div>
+<p>For AI work, add the prompt, the proposed diff and which changes the learner
+kept or rejected. Do not grade by exact phrasing of an agent reply. Compare IDs,
+geometry, units, links and observed results. If the agent proposes a different
+robot, ask the learner to identify the mismatch before applying it.</p>
+<h2 id="questions-that-reveal-understanding">Questions that reveal understanding</h2>
+<ol>
+<li>Why is the arm sketch centred at X40 while its hole is at X0?</li>
+<li>Why do parent Z10 and child Z0 create a 2 mm gap?</li>
+<li>How can CAD build successfully while Model reports disconnected parts?</li>
+<li>What changes if you lengthen the arm to 120 but leave its centre at X40?</li>
+<li>Does an 8 mm modelled bore guarantee an 8 mm shaft will fit after printing?</li>
+<li>Why does naming a resource <code>pivot_axis</code> not connect this unbound bench to a MuJoCo motor?</li>
+<li>How can a test process complete successfully and still report failed criteria?</li>
+<li>Why does an old saved run keep kp4 after you change the current file to kp1?</li>
+<li>What information does STEP omit compared with the editable feature source?</li>
+<li>What would you have to measure before treating tau0.08 as identified drive data?</li>
+</ol>
+<p>Expected reasoning: centred profiles and local coordinates; different local
+anchors; connected model tree; fixed left-edge arithmetic; fabrication tolerances;
+explicit runtime/actuator binding; process status versus performance; historical
+input snapshots; sketch/joint semantics; actual step response and measurement setup.</p>
+<h2 id="a-fair-manualai-comparison">A fair manual/AI comparison</h2>
+<p>Keep dimensions, controller source, stimuli and thresholds identical. Let the
+manual group use this course and supplied files. Let the AI group use prompts,
+source comparison and normal review. Record time as an observation with build/AI
+waiting time, not a universal productivity claim. Give both groups the same
+final check and explanation questions.</p>
+<p>When AI is unavailable, learners can complete the full core project manually and
+annotate where they would have asked for help. That is different from an executed
+AI-assisted session. Similarly, prompts printed in these docs are examples, not
+claimed transcripts. The documentation's verification record distinguishes the
+manual browser run from unexecuted paid AI paths.</p>
+<h2 id="compact-glossary">Compact glossary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in this course</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Profile / sketch</td>
+<td>Closed 2D shape used by a solid feature</td>
+</tr>
+<tr>
+<td>Feature</td>
+<td>Ordered operation adding, cutting or treating material</td>
+</tr>
+<tr>
+<td>Offset</td>
+<td>Profile location in the part's local coordinates</td>
+</tr>
+<tr>
+<td>Extrusion</td>
+<td>Depth along a sketch plane's normal</td>
+</tr>
+<tr>
+<td>Part</td>
+<td>Authored solid or purchased geometry instance</td>
+</tr>
+<tr>
+<td>Link</td>
+<td>Group of geometry that moves rigidly together</td>
+</tr>
+<tr>
+<td>Joint</td>
+<td>Allowed motion between parent and child links</td>
+</tr>
+<tr>
+<td>Anchor</td>
+<td>Connection point expressed in one part's own frame</td>
+</tr>
+<tr>
+<td>Axis</td>
+<td>Direction of a joint's rotation or translation</td>
+</tr>
+<tr>
+<td>Zero pose</td>
+<td>Assembly state when moving-joint values are zero</td>
+</tr>
+<tr>
+<td>Mate</td>
+<td>Placement relation used to assemble imported parts</td>
+</tr>
+<tr>
+<td>URDF</td>
+<td>Robot description of links, joints, geometry and inertial data</td>
+</tr>
+<tr>
+<td>MJCF</td>
+<td>MuJoCo model description used by supported physics simulation</td>
+</tr>
+<tr>
+<td>PI</td>
+<td>Proportional plus integral feedback controller</td>
+</tr>
+<tr>
+<td>Reference / target</td>
+<td>Requested position or other signal</td>
+</tr>
+<tr>
+<td>Measured response</td>
+<td>Recorded model or hardware output; read which source produced it</td>
+</tr>
+<tr>
+<td>RMS error</td>
+<td>Root mean square error over evaluated samples</td>
+</tr>
+<tr>
+<td>Final absolute error</td>
+<td>Magnitude of tracking error at the final evaluated sample</td>
+</tr>
+<tr>
+<td>rad / rad/s</td>
+<td>Angular position / angular velocity in SI units</td>
+</tr>
+<tr>
+<td>Stimulus</td>
+<td>Scheduled input change in a test</td>
+</tr>
+<tr>
+<td>Criterion</td>
+<td>Numerical condition used to evaluate a result</td>
+</tr>
+<tr>
+<td>Experiment</td>
+<td>Named test definition</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>One execution with saved inputs, outputs and results</td>
+</tr>
+<tr>
+<td>Assumption</td>
+<td>A chosen value awaiting measurement or another source</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>Where geometry, parameters or evidence came from</td>
+</tr>
+<tr>
+<td>Sandbox</td>
+<td>Isolated execution environment for supported project code</td>
+</tr>
+<tr>
+<td>SIL</td>
+<td>Software-in-the-loop test; read the named plant/scenario and scope</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Saved source change with history</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>Named checkpoint of the whole project</td>
+</tr>
+<tr>
+<td>Stale</td>
+<td>Result was made from inputs different from the current saved design</td>
+</tr>
+<tr>
+<td>Readiness</td>
+<td>Recorded supported stage qualification, not a claim from a screenshot</td>
+</tr>
+</tbody></table></div>
+<h2 id="where-to-go-next">Where to go next</h2>
+<p>Use the <a href="10-feature-reference.html">feature reference</a> for smaller tools, the
+<a href="11-hardware.html">hardware chapter</a> for next-stage prerequisites, and the actual
+project's diagnostics when a lesson differs from the screen. For help, collect
+its stage, source revision, exact error and intended result. Do not include
+passwords, API keys or claim secrets in a screenshot or support note.</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="11-hardware.html">← Previous</a><a href="index.html">Course contents</a><a href="{{root}}assets/studio-tutorial/markdown/12-teaching.md">Markdown source</a></nav>
+</div>

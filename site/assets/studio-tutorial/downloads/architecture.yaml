@@ -1,0 +1,169 @@
+schema: beitlab.control-architecture/1
+title: Tutorial rotary arm control bench
+subsystems:
+- id: arm_motion
+  title: Rotate the arm
+  presentation:
+    visibility: function
+    purpose: Track a 30 degree reference in an assumed rotary drive model
+resources:
+- id: pivot_axis
+  subsystem: arm_motion
+  kind: rotary
+  command_interfaces:
+  - velocity
+  max_velocity: 1.5
+  position_range:
+  - -1.0471975511965976
+  - 1.0471975511965976
+  provenance:
+    kind: assumption
+    reference: Unbound tutorial rotary axis; not a MuJoCo or hardware actuator binding.
+components:
+- id: target
+  title: Axis position targets
+  subsystem: arm_motion
+  kind: reference
+  adapter: reference_axes
+  rate_hz: 100.0
+  params:
+    coordinate: rotary
+    size: 1.0
+  ports:
+  - id: target
+    direction: output
+    kind: reference
+    units:
+    - rad
+    frame: joint_space
+    max_age_s: 0.1
+- id: position_pi
+  title: Position control on velocity drives
+  subsystem: arm_motion
+  kind: controller
+  adapter: axis_position_pi
+  rate_hz: 100.0
+  params:
+    coordinate: rotary
+    size: 1.0
+    kp:
+    - 4.0
+    ki:
+    - 0.2
+    limit:
+    - 1.0
+  ports:
+  - id: reference
+    direction: input
+    kind: reference
+    units:
+    - rad
+    frame: joint_space
+    max_age_s: 0.1
+  - id: measured
+    direction: input
+    units:
+    - rad
+    frame: joint_space
+    max_age_s: 0.1
+  - id: command
+    direction: output
+    kind: command
+    units:
+    - rad/s
+    frame: joint_space
+    max_age_s: 0.1
+- id: pivot_drive
+  title: Provided axis velocity loop
+  subsystem: arm_motion
+  kind: drive
+  adapter: axis_velocity_drive
+  implementation: manufacturer
+  resource: pivot_axis
+  interface: velocity
+  rate_hz: 100.0
+  params:
+    coordinate: rotary
+  simulation:
+    params:
+      tau_s: 0.08
+    provenance:
+      reference: Tutorial assumption; no purchased drive, measured response or hardware
+        driver.
+  ports:
+  - id: reference
+    direction: input
+    kind: command
+    units:
+    - rad/s
+    frame: joint_space
+    max_age_s: 0.1
+  - id: position
+    direction: output
+    units:
+    - rad
+    frame: joint_space
+    max_age_s: 0.1
+  - id: velocity
+    direction: output
+    units:
+    - rad/s
+    frame: joint_space
+    max_age_s: 0.1
+  - id: fault
+    direction: output
+    units:
+    - bool
+    dtype: bool
+    max_age_s: 0.1
+connections:
+- id: target_pi
+  source:
+    component: target
+    port: target
+  target:
+    component: position_pi
+    port: reference
+- id: command_drive
+  source:
+    component: position_pi
+    port: command
+  target:
+    component: pivot_drive
+    port: reference
+- id: feedback_pi
+  source:
+    component: pivot_drive
+    port: position
+  target:
+    component: position_pi
+    port: measured
+modes:
+- id: rotate
+  title: Rotate
+  components:
+  - target
+  - position_pi
+  - pivot_drive
+experiments:
+- id: pivot_step
+  title: Arm tracks 30 degrees
+  scope: arm_motion
+  mode: rotate
+  duration_s: 6
+  stimuli:
+  - component: target
+    at_s: 0.5
+    value:
+    - 0.5235987755982988
+  criteria:
+  - title: RMS position error
+    metric: tracking_rms
+    component: position_pi
+    maximum: 0.15
+    unit: rad
+  - title: Final position error
+    metric: tracking_final_abs
+    component: position_pi
+    maximum: 0.01
+    unit: rad

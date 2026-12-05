@@ -1,0 +1,114 @@
+<!--meta
+title: 11. Electronics, firmware and deployment · Beitlab Studio
+description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+layout: docs
+section: docs
+-->
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="10-feature-reference.html">← Previous</a><a href="index.html">Course contents</a><a href="12-teaching.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/11-hardware.md">Markdown source</a></nav><h1>11. Electronics, firmware and deployment</h1>
+<p>The tutorial arm stops at geometry and a mathematical control experiment. This
+chapter explains the next decisions for a real robot; it is not an instruction
+to power a motor from the model you just made. <strong>Not verified on hardware.</strong></p>
+<h2 id="declare-the-actual-hardware">Declare the actual hardware</h2>
+<p>In <strong>Requirements</strong>, describe the task, load, travel and environment. In
+<strong>Electronics</strong>, use the actual brain, actuator, sensors, pin/voltage compatibility
+and power budget. Unknown part numbers, ratings and dimensions stay unknown until
+measured or supported by a cited source. A visible purchased servo in CAD is not
+a wired, tested actuator.</p>
+<p>For this arm, real design work would include a supported shaft/bearing arrangement,
+fasteners and retention, measured running clearance, drive torque/speed and thermal
+limits, end stops, feedback, wiring and a power supply. The 8 mm bores in the course
+are nominal geometry. The course's <code>tau_s</code> is an assumption, not identification
+of an actual drive.</p>
+<p>A custom device needs its supported descriptor and generated self-test path.
+A generic ESP32 and a particular robotics carrier are not interchangeable because
+they share a processor family. Keep all declared compute nodes, interfaces,
+signal units and ownership consistent.</p>
+<h2 id="generate-and-build-firmware-only-with-supported-inputs">Generate and build firmware only with supported inputs</h2>
+<p><strong>Do it yourself:</strong> open Firmware for an appropriate hardware project, read missing
+requirements and the controller/design it will use, review supported generated
+files, then explicitly build. Edit only user-owned sources; generated read-only
+files come from their declared inputs. Inspect the compiler output and the
+result's source revision.</p>
+<p><strong>With Beitlab AI:</strong> ask it to explain the blockers and propose narrowly scoped
+source edits. Apply reviewed changes yourself. Do not ask it to assume a board,
+select a superficially similar family adapter or bypass a missing driver.</p>
+<blockquote>
+<p>Review firmware prerequisites for this robot. List the actual selected
+hardware, validated driver and controller evidence, plus each missing input.
+Do not generate or deploy firmware until those prerequisites are supported.
+Keep the tutorial's assumed model evidence separate from hardware evidence.</p>
+</blockquote>
+<p>A successful compilation establishes that supported source compiled; it does not
+establish valid wiring, real-time timing or safe mechanical behavior. Current
+shadow paths are explicitly motor-off and do not become real motor control just
+because a build succeeded.</p>
+<h2 id="connect-and-deploy-through-the-normal-gates">Connect and deploy through the normal gates</h2>
+<p>Boards connect outbound to Studio's device hub. Studio does not connect into a
+user's home network. Follow the supported claim/setup path in <strong>My boards</strong> for
+the actual board. Browser flashing is available only for supported targets and
+browser protocols. If making an SD card is part of your supported setup, the
+opt-in standard flasher is a separate operator task.</p>
+<p>Real-robot deployment requires all of the following under the current policy:</p>
+<ol>
+<li>A teacher/operator role with permission to deploy.</li>
+<li>The relevant board inspection, or required generated self-test on custom hardware.</li>
+<li>Robot mode enabled.</li>
+<li>A passed evaluation for this actual design, controller and supported path.</li>
+<li>The required stand confirmation and current fault/E-stop checks.</li>
+</ol>
+<p>Read Deploy's actual blockers. A different project's passing result, an old build,
+a component-model pass or an imported simulation-only design does not satisfy
+these gates. If a gate refuses the action, resolve its cause with the instructor.</p>
+<h2 id="other-features-you-may-encounter">Other features you may encounter</h2>
+<ul>
+<li><strong>Build guide</strong> collects manufacturing, purchased parts, assembly and bring-up
+work. Verify BOM counts and open mechanical qualifications before ordering.</li>
+<li><strong>Training</strong> separates setup, an executed run, checkpoint and evaluation. A
+configured policy is not a trained policy. Real GPU training needs the normal
+owner approval; it is unnecessary for this course.</li>
+<li><strong>ROS 2</strong> integration in Studio is planned. Portable URDF download is useful
+interchange, not evidence of a working Studio ROS 2 bridge. The optional future
+local ROS mode is separate from the browser-only course.</li>
+<li><strong>Billing</strong> reflects your environment and account. A page marked Paddle sandbox
+uses test transactions/test credits. Public signup grants and production wallet
+enforcement should not be inferred from the local demo interface.</li>
+<li><strong>Example licenses</strong> are specific to their sources. Some original Beitlab
+examples have no declared redistribution terms yet. Do not assume that a private
+copy grants permission to republish every included asset.</li>
+</ul>
+<h2 id="check-your-result">Check your result</h2>
+<p>For a lesson submission, state: “CAD and model checked in Studio; scoped assumed-drive
+control experiments completed; not verified on hardware.” Then list real-hardware
+work still needed. This is a complete and accurate outcome for this course.</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="10-feature-reference.html">← Previous</a><a href="index.html">Course contents</a><a href="12-teaching.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/11-hardware.md">Markdown source</a></nav>
+</div>

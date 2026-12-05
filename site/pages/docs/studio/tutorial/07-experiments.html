@@ -1,0 +1,168 @@
+<!--meta
+title: 7. Run and compare experiments · Beitlab Studio
+description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+layout: docs
+section: docs
+-->
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="06-control.html">← Previous</a><a href="index.html">Course contents</a><a href="08-analysis-simulation.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/07-experiments.md">Markdown source</a></nav><h1>7. Run and compare experiments</h1>
+<p><strong>Goal:</strong> keep the test fixed, change one controller parameter, and explain why
+one run passes while another fails. Begin after the baseline in lesson 6.
+An <strong>experiment</strong> is a named test specification; a <strong>run</strong> is one saved execution
+of it with its own inputs, result and output.</p>
+<h2 id="first-read-the-baseline">First read the baseline</h2>
+<ol>
+<li>In <strong>Control</strong>, open <strong>Experiments</strong>.</li>
+<li>Choose <strong>Arm tracks 30 degrees</strong>. If it has a saved result, its latest plots
+open directly. A never-run test shows its settings and a review/run action.</li>
+<li>On <strong>Plots</strong>, inspect the legend and selected <strong>Recorded signal</strong>. The main
+tracking view overlays target and response. A dashed target is a request;
+the measured response is what the mathematical model produced.</li>
+<li>Find the step at 0.5 s and the eventual position near 0.5236 rad.</li>
+<li>Open <strong>Specifications</strong>. Confirm this saved result used 6 s, the same target
+and the criteria from lesson 6. Saved specifications belong to the run;
+they are not necessarily the current editor contents.</li>
+<li>Open <strong>Logs</strong> to inspect saved process output. <strong>Open Run output</strong> opens the
+detailed process console when available.</li>
+<li>Open <strong>More details: metrics, parameters and files</strong> for metric values,
+saved parameters and output artifacts. You can download a saved artifact.</li>
+</ol>
+<figure><a href="{{root}}assets/studio-tutorial/assets/08-control-result.png" aria-label="Open screenshot: A completed control-model run with its pass criteria"><img src="{{root}}assets/studio-tutorial/assets/08-control-result.png" alt="A completed control-model run with its pass criteria" loading="lazy" decoding="async"></a><figcaption>A completed control-model run with its pass criteria</figcaption></figure>
+<p><em>Read the numerical evidence and the stated model scope. A green criterion is
+about this declared test; it is not a certificate for a physical robot.</em></p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/09-experiment-plots.png" aria-label="Open screenshot: Experiment plots with target and response for the tutorial arm"><img src="{{root}}assets/studio-tutorial/assets/09-experiment-plots.png" alt="Experiment plots with target and response for the tutorial arm" loading="lazy" decoding="async"></a><figcaption>Experiment plots with target and response for the tutorial arm</figcaption></figure>
+<p><em>Use the signal selector and legend to identify the plotted quantity and units.
+Do not compare a velocity trace with a position threshold.</em></p>
+<h2 id="do-it-yourself-make-the-low-gain-run">Do it yourself: make the low-gain run</h2>
+<ol>
+<li>Write down the baseline run date, the proportional gain 4.0 and its two
+criterion values. Keep that run; do not overwrite its evidence.</li>
+<li>In <strong>Files → control/architecture.yaml</strong>, find component <code>position_pi</code>.</li>
+<li>Change only its <code>kp</code> list from <code>[4.0]</code> to <code>[1.0]</code>. In the supplied YAML,
+this appears as <code>kp:</code> followed by an indented <code>- 4.0</code>; change that number.</li>
+<li>Leave <code>ki</code>, velocity limits, <code>tau_s</code>, target, duration and criteria unchanged.</li>
+<li>Save with note <code>Lower proportional gain to 1; keep the same test</code>.</li>
+<li>Return to <strong>Control → Robot functions → Rotate the arm → Tests</strong>. An older result may now say
+<strong>Result needs a rerun</strong>. Select the same test and choose <strong>Rerun test</strong> (or <strong>Run test</strong> if no result is present).</li>
+<li>After completion, reopen <strong>Experiments → Arm tracks 30 degrees</strong>.</li>
+<li>Open <strong>Saved runs</strong>. Expect two executions with distinct dates/results.
+<strong>View result</strong> opens a particular saved run. <strong>Show parameter and metric
+columns</strong> exposes extra comparison details without replacing the result.</li>
+<li>Select both runs using their comparison checkboxes and choose the offered
+<strong>Compare</strong> action. Read the recorded parameters as well as the pass/fail.</li>
+</ol>
+<figure><a href="{{root}}assets/studio-tutorial/assets/10-experiment-comparison.png" aria-label="Open screenshot: Two saved runs selected for comparison in the experiment library"><img src="{{root}}assets/studio-tutorial/assets/10-experiment-comparison.png" alt="Two saved runs selected for comparison in the experiment library" loading="lazy" decoding="async"></a><figcaption>Two saved runs selected for comparison in the experiment library</figcaption></figure>
+<p><em>The history retains both the original passing inputs and the changed run. A
+new editor value must not rewrite what the older run says it used.</em></p>
+<h2 id="predict-before-you-look">Predict before you look</h2>
+<p>A smaller proportional gain asks for less speed for the same position error.
+It can approach more slowly and leave more error by the end of this fixed test.
+The integral term still accumulates, so the complete response is not just a
+slowed copy. Inspect the trace rather than judging from the gain alone.</p>
+<p>These are reference results from the tutorial's checked implementation:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>kp</th>
+<th>Assumed tau_s</th>
+<th>RMS error (rad)</th>
+<th>Final error (rad)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Baseline</td>
+<td>4</td>
+<td>0.08</td>
+<td>about 0.1062</td>
+<td>about 0.00173</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Lower gain</td>
+<td>1</td>
+<td>0.08</td>
+<td>about 0.1547</td>
+<td>about 0.05543</td>
+<td>Fail both criteria</td>
+</tr>
+</tbody></table></div>
+<p>RMS measures the typical error over the evaluated samples; final absolute error
+measures the magnitude at the end. Neither is in degrees here. <code>0.01 rad</code> is
+about <code>0.573°</code>. A process can finish successfully while its control criteria fail:
+the experiment ran and found an unsatisfactory response.</p>
+<h2 id="with-beitlab-ai">With Beitlab AI</h2>
+<p>First ask for a prediction without edits:</p>
+<blockquote>
+<p>Read the saved baseline for Arm tracks 30 degrees. Explain its actual RMS
+and final errors, units and model assumptions. Predict what changing only
+position_pi kp from [4.0] to [1.0] may do. Do not change the target, criteria,
+duration, drive response or other parameters. Do not claim a measured result
+before I run the test.</p>
+</blockquote>
+<p>Then ask for the one-field proposal, review/apply it, and run the test using the
+same UI. After it finishes send:</p>
+<blockquote>
+<p>Compare the saved baseline and low-gain runs of pivot_step. Use their saved
+specifications and actual evidence. Explain which criteria passed or failed
+and what the graph supports. Distinguish the assumed drive model from CAD,
+MuJoCo SIL and a hardware test. Do not weaken thresholds to make it pass.</p>
+</blockquote>
+<p>If the agent cannot access one saved artifact, provide its visible values and
+say what you supplied. It should not invent the missing trace.</p>
+<h2 id="optional-third-experiment-test-an-assumption">Optional third experiment: test an assumption</h2>
+<p>Restore <code>kp</code> to <code>[4.0]</code>. Change only the <code>pivot_drive</code> simulation parameter
+<code>tau_s</code> from <code>0.08</code> to <code>0.6</code>, save and rerun. This asks how sensitive the loop is
+to a slower assumed drive. Compare it with the baseline, not the low-gain run
+which changed another variable. The checked local model fails its RMS criterion
+for this case, while its final criterion can still pass. Read your actual output.</p>
+<p>Changing CAD length alone does not change this mathematical <code>tau_s</code>. To study
+real arm loads you need an appropriate physical plant, actuator binding and
+validated dynamics. This lesson makes that missing evidence visible.</p>
+<h2 id="phone-use-and-missing-results">Phone use and missing results</h2>
+<p>On a phone, use <strong>Change experiment</strong> to choose a test. <strong>What this experiment
+tests</strong> expands its purpose. Close other drawers if plots are cramped. Saved
+runs and detailed metrics are available without forcing every column on screen.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/11-experiment-phone.png" aria-label="Open screenshot: The experiment workflow on a phone-width viewport"><img src="{{root}}assets/studio-tutorial/assets/11-experiment-phone.png" alt="The experiment workflow on a phone-width viewport" loading="lazy" decoding="async"></a><figcaption>The experiment workflow on a phone-width viewport</figcaption></figure>
+<p>If there are no plots, first check for a completed run, then the selected signal
+and saved output. A missing observation is not zero. A stale result remains
+historical evidence; rerun current inputs before treating it as a current check.</p>
+<h2 id="check-your-result">Check your result</h2>
+<p>You can open two historical runs, name the parameter difference, show the same
+criteria in each, and explain the baseline pass and low-gain failure. Both manual
+and AI projects reproduce that comparison. Record actual values and input
+revisions in your tutorial notes. Restore the baseline only by a new saved edit
+and rerun; an old passing run does not automatically qualify new inputs.</p>
+<p>Next: <a href="08-analysis-simulation.html">understand the other kinds of simulation evidence</a>.</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="06-control.html">← Previous</a><a href="index.html">Course contents</a><a href="08-analysis-simulation.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/07-experiments.md">Markdown source</a></nav>
+</div>

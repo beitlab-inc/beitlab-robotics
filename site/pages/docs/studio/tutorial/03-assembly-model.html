@@ -1,0 +1,182 @@
+<!--meta
+title: 3. Assemble and generate the model · Beitlab Studio
+description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+layout: docs
+section: docs
+-->
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="02-cad.html">← Previous</a><a href="index.html">Course contents</a><a href="04-files.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/03-assembly-model.md">Markdown source</a></nav><h1>3. Assemble and generate the model</h1>
+<p><strong>Goal:</strong> connect the base and arm, then move one articulated joint. Begin with
+the two parts from <a href="02-cad.html">lesson 2</a>. A CAD solid describes shape. A robot
+model adds which body is the parent, where it attaches, how it moves, its mass
+properties and simulation description.</p>
+<h2 id="understand-the-two-anchor-coordinates">Understand the two anchor coordinates</h2>
+<p>Each part has its own origin. The base's top is Z = 8 mm. We put its parent
+anchor at Z = 10 mm, so the arm's bottom sits 2 mm above the plate. The arm's
+own anchor is (0,0,0), at the bottom centre of its bore. Joining aligns these
+two points; it does not require both numbers to be equal.</p>
+<p>The axis <code>[0,0,1]</code> means rotation around +Z, like a pointer on a horizontal dial.
+The arm turns in XY. It does not pitch up from the table.</p>
+<h2 id="do-it-yourself">Do it yourself</h2>
+<ol>
+<li>Open <strong>CAD → Part workshop → Joints → Add joint</strong>.</li>
+<li>Enter the following exact settings:</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Joint name</td>
+<td><code>pivot</code></td>
+</tr>
+<tr>
+<td>Joint type</td>
+<td>Revolute</td>
+</tr>
+<tr>
+<td>Parent part</td>
+<td><code>base</code></td>
+</tr>
+<tr>
+<td>Child part</td>
+<td><code>arm</code></td>
+</tr>
+<tr>
+<td>Parent anchor X / Y / Z (mm)</td>
+<td>0 / 0 / 10</td>
+</tr>
+<tr>
+<td>Child anchor X / Y / Z (mm)</td>
+<td>0 / 0 / 0</td>
+</tr>
+<tr>
+<td>Axis X / Y / Z</td>
+<td>0 / 0 / 1</td>
+</tr>
+<tr>
+<td>Minimum / Maximum travel</td>
+<td>−60 / +60 degrees</td>
+</tr>
+</tbody></table></div>
+<ol start="3">
+<li>If an anchor reference chooser is present, you may use a feature centre to
+populate fields, then enter the exact numbers above. References copy numbers;
+moving that feature later means checking or picking its anchor again.</li>
+<li>Click <strong>Apply</strong>, then <strong>Save and build</strong>. Wait for CAD's result, open its
+checks, and investigate any failure. A spinner shows work, not completion.</li>
+<li>Inspect the arm above the plate. Orbit by dragging, zoom to see the gap and
+use the viewer's fit action if the object has moved out of view.</li>
+</ol>
+<figure><a href="{{root}}assets/studio-tutorial/assets/03-pivot-joint.png" aria-label="Open screenshot: The pivot dialog with parent and child, local anchors and travel limits"><img src="{{root}}assets/studio-tutorial/assets/03-pivot-joint.png" alt="The pivot dialog with parent and child, local anchors and travel limits" loading="lazy" decoding="async"></a><figcaption>The pivot dialog with parent and child, local anchors and travel limits</figcaption></figure>
+<p><em>Compare the parent Z = 10 and child Z = 0 entries. The axis belongs to the
+joint definition; changing a part's camera view does not change that axis.</em></p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/04-cad-built.png" aria-label="Open screenshot: The two tutorial parts after the CAD build"><img src="{{root}}assets/studio-tutorial/assets/04-cad-built.png" alt="The two tutorial parts after the CAD build" loading="lazy" decoding="async"></a><figcaption>The two tutorial parts after the CAD build</figcaption></figure>
+<p><em>The saved geometry is a build result. The upper arm has its bore aligned above
+the base's bore, with a 2 mm geometric gap.</em></p>
+<h2 id="build-the-articulated-model">Build the articulated model</h2>
+<ol>
+<li>Click <strong>Open model</strong>, then <strong>Build model</strong>.</li>
+<li>Wait for the result. Model builds the articulation and its checks; CAD success
+alone is not Model success.</li>
+<li>Open <strong>Options</strong> if joint controls are hidden. Find the <code>pivot</code> slider.</li>
+<li>Move from 0° to +30°, then −30°, then back to 0°. If the slider displays
+radians, 30° is <code>0.5235987756</code> rad. Read the actual label instead of entering
+<code>30</code> in a field marked rad.</li>
+<li>Check that the base stays fixed and the bore axis does not wander. Only the
+arm should rotate.</li>
+<li>Leave <strong>Stop at collisions</strong> enabled. Its adjacent-link exclusions mean that
+directly joint-connected parts are not a certified clearance test. Inspect
+the local pivot and gap yourself too.</li>
+<li>Use <strong>Download URDF ZIP</strong> for a portable articulated export. Keep your feature
+source; a URDF ZIP is not an editable sketch document.</li>
+</ol>
+<figure><a href="{{root}}assets/studio-tutorial/assets/05-model-30-degrees.png" aria-label="Open screenshot: The built Model with a single pivot joint and the arm posed"><img src="{{root}}assets/studio-tutorial/assets/05-model-30-degrees.png" alt="The built Model with a single pivot joint and the arm posed" loading="lazy" decoding="async"></a><figcaption>The built Model with a single pivot joint and the arm posed</figcaption></figure>
+<p><em>The slider explores kinematics. This picture is not evidence that a motor or a
+controller has moved a real arm.</em></p>
+<h2 id="with-beitlab-ai">With Beitlab AI</h2>
+<p>In the AI project's chat send:</p>
+<blockquote>
+<p>Add exactly one joint to the existing feature CAD: id <code>pivot</code>, revolute,
+parent <code>base</code>, child <code>arm</code>, parent_anchor_mm [0,0,10], child_anchor_mm
+[0,0,0], axis [0,0,1], limits [-60,60] degrees. Preserve both parts and
+their four features. Explain why these anchors leave a 2 mm gap. Propose
+the smallest edit. After I apply it, help me build CAD and Model and read
+their actual checks. Do not add an actuator or claim hardware readiness.</p>
+</blockquote>
+<p>Review the diff, apply only that joint change, and perform the same CAD/Model
+build and slider checks above. A reply saying the model is ready is not a
+substitute for a recorded successful build.</p>
+<h2 id="check-your-result">Check your result</h2>
+<p>Both projects have one root (<code>base</code>), one child (<code>arm</code>) and one joint (<code>pivot</code>).
+Travel is ±60°, and zero pose matches the CAD assembly. The full reference is
+<a href="{{root}}assets/studio-tutorial/downloads/features.json">features.json</a>. Extra UI metadata such as dimension
+locks can differ while geometry and joint values agree.</p>
+<h2 id="fix-common-assembly-mistakes">Fix common assembly mistakes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check and correction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Model says parts are disconnected</td>
+<td>Create the joint; CAD may build loose parts, Model needs one connected tree</td>
+</tr>
+<tr>
+<td>Base moves while arm stays still</td>
+<td>Parent and child are reversed; base must be parent</td>
+</tr>
+<tr>
+<td>Arm swings out of the table</td>
+<td>Axis should be +Z, not X or Y</td>
+</tr>
+<tr>
+<td>Arm sits inside the base</td>
+<td>Parent anchor Z should be 10 mm</td>
+</tr>
+<tr>
+<td>Several joints fight over one child</td>
+<td>Remove the extra parent connection; this model is a tree</td>
+</tr>
+<tr>
+<td>Joint cannot travel to the expected pose</td>
+<td>Check limits and collision feedback; do not disable guards to hide an error</td>
+</tr>
+</tbody></table></div>
+<p>Next: <a href="04-files.html">make a controlled file edit</a>.</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="02-cad.html">← Previous</a><a href="index.html">Course contents</a><a href="04-files.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/03-assembly-model.md">Markdown source</a></nav>
+</div>

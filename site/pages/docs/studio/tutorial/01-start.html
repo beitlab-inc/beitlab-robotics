@@ -1,0 +1,148 @@
+<!--meta
+title: 1. Find your way and start twice · Beitlab Studio
+description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+layout: docs
+section: docs
+-->
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="index.html">← Previous</a><a href="index.html">Course contents</a><a href="02-cad.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/01-start.md">Markdown source</a></nav><h1>1. Find your way and start twice</h1>
+<p><strong>Goal:</strong> create <code>Tutorial arm — manual</code> and <code>Tutorial arm — AI</code> as separate private
+projects. You will use the same dimensions in both. Have your invitation URL and
+account ready. Do not use a real robot for this course.</p>
+<h2 id="sign-in-and-recognise-home">Sign in and recognise Home</h2>
+<ol>
+<li>Open your invited Studio address in a browser and sign in.</li>
+<li>Open <strong>My robots</strong> from the account menu if you are elsewhere.</li>
+<li>Find <strong>What robot do you want to build?</strong> This box sends a message when you
+submit it. Typing alone does not ask the agent to work.</li>
+<li>Find <strong>Build manually</strong>, <strong>Try the Balance Robot</strong>, <strong>Import a design</strong> and
+<strong>More ways to start</strong> below it. You can use the manual route without AI.</li>
+<li>Open <strong>Getting started</strong> in the top bar if you want the short navigation tour.
+You can skip and replay it. A tour explains controls; it does not build a robot.</li>
+</ol>
+<figure><a href="{{root}}assets/studio-tutorial/assets/01-home.png" aria-label="Open screenshot: My robots with the idea box, Build manually, import and example cards"><img src="{{root}}assets/studio-tutorial/assets/01-home.png" alt="My robots with the idea box, Build manually, import and example cards" loading="lazy" decoding="async"></a><figcaption>My robots with the idea box, Build manually, import and example cards</figcaption></figure>
+<p><em>Start with Build manually under the idea box. The example cards lower down are
+other designs; they are not required for this lesson. A returning account can
+also show a Continue card.</em></p>
+<h2 id="do-it-yourself">Do it yourself</h2>
+<ol>
+<li>Click <strong>Build manually</strong>.</li>
+<li>In <strong>New robot</strong>, enter <code>Tutorial arm — manual</code> for <strong>Robot name</strong>.</li>
+<li>Check that <strong>Start from</strong> is the manual-design choice. The form can hide
+optional description fields for this start; you only need the name.</li>
+<li>Click <strong>Create</strong>. You should arrive in <strong>CAD</strong>, with <strong>Part workshop</strong> open.</li>
+<li>Leave the AI panel collapsed while doing the manual route. You do not need
+to send any messages or select an AI mode.</li>
+<li>Return to My robots using the account menu. Confirm your project is listed,
+then reopen it. This checks that you created a saved private project rather
+than only opening an example preview.</li>
+</ol>
+<h2 id="with-beitlab-ai">With Beitlab AI</h2>
+<p>To compare only the design steps, create a second manual project in exactly the
+same way and call it <code>Tutorial arm — AI</code>. You will use its assistant in lesson 2.
+This keeps both projects equally empty before the first design.</p>
+<p>You can also learn Home's conversational start. In the Home idea box send:</p>
+<blockquote>
+<p>I want a new, private, fixed-base tutorial project named Tutorial arm — AI.
+I will design a base and a single rotary arm in editable manual feature CAD.
+This is simulation-only. Do not select a board, copy the Balance Robot, add
+electronics, purchase anything or generate firmware. First explain how you
+will start the project and wait for the creation review.</p>
+</blockquote>
+<p>Read the proposed start and create the project only when it agrees. If you
+already created <code>Tutorial arm — AI</code>, use that project instead of creating a third
+copy. Home conversations that create a project continue in the project chat.</p>
+<h2 id="understand-the-workspace-before-drawing">Understand the workspace before drawing</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What to do there</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stage tabs</td>
+<td>Choose CAD, Model or another available stage</td>
+</tr>
+<tr>
+<td>All tools</td>
+<td>Open stages that are not in the short visible tab row</td>
+</tr>
+<tr>
+<td>Middle work surface</td>
+<td>Sketch, inspect 3D, edit a file or read a plot</td>
+</tr>
+<tr>
+<td>Options</td>
+<td>Open stage-specific inputs, view controls and check details</td>
+</tr>
+<tr>
+<td>Beitlab AI</td>
+<td>Ask for help; on desktop it opens on the right, on phones in a drawer</td>
+</tr>
+<tr>
+<td>Run output</td>
+<td>Read the process output of a build or test</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>Edit the saved source behind the current tool</td>
+</tr>
+<tr>
+<td>History</td>
+<td>Read saved changes and run records</td>
+</tr>
+<tr>
+<td>Versions</td>
+<td>Mark a named checkpoint of the whole project</td>
+</tr>
+</tbody></table></div>
+<p>If a tutorial names a stage you cannot see, choose <strong>All tools</strong>, then that stage.
+On a small screen close the chat or Options drawer to see the work surface.
+Search commands in the top bar can help you find navigation actions.</p>
+<h2 id="check-your-result">Check your result</h2>
+<p>You have two independently named projects. Both open in CAD and neither has a
+selected physical board. You can navigate back to each from My robots. Opening
+the assistant or choosing a chat mode has not itself designed anything.</p>
+<h2 id="if-something-differs">If something differs</h2>
+<ul>
+<li><strong>You opened a preview:</strong> dismiss it and use Build manually. An example's
+explicit Create or copy action is what creates a private project.</li>
+<li><strong>You are looking at an existing complex robot:</strong> return to My robots and
+check the project name before editing.</li>
+<li><strong>AI is unavailable or the allowance is exhausted:</strong> continue in the manual
+project. The geometry and normal file tools do not need an AI response.</li>
+<li><strong>The tour covers a button:</strong> close or skip the tour; reopen it later.</li>
+</ul>
+<p>Next: <a href="02-cad.html">design the base and arm</a>.</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="index.html">← Previous</a><a href="index.html">Course contents</a><a href="02-cad.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/01-start.md">Markdown source</a></nav>
+</div>

@@ -1,0 +1,198 @@
+<!--meta
+title: Learn Beitlab Studio · Beitlab Studio
+description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+layout: docs
+section: docs
+-->
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="index.html">Course contents</a><a href="01-start.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/README.md">Markdown source</a></nav><h1>Learn Beitlab Studio</h1>
+<p>Build the same little robot twice: once yourself, once with Beitlab AI.</p>
+<p>This illustrated course starts with a plate and an arm, connects them with a pivot,
+builds a robot model, edits the design, imports it into another project, and creates
+and compares position-control experiments. You need an invited Studio account and
+a browser. A computer is easiest for CAD; no programming experience is required for
+the first three lessons. File-based control lessons explain the source you paste.</p>
+<p><strong>Version:</strong> Studio interface checked 2026-12-05. Screenshots show the local demo.
+Use the Studio address from your invitation; the public documentation is not a login.
+These lessons use a geometric demonstrator and an assumed mathematical drive model.
+<strong>Not verified on hardware.</strong></p>
+<h2 id="choose-your-route">Choose your route</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>You will make or learn</th>
+<th>Suggested time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="01-start.html">1. Find your way and start twice</a></td>
+<td>Two private projects with the same brief</td>
+<td>10–15 min</td>
+</tr>
+<tr>
+<td><a href="02-cad.html">2. Design the base and arm</a></td>
+<td>Exact sketches, extrusions and bores</td>
+<td>25–40 min</td>
+</tr>
+<tr>
+<td><a href="03-assembly-model.html">3. Assemble and generate the model</a></td>
+<td>A pivot with a −60° to +60° range</td>
+<td>20–30 min</td>
+</tr>
+<tr>
+<td><a href="04-files.html">4. Change files and recover mistakes</a></td>
+<td>A 120 mm arm that keeps its pivot fixed</td>
+<td>15–25 min</td>
+</tr>
+<tr>
+<td><a href="05-import.html">5. Import the same design</a></td>
+<td>STEP, URDF ZIP and loose-parts routes</td>
+<td>20–35 min</td>
+</tr>
+<tr>
+<td><a href="06-control.html">6. Create position control</a></td>
+<td>A named function and a reproducible PI bench</td>
+<td>25–40 min</td>
+</tr>
+<tr>
+<td><a href="07-experiments.html">7. Run and compare experiments</a></td>
+<td>A passing baseline and a failing low-gain run</td>
+<td>20–30 min</td>
+</tr>
+<tr>
+<td><a href="08-analysis-simulation.html">8. Understand analysis and simulation</a></td>
+<td>Kinematic, live physics and model-test evidence</td>
+<td>15–25 min</td>
+</tr>
+<tr>
+<td><a href="09-cad-recipes.html">9. CAD tools in small exercises</a></td>
+<td>Slots, patterns, face features, fillets and more</td>
+<td>Optional practice</td>
+</tr>
+<tr>
+<td><a href="10-feature-reference.html">10. Feature reference</a></td>
+<td>Where each tool lives and when to use it</td>
+<td>Look up as needed</td>
+</tr>
+<tr>
+<td><a href="11-hardware.html">11. Electronics, firmware and deployment</a></td>
+<td>What is needed after a simulation lesson</td>
+<td>Read before hardware</td>
+</tr>
+<tr>
+<td><a href="12-teaching.html">12. Teacher checklist and glossary</a></td>
+<td>Checkpoints for both routes</td>
+<td>Use throughout</td>
+</tr>
+</tbody></table></div>
+<p>Times are teaching estimates; server builds and AI responses add variable time.
+At each lesson, follow <strong>Do it yourself</strong>, then repeat <strong>With Beitlab AI</strong> in the
+second project. Both finish at the same <strong>Check your result</strong>. Keep the projects
+separate so the second route does not overwrite your first one.</p>
+<h2 id="the-project-you-will-reproduce">The project you will reproduce</h2>
+<p>Imagine a flat pointer turning above a mounting plate. Looking down from above,
+its pivot stays at the origin and its tip sweeps left and right. The two 8 mm bores
+show where a shaft might go. This lesson does not design that shaft, its bearings,
+a motor, mounting fasteners or their tolerances. It is a small mechanism to learn
+Studio's workflow.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Exact starting value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Base</td>
+<td>Rectangle 60 × 40 mm, depth 8 mm, centred at (0, 0)</td>
+</tr>
+<tr>
+<td>Base bore</td>
+<td>Diameter 8 mm, centre (0, 0), cut depth 8 mm</td>
+</tr>
+<tr>
+<td>Arm</td>
+<td>Rectangle 100 × 18 mm, depth 6 mm, sketch centre X = 40 mm</td>
+</tr>
+<tr>
+<td>Arm bore</td>
+<td>Diameter 8 mm, centre (0, 0), cut depth 6 mm</td>
+</tr>
+<tr>
+<td>Parent/child</td>
+<td><code>base</code> → <code>arm</code></td>
+</tr>
+<tr>
+<td>Pivot anchor on base</td>
+<td>(0, 0, 10) mm; leaves 2 mm above the 8 mm plate</td>
+</tr>
+<tr>
+<td>Pivot anchor on arm</td>
+<td>(0, 0, 0) mm in the arm's own coordinates</td>
+</tr>
+<tr>
+<td>Axis and travel</td>
+<td>+Z, −60° to +60°</td>
+</tr>
+<tr>
+<td>First controller test</td>
+<td>Target 30° after 0.5 s; total duration 6 s</td>
+</tr>
+</tbody></table></div>
+<p>The arm extends from X = −10 to +90 mm, so its bore is 10 mm from the left end.
+The later 120 mm arm uses centre X = 50 mm and extends from −10 to +110 mm.
+This is why simply changing the length without changing the centre moves the
+wrong end.</p>
+<h2 id="download-the-lesson-files">Download the lesson files</h2>
+<ul>
+<li><a href="{{root}}assets/studio-tutorial/downloads/features.json">Exact starting CAD source</a>: compare with your saved <code>cad/features.json</code>.</li>
+<li><a href="{{root}}assets/studio-tutorial/downloads/architecture.yaml">Position-control bench</a>: paste into <code>control/architecture.yaml</code> in lesson 6.</li>
+<li><a href="{{root}}assets/studio-tutorial/downloads/rotary-arm.step">Exported STEP assembly</a>: use for lesson 5's geometry import.</li>
+<li><a href="{{root}}assets/studio-tutorial/downloads/rotary-arm-parts.zip">Printable parts ZIP</a>: the two designed STLs for loose-parts practice.</li>
+<li><a href="{{root}}assets/studio-tutorial/downloads/rotary-arm-urdf.zip">Portable URDF ZIP</a>: use for lesson 5's articulated import.</li>
+</ul>
+<p>The STEP and ZIP are exports of this tutorial project. Keep the editable feature
+source too: exchanging geometry does not preserve the sketch history.</p>
+<h2 id="how-to-read-the-pictures-and-ai-prompts">How to read the pictures and AI prompts</h2>
+<p>Pictures are actual Studio screenshots, with captions explaining what to inspect.
+Click a picture on the website to open its full resolution. The AI text blocks
+are prompts to send yourself, not transcripts of a completed AI session. During
+documentation verification we ran the manual browser steps and model experiments
+without a paid AI request. The AI route is a guided procedure with the same
+review criteria; its exact replies and proposals can vary. Check each proposed
+file instead of expecting a word-for-word response.</p>
+<p>Reading this course sends no AI requests. Sending a message uses your account's
+AI allowance. Previewing, applying, saving, building and making a version are
+different actions; the next lessons show where each one happens.</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="index.html">Course contents</a><a href="01-start.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/README.md">Markdown source</a></nav>
+</div>

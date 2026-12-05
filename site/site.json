@@ -22,6 +22,63 @@
       ]
     },
     {
+      "title": "Studio tutorials",
+      "items": [
+        {
+          "page": "docs/studio/tutorial/index.html",
+          "label": "Learn Beitlab Studio"
+        },
+        {
+          "page": "docs/studio/tutorial/01-start.html",
+          "label": "1. Find your way and start twice"
+        },
+        {
+          "page": "docs/studio/tutorial/02-cad.html",
+          "label": "2. Design the base and arm"
+        },
+        {
+          "page": "docs/studio/tutorial/03-assembly-model.html",
+          "label": "3. Assemble and generate the model"
+        },
+        {
+          "page": "docs/studio/tutorial/04-files.html",
+          "label": "4. Change files and recover mistakes"
+        },
+        {
+          "page": "docs/studio/tutorial/05-import.html",
+          "label": "5. Import the same design"
+        },
+        {
+          "page": "docs/studio/tutorial/06-control.html",
+          "label": "6. Create position control"
+        },
+        {
+          "page": "docs/studio/tutorial/07-experiments.html",
+          "label": "7. Run and compare experiments"
+        },
+        {
+          "page": "docs/studio/tutorial/08-analysis-simulation.html",
+          "label": "8. Understand analysis and simulation"
+        },
+        {
+          "page": "docs/studio/tutorial/09-cad-recipes.html",
+          "label": "9. CAD tools in small exercises"
+        },
+        {
+          "page": "docs/studio/tutorial/10-feature-reference.html",
+          "label": "10. Studio feature reference"
+        },
+        {
+          "page": "docs/studio/tutorial/11-hardware.html",
+          "label": "11. Electronics, firmware and deployment"
+        },
+        {
+          "page": "docs/studio/tutorial/12-teaching.html",
+          "label": "12. Teacher checklist and glossary"
+        }
+      ]
+    },
+    {
       "title": "Beitlab Studio",
       "items": [
         {

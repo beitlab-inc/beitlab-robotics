@@ -1,0 +1,138 @@
+<!--meta
+title: 8. Understand analysis and simulation · Beitlab Studio
+description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+layout: docs
+section: docs
+-->
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="07-experiments.html">← Previous</a><a href="index.html">Course contents</a><a href="09-cad-recipes.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/08-analysis-simulation.md">Markdown source</a></nav><h1>8. Understand analysis and simulation</h1>
+<p><strong>Goal:</strong> choose a check that answers your question, and describe its limits.
+A moving 3D object, a mathematical response curve and a physics simulation
+answer different questions. Use the same distinction in both tutorial projects.</p>
+<h2 id="four-kinds-of-evidence">Four kinds of evidence</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Question it can answer</th>
+<th>What it does not establish</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CAD build and checks</td>
+<td>Are the solids valid and the authored assembly geometrically consistent?</td>
+<td>Strength, printed fit, payload, a functioning mechanism</td>
+</tr>
+<tr>
+<td>Model sliders / motion preview</td>
+<td>Does this joint tree move as intended within the tested geometry?</td>
+<td>A motor's ability to follow that motion</td>
+</tr>
+<tr>
+<td>Control-model experiment</td>
+<td>Does the declared mathematical loop meet its criteria?</td>
+<td>Automatic whole-body physics or hardware qualification</td>
+</tr>
+<tr>
+<td>Live MuJoCo / supported SIL</td>
+<td>What happens under the configured model, contacts, actuators and scenario?</td>
+<td>A measured physical robot result</td>
+</tr>
+</tbody></table></div>
+<p>A trajectory preview is especially useful for detecting the wrong joint axis.
+A physics run is useful when the model includes the dynamics relevant to your
+question. Neither makes missing drive data or electronic wiring appear.</p>
+<h2 id="do-it-yourself-inspect-the-arm">Do it yourself: inspect the arm</h2>
+<ol>
+<li>Build the current <strong>Model</strong> before entering Simulate. Check whether its result
+is current and whether it has warnings, such as passive joints/no actuators.</li>
+<li>Move <code>pivot</code> in Model. Confirm fixed base, travel and clearance as in lesson 3.</li>
+<li>Open <strong>Analysis</strong> from All tools. Review available settings and supported
+checks. Choose its build/run action only after reading what it will analyse.</li>
+<li>Read every PASS/WARN/FAIL and its scope. An unsupported analysis should remain
+explicit; do not expect a custom arm to inherit balance-robot controllability
+or a ready LQR controller.</li>
+<li>Open <strong>Simulate</strong> and its start action for the current model. Read the session
+mode and controls. A live session uses server computation after you start it.</li>
+<li>Choose <strong>Play</strong>, observe the simulation clock, then pause. With this course's
+passive joint and no bound actuator, do not expect the PI bench to drive the
+arm in this session. A Z-axis flat arm may remain still without a disturbance. Imported descriptions
+can receive simulation-only position drives; these are separate from our PI bench
+and are not physical motor drivers.</li>
+<li>Use <strong>End simulation</strong> when finished, especially before leaving the computer.
+Keep any useful recorded output or notes about the exact model revision.</li>
+</ol>
+<p>If the interface refuses to start, read the actual diagnostic in Run output.
+A current model, appropriate scenario and supported compute path are prerequisites,
+not things to bypass. A warning can be informative without being a solid failure;
+state what remained untested.</p>
+<h2 id="an-optional-reference-simulation">An optional reference simulation</h2>
+<p>To explore a richer existing model, open <strong>Try the Balance Robot</strong> on My robots.
+Read whether you are watching the labelled recorded replay or running a live
+session on a private copy. A replay does not execute your new arm controller.
+You may make your own copy explicitly, read its licenses and run its supported
+check. Keep it separate from your tutorial arm so its hardware and controllers
+do not quietly become part of the arm project.</p>
+<p>Simulator reference models such as SO-101 and TurtleBot3 Burger use pinned
+upstream models and have their own import and deployment restrictions. TurtleBot's
+LiDAR demo is model-specific; it does not add a scanner to an arbitrary project.</p>
+<h2 id="task-previews-and-custom-simulation-tools">Task previews and custom simulation tools</h2>
+<p>The Simulate workspace can expose task controls based on the actual loaded model,
+including joint movement and supported manipulation/navigation exercises. Choose
+only tasks that show valid bindings for your robot. A plan or path drawn in a
+browser is a kinematic preview unless the result explicitly names its physics
+or SIL execution. Do not report a waypoint preview as autonomous navigation.</p>
+<p>Advanced users can edit the supported declarative simulation configuration
+through <strong>Edit in Files</strong>. Tool entries must bind to actual joints, actuators,
+bodies and signals. Unsupported or absent bindings should be reported; inventing
+a joint name does not add a physical actuator. User-authored calculations run
+through Studio's fixed sandbox entry points, not a general agent shell.</p>
+<h2 id="with-beitlab-ai">With Beitlab AI</h2>
+<blockquote>
+<p>Inspect this project's current Model, Analysis and simulation capabilities.
+For the tutorial arm, explain what is passive, which physical actuators are
+absent, and which checks can actually run. Distinguish the Model slider,
+the control/architecture.yaml assumed-drive experiment, a kinematic task,
+and live MuJoCo. Use saved diagnostics. Recommend one useful next check;
+do not copy the Balance Robot's controller, infer a board or claim that
+the PI bench is already bound to the MuJoCo model.</p>
+</blockquote>
+<p>If you run a simulation, ask the assistant to explain that actual run afterward.
+Keep the same standard of evidence you used in the manual route.</p>
+<h2 id="check-your-result">Check your result</h2>
+<p>You can name the source revision, mode and limits of each result. Your notes say
+which check ran, what it observed and what remains unknown. End any active
+simulation. All course results remain <strong>not verified on hardware</strong>.</p>
+<p>Next: <a href="09-cad-recipes.html">practise the smaller CAD tools</a> or use the
+<a href="10-feature-reference.html">feature reference</a>.</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="07-experiments.html">← Previous</a><a href="index.html">Course contents</a><a href="09-cad-recipes.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/08-analysis-simulation.md">Markdown source</a></nav>
+</div>

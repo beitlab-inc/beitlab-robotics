@@ -1,0 +1,174 @@
+<!--meta
+title: 2. Design the base and arm · Beitlab Studio
+description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+layout: docs
+section: docs
+-->
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="01-start.html">← Previous</a><a href="index.html">Course contents</a><a href="03-assembly-model.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/02-cad.md">Markdown source</a></nav><h1>2. Design the base and arm</h1>
+<p><strong>Goal:</strong> make two editable solids with matching bores. Start in your empty manual
+project from <a href="01-start.html">lesson 1</a>. Use millimetres in the workshop. We are
+teaching geometry; an 8 mm hole here does not guarantee a fit for an 8 mm shaft.</p>
+<h2 id="learn-the-four-cad-actions">Learn the four CAD actions</h2>
+<ul>
+<li><strong>Finish sketch</strong> moves from the flat profile to the solid feature settings.</li>
+<li><strong>Preview feature</strong> builds a temporary solid for inspection. It does not save
+the project. A part preview can say <strong>Isolated · base</strong>: it shows that part.</li>
+<li><strong>Apply</strong> changes the workshop draft. You can still undo it before saving.</li>
+<li><strong>Save and build</strong> saves the authored source, then runs the real CAD build.</li>
+</ul>
+<p>A rectangle is centred on its offset. Width is along the first axis of the chosen
+plane, height along the second. On <strong>XY</strong>, positive depth goes along +Z. Keep the
+plane at XY throughout this lesson.</p>
+<h2 id="do-it-yourself-make-the-base">Do it yourself: make the base</h2>
+<ol>
+<li>In <strong>CAD → Part workshop → Parts</strong>, click <strong>Add part</strong>.</li>
+<li>Enter <strong>Part name</strong> <code>base</code>. Use lowercase names without spaces for source IDs.</li>
+<li>Select <strong>Profile → Rectangle</strong> and <strong>Sketch plane → XY</strong>.</li>
+<li>Set <strong>Width (mm)</strong> <code>60</code>, <strong>Height (mm)</strong> <code>40</code>.</li>
+<li>Set <strong>Offset X (mm)</strong> <code>0</code>, <strong>Offset Y (mm)</strong> <code>0</code>, <strong>Offset Z (mm)</strong> <code>0</code>.
+The profile runs from X = −30 to +30 and Y = −20 to +20.</li>
+<li>Click <strong>Finish sketch</strong>. Set <strong>Tool → Extrude</strong>, <strong>Operation → Add material</strong>,
+<strong>Direction → Forward</strong>, <strong>Depth (mm)</strong> <code>8</code>.</li>
+<li>Choose <strong>Preview feature</strong> if you want to inspect the temporary solid, close
+that preview, then click <strong>Apply</strong> to add it to the workshop draft.</li>
+</ol>
+<figure><a href="{{root}}assets/studio-tutorial/assets/02-base-sketch.png" aria-label="Open screenshot: The base sketch with exact width and height fields and Finish sketch"><img src="{{root}}assets/studio-tutorial/assets/02-base-sketch.png" alt="The base sketch with exact width and height fields and Finish sketch" loading="lazy" decoding="async"></a><figcaption>The base sketch with exact width and height fields and Finish sketch</figcaption></figure>
+<p><em>Set numbers in the inspector; the sketch shows their position. Finish sketch
+opens the feature settings. Drawing by eye is optional when exact dimensions
+are already known.</em></p>
+<h2 id="cut-the-base-bore">Cut the base bore</h2>
+<ol>
+<li>Select <code>base</code> in Parts.</li>
+<li>Click <strong>Add feature</strong>. Select <strong>Operation → Cut material</strong>, <strong>Profile → Circle</strong>.</li>
+<li>Use XY, <strong>Diameter (mm)</strong> <code>8</code>, and all three offsets <code>0</code>.</li>
+<li>Click <strong>Finish sketch</strong>, set depth <code>8</code> and direction Forward, then <strong>Apply</strong>.</li>
+<li>Read the feature history: an additive rectangle comes before a cut circle.
+Removing material from an empty part cannot work, which is why order matters.</li>
+</ol>
+<h2 id="make-the-arm">Make the arm</h2>
+<p>Repeat <strong>Add part</strong>, this time with these values:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Part name</td>
+<td><code>arm</code></td>
+<td>Will be the child of the pivot</td>
+</tr>
+<tr>
+<td>Profile / plane</td>
+<td>Rectangle / XY</td>
+<td>Same flat manufacturing direction</td>
+</tr>
+<tr>
+<td>Width</td>
+<td>100 mm</td>
+<td>Overall arm length</td>
+</tr>
+<tr>
+<td>Height</td>
+<td>18 mm</td>
+<td>Arm width</td>
+</tr>
+<tr>
+<td>Offset X</td>
+<td>40 mm</td>
+<td>Keeps the bore 10 mm from the left end</td>
+</tr>
+<tr>
+<td>Offset Y / Z</td>
+<td>0 / 0 mm</td>
+<td>Bore stays on the local origin</td>
+</tr>
+<tr>
+<td>Depth</td>
+<td>6 mm</td>
+<td>Thickness of this part</td>
+</tr>
+</tbody></table></div>
+<p>Finish the sketch, use Add material / Forward / Extrude, and Apply.
+Select <code>arm</code>, add a cut circle of diameter <code>8</code>, all offsets <code>0</code>, depth <code>6</code>.
+Apply the cut. Do not put the bore at X = 40: the rectangle's centre and the pivot
+are deliberately different points.</p>
+<p>The parts can overlap before assembly because both loose origins start at zero.
+The next lesson raises and attaches the arm. Do not guess a different sketch
+position to hide that temporary overlap.</p>
+<h2 id="with-beitlab-ai-reproduce-the-same-feature-source">With Beitlab AI: reproduce the same feature source</h2>
+<p>Open the AI project and its assistant. Choose <strong>Learn</strong> for explanations or
+<strong>Build for me</strong> for a complete reviewed proposal. Send:</p>
+<blockquote>
+<p>Teach me to reproduce the tutorial arm in <code>cad/features.json</code>, schema
+<code>beitlab.feature-cad/2</code>, keeping it editable in the manual Part workshop.
+Make exactly two parts, with zero loose positions and rotations. <code>base</code>:
+XY additive rectangle 60 × 40 mm at (0,0,0), forward depth 8 mm, then a
+circular cut diameter 8 mm at (0,0,0), forward depth 8 mm. <code>arm</code>: XY
+additive rectangle 100 × 18 mm at (40,0,0), forward depth 6 mm, then a
+circular cut diameter 8 mm at (0,0,0), forward depth 6 mm. For this step
+leave joints empty. Do not change other files or create a Python CAD entry
+point. Explain the centred profiles and propose the file for my review.</p>
+</blockquote>
+<ol>
+<li>Open the proposed <code>cad/features.json</code> in the central file review.</li>
+<li>Compare the four features with the tables above. Reject unrelated changes.</li>
+<li>Keep the intended changes and choose the review's explicit Apply action.</li>
+<li>If the CAD build was not selected as part of applying, open CAD and build it.</li>
+<li>Open <strong>Edit parts</strong> to confirm you can still select <code>base</code> and <code>arm</code> and edit
+their sketches. An image of the right shape alone is not the checkpoint.</li>
+</ol>
+<p>AI can propose the source, but cannot click your approval for you. If it proposes
+arbitrary Python instead, ask it to use the editable feature schema above.</p>
+<h2 id="check-your-result">Check your result</h2>
+<p>Each project has exactly two parts, each with two ordered features. Base dimensions
+are 60 × 40 × 8 mm; arm dimensions are 100 × 18 × 6 mm. Both bores are 8 mm at their
+local origins. You can reopen and numerically edit the profiles.</p>
+<p>The complete <a href="{{root}}assets/studio-tutorial/downloads/features.json">reference feature file</a> also includes the
+joint from lesson 3. Use it for comparison now; pasting it would skip the assembly
+exercise. Save and build after that exercise so the final pose is meaningful.</p>
+<h2 id="if-a-feature-fails">If a feature fails</h2>
+<ul>
+<li><strong>No material was removed:</strong> check operation Cut material, centre and depth.</li>
+<li><strong>Arm became two disconnected solids:</strong> an added feature must connect to the
+current part. Make a new part for a separate object.</li>
+<li><strong>Bore is at the far end:</strong> check its own offset; it does not inherit the
+rectangle's offset of 40 mm.</li>
+<li><strong>Draft disappeared after reload:</strong> Apply only updates the draft. Save before
+leaving the page. A native preview is also unsaved.</li>
+</ul>
+<p>Next: <a href="03-assembly-model.html">connect the two parts and build their model</a>.</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="01-start.html">← Previous</a><a href="index.html">Course contents</a><a href="03-assembly-model.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/02-cad.md">Markdown source</a></nav>
+</div>

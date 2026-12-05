@@ -1,0 +1,130 @@
+<!--meta
+title: 4. Change files and recover mistakes · Beitlab Studio
+description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+layout: docs
+section: docs
+-->
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="03-assembly-model.html">← Previous</a><a href="index.html">Course contents</a><a href="05-import.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/04-files.md">Markdown source</a></nav><h1>4. Change files and recover mistakes</h1>
+<p><strong>Goal:</strong> lengthen the arm from 100 to 120 mm while holding the pivot and left
+end fixed. You will understand how a graphical edit and a source edit describe
+the same change. Start from the successfully built project in lesson 3.</p>
+<h2 id="know-what-is-saved">Know what is saved</h2>
+<p><code>cad/features.json</code> stores the workshop's ordered features and joints. A manual
+workshop save writes this source to the project history. Files lets you read or
+edit it directly. Keep one active editing path at a time: save/close the workshop
+before changing the same file in Files, and reload the workshop after a file edit.</p>
+<p>A saved change is a <strong>commit</strong>. A build is a separate result made from saved
+inputs. A <strong>version</strong> names a checkpoint of the whole project. None of those is
+the same as an unsaved preview.</p>
+<h2 id="do-it-yourself-edit-the-sketch">Do it yourself: edit the sketch</h2>
+<ol>
+<li>In CAD open <strong>Edit parts</strong>, select <code>arm</code>, then its first rectangle sketch.</li>
+<li>Change <strong>Width (mm)</strong> from <code>100</code> to <code>120</code>.</li>
+<li>Change <strong>Offset X (mm)</strong> from <code>40</code> to <code>50</code>.</li>
+<li>Keep height <code>18</code>, depth <code>6</code>, the bore at zero and the pivot unchanged.</li>
+<li>Apply and <strong>Save and build</strong>. Rebuild <strong>Model</strong> too if its result is stale.</li>
+<li>Pose the arm at zero and at ±30°. Its left end remains X = −10 mm in the
+arm frame, while the right end moves from +90 to +110 mm.</li>
+</ol>
+<p>Why two values? A centred rectangle's left edge is <code>centre − width/2</code>.
+Before: <code>40 − 100/2 = −10</code>. After: <code>50 − 120/2 = −10</code>.
+Changing only width gives <code>40 − 120/2 = −20</code>: the wrong left end.</p>
+<h2 id="do-the-same-edit-in-files">Do the same edit in Files</h2>
+<p>You can use this route instead of the sketch editor. To practise both, restore
+the baseline through the normal editor first; do not lengthen it twice.</p>
+<ol>
+<li>Open <strong>All tools → Files</strong> and select <code>cad/features.json</code>.</li>
+<li>Find the part whose <code>id</code> is <code>arm</code>, then its first additive rectangle.</li>
+<li>Change only its <code>size_mm</code> and first <code>offset_mm</code> number:</li>
+</ol>
+<pre><code class="language-json">"size_mm": [120, 18],
+"offset_mm": [50, 0, 0]
+</code></pre>
+<ol start="4">
+<li>Enter <code>Lengthen arm; keep pivot and left end fixed</code> in <strong>Change note</strong>,
+then click <strong>Save (commit)</strong>.</li>
+<li>Open <strong>History</strong> and inspect that saved change. It should contain two numeric
+edits, not a new unrelated robot.</li>
+<li>Return to CAD, reload the saved source if asked, and rebuild CAD and Model.</li>
+</ol>
+<p><strong>New file</strong> creates a path in the project. Use it for a note such as
+<code>docs/tutorial-notes.md</code>, then save its content. To discard an unsaved file edit, reopen the file and confirm the
+<strong>Discard your unsaved changes</strong> prompt. This does not undo an already saved commit. For a saved mistake, edit the
+values back and save a new corrective change, or use a restore action only when
+its review shows exactly what will be restored.</p>
+<h2 id="with-beitlab-ai">With Beitlab AI</h2>
+<p>Save any manual draft before asking the assistant to read it. Send:</p>
+<blockquote>
+<p>In <code>cad/features.json</code>, lengthen only <code>arm</code> from 100 to 120 mm. Keep the
+pivot and the arm's left edge fixed. Change its first rectangle's size_mm
+to [120,18] and offset_mm to [50,0,0]. Preserve the bore, depth, base,
+hardware fields if present, all joints and the control files. Show the
+smallest diff and explain the left-edge calculation before I apply it.</p>
+</blockquote>
+<p>Open the file listed in the proposal. Use Keep/Reject at the change or file level
+as needed, then the explicit Apply action for the intended changes. If the agent
+proposes changing both parts, reject those extra changes. Build and inspect the
+same two end positions. The agent's temporary tries do not replace your saved
+project result.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/15-file-revision.png" aria-label="Open screenshot: The revised feature source saved in the Files editor"><img src="{{root}}assets/studio-tutorial/assets/15-file-revision.png" alt="The revised feature source saved in the Files editor" loading="lazy" decoding="async"></a><figcaption>The revised feature source saved in the Files editor</figcaption></figure>
+<p><em>Inspect the arm feature: length 120 mm, centre X50. The joint definition remains unchanged.</em></p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/12-ai-prompt-draft.png" aria-label="Open screenshot: An AI assistance prompt typed in Studio, before Send"><img src="{{root}}assets/studio-tutorial/assets/12-ai-prompt-draft.png" alt="An AI assistance prompt typed in Studio, before Send" loading="lazy" decoding="async"></a><figcaption>An AI assistance prompt typed in Studio, before Send</figcaption></figure>
+<p><em>This is an unsent prompt, not an AI reply. Sending is a separate action using your AI allowance.</em></p>
+<h2 id="handle-stale-results-and-conflicts">Handle stale results and conflicts</h2>
+<ul>
+<li><strong>Stale</strong> means a result was made for different saved inputs. It is useful
+historical evidence, but is not a fresh check of your edit. Rerun the affected
+CAD, Model and later tests.</li>
+<li>If another session saved the same source, Studio may refuse your old draft.
+Copy your unsaved text to a personal note, inspect the current saved version,
+reload and reapply the intended change. Do not force old content over new work.</li>
+<li>Do not edit <code>records/</code>, imported originals or generated read-only files. Change
+the editable source that produces them.</li>
+</ul>
+<h2 id="make-a-checkpoint">Make a checkpoint</h2>
+<p>Open <strong>Versions</strong>, enter a name such as <code>Tutorial arm geometry v1</code>, add a note
+with your dimensions, and choose <strong>Make version</strong>. Read the reported readiness
+and blockers. A named version is still useful even when the project has no
+qualified controller, electronics or firmware; do not expect this geometric
+exercise to earn a complete robot readiness level.</p>
+<h2 id="check-your-result">Check your result</h2>
+<p>The manual and AI project diffs express the same geometry change. Both arm bores
+stay at local (0,0), and both zero-pose left ends stay at −10 mm. History explains
+what you changed. You can export the project ZIP for current files or a git bundle
+for history without installing git to complete the lesson.</p>
+<p>For the following import and control exercises use the original 100 mm baseline,
+or clearly note the 120 mm revision. The downloadable exports are the 100 mm
+baseline; comparing them with a 120 mm project would mix revisions.</p>
+<p>Next: <a href="05-import.html">import the same robot</a>.</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="03-assembly-model.html">← Previous</a><a href="index.html">Course contents</a><a href="05-import.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/04-files.md">Markdown source</a></nav>
+</div>
