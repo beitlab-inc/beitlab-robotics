@@ -1,0 +1,548 @@
+{
+  "home": {
+    "image": "assets/pan-tilt/home.jpg",
+    "caption": "My robots: choose Build manually for the first project.",
+    "sha256": "02b3b5ec5203aac0fe451e4df35fa91c0c633b9e6a93aac19965ff48d33f8ff1",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "new-project": {
+    "image": "assets/pan-tilt/new-project.jpg",
+    "caption": "Name the private project Pan\u2013tilt pen \u2014 manual.",
+    "sha256": "ae0f6122e910e5eb729d0fa05062ecc30fbcffd7d5e342290fccc3a6bcdb2d6b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "workspace": {
+    "image": "assets/pan-tilt/workspace.jpg",
+    "caption": "The empty Part workshop is ready for the first designed part.",
+    "sha256": "cc57a375040efb296d60778b03ca4b612804a4a85d6f96d7c0549d48dcd396a6",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "cad-base-1": {
+    "image": "assets/pan-tilt/cad-base-1.jpg",
+    "caption": "base feature 1: add rectangle, XY, offset [0, 0, 0] mm.",
+    "sha256": "c4fd2b69618fb3b4c841f8a1f3cc72ea7453759987a3b669eed1b32aed592574",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extrude-base-1": {
+    "image": "assets/pan-tilt/extrude-base-1.jpg",
+    "caption": "Finish sketch, use Forward depth 4 mm, then Apply.",
+    "sha256": "6bed2b4e746e5e87a9f6f1070db29e8fa4d16765ed80c7922b2b3c8cbe768ded",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "history-base": {
+    "image": "assets/pan-tilt/history-base.jpg",
+    "caption": "Read the ordered feature history for base.",
+    "sha256": "53e533bc69ecfd674337d38eeef946d35b0c3c370941864ff9e22ffa4361e684",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "cad-pan_yoke-1": {
+    "image": "assets/pan-tilt/cad-pan_yoke-1.jpg",
+    "caption": "pan_yoke feature 1: add rectangle, XY, offset [0, 0, 0] mm.",
+    "sha256": "b36a008fbeafe77efa2f2b631b9d1b41b6d4582750358f1e47012d4099079aee",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extrude-pan_yoke-1": {
+    "image": "assets/pan-tilt/extrude-pan_yoke-1.jpg",
+    "caption": "Finish sketch, use Forward depth 3 mm, then Apply.",
+    "sha256": "b4111d6522bae793040b07d1d557fc1f7c7919a44e92a1cf6960c072721801a2",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "cad-pan_yoke-2": {
+    "image": "assets/pan-tilt/cad-pan_yoke-2.jpg",
+    "caption": "pan_yoke feature 2: add rectangle, XY, offset [0, -16.5, 3] mm.",
+    "sha256": "2e53b7675184c239dd04f3846a9db79c764731e316c0c51bc2f4fd57e76503d5",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extrude-pan_yoke-2": {
+    "image": "assets/pan-tilt/extrude-pan_yoke-2.jpg",
+    "caption": "Finish sketch, use Forward depth 30 mm, then Apply.",
+    "sha256": "e0a985cd2e68d79307db6dfe36b10a86e745ca55294f34fac3f14a8fa45a0805",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "cad-pan_yoke-3": {
+    "image": "assets/pan-tilt/cad-pan_yoke-3.jpg",
+    "caption": "pan_yoke feature 3: add rectangle, XY, offset [0, 16.5, 3] mm.",
+    "sha256": "1f4b1776c29b6dd49216c134ab11b97ef09497ad668e08bd00f8bedf9aa0c39c",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extrude-pan_yoke-3": {
+    "image": "assets/pan-tilt/extrude-pan_yoke-3.jpg",
+    "caption": "Finish sketch, use Forward depth 30 mm, then Apply.",
+    "sha256": "222ce08087122a21465314336e706162d863e355aee150357bb7026d3470ac32",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "cad-pan_yoke-4": {
+    "image": "assets/pan-tilt/cad-pan_yoke-4.jpg",
+    "caption": "Nominal diameter12 XZ clearance bores through both ears; real servo interfaces still need measurement.",
+    "sha256": "e6b5f66a061a74fee1f485973d127a1cfa9eac1f6ef3a7fff9df6048ec3f1e68",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extrude-pan_yoke-4": {
+    "image": "assets/pan-tilt/extrude-pan_yoke-4.jpg",
+    "caption": "Forward36 cuts fromY+18 toY\u221218 through both ears.",
+    "sha256": "225654a98246869174bf772c5243b00778eb1b056ab09db98a7b99f560b65095",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "history-pan_yoke": {
+    "image": "assets/pan-tilt/history-pan_yoke.jpg",
+    "caption": "Read the ordered feature history for pan_yoke.",
+    "sha256": "550e127ebab97e8f55d990dbbb70024f6dc41472609266285281bf062f1da5b3",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "cad-pen_holder-1": {
+    "image": "assets/pan-tilt/cad-pen_holder-1.jpg",
+    "caption": "pen_holder feature 1: add rectangle, YZ, offset [0, 0, 0] mm.",
+    "sha256": "7d444e5b03962643d5090bd6b897c809422155d74c2b64e0a22cfdf762338b1d",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extrude-pen_holder-1": {
+    "image": "assets/pan-tilt/extrude-pen_holder-1.jpg",
+    "caption": "Finish sketch, use Forward depth 8 mm, then Apply.",
+    "sha256": "74de4a8dc8f186f8244471ee43cff4dab2974aa2c4d67ebb68bdcd2292e2b62a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "cad-pen_holder-2": {
+    "image": "assets/pan-tilt/cad-pen_holder-2.jpg",
+    "caption": "pen_holder feature 2: add circle, YZ, offset [8, 0, 0] mm.",
+    "sha256": "e775e887022a3dbeb099e855d2ef99e3ceecc760e487b769e3a5283d93ef812c",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extrude-pen_holder-2": {
+    "image": "assets/pan-tilt/extrude-pen_holder-2.jpg",
+    "caption": "Finish sketch, use Forward depth 30 mm, then Apply.",
+    "sha256": "7ec0be3e9f9e9beeaa64f7d016c06d9d3bc21aa35d55d0e191a0b79e30604431",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "cad-pen_holder-3": {
+    "image": "assets/pan-tilt/cad-pen_holder-3.jpg",
+    "caption": "pen_holder feature 3: cut circle, YZ, offset [0, 0, 0] mm.",
+    "sha256": "77ef1b0dab47e158f496bfc75f8bf300f7fcfb015257a3f788b9bfbe8b636d8b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "extrude-pen_holder-3": {
+    "image": "assets/pan-tilt/extrude-pen_holder-3.jpg",
+    "caption": "Finish sketch, use Forward depth 38 mm, then Apply.",
+    "sha256": "a032e1e016d7a91cbb7d7e16b582afc2c4f501041036a829b4cccbca2218f488",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "history-pen_holder": {
+    "image": "assets/pan-tilt/history-pen_holder.jpg",
+    "caption": "Read the ordered feature history for pen_holder.",
+    "sha256": "69789dafaf62e53a9157a2c1132bdf5268d768abc4fab3f4f1f10cfe674dbf05",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "joint-pan": {
+    "image": "assets/pan-tilt/joint-pan.jpg",
+    "caption": "Exact pan local anchors, axis and conservative travel limits.",
+    "sha256": "8d61a276f639c287179015672fa95794f7725fdf4eb2b34f01281c282843c82b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "joint-tilt": {
+    "image": "assets/pan-tilt/joint-tilt.jpg",
+    "caption": "Exact tilt local anchors, axis and conservative travel limits.",
+    "sha256": "4b62b4b3a2649505d5d02219bfa97d725784400303dc7d1b702b17f70faf814c",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "cad-result": {
+    "image": "assets/pan-tilt/cad-result.jpg",
+    "caption": "Read the actual completed CAD checks and their scope.",
+    "sha256": "462a28b32f3faabef0fe1113d470d92532f9d9103c1cf848bbc143e19c35bb63",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "model-result": {
+    "image": "assets/pan-tilt/model-result.jpg",
+    "caption": "A connected three-link model with two passive joints.",
+    "sha256": "ad45b4de4b3db5ed39b4e384c93db87c3fb4f5f79521092ff8da28fee5d386bd",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "model-pan": {
+    "image": "assets/pan-tilt/model-pan.jpg",
+    "caption": "Pan turns about +Z; yoke and holder move together.",
+    "sha256": "cfd6e7ac447b68cbf3b78e69b2f53f7b39933a48c3860e60526c860434d65c59",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "model-both": {
+    "image": "assets/pan-tilt/model-both.jpg",
+    "caption": "Positive tilt about \u2212Y raises the holder.",
+    "sha256": "ed488e01812763a870e6fdedd07ff2439b7da11b1f66eeed0332cc0ac911623a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "model-zero": {
+    "image": "assets/pan-tilt/model-zero.jpg",
+    "caption": "Return both axes to zero before comparisons and exports.",
+    "sha256": "e7be97c1bd7201700439069d43c87cd2c61eeff892c8901908d36299617b5457",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "model-collisions": {
+    "image": "assets/pan-tilt/model-collisions.jpg",
+    "caption": "Keep the browser collision guard enabled; adjacent links are excluded.",
+    "sha256": "cec52887a766731be5d8855afe71a470356211c98738f2d630b3add4b745a34a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "model-export": {
+    "image": "assets/pan-tilt/model-export.jpg",
+    "caption": "Download the built articulated model and its meshes.",
+    "sha256": "147dbc11a023079507352150e58f8fe18b1b0f27a2e150b9366e794c2d392cc8",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "files-start": {
+    "image": "assets/pan-tilt/files-start.jpg",
+    "caption": "Files exposes the saved native project sources.",
+    "sha256": "3fa800cc085ba4e83db9677f5b11bd1669e2dc8164651a6aebf21c8db1cbb8f5",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "files-cad": {
+    "image": "assets/pan-tilt/files-cad.jpg",
+    "caption": "Read the saved three-part and two-joint source before editing it.",
+    "sha256": "c33e1e4fb9609351fec6150226513b2ef498b4fda282efaf4a6596a36ba9ada7",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "ai-project": {
+    "image": "assets/pan-tilt/ai-project.jpg",
+    "caption": "The separate AI project and exact brief are ready; this screen does not show an executed AI response.",
+    "sha256": "4ce2b486b28ce67444b813f55912644770a1450411c5cb10cfdba4a84aeff3ca",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "library-mg90s": {
+    "image": "assets/pan-tilt/library-mg90s.jpg",
+    "caption": "Read the actual MG90S purchased envelope and source notes.",
+    "sha256": "616eafb95f10e0bb7a370302f5fa6d29abbd1e88bec43e651c1f0e87fcab8a80",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "files-hardware": {
+    "image": "assets/pan-tilt/files-hardware.jpg",
+    "caption": "The hardware list declares two purchased servo instances and their host frames.",
+    "sha256": "35f461cc749b16d8d09866b5e2bd1883eee2adad9735991b2cfe62d3cd3e523c",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "hardware-requirements": {
+    "image": "assets/pan-tilt/hardware-requirements.jpg",
+    "caption": "State the actual pen task and unresolved physical measurements.",
+    "sha256": "d854770690d6d87431094cd636e1009dd8622d4b63bb16e5fc4baf2e266468a6",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "hardware-electronics": {
+    "image": "assets/pan-tilt/hardware-electronics.jpg",
+    "caption": "No physical board or pin/driver capability is inferred from this model-only project.",
+    "sha256": "70f3eca7ac47f091b29771a8c5f005f4440940f76b7a85c94a8921b417929715",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "hardware-firmware": {
+    "image": "assets/pan-tilt/hardware-firmware.jpg",
+    "caption": "Read the actual firmware prerequisites and unavailable inputs.",
+    "sha256": "bda7677489e11bcd69d637d578817a1c09a4008cffa7674c5a39c985aee6be44",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "hardware-blockers": {
+    "image": "assets/pan-tilt/hardware-blockers.jpg",
+    "caption": "The course has no qualified physical board, evaluation or permitted motion path.",
+    "sha256": "1c84b792f06ef55a158f2214ab334545d2e32c7bdd9658821742e71fcb169740",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "cad-servos": {
+    "image": "assets/pan-tilt/cad-servos.jpg",
+    "caption": "Three designed parts and two purchased MG90S references, with open mechanical qualifications.",
+    "sha256": "e0175ffd869b1bda0422a5f01127905e68c0530d20f4452fdd7ddf53b4c449a0",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "cad-step": {
+    "image": "assets/pan-tilt/cad-step.jpg",
+    "caption": "Download exact geometry separately from the designed-parts ZIP.",
+    "sha256": "b0b351616c0bf63e6103150c9cf386092cb459696a065b2b897d63bd1b785f3d",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "model-servos": {
+    "image": "assets/pan-tilt/model-servos.jpg",
+    "caption": "Purchased servo cases follow their host links; the joints remain passive.",
+    "sha256": "45d02de2b7e4598a747bf586592c624ba2eed899f68a3e887b2b6f8da5383356",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "edit-sleeve": {
+    "image": "assets/pan-tilt/edit-sleeve.jpg",
+    "caption": "Lengthen the sleeve30\u219234 without moving its start or the joint axis.",
+    "sha256": "4a8fcc5853760fc184e57db68d31ab630914a90af962fdf2b4d84b2a0e57f969",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "edit-bore": {
+    "image": "assets/pan-tilt/edit-bore.jpg",
+    "caption": "Extend the through bore38\u219242 to match the longer sleeve.",
+    "sha256": "a0dfef7882f9a6188d642cfcaedbc60376a5978f5644c634c272dddebc9c0cdc",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "history": {
+    "image": "assets/pan-tilt/history.jpg",
+    "caption": "Read saved source history and the previous baseline checkpoint.",
+    "sha256": "8c3d2e99e413327d029f675ae826f4fb743c66ac6adc35750957216fc127110b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "version": {
+    "image": "assets/pan-tilt/version.jpg",
+    "caption": "A named project version must be assessed against actual current evidence.",
+    "sha256": "68b044f74ba18619553294519e117244e3628ba1c88b96a1c4bcfeccd676ee73",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "control-new-file": {
+    "image": "assets/pan-tilt/control-new-file.jpg",
+    "caption": "Create the exact supported control/architecture.yaml path.",
+    "sha256": "949538064adf1d6e19dea7c20189a2b2cf596fd3a1e2d43991b5161d6e29cc12",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "control-source": {
+    "image": "assets/pan-tilt/control-source.jpg",
+    "caption": "The full source includes two resources, four components and three experiments.",
+    "sha256": "597eaaf31b6f445c0b2fdeb524c843c2f79bb904b82c1b1ea8a18e0d4f8a3643",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "control-target": {
+    "image": "assets/pan-tilt/control-target.jpg",
+    "caption": "The target is an ordered [pan,tilt] vector in radians.",
+    "sha256": "cc7c6097e664266160f090e75a4dbd9a4d54fee324634b9000da75d44944d3fa",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "control-resources": {
+    "image": "assets/pan-tilt/control-resources.jpg",
+    "caption": "Position resources stay explicitly unbound to physical joints.",
+    "sha256": "f5dec42363f85fc4c3bc221e28ba3233521b1ec0a073813c5e083d7cf5da4920",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "control-model": {
+    "image": "assets/pan-tilt/control-model.jpg",
+    "caption": "Frequency4Hz and damping1 are assumed response values, not PWM settings.",
+    "sha256": "99bf9bdd5df2d3855a6542c4f85507d14a9f8e27e34de1fec6ba5bddbbae5146",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "import-urdf": {
+    "image": "assets/pan-tilt/import-urdf.jpg",
+    "caption": "Read the actual two-axis portable URDF report, warnings and inferred fields.",
+    "sha256": "736038010809b71fef858aec169cd54a77a7a7ab4a6736cad2b1fdc19ad14cf2",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "import-create": {
+    "image": "assets/pan-tilt/import-create.jpg",
+    "caption": "A separate name, fixed base and truthful source-rights declaration precede Create robot.",
+    "sha256": "b00e9e7e7b2459bbcad4c39a72c9b906d6fe10280d792bd2679fc4904a157cbd",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "import-model": {
+    "image": "assets/pan-tilt/import-model.jpg",
+    "caption": "The imported model preserves pan and tilt names, signs and ranges.",
+    "sha256": "802ffc2890c37461e0ecfe18ce8bf823c61d5320508b337cd34630b5c1e67353",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "import-step": {
+    "image": "assets/pan-tilt/import-step.jpg",
+    "caption": "STEP geometry is inspected separately from its inferred joint description.",
+    "sha256": "6030ca201ccafb9e61c69d9cf2cdddb64686a89a92573ad7860e4fdad702b0eb",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "import-step-review": {
+    "image": "assets/pan-tilt/import-step-review.jpg",
+    "caption": "Read the actual proposed STEP joint source; appearance does not qualify an articulation.",
+    "sha256": "f1c789b47c403c3bb25fef29b4af07dd7317b60310de4c385a04c7cc7f80f924",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "import-loose": {
+    "image": "assets/pan-tilt/import-loose.jpg",
+    "caption": "Three designed STLs are imported with explicit millimetre units and estimated density.",
+    "sha256": "44df66ec5d001396de067f9c1f91fcdf67edcc7d3bbd21ff65ba213b773bb2ed",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "assemble-tree": {
+    "image": "assets/pan-tilt/assemble-tree.jpg",
+    "caption": "Loose geometry starts in an assembly tree; this is not the accepted native joint tree.",
+    "sha256": "4f55a8579fd65a18df7ba124c317ea7f08934eb53bec932c6d78c54faecc2e84",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "assemble-part": {
+    "image": "assets/pan-tilt/assemble-part.jpg",
+    "caption": "Read actual feature descriptions and the staging residual before attempting placement.",
+    "sha256": "d32cc060972172e1483524dc9ec7adb4bf73e3b91b0f6b9801f637af67dd8c30",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "control-graph": {
+    "image": "assets/pan-tilt/control-graph.jpg",
+    "caption": "The named function shows the typed target, rate limiter and two assumed position drives.",
+    "sha256": "f62c9ad9bab287a3dee03cac0a98062b984181eb49ed6c907390f650854d602a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "control-run": {
+    "image": "assets/pan-tilt/control-run.jpg",
+    "caption": "Run the declared two_axis_step experiment through Studio\u2019s sandbox.",
+    "sha256": "df86d6a8768bbcce5f9fe0b15a92b18c36d2150f9d92855c09e0ec003b26cb95",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "control-result": {
+    "image": "assets/pan-tilt/control-result.jpg",
+    "caption": "Read the completed two_axis_step criteria and their actual scope.",
+    "sha256": "4cfb8bf8c437da9b5efacf026193d5c28caefbec1444229828cbc4de17305147",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "experiments-list": {
+    "image": "assets/pan-tilt/experiments-list.jpg",
+    "caption": "Experiments retains the declared tests and their saved results.",
+    "sha256": "c712a545b890bb9f20caf77102f14a6a0685bfbed1d59032f8d18f5a646e9f61",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "experiments-plot": {
+    "image": "assets/pan-tilt/experiments-plot.jpg",
+    "caption": "Saved plots display the actual recorded model samples.",
+    "sha256": "e79c72c480034f97d16fc1132568a1bcf9d147443581466767b893dec66aff16",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "experiments-spec": {
+    "image": "assets/pan-tilt/experiments-spec.jpg",
+    "caption": "Read this execution\u2019s scope and exact numerical criteria.",
+    "sha256": "f110b12f5f37393ca8ff16c49373bb589049a21670af0c3213cac1ba8db14b22",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "experiments-parameters": {
+    "image": "assets/pan-tilt/experiments-parameters.jpg",
+    "caption": "Saved parameters belong to this execution, even after the current source changes.",
+    "sha256": "2d8e5913314a2ea49aa779174c6865720c60863e310bea21f77e39d4e1c4a17e",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "slow-edit": {
+    "image": "assets/pan-tilt/slow-edit.jpg",
+    "caption": "Change only the assumed tilt response frequency4\u21920.5Hz.",
+    "sha256": "2714c170f76676f6a929fac1b71c9a16728856d64888933c40d0145568553b5e",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "slow-run": {
+    "image": "assets/pan-tilt/slow-run.jpg",
+    "caption": "Run the declared two_axis_step experiment through Studio\u2019s sandbox.",
+    "sha256": "eef4067b862f0763f77c411251c6e44bceeb416e8dc9f256af93e32ad392260e",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "slow-result": {
+    "image": "assets/pan-tilt/slow-result.jpg",
+    "caption": "Read the completed two_axis_step criteria and their actual scope.",
+    "sha256": "66d6cca4b8f9b98d5e8af9e08723ab53a99f460447d17f4aa677d4f55631b2bb",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "experiment-compare": {
+    "image": "assets/pan-tilt/experiment-compare.jpg",
+    "caption": "The saved comparison shows a tilt-only frequency change and its failed RMS criterion.",
+    "sha256": "b33cf6f1aaef1108810cb84230da886ee162e2c70322ca6dbb29c1fc8ed81c57",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "circle-run": {
+    "image": "assets/pan-tilt/circle-run.jpg",
+    "caption": "Run the declared circle_trace experiment through Studio\u2019s sandbox.",
+    "sha256": "bc83b6f86dd6d7a7cbadeee0e1efb3bdd6aa308faebc97c5bb91b29ddc057c22",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "circle-result": {
+    "image": "assets/pan-tilt/circle-result.jpg",
+    "caption": "Read the completed circle_trace criteria and their actual scope.",
+    "sha256": "ce1fe5b35549537c4ae540cc05fe1456c75f87b80f359e7a6a81e7041f4761dd",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "square-run": {
+    "image": "assets/pan-tilt/square-run.jpg",
+    "caption": "Run the declared square_trace experiment through Studio\u2019s sandbox.",
+    "sha256": "d013d7b6905e463e0ea50970b4e6fc08928c58db020ef80c960ab1241011563a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "recipe-rectangle": {
+    "image": "assets/pan-tilt/recipe-rectangle.jpg",
+    "caption": "Draw approximately, then enter the exact64\u00d754mm dimensions.",
+    "sha256": "71387335b1b8c27edde2088cc8087eb06e871f7720c02ab82f49b650bfbe7881",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "recipe-dimension": {
+    "image": "assets/pan-tilt/recipe-dimension.jpg",
+    "caption": "An exact dimension and sketch Undo/Redo apply within the active sketch.",
+    "sha256": "4a1841e253aad73ffa969db58d3ad83d78c6d9358262d40bb5d0f1abe946e131",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "square-result": {
+    "image": "assets/pan-tilt/square-result.jpg",
+    "caption": "Read the completed square_trace criteria and their actual scope.",
+    "sha256": "236d6dc34d11576db8a6b2e30b21a8dcc91a8e5e62f65140ea1d11eb98951863",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "recipe-outline": {
+    "image": "assets/pan-tilt/recipe-outline.jpg",
+    "caption": "Finish a closed outline before trying to extrude it.",
+    "sha256": "61f6e7207b830dd638e162971545b2f050b3cd55483bf8fe16738cc6edfc862e",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "recipe-constraint": {
+    "image": "assets/pan-tilt/recipe-constraint.jpg",
+    "caption": "Apply the supported Horizontal constraint to the selected edge.",
+    "sha256": "8d4a2f6f3715fb8327da012911324d1a6fffc1108fe5d61267eddd80b2cd9f19",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "shape-artifacts": {
+    "image": "assets/pan-tilt/shape-artifacts.jpg",
+    "caption": "Download experiment record includes the verified saved model traces and source context.",
+    "sha256": "dca46840564b33028406d04600faf9debd71c1baa7c2b6c33637c46f87c5c30b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "recipe-pattern": {
+    "image": "assets/pan-tilt/recipe-pattern.jpg",
+    "caption": "Two nominal diameter3 mounting holes are spaced52mm along sketchU.",
+    "sha256": "6946ee391b4ec2777653147972fb4f3c7f24b674c971b3e2c71185bf64b0b086",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "square-slow-run": {
+    "image": "assets/pan-tilt/square-slow-run.jpg",
+    "caption": "Run the declared square_trace experiment through Studio\u2019s sandbox.",
+    "sha256": "6e63125edef543d4d574b2280c9252dbd4e4718276ab3fbf3c49ac2d705ad945",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "recipe-preview": {
+    "image": "assets/pan-tilt/recipe-preview.jpg",
+    "caption": "Inspect both actual through holes in the native single-part solid.",
+    "sha256": "1d07172496b91ed2bfbdc54fb01bd892fb0c0f496a0d17c511fed41d6611ddf2",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "shape-lab-circle": {
+    "image": "assets/pan-tilt/shape-lab-circle.jpg",
+    "caption": "The shape lab is an ideal Cartesian plan, not live hardware or an ink trace.",
+    "sha256": "044f73e173fbff5c4f712f72ff390dad98a78e7bc4824e7f3af3cf12930f2517",
+    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
+  },
+  "shape-lab-angles": {
+    "image": "assets/pan-tilt/shape-lab-angles.jpg",
+    "caption": "Inspect [pan,tilt] angle order, ranges and required axial travel.",
+    "sha256": "be4e336315a13daddbbf4916fe43ff626916bbdad4d8c4d7a864c39a82d9aeeb",
+    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
+  },
+  "shape-lab-square": {
+    "image": "assets/pan-tilt/shape-lab-square.jpg",
+    "caption": "Square sides are sampled in Cartesian space before the inverse angle mapping.",
+    "sha256": "c0d7b194a953f9c8c1fce8943311731d6f2ab456485fe123329470d4a1611d6a",
+    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
+  },
+  "shape-table": {
+    "image": "assets/pan-tilt/shape-table.jpg",
+    "caption": "The same target table gives millimetres, degrees and passive reach.",
+    "sha256": "c361f9a8d2d7736dee4a6004b8d98f3ad591a40ac4f9dd2cf27f96f96544d951",
+    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
+  },
+  "shape-lab-result": {
+    "image": "assets/pan-tilt/shape-lab-result.jpg",
+    "caption": "Orange comes from an actual loaded Studio model record; no physical feedback or measured ink is claimed.",
+    "sha256": "c1a6338fd3a6978a2aa954605b53a8eef78590cce8a87f5f38d354f5c11719cf",
+    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
+  },
+  "hardware-calibration": {
+    "image": "assets/pan-tilt/hardware-calibration.jpg",
+    "caption": "Illustrative calibration worksheet: actual pulse limits and driver values must be measured.",
+    "sha256": "b24cbe3b835cf8d20c97820cba9d80e64651c9ba3e2ee334e7dc6b2d32cfe6fe",
+    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
+  },
+  "square-slow-result": {
+    "image": "assets/pan-tilt/square-slow-result.jpg",
+    "caption": "Read the completed square_trace criteria and their actual scope.",
+    "sha256": "edf98a1b64d137e668a7ece2aa3fa04478c5ebe437a85c3bad439307be92b85e",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "square-slow": {
+    "image": "assets/pan-tilt/square-slow.jpg",
+    "caption": "The slow-tilt square completed, with the actual model tracking criterion failed.",
+    "sha256": "f26a3d33316f42b8b93a9b0083e010b8e30e81de20d6d2f981a180faefc1bda9",
+    "capture": "actual Studio browser; orange outline marks the control"
+  }
+}

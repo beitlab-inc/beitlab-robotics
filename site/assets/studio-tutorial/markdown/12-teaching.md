@@ -1,184 +1,83 @@
-# 12. Teacher checklist and glossary
+# 12. Teach the same project with and without AI
 
-Run the course as paired work: a manual project and a separate AI-assisted
-project. Learners should explain decisions in both. The AI project is not a
-shortcut around reading source, plotting results or checking units.
+**Goal:** learners explain how a paper-space shape becomes two coordinated angle
+commands, and separate CAD/model evidence from a real drawing.
 
-## Suggested lesson structure
+## Suggested sessions
 
-Use lessons 1–3 for a geometry/assembly session, 4–5 for revision/import, and 6–8
-for control and experiment interpretation. The [CAD recipes](09-cad-recipes.md)
-are extension work. Course times are estimates; allow for server builds.
+Session 1: start, sketch eight features, assemble two joints and pose both axes.
+Session 2: add purchased servo references, revise a bore/length pair and import an
+export. Session 3: run the two-axis bench and slow-axis comparison. Session 4: derive
+the paper map, run circle/square experiments and assess contact/driver prerequisites.
+No hardware or AI allowance is needed to complete the core Studio exercises.
 
-Before starting, confirm that the class has invited accounts, can reach Studio,
-and has the appropriate allowance if using AI. Keep demo-only data in the local
-demo. Do not put a real customer's private design into a demo AI account. Read
-any active project/lesson restrictions before requesting solutions from the agent.
-
-## Shared acceptance checklist
-
-| Checkpoint | Evidence to show in both projects |
+| Shared checkpoint | Evidence in manual and AI projects |
 | --- | --- |
-| Start | Two named private projects, reopenable from My robots |
-| Sketch | Exact base 60×40, arm 100×18, XY profiles |
-| Features | Depths 8/6; 8 mm bores at local zero; editable history |
-| Assembly | base→arm, one pivot, parent Z10/child Z0, +Z, ±60° |
-| CAD/Model | Saved build outcomes and actual warnings; zero and ±30° poses |
-| Edit | 120 mm arm centre X50; left edge/pivot retained; new saved change |
-| Import | Correct source rights, fixed base, units, matching zero pose; imported joints reviewed |
-| Controller | Three components, typed feedback, kp4/ki0.2, 100 Hz, assumed tau0.08 |
-| Baseline | Actual saved RMS/final values; both declared criteria pass |
-| Comparison | kp1 run with other settings fixed; older baseline still readable |
-| Explanation | Why low gain can fail; what the assumed drive excludes |
-| Source review | Smallest intended diff; no unrelated replacements |
-| Limits | No claim of hardware qualification; no complete readiness claim from the scoped test |
+| Private source | Two named, separately reopenable projects |
+| CAD | Three designed parts, eight ordered features, exact reference planes/offsets |
+| Assembly | base → pan_yoke → pen_holder; pan+Z; tilt−Y; world originZ61 |
+| Purchased references | Two mg90s instances, correct hosts, excluded from printable parts |
+| Revision | Sleeve30→34 and bore38→42 together; old source/history remains readable |
+| Import | Source rights, correct units/base; articulation reviewed rather than inferred from appearance |
+| Control | [pan,tilt], position interfaces,50 Hz model rate, bounded speed and assumption provenance |
+| Step test | Actual saved four-criterion baseline, compared with one slow-tilt change |
+| Shape | Same24-interval targets, bounded ranges and actual model execution |
+| Contact | Required variable reach, passive slide, preload/travel limits and manual pen lift explained |
+| Physical commands | Calibrated neutral/sign/slope, clamped pulses, known board/driver prerequisites |
+| Limits | No invented encoder feedback, ink trace or hardware qualification |
 
-For AI work, add the prompt, the proposed diff and which changes the learner
-kept or rejected. Do not grade by exact phrasing of an agent reply. Compare IDs,
-geometry, units, links and observed results. If the agent proposes a different
-robot, ask the learner to identify the mismatch before applying it.
+For AI work collect the prompt, proposed file/diff, what the learner kept/rejected
+and the actual source/test result after apply. Grade the shared numerical and
+mechanical checkpoints, not an assistant's wording. Prompts in these docs are
+instructional text unless the verification record explicitly identifies an
+executed AI turn. Screenshots never stand in for actual physical drawing evidence.
 
-## Questions that reveal understanding
+## Questions to check understanding
+1. Explain why a rigid pen on a pan–tilt head cannot remain on a flat sheet, and which passive movement solves that contact geometry.
 
-1. Why is the arm sketch centred at X40 while its hole is at X0?
+   ![Reach changes across a flat page even when two rotation axes intersect.](assets/pan-tilt/shape-lab-angles.jpg)
 
-   <!-- step-shot:12-teaching--questions-that-reveal-understanding--1 -->
+2. For(U,V)=(10,10) mm and D 100 mm, explain why the two target angles are approximately 5.7106° and5.6824°, not equal to the coordinates.
 
-   ![Question context: the 100 mm arm profile is centred at X40, leaving its left edge at −10 and bore at X0.](assets/steps/12-teaching--questions-that-reveal-understanding--1.jpg)
+   ![Length coordinates must be converted through the inverse geometry.](assets/pan-tilt/shape-table.jpg)
 
-   <!-- /step-shot -->
+3. Explain why tilt about−Y gives upward-positive movement in this course, and why servo wiring/horn orientation may still require a separate pulse sign.
 
-2. Why do parent Z10 and child Z0 create a 2 mm gap?
+   ![Joint geometry and physical PWM calibration are distinct conventions.](assets/pan-tilt/joint-tilt.jpg)
 
-   <!-- step-shot:12-teaching--questions-that-reveal-understanding--2 -->
+4. Explain how the slow-tilt process can finish and reach its last point while failing the RMS tracking requirement.
 
-   ![Question context: parent Z10 and child Z0 place the arm bottom at Z10, 2 mm above the 8 mm base.](assets/steps/12-teaching--questions-that-reveal-understanding--2.jpg)
+   ![Saved metrics describe tracking over time, not just the final pose.](assets/pan-tilt/experiment-compare.jpg)
 
-   <!-- /step-shot -->
+5. Identify which line is a Cartesian plan, which is a loaded model response, and what extra evidence would be required to call either an observed ink trace.
 
-3. How can CAD build successfully while Model reports disconnected parts?
+   ![The lab labels planned and executed model data separately from physical measurements.](assets/pan-tilt/shape-lab-result.jpg)
 
-   <!-- step-shot:12-teaching--questions-that-reveal-understanding--3 -->
+6. Explain why two servos cannot also supply independent pen-up motion and why the operator must raise the pen before approach or repositioning.
 
-   ![Question context: valid solids still need a connected joint tree; this built result includes pivot.](assets/steps/12-teaching--questions-that-reveal-understanding--3.jpg)
+   ![A software path must respect the actual mechanical degrees of freedom and deployment gates.](assets/pan-tilt/hardware-blockers.jpg)
 
-   <!-- /step-shot -->
+## Glossary
 
-4. What changes if you lengthen the arm to 120 but leave its centre at X40?
-
-   <!-- step-shot:12-teaching--questions-that-reveal-understanding--4 -->
-
-   ![Question context: the saved revision uses width120 and centreX50; keeping X40 would move the left edge.](assets/steps/12-teaching--questions-that-reveal-understanding--4.jpg)
-
-   <!-- /step-shot -->
-
-5. Does an 8 mm modelled bore guarantee an 8 mm shaft will fit after printing?
-
-   <!-- step-shot:12-teaching--questions-that-reveal-understanding--5 -->
-
-   ![Question context: diameter8 is nominal CAD geometry, with no measured printed-fit evidence.](assets/steps/12-teaching--questions-that-reveal-understanding--5.jpg)
-
-   <!-- /step-shot -->
-
-6. Why does naming a resource `pivot_axis` not connect this unbound bench to a MuJoCo motor?
-
-   <!-- step-shot:12-teaching--questions-that-reveal-understanding--6 -->
-
-   ![Question context: pivot_axis has no physical joint binding; a name alone cannot connect the bench to MuJoCo.](assets/steps/12-teaching--questions-that-reveal-understanding--6.jpg)
-
-   <!-- /step-shot -->
-
-7. How can a test process complete successfully and still report failed criteria?
-
-   <!-- step-shot:12-teaching--questions-that-reveal-understanding--7 -->
-
-   ![Question context: the kp1 process completed, but its recorded criteria failed.](assets/steps/12-teaching--questions-that-reveal-understanding--7.jpg)
-
-   <!-- /step-shot -->
-
-8. Why does an old saved run keep kp4 after you change the current file to kp1?
-
-   <!-- step-shot:12-teaching--questions-that-reveal-understanding--8 -->
-
-   ![Question context: each saved run retains the parameters and evidence of its own execution.](assets/steps/12-teaching--questions-that-reveal-understanding--8.jpg)
-
-   <!-- /step-shot -->
-
-9. What information does STEP omit compared with the editable feature source?
-
-   <!-- step-shot:12-teaching--questions-that-reveal-understanding--9 -->
-
-   ![Question context: imported STEP requires a separate joint description and does not recreate native sketch history.](assets/steps/12-teaching--questions-that-reveal-understanding--9.jpg)
-
-   <!-- /step-shot -->
-
-10. What would you have to measure before treating tau0.08 as identified drive data?
-
-    <!-- step-shot:12-teaching--questions-that-reveal-understanding--10 -->
-
-    ![Question context: tau_s0.08 is explicitly assumed; identification requires a measured drive response and setup.](assets/steps/12-teaching--questions-that-reveal-understanding--10.jpg)
-
-    <!-- /step-shot -->
-
-Expected reasoning: centred profiles and local coordinates; different local
-anchors; connected model tree; fixed left-edge arithmetic; fabrication tolerances;
-explicit runtime/actuator binding; process status versus performance; historical
-input snapshots; sketch/joint semantics; actual step response and measurement setup.
-
-## A fair manual/AI comparison
-
-Keep dimensions, controller source, stimuli and thresholds identical. Let the
-manual group use this course and supplied files. Let the AI group use prompts,
-source comparison and normal review. Record time as an observation with build/AI
-waiting time, not a universal productivity claim. Give both groups the same
-final check and explanation questions.
-
-When AI is unavailable, learners can complete the full core project manually and
-annotate where they would have asked for help. That is different from an executed
-AI-assisted session. Similarly, prompts printed in these docs are examples, not
-claimed transcripts. The documentation's verification record identifies the real CAD proposal/review
-run separately from the other, unexecuted AI prompt examples.
-
-## Compact glossary
-
-| Term | Meaning in this course |
+| Term | Meaning here |
 | --- | --- |
-| Profile / sketch | Closed 2D shape used by a solid feature |
-| Feature | Ordered operation adding, cutting or treating material |
-| Offset | Profile location in the part's local coordinates |
-| Extrusion | Depth along a sketch plane's normal |
-| Part | Authored solid or purchased geometry instance |
-| Link | Group of geometry that moves rigidly together |
-| Joint | Allowed motion between parent and child links |
-| Anchor | Connection point expressed in one part's own frame |
-| Axis | Direction of a joint's rotation or translation |
-| Zero pose | Assembly state when moving-joint values are zero |
-| Mate | Placement relation used to assemble imported parts |
-| URDF | Robot description of links, joints, geometry and inertial data |
-| MJCF | MuJoCo model description used by supported physics simulation |
-| PI | Proportional plus integral feedback controller |
-| Reference / target | Requested position or other signal |
-| Measured response | Recorded model or hardware output; read which source produced it |
-| RMS error | Root mean square error over evaluated samples |
-| Final absolute error | Magnitude of tracking error at the final evaluated sample |
-| rad / rad/s | Angular position / angular velocity in SI units |
-| Stimulus | Scheduled input change in a test |
-| Criterion | Numerical condition used to evaluate a result |
-| Experiment | Named test definition |
-| Run | One execution with saved inputs, outputs and results |
-| Assumption | A chosen value awaiting measurement or another source |
-| Provenance | Where geometry, parameters or evidence came from |
-| Sandbox | Isolated execution environment for supported project code |
-| SIL | Software-in-the-loop test; read the named plant/scenario and scope |
-| Commit | Saved source change with history |
-| Version | Named checkpoint of the whole project |
-| Stale | Result was made from inputs different from the current saved design |
-| Readiness | Recorded supported stage qualification, not a claim from a screenshot |
+| Pan / tilt | Vertical-axis azimuth / upward-positive elevation |
+| Frame | A declared origin and axis convention |
+| Local anchor | Joint attachment expressed in a part's own coordinates |
+| Inverse map | Paper(U,V) → ordered pan/tilt targets |
+| Forward map | Two angles → intersection with the declared paper plane |
+| Passive travel | Unpowered sliding displacement required to keep the pen in contact |
+| Preload | Spring compression before tracing; must not bottom out or vanish |
+| Position servo | A provided internal position loop, requested through its driver |
+| Model state | Simulated response; not a physical encoder reading |
+| PWM pulse width | Driver command duration within each frame, calibrated per servo |
+| Response frequency | Assumed model dynamic parameter; not PWM repetition frequency |
+| Reference rate limit | Bound on how fast requested joint position changes |
+| RMS / final error | Error over samples / error at the final evaluated sample |
+| Commit / version | Saved source change / named complete project checkpoint |
+| Stale | A result's inputs differ from current saved source |
 
-## Where to go next
-
-Use the [feature reference](10-feature-reference.md) for smaller tools, the
-[hardware chapter](11-hardware.md) for next-stage prerequisites, and the actual
-project's diagnostics when a lesson differs from the screen. For help, collect
-its stage, source revision, exact error and intended result. Do not include
-passwords, API keys or claim secrets in a screenshot or support note.
+**Lesson submission:** show CAD and Model checks, the two-axis baseline/comparison,
+planned and reconstructed model paths, and a list of remaining physical work.
+Say **not verified on hardware** unless you separately performed and recorded the
+real drawing with the actual board, units, fixture and calibration.

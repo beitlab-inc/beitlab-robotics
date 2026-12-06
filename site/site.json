@@ -26,55 +26,55 @@
       "items": [
         {
           "page": "docs/studio/tutorial/index.html",
-          "label": "Learn Beitlab Studio"
+          "label": "Learn Studio: a two-MG90S pan–tilt pen"
         },
         {
           "page": "docs/studio/tutorial/01-start.html",
-          "label": "1. Find your way and start twice"
+          "label": "1. Start two pan–tilt pen projects"
         },
         {
           "page": "docs/studio/tutorial/02-cad.html",
-          "label": "2. Design the base and arm"
+          "label": "2. Design the base, yoke and pen holder"
         },
         {
           "page": "docs/studio/tutorial/03-assembly-model.html",
-          "label": "3. Assemble and generate the model"
+          "label": "3. Assemble pan and tilt and build the model"
         },
         {
           "page": "docs/studio/tutorial/04-files.html",
-          "label": "4. Change files and recover mistakes"
+          "label": "4. Add two MG90S references and make a controlled revision"
         },
         {
           "page": "docs/studio/tutorial/05-import.html",
-          "label": "5. Import the same design"
+          "label": "5. Export and import the pan–tilt project"
         },
         {
           "page": "docs/studio/tutorial/06-control.html",
-          "label": "6. Create position control"
+          "label": "6. Command two position servos"
         },
         {
           "page": "docs/studio/tutorial/07-experiments.html",
-          "label": "7. Run and compare experiments"
+          "label": "7. Read and compare the actual experiments"
         },
         {
           "page": "docs/studio/tutorial/08-analysis-simulation.html",
-          "label": "8. Understand analysis and simulation"
+          "label": "8. Draw a circle and a square on upright paper"
         },
         {
           "page": "docs/studio/tutorial/09-cad-recipes.html",
-          "label": "9. CAD tools in small exercises"
+          "label": "9. Practise Studio CAD on a mounting plate"
         },
         {
           "page": "docs/studio/tutorial/10-feature-reference.html",
-          "label": "10. Studio feature reference"
+          "label": "10. Studio feature reference for the pan–tilt course"
         },
         {
           "page": "docs/studio/tutorial/11-hardware.html",
-          "label": "11. Electronics, firmware and deployment"
+          "label": "11. Prepare the two MG90S servos and real pen"
         },
         {
           "page": "docs/studio/tutorial/12-teaching.html",
-          "label": "12. Teacher checklist and glossary"
+          "label": "12. Teach the same project with and without AI"
         }
       ]
     },

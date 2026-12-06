@@ -1,90 +1,106 @@
-# Learn Beitlab Studio
+# Learn Studio: a two-MG90S pan–tilt pen
 
-Build the same little robot twice: once yourself, once with Beitlab AI.
+Build one small project yourself, then repeat it with Beitlab AI. The head pans
+left/right and tilts up/down. A pen in a **passively sliding, spring-loaded holder**
+draws small circles and squares on **upright paper**. There are two servo channels;
+you lift the pen manually between strokes. This is not a horizontal XY plotter.
 
-This illustrated course starts with a plate and an arm, connects them with a pivot,
-builds a robot model, edits the design, imports it into another project, and creates
-and compares position-control experiments. You need an invited Studio account and
-a browser. A computer is easiest for CAD; no programming experience is required for
-the first three lessons. File-based control lessons explain the source you paste.
+The course teaches browser CAD, purchased-part references, joints, Model, source
+edits, imports, position control, saved experiments and the conversion of a 2D
+shape into coordinated servo commands. You need a Studio invitation and a desktop
+browser for authoring. No CAD software, terminal, Python or Arduino installation
+is required to complete the Studio course.
 
-**Version:** Studio interface checked 2026-12-05. Screenshots show the local demo.
-Use the Studio address from your invitation; the public documentation is not a login.
-These lessons use a geometric demonstrator and an assumed mathematical drive model.
-**Not verified on hardware.**
+**Checked:** 2026-12-06. Pictures are actual browser captures of the local invited
+demo, with orange outlines identifying controls. Click website pictures for full
+resolution. All 93 numbered procedures/checkpoints have an adjacent screenshot.
+The documentation website is not the Studio login; use your invitation's address.
 
-## Choose your route
+**Hardware scope:** this is a CAD teaching layout and an assumed servo-response
+bench. MG90S bracket fit, the compliant insert, bearings/horns, wiring, force and
+actual ink traces still need qualification. **Not verified on hardware.**
 
-| Lesson | You will make or learn | Suggested time |
-| --- | --- | --- |
-| [1. Find your way and start twice](01-start.md) | Two private projects with the same brief | 10–15 min |
-| [2. Design the base and arm](02-cad.md) | Exact sketches, extrusions and bores | 25–40 min |
-| [3. Assemble and generate the model](03-assembly-model.md) | A pivot with a −60° to +60° range | 20–30 min |
-| [4. Change files and recover mistakes](04-files.md) | A 120 mm arm that keeps its pivot fixed | 15–25 min |
-| [5. Import the same design](05-import.md) | STEP, URDF ZIP and loose-parts routes | 20–35 min |
-| [6. Create position control](06-control.md) | A named function and a reproducible PI bench | 25–40 min |
-| [7. Run and compare experiments](07-experiments.md) | A passing baseline and a failing low-gain run | 20–30 min |
-| [8. Understand analysis and simulation](08-analysis-simulation.md) | Kinematic, live physics and model-test evidence | 15–25 min |
-| [9. CAD tools in small exercises](09-cad-recipes.md) | Slots, patterns, face features, fillets and more | Optional practice |
-| [10. Feature reference](10-feature-reference.md) | Where each tool lives and when to use it | Look up as needed |
-| [11. Electronics, firmware and deployment](11-hardware.md) | What is needed after a simulation lesson | Read before hardware |
-| [12. Teacher checklist and glossary](12-teaching.md) | Checkpoints for both routes | Use throughout |
+![The actual Studio CAD teaching assembly with two purchased MG90S references and three designed parts](assets/pan-tilt/cad-servos.jpg)
 
-Times are teaching estimates; server builds and AI responses add variable time.
-At each lesson, follow **Do it yourself**, then repeat **With Beitlab AI** in the
-second project. Both finish at the same **Check your result**. Keep the projects
-separate so the second route does not overwrite your first one.
+## Why the pen needs a sliding holder
 
-## The project you will reproduce
+A fixed pen tip at a fixed distance from two intersecting rotary axes stays on a
+sphere. A sheet of paper is flat. Tilting a rigid pen therefore loses contact or
+pushes too hard. A guided axial slide and light spring let the tip reach the paper
+at different distances while the servos set direction. The pen must slide along
+its own axis; a flexible bracket that bends sideways changes the geometry.
 
-Imagine a flat pointer turning above a mounting plate. Looking down from above,
-its pivot stays at the origin and its tip sweeps left and right. The two 8 mm bores
-show where a shaft might go. This lesson does not design that shaft, its bearings,
-a motor, mounting fasteners or their tolerances. It is a small mechanism to learn
-Studio's workflow.
+The first drawing is only 20 mm across, with the paper 100 mm from the axes'
+intersection. Extra reach is about 0.499 mm at the circle edge and 0.995 mm at a
+square corner. These are geometric values, not measured spring performance.
+[Lesson 8](08-analysis-simulation.md) explains preload and calibration.
 
-| Item | Exact starting value |
+## Follow the lessons
+
+| Lesson | What you will produce |
 | --- | --- |
-| Base | Rectangle 60 × 40 mm, depth 8 mm, centred at (0, 0) |
-| Base bore | Diameter 8 mm, centre (0, 0), cut depth 8 mm |
-| Arm | Rectangle 100 × 18 mm, depth 6 mm, sketch centre X = 40 mm |
-| Arm bore | Diameter 8 mm, centre (0, 0), cut depth 6 mm |
-| Parent/child | `base` → `arm` |
-| Pivot anchor on base | (0, 0, 10) mm; leaves 2 mm above the 8 mm plate |
-| Pivot anchor on arm | (0, 0, 0) mm in the arm's own coordinates |
-| Axis and travel | +Z, −60° to +60° |
-| First controller test | Target 30° after 0.5 s; total duration 6 s |
+| [1. Start two projects](01-start.md) | Separate manual and AI copies; a clear drawing brief |
+| [2. Design three simple parts](02-cad.md) | A base, U-shaped pan yoke and bored pen-holder envelope |
+| [3. Assemble two axes](03-assembly-model.md) | base → pan_yoke → pen_holder, with pan and tilt joints |
+| [4. Add MG90S references and edit files](04-files.md) | Two purchased servos, an intentional revision and recoverable history |
+| [5. Import and export](05-import.md) | STEP, portable URDF and a loose-parts exercise |
+| [6. Make the two-axis control bench](06-control.md) | Position targets, speed-limited commands and assumed internal servo loops |
+| [7. Compare experiments](07-experiments.md) | Baseline versus a slower tilt response, with saved evidence |
+| [8. Draw circles and squares](08-analysis-simulation.md) | Cartesian points → angles → tested model response → physical command recipe |
+| [9. Practise CAD tools](09-cad-recipes.md) | Sketch locks, outlines, slots, patterns and face operations |
+| [10. Studio feature reference](10-feature-reference.md) | Where the smaller tools live and what they establish |
+| [11. Prepare the physical system](11-hardware.md) | Servo calibration, a paper fixture, wiring requirements and deployment gates |
+| [12. Teach and assess](12-teaching.md) | Matching acceptance checks for both learning routes |
 
-The arm extends from X = −10 to +90 mm, so its bore is 10 mm from the left end.
-The later 120 mm arm uses centre X = 50 mm and extends from −10 to +110 mm.
-This is why simply changing the length without changing the centre moves the
-wrong end.
+Complete the manual route first. In a second private project, use each lesson's
+AI brief and review the result. The sources and acceptance criteria are shared;
+exact assistant wording is not part of the acceptance test. Reading a prompt costs
+nothing. Sending it uses the current account allowance.
 
-## Download the lesson files
+## The exact reference project
 
-- [Exact starting CAD source](downloads/features.json): compare with your saved `cad/features.json`.
-- [Position-control bench](downloads/architecture.yaml): paste into `control/architecture.yaml` in lesson 6.
-- [Exported STEP assembly](downloads/rotary-arm.step): use for lesson 5's geometry import.
-- [Printable parts ZIP](downloads/rotary-arm-parts.zip): the two designed STLs for loose-parts practice.
-- [Portable URDF ZIP](downloads/rotary-arm-urdf.zip): use for lesson 5's articulated import.
+| Item | Reference |
+| --- | --- |
+| Base | 64 × 54 × 4 mm, XY, centred at zero |
+| Yoke floor | 40 × 36 × 3 mm |
+| Yoke ears | 26 × 3 mm at Y ±16.5, Z 3; extrude 30 mm |
+| Ear bores | Nominal diameter 12, XZ at (0,18,23), Forward 36 |
+| Holder back plate | YZ 24 × 18 mm, Forward 8 along +X |
+| Holder sleeve | YZ diameter 18 at X 8, Forward 30 |
+| Holder bore | YZ diameter 12 at X 0, Forward 38 |
+| Pan | base → pan_yoke; parent (0,0,38), child zero; +Z; ±30° |
+| Tilt | pan_yoke → pen_holder; parent (0,0,23), child zero; −Y; ±20° |
+| Drawing origin O | World (0,0,61) mm in the reference zero pose |
+| Paper | Upright plane X 100 relative to O; U=+Y, V=+Z |
+| First shapes | Radius10 circle; square corners (±10,±10), in mm |
+| Command order | [pan, tilt], in radians in the control file |
 
-The STEP and ZIP are exports of this tutorial project. Keep the editable feature
-source too: exchanging geometry does not preserve the sketch history.
+The yoke and holder are teaching geometry. A diameter 12 bore is not a qualified
+spring-pen cartridge, and a diameter 3 ear bore is not a measured MG90S horn interface.
+The two library servo instances show purchased envelopes and host ownership. They
+do not supply missing fasteners, support bearings or electronic control bindings.
 
-## How to read the pictures and AI prompts
+## Download the files
 
-The course includes 158 actual Studio screenshots, including one directly below
-each of its 137 numbered instructions and teaching checkpoints. Captions explain
-what to inspect.
-Click a picture on the website to open its full resolution. The AI text blocks
-are prompts to send yourself. The CAD proposal/review screenshots now show a real
-Beitlab AI turn on a disposable demo project; its applied feature file was checked
-against the same manual reference. Other prompts remain instructional examples.
-Orange outlines identify the control or value discussed in a step. Each numbered
-action has its own screenshot directly below it; click to inspect full resolution.
-Exact AI replies can vary, so compare the proposed file and shared checkpoints
-instead of expecting word-for-word responses.
+- [Mechanism CAD](downloads/features-mechanism.json): exact three designed parts and two joints.
+- [CAD with two MG90S references](downloads/features.json): the lesson 4 checkpoint.
+- [Control architecture](downloads/architecture.yaml): the complete two-axis bench and three tests.
+- [Slow-tilt comparison](downloads/architecture-slow.yaml): one model-frequency change.
+- [Shape target table](downloads/shape-targets.csv): mm, radians, degrees and extra pen reach.
+- [STEP assembly](downloads/pan-tilt.step), [printable teaching parts](downloads/pan-tilt-parts.zip),
+  [portable URDF](downloads/pan-tilt-urdf.zip): exports of this course's actual project.
+- [Actual Studio circle model run](downloads/circle-model-run.json) and [square model run](downloads/square-model-run.json): load these in the lab to inspect reference model traces.
+- [2D shape lab](shape-lab.html): browser drawing preview, YAML export and saved-result inspection.
 
-Reading this course sends no AI requests. Sending a message uses your account's
-AI allowance. Previewing, applying, saving, building and making a version are
-different actions; the next lessons show where each one happens.
+The lab's preview is labelled as a mathematical illustration. Actual Studio
+experiment results can be loaded separately. Neither is a photograph of ink on
+paper, a physical feedback measurement or a hardware qualification.
+
+## MG90S sources and honest assumptions
+
+The [TowerPro MG90S maker page](https://towerpro.com.tw/product/mg90s-3/) gives a
+22.8 × 12.2 × 28.5 mm envelope, 13.4 g mass and a 4.8 V operating entry. The page's
+ratings at other voltages do not, by themselves, establish a permitted supply
+range for your particular units. Confirm the units you own before powering them.
+The course's simplified CAD, response frequency/damping, pulse calibration and
+current allowance are separately identified as measurements or assumptions.

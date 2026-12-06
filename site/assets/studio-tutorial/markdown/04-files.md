@@ -1,199 +1,78 @@
-# 4. Change files and recover mistakes
+# 4. Add two MG90S references and make a controlled revision
 
-**Goal:** lengthen the arm from 100 to 120 mm while holding the pivot and left
-end fixed. You will understand how a graphical edit and a source edit describe
-the same change. Start from the successfully built project in lesson 3.
+**Goal:** preserve editable CAD while learning Files, purchased-part ownership,
+change notes, history and versions. The complete reference is a teaching layout;
+missing bracket interfaces stay listed as measurements.
 
-## Know what is saved
+## Do it yourself: inspect and add the servo references
+1. Open CAD Options and the **Parts library**. Search `mg90s`; open the TowerPro MG90S entry and read its simplified-envelope and source notes.
 
-`cad/features.json` stores the workshop's ordered features and joints. A manual
-workshop save writes this source to the project history. Files lets you read or
-edit it directly. Keep one active editing path at a time: save/close the workshop
-before changing the same file in Files, and reload the workshop after a file edit.
+   ![The library entry identifies the purchased servo and its actual provenance.](assets/pan-tilt/library-mg90s.jpg)
 
-A saved change is a **commit**. A build is a separate result made from saved
-inputs. A **version** names a checkpoint of the whole project. None of those is
-the same as an unsaved preview.
+2. Open **Files → cad/features.json**. Compare the saved three-part/two-joint source with features-mechanism.json before replacing anything.
 
-## Do it yourself: edit the sketch
+   ![Files shows the authored features and explicit Save (commit) action.](assets/pan-tilt/files-cad.jpg)
 
-1. In CAD open **Edit parts**, select `arm`, then its first rectangle sketch.
+3. In this tutorial-only project, paste the complete features.json reference, including `hardware` and `mechanical`. Add the change note “Add two purchased MG90S teaching references” and save.
 
-   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--1 -->
+   ![The hardware list hosts pan_servo on base and tilt_servo on pan_yoke.](assets/pan-tilt/files-hardware.jpg)
 
-   ![Edit the first arm rectangle sketch, not the circular bore.](assets/steps/04-files--do-it-yourself-edit-the-sketch--1.jpg)
+4. Return to CAD, build, and inspect the actual report and purchased-part list. The two MG90S entries are purchased geometry, excluded from printable parts. Read the MEASURE notes rather than treating the layout as fabricated.
 
-   <!-- /step-shot -->
+   ![The completed assembly includes two purchased MG90S references and three designed parts.](assets/pan-tilt/cad-servos.jpg)
 
-2. Change **Width (mm)** from `100` to `120`.
+5. Build Model again and inspect both joint controls. The tilt-servo case follows the yoke; the pen holder alone tilts around its output axis. Hardware host ownership does not bind the controller bench.
 
-   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--2 -->
+   ![Purchased geometry follows its declared host link in Model.](assets/pan-tilt/model-servos.jpg)
 
-   ![Change the arm length to 120 mm.](assets/steps/04-files--do-it-yourself-edit-the-sketch--2.jpg)
+| Purchased instance | Library ID | Host | Position in host, mm | Rotation, degrees |
+| --- | --- | --- | --- | --- |
+| pan_servo | mg90s | base | (0,0,24) | (0,0,0) |
+| tilt_servo | mg90s | pan_yoke | (0,26.5,23) | (90,0,0) |
 
-   <!-- /step-shot -->
+The maker envelope is not a complete mounting drawing. Servo support below the
+yoke, outboard tilt mounting, horn attachment, fasteners and pen insert remain
+unqualified. Do not print these educational parts expecting an assembled, tested
+plotter without completing those measurements.
 
-3. Change **Offset X (mm)** from `40` to `50`.
+## Do it yourself: revise the holder
+1. Open Part workshop, select pen_holder and edit its second feature. Change its sleeve depth from30 to34; its start stays X 8.
 
-   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--3 -->
+   ![The sleeve length changes without moving the pen centreline or either joint.](assets/pan-tilt/edit-sleeve.jpg)
 
-   ![Move the rectangle centre to X50 to hold the left edge at −10 mm.](assets/steps/04-files--do-it-yourself-edit-the-sketch--3.jpg)
+2. Edit its cut feature and change bore depth from38 to42 so it still cuts all the way through. Apply, Save and build CAD/Model.
 
-   <!-- /step-shot -->
+   ![A longer sleeve requires a longer through bore; changing only the outside can close the end.](assets/pan-tilt/edit-bore.jpg)
 
-4. Keep height `18`, depth `6`, the bore at zero and the pivot unchanged.
+3. Open History. Read your change note and compare the new commit with the earlier30/38 pair. History is saved source evidence, not the workshop Undo stack.
 
-   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--4 -->
+   ![History retains the original and revised source checkpoints.](assets/pan-tilt/history.jpg)
 
-   ![Keep height 18 mm, depth 6 mm, the bore and pivot unchanged.](assets/steps/04-files--do-it-yourself-edit-the-sketch--4.jpg)
+4. Restore the supplied features.json for the later lessons, save with a clear note and rebuild. In Versions, review the form for a named checkpoint only after the actual intended checks.
 
-   <!-- /step-shot -->
+   ![A version names a complete project checkpoint; a title alone does not qualify hardware.](assets/pan-tilt/version.jpg)
 
-5. Apply and **Save and build**. Rebuild **Model** too if its result is stale.
+## Repeat with Beitlab AI
 
-   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--5 -->
+> Inspect the current pan-tilt source. First propose the two exact purchased MG90S
+> placements from the course, preserve their provenance and unresolved mechanical
+> measurements, and keep them nonprintable. Separately propose a minimal holder
+> revision: sleeve depth 30→34 and bore depth 38→42, without changing the axes, back
+> plate or controller. Explain why both lengths change. Leave each edit for review;
+> restore the baseline before the next lesson. Do not replace unrelated files.
 
-   ![Save and rebuild CAD and Model for the revised source.](assets/steps/04-files--do-it-yourself-edit-the-sketch--5.jpg)
+Use the same dimensions, sources and checks as the manual route. Read the proposed
+file in the central review, compare the whole file as well as the diff, keep only
+the intended changes, and use **Apply what I kept** yourself. Then perform the
+same saved build or test. A reply alone is not an executed result.
 
-   <!-- /step-shot -->
+## More Files tools
 
-6. Pose the arm at zero and at ±30°. Its left end remains X = −10 mm in the
-   arm frame, while the right end moves from +90 to +110 mm.
+New file creates a path in the project; Delete file is an explicit saved source
+change. Change note explains why. Save (commit) records source; Build makes derived
+outputs. A red/stale result means its inputs differ from current source. Generated
+or imported originals may be read-only. Use the declared editable source rather
+than trying to overwrite a generated artifact. The feature reference covers the
+remaining explorer, log and review controls.
 
-   <!-- step-shot:04-files--do-it-yourself-edit-the-sketch--6 -->
-
-   ![The longer arm still pivots about its original bore.](assets/steps/04-files--do-it-yourself-edit-the-sketch--6.jpg)
-
-   <!-- /step-shot -->
-
-Why two values? A centred rectangle's left edge is `centre − width/2`.
-Before: `40 − 100/2 = −10`. After: `50 − 120/2 = −10`.
-Changing only width gives `40 − 120/2 = −20`: the wrong left end.
-
-## Do the same edit in Files
-
-You can use this route instead of the sketch editor. To practise both, restore
-the baseline through the normal editor first; do not lengthen it twice.
-
-1. Open **All tools → Files** and select `cad/features.json`.
-
-   <!-- step-shot:04-files--do-the-same-edit-in-files--1 -->
-
-   ![Open Files and select cad/features.json.](assets/steps/04-files--do-the-same-edit-in-files--1.jpg)
-
-   <!-- /step-shot -->
-
-2. Find the part whose `id` is `arm`, then its first additive rectangle.
-
-   <!-- step-shot:04-files--do-the-same-edit-in-files--2 -->
-
-   ![Find the arm and its first additive rectangle.](assets/steps/04-files--do-the-same-edit-in-files--2.jpg)
-
-   <!-- /step-shot -->
-
-3. Change only its `size_mm` and first `offset_mm` number:
-
-   <!-- step-shot:04-files--do-the-same-edit-in-files--3 -->
-
-   ![Change only the rectangle size to (120,18) and offset to (50,0,0).](assets/steps/04-files--do-the-same-edit-in-files--3.jpg)
-
-   <!-- /step-shot -->
-
-```json
-"size_mm": [120, 18],
-"offset_mm": [50, 0, 0]
-```
-
-4. Enter `Lengthen arm; keep pivot and left end fixed` in **Change note**,
-   then click **Save (commit)**.
-
-   <!-- step-shot:04-files--do-the-same-edit-in-files--4 -->
-
-   ![Write the change note, then Save (commit).](assets/steps/04-files--do-the-same-edit-in-files--4.jpg)
-
-   <!-- /step-shot -->
-
-5. Open **History** and inspect that saved change. It should contain two numeric
-   edits, not a new unrelated robot.
-
-   <!-- step-shot:04-files--do-the-same-edit-in-files--5 -->
-
-   ![History records the manual arm edit with its note.](assets/steps/04-files--do-the-same-edit-in-files--5.jpg)
-
-   <!-- /step-shot -->
-
-6. Return to CAD, reload the saved source if asked, and rebuild CAD and Model.
-
-   <!-- step-shot:04-files--do-the-same-edit-in-files--6 -->
-
-   ![Rebuild the saved file change; earlier results retain their original inputs.](assets/steps/04-files--do-the-same-edit-in-files--6.jpg)
-
-   <!-- /step-shot -->
-
-**New file** creates a path in the project. Use it for a note such as
-`docs/tutorial-notes.md`, then save its content. To discard an unsaved file edit, reopen the file and confirm the
-**Discard your unsaved changes** prompt. This does not undo an already saved commit. For a saved mistake, edit the
-values back and save a new corrective change, or use a restore action only when
-its review shows exactly what will be restored.
-
-<!-- step-shot:extra-04-version -->
-
-![Versions names a checkpoint; read readiness independently of the name.](assets/steps/extra-04-version.jpg)
-
-<!-- /step-shot -->
-
-## With Beitlab AI
-
-Save any manual draft before asking the assistant to read it. Send:
-
-> In `cad/features.json`, lengthen only `arm` from 100 to 120 mm. Keep the
-> pivot and the arm's left edge fixed. Change its first rectangle's size_mm
-> to [120,18] and offset_mm to [50,0,0]. Preserve the bore, depth, base,
-> hardware fields if present, all joints and the control files. Show the
-> smallest diff and explain the left-edge calculation before I apply it.
-
-Open the file listed in the proposal. Use Keep/Reject at the change or file level
-as needed, then the explicit Apply action for the intended changes. If the agent
-proposes changing both parts, reject those extra changes. Build and inspect the
-same two end positions. The agent's temporary tries do not replace your saved
-project result.
-
-![The revised feature source saved in the Files editor](assets/15-file-revision.png)
-
-*Inspect the arm feature: length 120 mm, centre X50. The joint definition remains unchanged.*
-
-![An AI assistance prompt typed in Studio, before Send](assets/12-ai-prompt-draft.png)
-
-*This is an unsent prompt, not an AI reply. Sending is a separate action using your AI allowance.*
-
-## Handle stale results and conflicts
-
-- **Stale** means a result was made for different saved inputs. It is useful
-  historical evidence, but is not a fresh check of your edit. Rerun the affected
-  CAD, Model and later tests.
-- If another session saved the same source, Studio may refuse your old draft.
-  Copy your unsaved text to a personal note, inspect the current saved version,
-  reload and reapply the intended change. Do not force old content over new work.
-- Do not edit `records/`, imported originals or generated read-only files. Change
-  the editable source that produces them.
-
-## Make a checkpoint
-
-Open **Versions**, enter a name such as `Tutorial arm geometry v1`, add a note
-with your dimensions, and choose **Make version**. Read the reported readiness
-and blockers. A named version is still useful even when the project has no
-qualified controller, electronics or firmware; do not expect this geometric
-exercise to earn a complete robot readiness level.
-
-## Check your result
-
-The manual and AI project diffs express the same geometry change. Both arm bores
-stay at local (0,0), and both zero-pose left ends stay at −10 mm. History explains
-what you changed. You can export the project ZIP for current files or a git bundle
-for history without installing git to complete the lesson.
-
-For the following import and control exercises use the original 100 mm baseline,
-or clearly note the 120 mm revision. The downloadable exports are the 100 mm
-baseline; comparing them with a 120 mm project would mix revisions.
-
-Next: [import the same robot](05-import.md).
+Next: [export and import the same project](05-import.md).

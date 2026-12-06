@@ -1,5 +1,5 @@
 <!--meta
-title: 8. Understand analysis and simulation · Beitlab Studio
+title: 8. Draw a circle and a square on upright paper · Beitlab Studio
 description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
 layout: docs
 section: docs
@@ -34,125 +34,142 @@ section: docs
 </style>
 <div class="studio-course">
 <p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="07-experiments.html">← Previous</a><a href="index.html">Course contents</a><a href="09-cad-recipes.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/08-analysis-simulation.md">Markdown source</a></nav><h1>8. Understand analysis and simulation</h1>
-<p><strong>Goal:</strong> choose a check that answers your question, and describe its limits.
-A moving 3D object, a mathematical response curve and a physics simulation
-answer different questions. Use the same distinction in both tutorial projects.</p>
-<h2 id="four-kinds-of-evidence">Four kinds of evidence</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Tool</th>
-<th>Question it can answer</th>
-<th>What it does not establish</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>CAD build and checks</td>
-<td>Are the solids valid and the authored assembly geometrically consistent?</td>
-<td>Strength, printed fit, payload, a functioning mechanism</td>
-</tr>
-<tr>
-<td>Model sliders / motion preview</td>
-<td>Does this joint tree move as intended within the tested geometry?</td>
-<td>A motor's ability to follow that motion</td>
-</tr>
-<tr>
-<td>Control-model experiment</td>
-<td>Does the declared mathematical loop meet its criteria?</td>
-<td>Automatic whole-body physics or hardware qualification</td>
-</tr>
-<tr>
-<td>Live MuJoCo / supported SIL</td>
-<td>What happens under the configured model, contacts, actuators and scenario?</td>
-<td>A measured physical robot result</td>
-</tr>
-</tbody></table></div>
-<p>A trajectory preview is especially useful for detecting the wrong joint axis.
-A physics run is useful when the model includes the dynamics relevant to your
-question. Neither makes missing drive data or electronic wiring appear.</p>
-<h2 id="do-it-yourself-inspect-the-arm">Do it yourself: inspect the arm</h2>
+<nav class="course-nav" aria-label="Course lessons"><a href="07-experiments.html">← Previous</a><a href="index.html">Course contents</a><a href="09-cad-recipes.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/08-analysis-simulation.md">Markdown source</a></nav><h1>8. Draw a circle and a square on upright paper</h1>
+<p><strong>Goal:</strong> understand the complete movement chain and reproduce it in the supported
+Studio control experiment. Then use the same mapping when a physical driver and
+the mechanical pen fixture have been qualified. The actual ink drawing remains
+<strong>not verified on hardware</strong>.</p>
+<h2 id="set-up-the-geometry-before-writing-a-controller">Set up the geometry before writing a controller</h2>
+<p>Put the paper upright in a rigid holder,100 mm in front of the pan/tilt axis
+intersection O. At joint zero, the sliding pen centreline points along +X to the
+paper centre. Let U run along +Y and V along +Z on the page. Thus a point(U,V)
+is world (100,U,61+V) mm in the reference CAD.</p>
+<p>The picture is an ideal intersecting-axis model. Real horn offsets, a pen that
+is not coaxial with the holder, paper tilt and backlash need calibration. If the
+axes do not intersect on the pen centreline, use measured forward kinematics;
+do not treat a single centre-angle adjustment as a complete offset correction.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/pen-plane.svg" aria-label="Open screenshot: Side-view geometry of the sliding pen against upright paper"><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/pen-plane.svg" alt="Side-view geometry of the sliding pen against upright paper" loading="lazy" decoding="async"></a><figcaption>Side-view geometry of the sliding pen against upright paper</figcaption></figure>
+<p>For pan p and upward-positive tilt t, the pen's unit direction is:</p>
+<pre><code class="language-text">d = (cos(p) cos(t), sin(p) cos(t), sin(t))
+</code></pre>
+<p>Intersecting that ray with paper X=D gives the forward map. The inverse map tells
+us which two angles to command for a point on the paper:</p>
+<pre><code class="language-text">pan_rad  = atan2(U, D)
+tilt_rad = atan2(V, sqrt(D*D + U*U))
+
+U = D * tan(pan_rad)
+V = D * tan(tilt_rad) / cos(pan_rad)
+</code></pre>
+<p>Keep D,U,V in the same length unit and the trigonometric inputs in radians. This
+explains why directly assigning U to pan and V to tilt deforms larger drawings.
+For(U,V)=(10,10) and D 100, pan is about 5.7106° and tilt about 5.6824°, not10° each.</p>
+<h2 id="keep-a-real-pen-in-contact">Keep a real pen in contact</h2>
+<p>Required tip reach is <code>L=sqrt(D*D+U*U+V*V)</code>. A10 mm radius circle needsL100.499 mm;
+a square corner(10,10) needsL100.995 mm. A fixed100 mm pen cannot reach both.</p>
+<p>An illustrative setup uses at least3 mm of guided axial travel and a free tip
+reach of102 mm. Centre compression is2 mm; square-corner compression is about
+1.005 mm. Those numbers show geometric feasibility, <strong>not a specified spring
+force</strong>. Choose and measure a light spring, guide friction, retention, actual
+travel and nib behavior. It must neither lose contact nor reach its end stop.
+Never add axial preload by stalling a servo against the page.</p>
+<p>Two servos leave no independent pen-up axis. Raise/release the pen manually for
+approach/repositioning; lower it only when the first drawing point is stationary.
+For physical operation, wait for a separate operator start before tracing. The
+model's initial settling interval is not a safe replacement for that handshake.</p>
+<h2 id="do-it-yourself-plan-and-test-the-paths">Do it yourself: plan and test the paths</h2>
 <ol>
-<li><p>Build the current <strong>Model</strong> before entering Simulate. Check whether its result
-is current and whether it has warnings, such as passive joints/no actuators.</p>
-<!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--1.jpg" aria-label="Open screenshot: The current arm model is built; review the actual model checks and passive-joint warning."><img src="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--1.jpg" alt="The current arm model is built; review the actual model checks and passive-joint warning." loading="lazy" decoding="async"></a><figcaption>The current arm model is built; review the actual model checks and passive-joint warning.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Open the <strong>2D shape lab</strong> link below. Keep paper distance100 mm and half-size/radius 10 mm; choose Circle. Read the scope label and channel order.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-circle.jpg" aria-label="Open screenshot: The browser lab previews ideal geometry and assumed response; it is not a physical drawing."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-circle.jpg" alt="The browser lab previews ideal geometry and assumed response; it is not a physical drawing." loading="lazy" decoding="async"></a><figcaption>The browser lab previews ideal geometry and assumed response; it is not a physical drawing.</figcaption></figure>
 </li>
-<li><p>Move <code>pivot</code> in Model. Confirm fixed base, travel and clearance as in lesson 3.</p>
-<!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--2.jpg" aria-label="Open screenshot: Pose pivot at +30° to inspect the joint geometry; this slider does not execute the PI bench."><img src="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--2.jpg" alt="Pose pivot at +30° to inspect the joint geometry; this slider does not execute the PI bench." loading="lazy" decoding="async"></a><figcaption>Pose pivot at +30° to inspect the joint geometry; this slider does not execute the PI bench.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Inspect the first point and its angle pair. Check that all target angles lie within pan ±30° and tilt ±20° and note the required axial travel.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-angles.jpg" aria-label="Open screenshot: The lab shows inverse kinematics, joint ranges and extra pen reach in one place."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-angles.jpg" alt="The lab shows inverse kinematics, joint ranges and extra pen reach in one place." loading="lazy" decoding="async"></a><figcaption>The lab shows inverse kinematics, joint ranges and extra pen reach in one place.</figcaption></figure>
 </li>
-<li><p>Open <strong>Analysis</strong> from All tools. Review available settings and supported
-checks. Choose its build/run action only after reading what it will analyse.</p>
-<!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--3.jpg" aria-label="Open screenshot: Read the analysis scope and settings before choosing Build analysis."><img src="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--3.jpg" alt="Read the analysis scope and settings before choosing Build analysis." loading="lazy" decoding="async"></a><figcaption>Read the analysis scope and settings before choosing Build analysis.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Choose Square and inspect the corners. The exported path samples each straight side, rather than just jumping between four joint-angle corners.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-square.jpg" aria-label="Open screenshot: Square sides use Cartesian samples before conversion to joint targets."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-square.jpg" alt="Square sides use Cartesian samples before conversion to joint targets." loading="lazy" decoding="async"></a><figcaption>Square sides use Cartesian samples before conversion to joint targets.</figcaption></figure>
 </li>
-<li><p>Read every PASS/WARN/FAIL and its scope. An unsupported analysis should remain
-explicit; do not expect a custom arm to inherit balance-robot controllability
-or a ready LQR controller.</p>
-<!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--4.jpg" aria-label="Open screenshot: Read the actual analysis outcome for this generic arm; balance-specific checks must remain explicitly unsupported."><img src="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--4.jpg" alt="Read the actual analysis outcome for this generic arm; balance-specific checks must remain explicitly unsupported." loading="lazy" decoding="async"></a><figcaption>Read the actual analysis outcome for this generic arm; balance-specific checks must remain explicitly unsupported.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Download shape-targets.csv and the complete architecture.yaml. Compare columnsU/V in mm, pan/tilt in radians and degrees, plus extra_reach_mm.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-table.jpg" aria-label="Open screenshot: The shared target table makes both manual and AI outputs numerically comparable."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-table.jpg" alt="The shared target table makes both manual and AI outputs numerically comparable." loading="lazy" decoding="async"></a><figcaption>The shared target table makes both manual and AI outputs numerically comparable.</figcaption></figure>
 </li>
-<li><p>Open <strong>Simulate</strong> and its start action for the current model. Read the session
-mode and controls. A live session uses server computation after you start it.</p>
-<!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--5.jpg" aria-label="Open screenshot: Start the current arm model in the actual server MuJoCo session and review its mode."><img src="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--5.jpg" alt="Start the current arm model in the actual server MuJoCo session and review its mode." loading="lazy" decoding="async"></a><figcaption>Start the current arm model in the actual server MuJoCo session and review its mode.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>In your tutorial project, restore the baseline control architecture. In Move the pen → Tests select <strong>Circle on upright paper</strong> and run it.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/circle-run.jpg" aria-label="Open screenshot: The declared circle is a real bounded Studio model experiment."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/circle-run.jpg" alt="The declared circle is a real bounded Studio model experiment." loading="lazy" decoding="async"></a><figcaption>The declared circle is a real bounded Studio model experiment.</figcaption></figure>
 </li>
-<li><p>Choose <strong>Play</strong>, observe the simulation clock, then pause. With this course's
-passive joint and no bound actuator, do not expect the PI bench to drive the
-arm in this session. A Z-axis flat arm may remain still without a disturbance. Imported descriptions
-can receive simulation-only position drives; these are separate from our PI bench
-and are not physical motor drivers.</p>
-<!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--6.jpg" aria-label="Open screenshot: The real simulation clock has advanced, then paused. This passive arm has no bound PI drive."><img src="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--6.jpg" alt="The real simulation clock has advanced, then paused. This passive arm has no bound PI drive." loading="lazy" decoding="async"></a><figcaption>The real simulation clock has advanced, then paused. This passive arm has no bound PI drive.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Read the recorded two-axis position response and all criteria. The course circle is a closed24-segment polygonal approximation, not an analytically continuous circle.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/circle-result.jpg" aria-label="Open screenshot: Angle tracking criteria use the actual saved model samples."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/circle-result.jpg" alt="Angle tracking criteria use the actual saved model samples." loading="lazy" decoding="async"></a><figcaption>Angle tracking criteria use the actual saved model samples.</figcaption></figure>
 </li>
-<li><p>Use <strong>End simulation</strong> when finished, especially before leaving the computer.
-Keep any useful recorded output or notes about the exact model revision.</p>
-<!-- step-shot:08-analysis-simulation--do-it-yourself-inspect-the-arm--7 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--7.jpg" aria-label="Open screenshot: End simulation closes the server session; the stopped state remains visible."><img src="{{root}}assets/studio-tutorial/assets/steps/08-analysis-simulation--do-it-yourself-inspect-the-arm--7.jpg" alt="End simulation closes the server session; the stopped state remains visible." loading="lazy" decoding="async"></a><figcaption>End simulation closes the server session; the stopped state remains visible.</figcaption></figure>
-<!-- /step-shot --></li>
+<li><p>Run <strong>Square on upright paper</strong> with the same baseline. It uses six Cartesian intervals per edge,24 in total, closing at its first corner.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/square-run.jpg" aria-label="Open screenshot: The same mapping commands both channels for every point on the square."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/square-run.jpg" alt="The same mapping commands both channels for every point on the square." loading="lazy" decoding="async"></a><figcaption>The same mapping commands both channels for every point on the square.</figcaption></figure>
+</li>
+<li><p>Open its saved result, then More details → <strong>Download experiment record</strong>. Download the structured experiment result. Keep the source revision and parameters with it.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-artifacts.jpg" aria-label="Open screenshot: Saved structured output can be inspected separately from an assistant explanation."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-artifacts.jpg" alt="Saved structured output can be inspected separately from an assistant explanation." loading="lazy" decoding="async"></a><figcaption>Saved structured output can be inspected separately from an assistant explanation.</figcaption></figure>
+</li>
+<li><p>In the shape lab, load that saved experiment JSON. Inspect the reconstructed model-response(U,V) path alongside the requested shape and read the label distinguishing it from measured ink.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-result.jpg" aria-label="Open screenshot: The reconstructed line comes from loaded model traces; it is not invented physical feedback."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-result.jpg" alt="The reconstructed line comes from loaded model traces; it is not invented physical feedback." loading="lazy" decoding="async"></a><figcaption>The reconstructed line comes from loaded model traces; it is not invented physical feedback.</figcaption></figure>
+</li>
+<li><p>Compare the slow-tilt square using the single frequency 0.5 change from lesson 7. Read its failed tilt RMS, then restore the baseline.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/square-slow.jpg" aria-label="Open screenshot: A slow axis can round or lag a path even when the last point eventually settles."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/square-slow.jpg" alt="A slow axis can round or lag a path even when the last point eventually settles." loading="lazy" decoding="async"></a><figcaption>A slow axis can round or lag a path even when the last point eventually settles.</figcaption></figure>
+</li>
 </ol>
-<p>If the interface refuses to start, read the actual diagnostic in Run output.
-A current model, appropriate scenario and supported compute path are prerequisites,
-not things to bypass. A warning can be informative without being a solid failure;
-state what remained untested.</p>
-<h2 id="an-optional-reference-simulation">An optional reference simulation</h2>
-<p>To explore a richer existing model, open <strong>Try the Balance Robot</strong> on My robots.
-Read whether you are watching the labelled recorded replay or running a live
-session on a private copy. A replay does not execute your new arm controller.
-You may make your own copy explicitly, read its licenses and run its supported
-check. Keep it separate from your tutorial arm so its hardware and controllers
-do not quietly become part of the arm project.</p>
-<p>Simulator reference models such as SO-101 and TurtleBot3 Burger use pinned
-upstream models and have their own import and deployment restrictions. TurtleBot's
-LiDAR demo is model-specific; it does not add a scanner to an arbitrary project.</p>
-<h2 id="task-previews-and-custom-simulation-tools">Task previews and custom simulation tools</h2>
-<p>The Simulate workspace can expose task controls based on the actual loaded model,
-including joint movement and supported manipulation/navigation exercises. Choose
-only tasks that show valid bindings for your robot. A plan or path drawn in a
-browser is a kinematic preview unless the result explicitly names its physics
-or SIL execution. Do not report a waypoint preview as autonomous navigation.</p>
-<p>Advanced users can edit the supported declarative simulation configuration
-through <strong>Edit in Files</strong>. Tool entries must bind to actual joints, actuators,
-bodies and signals. Unsupported or absent bindings should be reported; inventing
-a joint name does not add a physical actuator. User-authored calculations run
-through Studio's fixed sandbox entry points, not a general agent shell.</p>
-<h2 id="with-beitlab-ai">With Beitlab AI</h2>
+<p><a href="shape-lab.html">Open the interactive 2D shape lab</a>. It runs in your browser and
+uses no AI request, checkout or hardware connection. A generated path is a plan.
+A loaded Studio run is model execution evidence. Neither claims ink on paper.</p>
+<p>The reference shape tests start with the first target at time0 and hold it before
+the subsequent24 point changes. Each change is0.4 s apart; the total test is14 s,
+with a settling interval at the end. The architecture permits at most32 stimuli
+per test, so do not paste hundreds of points and expect them to execute. Use the
+lab's bounded sample count or a separately supported trajectory implementation.</p>
+<p><strong>Why sample the sides?</strong> Equal interpolation of two joint angles generally draws
+a curved line on the paper. Sampling the desired Cartesian edge first reduces
+that geometric approximation. Independent axis speed limiting and real servo lag
+can still alter the stroke; check the reconstructed response and measured drawing.
+The lab omits the initial approach from its orange stroke overlay; that display choice does not establish actual pen contact. The current criteria are angle criteria. Passing them is not a paper-space error
+bound or a force/contact test.</p>
+<h2 id="apply-the-movement-to-two-physical-servo-channels">Apply the movement to two physical servo channels</h2>
+<p>A hardware driver needs the same ordered angle targets and an independently
+calibrated conversion for each servo:</p>
+<pre><code class="language-text">pulse_us[i] = neutral_us[i] + direction[i] * us_per_degree[i] * angle_deg[i]
+</code></pre>
+<p>Determine neutral, direction, usable slope, safe pulse limits and mechanical range
+from your own assembled units. Do not copy a universal1000–2000 or500–2500 μs range
+as if TowerPro had qualified it for every MG90S. The maker page does not provide
+those endpoint values. A protocol reference and your calibration must agree.</p>
+<p>The physical sequence is an <strong>implementation recipe</strong>, not an existing generic
+Studio button that commands an arbitrary board:</p>
+<pre><code class="language-text">keep pen raised; inhibit outputs until the qualified operator enables them
+move to the first point with angle and speed clamps
+wait for the mechanism to settle; operator lowers the compliant pen
+wait for an explicit operator start
+for each scheduled Cartesian sample:
+    compute [pan, tilt] in radians
+    reject unreachable points; apply both-axis speed/range limits
+    convert each angle to its calibrated, bounded servo pulse
+    update both channels through the board's supported PWM driver
+hold the final point; operator raises the pen before repositioning
+</code></pre>
+<p>Use a monotonic schedule rather than accumulating variable processing delays.
+This simple pair of servos does not report true position; an angle command is
+not proof of arrival. A camera or added sensor would be a separate measured
+feedback system, with its own calibration and controller.</p>
+<h2 id="where-model-analysis-and-simulate-fit">Where Model, Analysis and Simulate fit</h2>
+<p>Model sliders check the two-axis geometry. Analysis can report generic N/A checks
+rather than balance-robot LQR feasibility. A live MuJoCo session requires a current
+model and supported actuators; the native course model has passive joints. Its
+component-model architecture is not automatically attached to those joints, and
+no spring/pen/paper contact model or ink renderer has been supplied. Keep those
+limits visible rather than claiming the path test simulated contact drawing.</p>
+<h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
 <blockquote>
-<p>Inspect this project's current Model, Analysis and simulation capabilities.
-For the tutorial arm, explain what is passive, which physical actuators are
-absent, and which checks can actually run. Distinguish the Model slider,
-the control/architecture.yaml assumed-drive experiment, a kinematic task,
-and live MuJoCo. Use saved diagnostics. Recommend one useful next check;
-do not copy the Balance Robot's controller, infer a board or claim that
-the PI bench is already bound to the MuJoCo model.</p>
+<p>Use the exact pan-tilt pen coordinate conventions: paperX=D 100 relative to the
+intersecting axes, U=+Y, V=+Z, positive tilt about−Y. Explain and verify the inverse
+and forward maps. Generate the same radius 10 circle and ±10 square,24 intervals,
+in [pan,tilt] radians, within the course ranges and bounded stimulus count. Preserve
+the passive axial holder and manual pen-up requirement. Propose only supported
+control-source edits. Read saved model traces; do not fabricate ink, servo feedback,
+PWM calibration, a board driver or a qualified pen-contact simulation.</p>
 </blockquote>
-<p>If you run a simulation, ask the assistant to explain that actual run afterward.
-Keep the same standard of evidence you used in the manual route.</p>
-<h2 id="check-your-result">Check your result</h2>
-<p>You can name the source revision, mode and limits of each result. Your notes say
-which check ran, what it observed and what remains unknown. End any active
-simulation. All course results remain <strong>not verified on hardware</strong>.</p>
-<p>Next: <a href="09-cad-recipes.html">practise the smaller CAD tools</a> or use the
-<a href="10-feature-reference.html">feature reference</a>.</p>
+<p>Use the same dimensions, sources and checks as the manual route. Read the proposed
+file in the central review, compare the whole file as well as the diff, keep only
+the intended changes, and use <strong>Apply what I kept</strong> yourself. Then perform the
+same saved build or test. A reply alone is not an executed result.</p>
+<p>Next: <a href="09-cad-recipes.html">practise CAD tools</a> or <a href="11-hardware.html">prepare the physical setup</a>.</p>
 <nav class="course-nav" aria-label="Course lessons"><a href="07-experiments.html">← Previous</a><a href="index.html">Course contents</a><a href="09-cad-recipes.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/08-analysis-simulation.md">Markdown source</a></nav>
 </div>

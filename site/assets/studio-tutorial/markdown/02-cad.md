@@ -1,252 +1,113 @@
-# 2. Design the base and arm
+# 2. Design the base, yoke and pen holder
 
-**Goal:** make two editable solids with matching bores. Start in your empty manual
-project from [lesson 1](01-start.md). Use millimetres in the workshop. We are
-teaching geometry; an 8 mm hole here does not guarantee a fit for an 8 mm shaft.
+**Goal:** author eight ordered solid features in three parts. Use the manual
+project. Do not add purchased servos yet. All dimensions below are millimetres.
 
-## Learn the four CAD actions
+## Read the coordinate system first
 
-- **Finish sketch** moves from the flat profile to the solid feature settings.
-- **Preview feature** builds a temporary solid for inspection. It does not save
-  the project. A part preview can say **Isolated · base**: it shows that part.
-- **Apply** changes the workshop draft. You can still undo it before saving.
-- **Save and build** saves the authored source, then runs the real CAD build.
+The XY plane has normal +Z. XZ has normal −Y. YZ has normal +X. A Forward
+extrusion follows that normal. The Offset X/Y/Z fields locate a sketch in the
+part's own coordinates; they are not camera positions. In YZ, Width is local U
+along Y and Height is local V along Z.
 
-A rectangle is centred on its offset. Width is along the first axis of the chosen
-plane, height along the second. On **XY**, positive depth goes along +Z. Keep the
-plane at XY throughout this lesson.
+A part needs one connected solid. Adding an ear that only floats above the floor
+will fail; these ears start exactly at Z 3, on top of the 3 mm floor. A cut needs
+existing material, so make each outer shape before its bore. Reset all offsets
+explicitly: a new feature can inherit the preceding feature's values.
 
 ## Do it yourself: make the base
+1. Choose **Add part** and name it `base`. Keep Add material, Rectangle and XY. Set Width 64, Height 54 and offsets (0,0,0).
 
-1. In **CAD → Part workshop → Parts**, click **Add part**.
+   ![Base sketch: XY rectangle64 × 54 at local zero.](assets/pan-tilt/cad-base-1.jpg)
 
-   <!-- step-shot:02-cad--do-it-yourself-make-the-base--1 -->
+2. Choose **Finish sketch**. Set Depth 4 and Forward, then **Apply**. Apply updates the draft; it is not a project commit.
 
-   ![Add part opens the sketch editor.](assets/steps/02-cad--do-it-yourself-make-the-base--1.jpg)
+   ![A Forward 4 extrusion makes the base plate.](assets/pan-tilt/extrude-base-1.jpg)
 
-   <!-- /step-shot -->
+## Do it yourself: make the yoke
+1. Choose **Add part**, name it `pan_yoke`, and use an XY additive rectangle40 × 36 at (0,0,0).
 
-2. Enter **Part name** `base`. Use lowercase names without spaces for source IDs.
+   ![The yoke starts as its own 40 × 36 floor.](assets/pan-tilt/cad-pan_yoke-1.jpg)
 
-   <!-- step-shot:02-cad--do-it-yourself-make-the-base--2 -->
+2. Finish the sketch, set Forward depth 3 and Apply.
 
-   ![Name the first part base.](assets/steps/02-cad--do-it-yourself-make-the-base--2.jpg)
+   ![The floor is 3 mm thick.](assets/pan-tilt/extrude-pan_yoke-1.jpg)
 
-   <!-- /step-shot -->
+3. Select pan_yoke and choose **Add feature**. Add an XY rectangle26 × 3 at (0,−16.5,3).
 
-3. Select **Profile → Rectangle** and **Sketch plane → XY**.
+   ![The first ear begins on the floor and spans Y−18 to −15.](assets/pan-tilt/cad-pan_yoke-2.jpg)
 
-   <!-- step-shot:02-cad--do-it-yourself-make-the-base--3 -->
+4. Finish, use Forward depth 30 and Apply. The ear reaches local Z 33.
 
-   ![Choose Rectangle on XY.](assets/steps/02-cad--do-it-yourself-make-the-base--3.jpg)
+   ![An additive30 extrusion forms the first connected ear.](assets/pan-tilt/extrude-pan_yoke-2.jpg)
 
-   <!-- /step-shot -->
+5. Add the second XY rectangle26 × 3 at (0,+16.5,3). Keep the positive sign on Y.
 
-4. Set **Width (mm)** `60`, **Height (mm)** `40`.
+   ![The second ear is symmetric across Y 0.](assets/pan-tilt/cad-pan_yoke-3.jpg)
 
-   <!-- step-shot:02-cad--do-it-yourself-make-the-base--4 -->
+6. Finish, use Forward depth 30 and Apply.
 
-   ![Enter exact base width 60 mm and height 40 mm.](assets/steps/02-cad--do-it-yourself-make-the-base--4.jpg)
+   ![The second ear has the same height.](assets/pan-tilt/extrude-pan_yoke-3.jpg)
 
-   <!-- /step-shot -->
+7. Add a **Cut material** circle, diameter 12, on XZ with offset (0,18,23). This locates the horizontal tilt axis.
 
-5. Set **Offset X (mm)** `0`, **Offset Y (mm)** `0`, **Offset Z (mm)** `0`.
-   The profile runs from X = −30 to +30 and Y = −20 to +20.
+   ![XZ has normal−Y: this bore passes across both ears.](assets/pan-tilt/cad-pan_yoke-4.jpg)
 
-   <!-- step-shot:02-cad--do-it-yourself-make-the-base--5 -->
+8. Finish, use Forward depth 36 and Apply. Read the feature order: floor, ear, ear, cut. The bore is nominal teaching geometry, not a qualified servo spline.
 
-   ![All three offsets are zero; the base profile is centred.](assets/steps/02-cad--do-it-yourself-make-the-base--5.jpg)
+   ![Forward 36 cuts from Y+18 to Y−18 through both ears.](assets/pan-tilt/extrude-pan_yoke-4.jpg)
 
-   <!-- /step-shot -->
+## Do it yourself: make the holder envelope
+1. Choose **Add part**, name it `pen_holder`, and add a YZ rectangle24 × 18 at (0,0,0).
 
-6. Click **Finish sketch**. Set **Tool → Extrude**, **Operation → Add material**,
-   **Direction → Forward**, **Depth (mm)** `8`.
+   ![The YZ back plate has width alongY and height alongZ.](assets/pan-tilt/cad-pen_holder-1.jpg)
 
-   <!-- step-shot:02-cad--do-it-yourself-make-the-base--6 -->
+2. Finish, use Forward depth 8 and Apply. This extends the plate along +X.
 
-   ![Finish sketch, then extrude forward by 8 mm.](assets/steps/02-cad--do-it-yourself-make-the-base--6.jpg)
+   ![The holder back plate occupies X 0 through8.](assets/pan-tilt/extrude-pen_holder-1.jpg)
 
-   <!-- /step-shot -->
+3. Add an additive YZ circle, diameter 18, at (8,0,0).
 
-7. Choose **Preview feature** if you want to inspect the temporary solid, close
-   that preview, then click **Apply** to add it to the workshop draft.
+   ![The sleeve begins at the front of the back plate.](assets/pan-tilt/cad-pen_holder-2.jpg)
 
-   <!-- step-shot:02-cad--do-it-yourself-make-the-base--7 -->
+4. Finish, use Forward depth 30 and Apply. It touches the back plate and ends at X 38.
 
-   ![Preview the actual temporary native base solid before Apply.](assets/steps/02-cad--do-it-yourself-make-the-base--7.jpg)
+   ![The sleeve and back plate fuse into one part.](assets/pan-tilt/extrude-pen_holder-2.jpg)
 
-   <!-- /step-shot -->
+5. Add a YZ **Cut material** circle, diameter 12, at (0,0,0).
 
-![The base sketch with exact width and height fields and Finish sketch](assets/02-base-sketch.png)
+   ![The bore is on the holder axis and passes through the entire part.](assets/pan-tilt/cad-pen_holder-3.jpg)
 
-*Set numbers in the inspector; the sketch shows their position. Finish sketch
-opens the feature settings. Drawing by eye is optional when exact dimensions
-are already known.*
+6. Finish, use Forward depth 38 and Apply. Read the three-feature history. This envelope locates a separately measured sliding pen insert; it does not implement its spring or retention.
 
-## Cut the base bore
+   ![The nominal12 bore leaves an annular sleeve and a mounting back plate.](assets/pan-tilt/extrude-pen_holder-3.jpg)
 
-1. Select `base` in Parts.
+The loose parts overlap around zero before assembly. Do not move sketches to
+hide that overlap. Add the joints in lesson 3 before the complete CAD build.
+The [mechanism reference](downloads/features-mechanism.json) includes those joints;
+compare its features now, rather than pasting it and skipping the exercise.
 
-   <!-- step-shot:02-cad--cut-the-base-bore--1 -->
+## Repeat with Beitlab AI
 
-   ![Select base before adding its bore feature.](assets/steps/02-cad--cut-the-base-bore--1.jpg)
+> Use the exact three parts and eight ordered features from the course mechanism
+> reference. First propose cad/features.json with joints empty and loose positions/
+> rotations zero. Preserve editable feature-cad/2, all planes, offsets and depths.
+> Do not add Python, a board or hardware. Explain why XZ Forward goes towards−Y
+> and YZ Forward goes towards+X. Leave the full CAD build until I add the joints.
+> Propose only the intended file for central review.
 
-   <!-- /step-shot -->
+Use the same dimensions, sources and checks as the manual route. Read the proposed
+file in the central review, compare the whole file as well as the diff, keep only
+the intended changes, and use **Apply what I kept** yourself. Then perform the
+same saved build or test. A reply alone is not an executed result.
 
-2. Click **Add feature**. Select **Operation → Cut material**, **Profile → Circle**.
-
-   <!-- step-shot:02-cad--cut-the-base-bore--2 -->
-
-   ![Add a Cut material feature with a Circle profile.](assets/steps/02-cad--cut-the-base-bore--2.jpg)
-
-   <!-- /step-shot -->
-
-3. Use XY, **Diameter (mm)** `8`, and all three offsets `0`.
-
-   <!-- step-shot:02-cad--cut-the-base-bore--3 -->
-
-   ![Set diameter 8 mm and reset all offsets to zero.](assets/steps/02-cad--cut-the-base-bore--3.jpg)
-
-   <!-- /step-shot -->
-
-4. Click **Finish sketch**, set depth `8` and direction Forward, then **Apply**.
-
-   <!-- step-shot:02-cad--cut-the-base-bore--4 -->
-
-   ![Cut forward through the 8 mm thickness, then Apply.](assets/steps/02-cad--cut-the-base-bore--4.jpg)
-
-   <!-- /step-shot -->
-
-5. Read the feature history: an additive rectangle comes before a cut circle.
-   Removing material from an empty part cannot work, which is why order matters.
-
-   <!-- step-shot:02-cad--cut-the-base-bore--5 -->
-
-   ![The ordered base history contains Add rectangle, then Cut circle.](assets/steps/02-cad--cut-the-base-bore--5.jpg)
-
-   <!-- /step-shot -->
-
-## Make the arm
-
-Repeat **Add part**, this time with these values:
-
-| Field | Value | Why |
-| --- | --- | --- |
-| Part name | `arm` | Will be the child of the pivot |
-| Profile / plane | Rectangle / XY | Same flat manufacturing direction |
-| Width | 100 mm | Overall arm length |
-| Height | 18 mm | Arm width |
-| Offset X | 40 mm | Keeps the bore 10 mm from the left end |
-| Offset Y / Z | 0 / 0 mm | Bore stays on the local origin |
-| Depth | 6 mm | Thickness of this part |
-
-Finish the sketch, use Add material / Forward / Extrude, and Apply.
-Select `arm`, add a cut circle of diameter `8`, all offsets `0`, depth `6`.
-Apply the cut. Do not put the bore at X = 40: the rectangle's centre and the pivot
-are deliberately different points.
-
-<!-- step-shot:extra-02-arm-profile -->
-
-![Arm profile: width 100 mm, height 18 mm, centre X40 mm.](assets/steps/extra-02-arm-profile.jpg)
-
-<!-- /step-shot -->
-
-<!-- step-shot:extra-02-arm-bore -->
-
-![Arm bore: diameter 8 mm at the local origin, separate from the rectangle centre.](assets/steps/extra-02-arm-bore.jpg)
-
-<!-- /step-shot -->
-
-The parts can overlap before assembly because both loose origins start at zero.
-The next lesson raises and attaches the arm. Do not guess a different sketch
-position to hide that temporary overlap.
-
-## With Beitlab AI: reproduce the same feature source
-
-Open the AI project and its assistant. Choose **Learn** for explanations or
-**Build for me** for a complete reviewed proposal. Send:
-
-> Teach me to reproduce the tutorial arm in `cad/features.json`, schema
-> `beitlab.feature-cad/2`, keeping it editable in the manual Part workshop.
-> Make exactly two parts, with zero loose positions and rotations. `base`:
-> XY additive rectangle 60 × 40 mm at (0,0,0), forward depth 8 mm, then a
-> circular cut diameter 8 mm at (0,0,0), forward depth 8 mm. `arm`: XY
-> additive rectangle 100 × 18 mm at (40,0,0), forward depth 6 mm, then a
-> circular cut diameter 8 mm at (0,0,0), forward depth 6 mm. For this step
-> leave joints empty. Do not change other files or create a Python CAD entry
-> point. Explain the centred profiles and propose the file for my review.
-
-<!-- step-shot:extra-02-ai-prompt -->
-
-![Send the tutorial’s exact CAD brief in the separate AI project.](assets/steps/extra-02-ai-prompt.jpg)
-
-<!-- /step-shot -->
-
-1. Open the proposed `cad/features.json` in the central file review.
-
-   <!-- step-shot:02-cad--with-beitlab-ai-reproduce-the-same-feature-source--1 -->
-
-   ![Open the actual agent-proposed CAD file in the central review.](assets/steps/02-cad--with-beitlab-ai-reproduce-the-same-feature-source--1.jpg)
-
-   <!-- /step-shot -->
-
-2. Compare the four features with the tables above. Reject unrelated changes.
-
-   <!-- step-shot:02-cad--with-beitlab-ai-reproduce-the-same-feature-source--2 -->
-
-   ![Compare the actual proposed feature values before keeping the file.](assets/steps/02-cad--with-beitlab-ai-reproduce-the-same-feature-source--2.jpg)
-
-   <!-- /step-shot -->
-
-3. Keep the intended changes and choose the review's explicit Apply action.
-
-   <!-- step-shot:02-cad--with-beitlab-ai-reproduce-the-same-feature-source--3 -->
-
-   ![Apply only the reviewed, kept file; no physical action is involved.](assets/steps/02-cad--with-beitlab-ai-reproduce-the-same-feature-source--3.jpg)
-
-   <!-- /step-shot -->
-
-4. Open CAD after applying. Leave the full CAD build until the joint is added
-   in lesson 3: these two loose parts deliberately start at the same origin.
-   If an automatic try reports overlap now, inspect the geometry and add the
-   intended joint next; do not move the bore or change the part dimensions.
-
-   <!-- step-shot:02-cad--with-beitlab-ai-reproduce-the-same-feature-source--4 -->
-
-   ![The applied source is saved; add the joint before the full assembly build.](assets/steps/02-cad--with-beitlab-ai-reproduce-the-same-feature-source--4.jpg)
-
-   <!-- /step-shot -->
-
-5. Open **Edit parts** to confirm you can still select `base` and `arm` and edit
-   their sketches. An image of the right shape alone is not the checkpoint.
-
-   <!-- step-shot:02-cad--with-beitlab-ai-reproduce-the-same-feature-source--5 -->
-
-   ![The actual AI-authored part source reopens in the same editable workshop.](assets/steps/02-cad--with-beitlab-ai-reproduce-the-same-feature-source--5.jpg)
-
-   <!-- /step-shot -->
-
-AI can propose the source, but cannot click your approval for you. If it proposes
-arbitrary Python instead, ask it to use the editable feature schema above.
+Review dimensions and units, including the XZ bore's positive Y 18 start and the
+holder sleeve's X 8 start. An AI screenshot of the right silhouette is insufficient:
+you must be able to reopen and edit its eight features in the same workshop.
 
 ## Check your result
 
-Each project has exactly two parts, each with two ordered features. Base dimensions
-are 60 × 40 × 8 mm; arm dimensions are 100 × 18 × 6 mm. Both bores are 8 mm at their
-local origins. You can reopen and numerically edit the profiles.
+Exactly three designed parts: base has one feature; pan_yoke has four; pen_holder
+has three. All loose positions/rotations remain zero. The file remains editable.
 
-The complete [reference feature file](downloads/features.json) also includes the
-joint from lesson 3. Use it for comparison now; pasting it would skip the assembly
-exercise. Save and build after that exercise so the final pose is meaningful.
-
-## If a feature fails
-
-- **No material was removed:** check operation Cut material, centre and depth.
-- **Arm became two disconnected solids:** an added feature must connect to the
-  current part. Make a new part for a separate object.
-- **Bore is at the far end:** check its own offset; it does not inherit the
-  rectangle's offset of 40 mm.
-- **Draft disappeared after reload:** Apply only updates the draft. Save before
-  leaving the page. A native preview is also unsaved.
-
-Next: [connect the two parts and build their model](03-assembly-model.md).
+Next: [assemble the pan and tilt joints](03-assembly-model.md).

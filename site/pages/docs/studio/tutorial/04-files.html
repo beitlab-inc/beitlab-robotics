@@ -1,5 +1,5 @@
 <!--meta
-title: 4. Change files and recover mistakes · Beitlab Studio
+title: 4. Add two MG90S references and make a controlled revision · Beitlab Studio
 description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
 layout: docs
 section: docs
@@ -34,131 +34,92 @@ section: docs
 </style>
 <div class="studio-course">
 <p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="03-assembly-model.html">← Previous</a><a href="index.html">Course contents</a><a href="05-import.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/04-files.md">Markdown source</a></nav><h1>4. Change files and recover mistakes</h1>
-<p><strong>Goal:</strong> lengthen the arm from 100 to 120 mm while holding the pivot and left
-end fixed. You will understand how a graphical edit and a source edit describe
-the same change. Start from the successfully built project in lesson 3.</p>
-<h2 id="know-what-is-saved">Know what is saved</h2>
-<p><code>cad/features.json</code> stores the workshop's ordered features and joints. A manual
-workshop save writes this source to the project history. Files lets you read or
-edit it directly. Keep one active editing path at a time: save/close the workshop
-before changing the same file in Files, and reload the workshop after a file edit.</p>
-<p>A saved change is a <strong>commit</strong>. A build is a separate result made from saved
-inputs. A <strong>version</strong> names a checkpoint of the whole project. None of those is
-the same as an unsaved preview.</p>
-<h2 id="do-it-yourself-edit-the-sketch">Do it yourself: edit the sketch</h2>
+<nav class="course-nav" aria-label="Course lessons"><a href="03-assembly-model.html">← Previous</a><a href="index.html">Course contents</a><a href="05-import.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/04-files.md">Markdown source</a></nav><h1>4. Add two MG90S references and make a controlled revision</h1>
+<p><strong>Goal:</strong> preserve editable CAD while learning Files, purchased-part ownership,
+change notes, history and versions. The complete reference is a teaching layout;
+missing bracket interfaces stay listed as measurements.</p>
+<h2 id="do-it-yourself-inspect-and-add-the-servo-references">Do it yourself: inspect and add the servo references</h2>
 <ol>
-<li><p>In CAD open <strong>Edit parts</strong>, select <code>arm</code>, then its first rectangle sketch.</p>
-<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--1.jpg" aria-label="Open screenshot: Edit the first arm rectangle sketch, not the circular bore."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--1.jpg" alt="Edit the first arm rectangle sketch, not the circular bore." loading="lazy" decoding="async"></a><figcaption>Edit the first arm rectangle sketch, not the circular bore.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Open CAD Options and the <strong>Parts library</strong>. Search <code>mg90s</code>; open the TowerPro MG90S entry and read its simplified-envelope and source notes.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/library-mg90s.jpg" aria-label="Open screenshot: The library entry identifies the purchased servo and its actual provenance."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/library-mg90s.jpg" alt="The library entry identifies the purchased servo and its actual provenance." loading="lazy" decoding="async"></a><figcaption>The library entry identifies the purchased servo and its actual provenance.</figcaption></figure>
 </li>
-<li><p>Change <strong>Width (mm)</strong> from <code>100</code> to <code>120</code>.</p>
-<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--2.jpg" aria-label="Open screenshot: Change the arm length to 120 mm."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--2.jpg" alt="Change the arm length to 120 mm." loading="lazy" decoding="async"></a><figcaption>Change the arm length to 120 mm.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Open <strong>Files → cad/features.json</strong>. Compare the saved three-part/two-joint source with features-mechanism.json before replacing anything.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/files-cad.jpg" aria-label="Open screenshot: Files shows the authored features and explicit Save (commit) action."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/files-cad.jpg" alt="Files shows the authored features and explicit Save (commit) action." loading="lazy" decoding="async"></a><figcaption>Files shows the authored features and explicit Save (commit) action.</figcaption></figure>
 </li>
-<li><p>Change <strong>Offset X (mm)</strong> from <code>40</code> to <code>50</code>.</p>
-<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--3.jpg" aria-label="Open screenshot: Move the rectangle centre to X50 to hold the left edge at −10 mm."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--3.jpg" alt="Move the rectangle centre to X50 to hold the left edge at −10 mm." loading="lazy" decoding="async"></a><figcaption>Move the rectangle centre to X50 to hold the left edge at −10 mm.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>In this tutorial-only project, paste the complete features.json reference, including <code>hardware</code> and <code>mechanical</code>. Add the change note “Add two purchased MG90S teaching references” and save.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/files-hardware.jpg" aria-label="Open screenshot: The hardware list hosts pan_servo on base and tilt_servo on pan_yoke."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/files-hardware.jpg" alt="The hardware list hosts pan_servo on base and tilt_servo on pan_yoke." loading="lazy" decoding="async"></a><figcaption>The hardware list hosts pan_servo on base and tilt_servo on pan_yoke.</figcaption></figure>
 </li>
-<li><p>Keep height <code>18</code>, depth <code>6</code>, the bore at zero and the pivot unchanged.</p>
-<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--4.jpg" aria-label="Open screenshot: Keep height 18 mm, depth 6 mm, the bore and pivot unchanged."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--4.jpg" alt="Keep height 18 mm, depth 6 mm, the bore and pivot unchanged." loading="lazy" decoding="async"></a><figcaption>Keep height 18 mm, depth 6 mm, the bore and pivot unchanged.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Return to CAD, build, and inspect the actual report and purchased-part list. The two MG90S entries are purchased geometry, excluded from printable parts. Read the MEASURE notes rather than treating the layout as fabricated.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/cad-servos.jpg" aria-label="Open screenshot: The completed assembly includes two purchased MG90S references and three designed parts."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/cad-servos.jpg" alt="The completed assembly includes two purchased MG90S references and three designed parts." loading="lazy" decoding="async"></a><figcaption>The completed assembly includes two purchased MG90S references and three designed parts.</figcaption></figure>
 </li>
-<li><p>Apply and <strong>Save and build</strong>. Rebuild <strong>Model</strong> too if its result is stale.</p>
-<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--5.jpg" aria-label="Open screenshot: Save and rebuild CAD and Model for the revised source."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--5.jpg" alt="Save and rebuild CAD and Model for the revised source." loading="lazy" decoding="async"></a><figcaption>Save and rebuild CAD and Model for the revised source.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Build Model again and inspect both joint controls. The tilt-servo case follows the yoke; the pen holder alone tilts around its output axis. Hardware host ownership does not bind the controller bench.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/model-servos.jpg" aria-label="Open screenshot: Purchased geometry follows its declared host link in Model."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/model-servos.jpg" alt="Purchased geometry follows its declared host link in Model." loading="lazy" decoding="async"></a><figcaption>Purchased geometry follows its declared host link in Model.</figcaption></figure>
 </li>
-<li><p>Pose the arm at zero and at ±30°. Its left end remains X = −10 mm in the
-arm frame, while the right end moves from +90 to +110 mm.</p>
-<!-- step-shot:04-files--do-it-yourself-edit-the-sketch--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--6.jpg" aria-label="Open screenshot: The longer arm still pivots about its original bore."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-it-yourself-edit-the-sketch--6.jpg" alt="The longer arm still pivots about its original bore." loading="lazy" decoding="async"></a><figcaption>The longer arm still pivots about its original bore.</figcaption></figure>
-<!-- /step-shot --></li>
 </ol>
-<p>Why two values? A centred rectangle's left edge is <code>centre − width/2</code>.
-Before: <code>40 − 100/2 = −10</code>. After: <code>50 − 120/2 = −10</code>.
-Changing only width gives <code>40 − 120/2 = −20</code>: the wrong left end.</p>
-<h2 id="do-the-same-edit-in-files">Do the same edit in Files</h2>
-<p>You can use this route instead of the sketch editor. To practise both, restore
-the baseline through the normal editor first; do not lengthen it twice.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Purchased instance</th>
+<th>Library ID</th>
+<th>Host</th>
+<th>Position in host, mm</th>
+<th>Rotation, degrees</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>pan_servo</td>
+<td>mg90s</td>
+<td>base</td>
+<td>(0,0,24)</td>
+<td>(0,0,0)</td>
+</tr>
+<tr>
+<td>tilt_servo</td>
+<td>mg90s</td>
+<td>pan_yoke</td>
+<td>(0,26.5,23)</td>
+<td>(90,0,0)</td>
+</tr>
+</tbody></table></div>
+<p>The maker envelope is not a complete mounting drawing. Servo support below the
+yoke, outboard tilt mounting, horn attachment, fasteners and pen insert remain
+unqualified. Do not print these educational parts expecting an assembled, tested
+plotter without completing those measurements.</p>
+<h2 id="do-it-yourself-revise-the-holder">Do it yourself: revise the holder</h2>
 <ol>
-<li><p>Open <strong>All tools → Files</strong> and select <code>cad/features.json</code>.</p>
-<!-- step-shot:04-files--do-the-same-edit-in-files--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--1.jpg" aria-label="Open screenshot: Open Files and select cad/features.json."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--1.jpg" alt="Open Files and select cad/features.json." loading="lazy" decoding="async"></a><figcaption>Open Files and select cad/features.json.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Open Part workshop, select pen_holder and edit its second feature. Change its sleeve depth from30 to34; its start stays X 8.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/edit-sleeve.jpg" aria-label="Open screenshot: The sleeve length changes without moving the pen centreline or either joint."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/edit-sleeve.jpg" alt="The sleeve length changes without moving the pen centreline or either joint." loading="lazy" decoding="async"></a><figcaption>The sleeve length changes without moving the pen centreline or either joint.</figcaption></figure>
 </li>
-<li><p>Find the part whose <code>id</code> is <code>arm</code>, then its first additive rectangle.</p>
-<!-- step-shot:04-files--do-the-same-edit-in-files--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--2.jpg" aria-label="Open screenshot: Find the arm and its first additive rectangle."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--2.jpg" alt="Find the arm and its first additive rectangle." loading="lazy" decoding="async"></a><figcaption>Find the arm and its first additive rectangle.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Edit its cut feature and change bore depth from38 to42 so it still cuts all the way through. Apply, Save and build CAD/Model.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/edit-bore.jpg" aria-label="Open screenshot: A longer sleeve requires a longer through bore; changing only the outside can close the end."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/edit-bore.jpg" alt="A longer sleeve requires a longer through bore; changing only the outside can close the end." loading="lazy" decoding="async"></a><figcaption>A longer sleeve requires a longer through bore; changing only the outside can close the end.</figcaption></figure>
 </li>
-<li><p>Change only its <code>size_mm</code> and first <code>offset_mm</code> number:</p>
-<!-- step-shot:04-files--do-the-same-edit-in-files--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--3.jpg" aria-label="Open screenshot: Change only the rectangle size to (120,18) and offset to (50,0,0)."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--3.jpg" alt="Change only the rectangle size to (120,18) and offset to (50,0,0)." loading="lazy" decoding="async"></a><figcaption>Change only the rectangle size to (120,18) and offset to (50,0,0).</figcaption></figure>
-<!-- /step-shot --></li>
+<li><p>Open History. Read your change note and compare the new commit with the earlier30/38 pair. History is saved source evidence, not the workshop Undo stack.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/history.jpg" aria-label="Open screenshot: History retains the original and revised source checkpoints."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/history.jpg" alt="History retains the original and revised source checkpoints." loading="lazy" decoding="async"></a><figcaption>History retains the original and revised source checkpoints.</figcaption></figure>
+</li>
+<li><p>Restore the supplied features.json for the later lessons, save with a clear note and rebuild. In Versions, review the form for a named checkpoint only after the actual intended checks.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/version.jpg" aria-label="Open screenshot: A version names a complete project checkpoint; a title alone does not qualify hardware."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/version.jpg" alt="A version names a complete project checkpoint; a title alone does not qualify hardware." loading="lazy" decoding="async"></a><figcaption>A version names a complete project checkpoint; a title alone does not qualify hardware.</figcaption></figure>
+</li>
 </ol>
-<pre><code class="language-json">"size_mm": [120, 18],
-"offset_mm": [50, 0, 0]
-</code></pre>
-<ol start="4">
-<li><p>Enter <code>Lengthen arm; keep pivot and left end fixed</code> in <strong>Change note</strong>,
-then click <strong>Save (commit)</strong>.</p>
-<!-- step-shot:04-files--do-the-same-edit-in-files--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--4.jpg" aria-label="Open screenshot: Write the change note, then Save (commit)."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--4.jpg" alt="Write the change note, then Save (commit)." loading="lazy" decoding="async"></a><figcaption>Write the change note, then Save (commit).</figcaption></figure>
-<!-- /step-shot -->
-</li>
-<li><p>Open <strong>History</strong> and inspect that saved change. It should contain two numeric
-edits, not a new unrelated robot.</p>
-<!-- step-shot:04-files--do-the-same-edit-in-files--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--5.jpg" aria-label="Open screenshot: History records the manual arm edit with its note."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--5.jpg" alt="History records the manual arm edit with its note." loading="lazy" decoding="async"></a><figcaption>History records the manual arm edit with its note.</figcaption></figure>
-<!-- /step-shot -->
-</li>
-<li><p>Return to CAD, reload the saved source if asked, and rebuild CAD and Model.</p>
-<!-- step-shot:04-files--do-the-same-edit-in-files--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--6.jpg" aria-label="Open screenshot: Rebuild the saved file change; earlier results retain their original inputs."><img src="{{root}}assets/studio-tutorial/assets/steps/04-files--do-the-same-edit-in-files--6.jpg" alt="Rebuild the saved file change; earlier results retain their original inputs." loading="lazy" decoding="async"></a><figcaption>Rebuild the saved file change; earlier results retain their original inputs.</figcaption></figure>
-<!-- /step-shot --></li>
-</ol>
-<p><strong>New file</strong> creates a path in the project. Use it for a note such as
-<code>docs/tutorial-notes.md</code>, then save its content. To discard an unsaved file edit, reopen the file and confirm the
-<strong>Discard your unsaved changes</strong> prompt. This does not undo an already saved commit. For a saved mistake, edit the
-values back and save a new corrective change, or use a restore action only when
-its review shows exactly what will be restored.</p>
-<!-- step-shot:extra-04-version --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/extra-04-version.jpg" aria-label="Open screenshot: Versions names a checkpoint; read readiness independently of the name."><img src="{{root}}assets/studio-tutorial/assets/steps/extra-04-version.jpg" alt="Versions names a checkpoint; read readiness independently of the name." loading="lazy" decoding="async"></a><figcaption>Versions names a checkpoint; read readiness independently of the name.</figcaption></figure>
-<!-- /step-shot --><h2 id="with-beitlab-ai">With Beitlab AI</h2>
-<p>Save any manual draft before asking the assistant to read it. Send:</p>
+<h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
 <blockquote>
-<p>In <code>cad/features.json</code>, lengthen only <code>arm</code> from 100 to 120 mm. Keep the
-pivot and the arm's left edge fixed. Change its first rectangle's size_mm
-to [120,18] and offset_mm to [50,0,0]. Preserve the bore, depth, base,
-hardware fields if present, all joints and the control files. Show the
-smallest diff and explain the left-edge calculation before I apply it.</p>
+<p>Inspect the current pan-tilt source. First propose the two exact purchased MG90S
+placements from the course, preserve their provenance and unresolved mechanical
+measurements, and keep them nonprintable. Separately propose a minimal holder
+revision: sleeve depth 30→34 and bore depth 38→42, without changing the axes, back
+plate or controller. Explain why both lengths change. Leave each edit for review;
+restore the baseline before the next lesson. Do not replace unrelated files.</p>
 </blockquote>
-<p>Open the file listed in the proposal. Use Keep/Reject at the change or file level
-as needed, then the explicit Apply action for the intended changes. If the agent
-proposes changing both parts, reject those extra changes. Build and inspect the
-same two end positions. The agent's temporary tries do not replace your saved
-project result.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/15-file-revision.png" aria-label="Open screenshot: The revised feature source saved in the Files editor"><img src="{{root}}assets/studio-tutorial/assets/15-file-revision.png" alt="The revised feature source saved in the Files editor" loading="lazy" decoding="async"></a><figcaption>The revised feature source saved in the Files editor</figcaption></figure>
-<p><em>Inspect the arm feature: length 120 mm, centre X50. The joint definition remains unchanged.</em></p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/12-ai-prompt-draft.png" aria-label="Open screenshot: An AI assistance prompt typed in Studio, before Send"><img src="{{root}}assets/studio-tutorial/assets/12-ai-prompt-draft.png" alt="An AI assistance prompt typed in Studio, before Send" loading="lazy" decoding="async"></a><figcaption>An AI assistance prompt typed in Studio, before Send</figcaption></figure>
-<p><em>This is an unsent prompt, not an AI reply. Sending is a separate action using your AI allowance.</em></p>
-<h2 id="handle-stale-results-and-conflicts">Handle stale results and conflicts</h2>
-<ul>
-<li><strong>Stale</strong> means a result was made for different saved inputs. It is useful
-historical evidence, but is not a fresh check of your edit. Rerun the affected
-CAD, Model and later tests.</li>
-<li>If another session saved the same source, Studio may refuse your old draft.
-Copy your unsaved text to a personal note, inspect the current saved version,
-reload and reapply the intended change. Do not force old content over new work.</li>
-<li>Do not edit <code>records/</code>, imported originals or generated read-only files. Change
-the editable source that produces them.</li>
-</ul>
-<h2 id="make-a-checkpoint">Make a checkpoint</h2>
-<p>Open <strong>Versions</strong>, enter a name such as <code>Tutorial arm geometry v1</code>, add a note
-with your dimensions, and choose <strong>Make version</strong>. Read the reported readiness
-and blockers. A named version is still useful even when the project has no
-qualified controller, electronics or firmware; do not expect this geometric
-exercise to earn a complete robot readiness level.</p>
-<h2 id="check-your-result">Check your result</h2>
-<p>The manual and AI project diffs express the same geometry change. Both arm bores
-stay at local (0,0), and both zero-pose left ends stay at −10 mm. History explains
-what you changed. You can export the project ZIP for current files or a git bundle
-for history without installing git to complete the lesson.</p>
-<p>For the following import and control exercises use the original 100 mm baseline,
-or clearly note the 120 mm revision. The downloadable exports are the 100 mm
-baseline; comparing them with a 120 mm project would mix revisions.</p>
-<p>Next: <a href="05-import.html">import the same robot</a>.</p>
+<p>Use the same dimensions, sources and checks as the manual route. Read the proposed
+file in the central review, compare the whole file as well as the diff, keep only
+the intended changes, and use <strong>Apply what I kept</strong> yourself. Then perform the
+same saved build or test. A reply alone is not an executed result.</p>
+<h2 id="more-files-tools">More Files tools</h2>
+<p>New file creates a path in the project; Delete file is an explicit saved source
+change. Change note explains why. Save (commit) records source; Build makes derived
+outputs. A red/stale result means its inputs differ from current source. Generated
+or imported originals may be read-only. Use the declared editable source rather
+than trying to overwrite a generated artifact. The feature reference covers the
+remaining explorer, log and review controls.</p>
+<p>Next: <a href="05-import.html">export and import the same project</a>.</p>
 <nav class="course-nav" aria-label="Course lessons"><a href="03-assembly-model.html">← Previous</a><a href="index.html">Course contents</a><a href="05-import.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/04-files.md">Markdown source</a></nav>
 </div>

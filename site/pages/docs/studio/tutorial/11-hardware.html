@@ -1,5 +1,5 @@
 <!--meta
-title: 11. Electronics, firmware and deployment · Beitlab Studio
+title: 11. Prepare the two MG90S servos and real pen · Beitlab Studio
 description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
 layout: docs
 section: docs
@@ -34,95 +34,93 @@ section: docs
 </style>
 <div class="studio-course">
 <p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="10-feature-reference.html">← Previous</a><a href="index.html">Course contents</a><a href="12-teaching.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/11-hardware.md">Markdown source</a></nav><h1>11. Electronics, firmware and deployment</h1>
-<p>The tutorial arm stops at geometry and a mathematical control experiment. This
-chapter explains the next decisions for a real robot; it is not an instruction
-to power a motor from the model you just made. <strong>Not verified on hardware.</strong></p>
-<h2 id="declare-the-actual-hardware">Declare the actual hardware</h2>
-<p>In <strong>Requirements</strong>, describe the task, load, travel and environment. In
-<strong>Electronics</strong>, use the actual brain, actuator, sensors, pin/voltage compatibility
-and power budget. Unknown part numbers, ratings and dimensions stay unknown until
-measured or supported by a cited source. A visible purchased servo in CAD is not
-a wired, tested actuator.</p>
-<p>For this arm, real design work would include a supported shaft/bearing arrangement,
-fasteners and retention, measured running clearance, drive torque/speed and thermal
-limits, end stops, feedback, wiring and a power supply. The 8 mm bores in the course
-are nominal geometry. The course's <code>tau_s</code> is an assumption, not identification
-of an actual drive.</p>
-<p>A custom device needs its supported descriptor and generated self-test path.
-A generic ESP32 and a particular robotics carrier are not interchangeable because
-they share a processor family. Keep all declared compute nodes, interfaces,
-signal units and ownership consistent.</p>
-<h2 id="generate-and-build-firmware-only-with-supported-inputs">Generate and build firmware only with supported inputs</h2>
-<p><strong>Do it yourself:</strong> open Firmware for an appropriate hardware project, read missing
-requirements and the controller/design it will use, review supported generated
-files, then explicitly build. Edit only user-owned sources; generated read-only
-files come from their declared inputs. Inspect the compiler output and the
-result's source revision.</p>
-<p><strong>With Beitlab AI:</strong> ask it to explain the blockers and propose narrowly scoped
-source edits. Apply reviewed changes yourself. Do not ask it to assume a board,
-select a superficially similar family adapter or bypass a missing driver.</p>
-<blockquote>
-<p>Review firmware prerequisites for this robot. List the actual selected
-hardware, validated driver and controller evidence, plus each missing input.
-Do not generate or deploy firmware until those prerequisites are supported.
-Keep the tutorial's assumed model evidence separate from hardware evidence.</p>
-</blockquote>
-<p>A successful compilation establishes that supported source compiled; it does not
-establish valid wiring, real-time timing or safe mechanical behavior. Current
-shadow paths are explicitly motor-off and do not become real motor control just
-because a build succeeded.</p>
-<h2 id="connect-and-deploy-through-the-normal-gates">Connect and deploy through the normal gates</h2>
-<p>Boards connect outbound to Studio's device hub. Studio does not connect into a
-user's home network. Follow the supported claim/setup path in <strong>My boards</strong> for
-the actual board. Browser flashing is available only for supported targets and
-browser protocols. If making an SD card is part of your supported setup, the
-opt-in standard flasher is a separate operator task.</p>
-<p>Real-robot deployment requires all of the following under the current policy:</p>
+<nav class="course-nav" aria-label="Course lessons"><a href="10-feature-reference.html">← Previous</a><a href="index.html">Course contents</a><a href="12-teaching.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/11-hardware.md">Markdown source</a></nav><h1>11. Prepare the two MG90S servos and real pen</h1>
+<p><strong>Goal:</strong> understand the remaining hardware work without mistaking the Studio
+bench for a working physical plotter. The course is <strong>not verified on hardware</strong>.
+The real board must be selected and supported; do not copy a balance-robot board,
+pin map or driver merely because a template contains one.</p>
+<h2 id="what-the-physical-assembly-needs">What the physical assembly needs</h2>
+<p>Use two actual MG90S positional servos, a rigid pan/tilt structure with supported
+horn and shaft interfaces, a measured guided spring-loaded pen insert, a rigid
+upright paper fixture and a suitable separately powered servo rail. Retain the
+pen mechanically so spring force cannot eject it. Neither the native CAD holder
+nor the MG90S library envelope supplies all those interfaces.</p>
+<p>The maker's <a href="https://towerpro.com.tw/product/mg90s-3/">MG90S page</a> lists external
+power and a4.8 V operating entry. Verify your units and their permitted supply
+before connecting them. Do not power two moving servos from a GPIO or assume a
+USB/board regulator can supply them. Use a documented, suitably rated external
+supply, common signal ground and the supported board driver. Stall-current
+allowances in a board design are not a measured MG90S datasheet current.</p>
+<pre><code class="language-text">supported PWM channel for pan  ── pan servo signal
+supported PWM channel for tilt ── tilt servo signal
+external verified servo supply ── both servo V+
+common ground                 ── supply, servos and controller GND
+</code></pre>
+<p>The diagram deliberately names signals rather than guessing physical pins. Confirm
+connector polarity, logic level, board pin capability and supply isolation using
+the actual board documentation. Servo PWM duty must be derived from the calibrated
+pulse duration and frame period, not copied from an unrelated motor example.</p>
+<h2 id="review-the-prerequisites-in-studio">Review the prerequisites in Studio</h2>
 <ol>
-<li><p>A teacher/operator role with permission to deploy.</p>
-<!-- step-shot:11-hardware--connect-and-deploy-through-the-normal-gates--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--1.jpg" aria-label="Open screenshot: Deploy is blocked for this student tutorial: the required operator permission is a separate prerequisite."><img src="{{root}}assets/studio-tutorial/assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--1.jpg" alt="Deploy is blocked for this student tutorial: the required operator permission is a separate prerequisite." loading="lazy" decoding="async"></a><figcaption>Deploy is blocked for this student tutorial: the required operator permission is a separate prerequisite.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Open Requirements. Record two MG90S servos, upright paper, a20 mm drawing window, passive axial contact travel and manual pen lift. Record actual remaining dimensions and loads as unknowns.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-requirements.jpg" aria-label="Open screenshot: Requirements states the physical task and unresolved measurements."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-requirements.jpg" alt="Requirements states the physical task and unresolved measurements." loading="lazy" decoding="async"></a><figcaption>Requirements states the physical task and unresolved measurements.</figcaption></figure>
 </li>
-<li><p>The relevant board inspection, or required generated self-test on custom hardware.</p>
-<!-- step-shot:11-hardware--connect-and-deploy-through-the-normal-gates--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--2.jpg" aria-label="Open screenshot: This arm has no inspected or self-tested real board. Read the actual blocked deployment state."><img src="{{root}}assets/studio-tutorial/assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--2.jpg" alt="This arm has no inspected or self-tested real board. Read the actual blocked deployment state." loading="lazy" decoding="async"></a><figcaption>This arm has no inspected or self-tested real board. Read the actual blocked deployment state.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Open Electronics and inspect the actual brain and two servo declarations. Select a real supported controller; if it is not configured, keep the missing-input diagnostic visible.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-electronics.jpg" aria-label="Open screenshot: A device declaration and a supported physical pin/driver binding are separate requirements."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-electronics.jpg" alt="A device declaration and a supported physical pin/driver binding are separate requirements." loading="lazy" decoding="async"></a><figcaption>A device declaration and a supported physical pin/driver binding are separate requirements.</figcaption></figure>
 </li>
-<li><p>Robot mode enabled.</p>
-<!-- step-shot:11-hardware--connect-and-deploy-through-the-normal-gates--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--3.jpg" aria-label="Open screenshot: No robot mode is enabled for this software-only tutorial; do not bypass its deployment blockers."><img src="{{root}}assets/studio-tutorial/assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--3.jpg" alt="No robot mode is enabled for this software-only tutorial; do not bypass its deployment blockers." loading="lazy" decoding="async"></a><figcaption>No robot mode is enabled for this software-only tutorial; do not bypass its deployment blockers.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Inspect the MG90S device/library provenance. Confirm what is a maker value, a board allowance or an assumption; do not turn an estimate into an identified measurement.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/library-mg90s.jpg" aria-label="Open screenshot: The purchased servo entry gives scoped source notes, not universal calibration."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/library-mg90s.jpg" alt="The purchased servo entry gives scoped source notes, not universal calibration." loading="lazy" decoding="async"></a><figcaption>The purchased servo entry gives scoped source notes, not universal calibration.</figcaption></figure>
 </li>
-<li><p>A passed evaluation for this actual design, controller and supported path.</p>
-<!-- step-shot:11-hardware--connect-and-deploy-through-the-normal-gates--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--4.jpg" aria-label="Open screenshot: The assumed-drive bench pass does not qualify a real controller or satisfy the deployment evaluation."><img src="{{root}}assets/studio-tutorial/assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--4.jpg" alt="The assumed-drive bench pass does not qualify a real controller or satisfy the deployment evaluation." loading="lazy" decoding="async"></a><figcaption>The assumed-drive bench pass does not qualify a real controller or satisfy the deployment evaluation.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Use the shape lab calibration worksheet to understand neutral/sign/slope and clamped pulse conversion. Replace illustrative values only with measurements from your own qualified setup.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-calibration.jpg" aria-label="Open screenshot: The worksheet is an explanation of calibration, not a command to connected hardware."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-calibration.jpg" alt="The worksheet is an explanation of calibration, not a command to connected hardware." loading="lazy" decoding="async"></a><figcaption>The worksheet is an explanation of calibration, not a command to connected hardware.</figcaption></figure>
 </li>
-<li><p>The required stand confirmation and current fault/E-stop checks.</p>
-<!-- step-shot:11-hardware--connect-and-deploy-through-the-normal-gates--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--5.jpg" aria-label="Open screenshot: No stand or E-stop check has been performed. This screenshot illustrates blocked prerequisites only."><img src="{{root}}assets/studio-tutorial/assets/steps/11-hardware--connect-and-deploy-through-the-normal-gates--5.jpg" alt="No stand or E-stop check has been performed. This screenshot illustrates blocked prerequisites only." loading="lazy" decoding="async"></a><figcaption>No stand or E-stop check has been performed. This screenshot illustrates blocked prerequisites only.</figcaption></figure>
-<!-- /step-shot --></li>
+<li><p>Open Firmware and read its actual missing prerequisites. Generate/build only when the board, driver, source ownership and supported execution profile are valid.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-firmware.jpg" aria-label="Open screenshot: A blocked firmware path must be resolved rather than treated as ready."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-firmware.jpg" alt="A blocked firmware path must be resolved rather than treated as ready." loading="lazy" decoding="async"></a><figcaption>A blocked firmware path must be resolved rather than treated as ready.</figcaption></figure>
+</li>
+<li><p>Open Deploy and read the current blockers: role, board check/self-test, robot mode, evaluation for this design, stand/operator confirmation and current faults.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-blockers.jpg" aria-label="Open screenshot: The software-only tutorial does not satisfy physical deployment gates."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-blockers.jpg" alt="The software-only tutorial does not satisfy physical deployment gates." loading="lazy" decoding="async"></a><figcaption>The software-only tutorial does not satisfy physical deployment gates.</figcaption></figure>
+</li>
 </ol>
-<p>Read Deploy's actual blockers. A different project's passing result, an old build,
-a component-model pass or an imported simulation-only design does not satisfy
-these gates. If a gate refuses the action, resolve its cause with the instructor.</p>
-<h2 id="other-features-you-may-encounter">Other features you may encounter</h2>
-<ul>
-<li><strong>Build guide</strong> collects manufacturing, purchased parts, assembly and bring-up
-work. Verify BOM counts and open mechanical qualifications before ordering.</li>
-<li><strong>Training</strong> separates setup, an executed run, checkpoint and evaluation. A
-configured policy is not a trained policy. Real GPU training needs the normal
-owner approval; it is unnecessary for this course.</li>
-<li><strong>ROS 2</strong> integration in Studio is planned. Portable URDF download is useful
-interchange, not evidence of a working Studio ROS 2 bridge. The optional future
-local ROS mode is separate from the browser-only course.</li>
-<li><strong>Billing</strong> reflects your environment and account. A page marked Paddle sandbox
-uses test transactions/test credits. Public signup grants and production wallet
-enforcement should not be inferred from the local demo interface.</li>
-<li><strong>Example licenses</strong> are specific to their sources. Some original Beitlab
-examples have no declared redistribution terms yet. Do not assume that a private
-copy grants permission to republish every included asset.</li>
-</ul>
-<h2 id="check-your-result">Check your result</h2>
-<p>For a lesson submission, state: “CAD and model checked in Studio; scoped assumed-drive
-control experiments completed; not verified on hardware.” Then list real-hardware
-work still needed. This is a complete and accurate outcome for this course.</p>
+<h2 id="calibrate-before-attempting-ink">Calibrate before attempting ink</h2>
+<p>Begin without pen/paper contact and with the mechanism supported. Establish a
+neutral for each servo, install/align its horn using the qualified procedure,
+identify increasing-command direction, and measure a conservative usable angular
+range without driving against a stop. Record actual safe pulse limits and the
+angle-to-pulse fit. If the fit is nonlinear, a single slope may be insufficient.
+Use a documented physical driver and an immediate way to inhibit power/motion.</p>
+<p>Then measure the axis intersection, pen centreline and paper pose. Place the
+paper atD100 mm in the reference frame only if the actual mechanism matches it.
+Check centre and corner reach with the compliant holder, its spring preload and
+stroke. Use light contact and a small motion window. Capture and measure an actual
+ink trace before claiming a drawing error or increasing speed/size.</p>
+<p>The three-wire MG90S does not report actual position through that connector. Its
+internal sensor is not a Studio telemetry channel. A camera-based image-error
+controller would be a separate sensing/calibration/control lesson, not something
+the existing angle-model plot already implements.</p>
+<h2 id="run-one-continuous-stroke">Run one continuous stroke</h2>
+<p>Follow lesson 8's physical implementation recipe only after the specific board and
+motion path qualify. Position with the pen raised, stop at the first point,
+manually engage the compliant pen, then start the stroke explicitly. Hold the last
+point and raise the pen before repositioning. Multiple disconnected letters need
+manual pen-up handling or a redesigned system with another independent actuator.
+Do not run centre→corner travel with the pen down and call the connecting mark a
+shape-generation bug.</p>
+<p>Boards connect outbound to Studio's device hub. Studio does not reach into a home
+network. Browser flashing/setup is available only for supported board protocols;
+this course adds no local tool installation or general command job. A current
+Control-model pass is not firmware, SIL or hardware qualification for this device.</p>
+<h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
+<blockquote>
+<p>Review the actual controller, two MG90S declarations and this pan–tilt pen task.
+Separate known pin/driver capabilities, maker facts, measurements and missing
+inputs. Preserve position-command semantics and manual pen-up handling. Explain
+calibrated bounded PWM conversion and why physical shaft feedback is absent.
+Propose only supported source edits; do not flash, deploy, move hardware or
+bypass a blocked requirement. Do not claim my pen or bracket was tested.</p>
+</blockquote>
+<h2 id="submission-wording">Submission wording</h2>
+<p>“Native CAD/Model and two-axis assumed-servo experiments checked in Studio;
+2D target conversion and reconstructed model paths examined; physical electronics,
+compliant contact and ink drawing not verified on hardware.”</p>
 <nav class="course-nav" aria-label="Course lessons"><a href="10-feature-reference.html">← Previous</a><a href="index.html">Course contents</a><a href="12-teaching.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/11-hardware.md">Markdown source</a></nav>
 </div>

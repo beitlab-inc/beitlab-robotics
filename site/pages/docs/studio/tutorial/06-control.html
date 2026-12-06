@@ -1,5 +1,5 @@
 <!--meta
-title: 6. Create position control · Beitlab Studio
+title: 6. Command two position servos · Beitlab Studio
 description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
 layout: docs
 section: docs
@@ -34,373 +34,103 @@ section: docs
 </style>
 <div class="studio-course">
 <p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="05-import.html">← Previous</a><a href="index.html">Course contents</a><a href="07-experiments.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/06-control.md">Markdown source</a></nav><h1>6. Create position control</h1>
-<p><strong>Goal:</strong> create a named function <strong>Rotate the arm</strong> and a PI position-control
-bench, with the same saved configuration in both tutorial projects. Use the
-native project from lessons 1–3. The import exercise is independent.</p>
-<h2 id="know-exactly-what-this-experiment-proves">Know exactly what this experiment proves</h2>
-<p>The arm's Model slider checks geometry and kinematics. The experiment in this
-lesson runs a mathematical loop: position reference → PI controller → assumed
-velocity drive → measured position feedback. The resource <code>pivot_axis</code> is deliberately unbound: it represents the same
-rotary-axis idea, but has no <code>joint</code> binding. This does <strong>not</strong> make the component
-bench a live MuJoCo actuator or a physical motor. It does not derive the drive response from the CAD's inertia,
-friction, load or electronics.</p>
-<p>We assume a provided inner velocity loop with response time 0.08 s. No motor is
-selected, purchased or configured. The built-in adapter's manufacturer/provided
-label describes the kind of loop being modelled; it is not a manufacturer test
-report. You will deliberately change this assumption in lesson 7.</p>
-<h2 id="understand-the-three-components">Understand the three components</h2>
+<nav class="course-nav" aria-label="Course lessons"><a href="05-import.html">← Previous</a><a href="index.html">Course contents</a><a href="07-experiments.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/06-control.md">Markdown source</a></nav><h1>6. Command two position servos</h1>
+<p><strong>Goal:</strong> make a named function with ordered pan/tilt targets, bounded motion and
+reproducible results. Use the native tutorial project and its baseline geometry.</p>
+<h2 id="what-an-mg90s-command-means">What an MG90S command means</h2>
+<p>An MG90S is a positional hobby servo with an internal position loop. Your outer
+application requests an angle, converted by a calibrated driver to a PWM pulse.
+It does not normally receive actual shaft position over the three-wire connector.
+Do not add an external velocity PI loop and pretend this servo exposes a velocity
+command or encoder feedback. Internal potentiometer feedback is inside the servo.</p>
+<p>The Studio bench below <strong>models</strong> two provided internal position loops. Its position
+signals are simulated states, not readings from the physical MG90S. The assumed
+frequency 4 Hz and damping 1 are teaching values, not measured servo identification.
+The graph is intentionally unbound: resource names are not MuJoCo or PWM bindings.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Component ID</th>
+<th>Component</th>
 <th>Job</th>
-<th>Input → output</th>
+<th>Units</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>target</code></td>
-<td>Requests one rotary position</td>
-<td>Experiment stimulus → rad</td>
+<td>target</td>
+<td>Desired [pan,tilt]</td>
+<td>[rad,rad]</td>
 </tr>
 <tr>
-<td><code>position_pi</code></td>
-<td>Turns position error into requested velocity</td>
-<td>Reference and measured rad → rad/s</td>
+<td>path</td>
+<td>Limit reference speed to20°/s independently on each axis</td>
+<td>[rad,rad]</td>
 </tr>
 <tr>
-<td><code>pivot_drive</code></td>
-<td>Models an inner velocity drive</td>
-<td>Requested rad/s → measured position and velocity</td>
+<td>pan_drive</td>
+<td>Assumed internal pan position response</td>
+<td>rad</td>
+</tr>
+<tr>
+<td>tilt_drive</td>
+<td>Assumed internal tilt position response</td>
+<td>rad</td>
 </tr>
 </tbody></table></div>
-<p>The PI controller uses error = reference − measured position. The proportional
-term responds to present error; the integral term accumulates error. A velocity
-limit keeps its requested speed within ±1 rad/s. This is an assumption to study,
-not a qualified hardware limit.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Exact baseline value</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Coordinate / channel count</td>
-<td>rotary / 1</td>
-</tr>
-<tr>
-<td>Component update rate</td>
-<td>100 Hz</td>
-</tr>
-<tr>
-<td>Proportional / integral gains</td>
-<td><code>kp: [4.0]</code>, <code>ki: [0.2]</code></td>
-</tr>
-<tr>
-<td>Controller velocity limit</td>
-<td><code>limit: [1.0]</code> rad/s</td>
-</tr>
-<tr>
-<td>Resource max velocity</td>
-<td>1.5 rad/s</td>
-</tr>
-<tr>
-<td>Resource position range</td>
-<td>±1.0471975511965976 rad, or ±60°</td>
-</tr>
-<tr>
-<td>Assumed drive response</td>
-<td><code>tau_s: 0.08</code> s</td>
-</tr>
-<tr>
-<td>Target step</td>
-<td>0 → 0.5235987755982988 rad (30°) at 0.5 s</td>
-</tr>
-<tr>
-<td>Experiment duration</td>
-<td>6 s</td>
-</tr>
-<tr>
-<td>Pass criteria</td>
-<td>RMS position error ≤0.15 rad; final absolute error ≤0.01 rad</td>
-</tr>
-</tbody></table></div>
-<h2 id="do-it-yourself-create-the-complete-source">Do it yourself: create the complete source</h2>
-<p>This first controller lesson uses a supplied source file so every learner gets
-identical components, connections and tests without needing a general block editor.
-You still author it through the browser and can inspect every setting.</p>
+<p>The provided-drive model is not the servo's firmware implementation. Studio does
+not regenerate a proprietary internal loop. Its feedback to path belongs to the
+mathematical experiment only. Each axis resource accepts position, with assumed
+maximum velocity30°/s. The components run at50 Hz; this model rate does not prove
+that a physical board generated correctly timed50 Hz PWM.</p>
+<h2 id="do-it-yourself">Do it yourself</h2>
 <ol>
-<li><p>Open <a href="{{root}}assets/studio-tutorial/downloads/architecture.yaml">architecture.yaml</a>. Download it or open it
-as text. Copy the <strong>whole file</strong>, not just its first screen.</p>
-<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--1.jpg" aria-label="Open screenshot: Copy the entire supplied architecture YAML, including components, connections and experiment."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--1.jpg" alt="Copy the entire supplied architecture YAML, including components, connections and experiment." loading="lazy" decoding="async"></a><figcaption>Copy the entire supplied architecture YAML, including components, connections and experiment.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Open the complete architecture.yaml download as text. Read the four components, two resources, five connections, activation mode and three experiments before copying it.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-source.jpg" aria-label="Open screenshot: The complete file includes both channels and all experiment definitions."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-source.jpg" alt="The complete file includes both channels and all experiment definitions." loading="lazy" decoding="async"></a><figcaption>The complete file includes both channels and all experiment definitions.</figcaption></figure>
 </li>
-<li><p>Open your native tutorial project → <strong>All tools → Files</strong>.</p>
-<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--2.jpg" aria-label="Open screenshot: Open the native tutorial project’s Files stage."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--2.jpg" alt="Open the native tutorial project’s Files stage." loading="lazy" decoding="async"></a><figcaption>Open the native tutorial project’s Files stage.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>In <strong>Files</strong>, choose <strong>New file</strong>, enter <code>control/architecture.yaml</code> and create it. If it exists, compare it before replacing it; use only your tutorial project.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-new-file.jpg" aria-label="Open screenshot: The control architecture has an exact supported project path."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-new-file.jpg" alt="The control architecture has an exact supported project path." loading="lazy" decoding="async"></a><figcaption>The control architecture has an exact supported project path.</figcaption></figure>
 </li>
-<li><p>Click <strong>New file</strong>. Enter <code>control/architecture.yaml</code> in <strong>Path in the project</strong>
-and choose <strong>Create</strong>. If it already exists, inspect it before replacing it;
-use an empty tutorial project rather than overwriting another controller.</p>
-<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--3.jpg" aria-label="Open screenshot: Create control/architecture.yaml at the exact supported path."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--3.jpg" alt="Create control/architecture.yaml at the exact supported path." loading="lazy" decoding="async"></a><figcaption>Create control/architecture.yaml at the exact supported path.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Wait until the new blank file has finished loading, then paste the whole source. Find the target port: its order is [pan,tilt], and both channels use radians in joint_space.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-target.jpg" aria-label="Open screenshot: Channel0 is pan and channel 1 is tilt."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-target.jpg" alt="Channel0 is pan and channel 1 is tilt." loading="lazy" decoding="async"></a><figcaption>Channel0 is pan and channel 1 is tilt.</figcaption></figure>
 </li>
-<li><p>Paste the complete supplied file into the editor.</p>
-<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--4.jpg" aria-label="Open screenshot: Paste the complete configuration, preserving YAML indentation."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--4.jpg" alt="Paste the complete configuration, preserving YAML indentation." loading="lazy" decoding="async"></a><figcaption>Paste the complete configuration, preserving YAML indentation.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Read the two position resources and their ranges. They deliberately have no <code>joint</code> binding; their provenance says unbound model bench.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-resources.jpg" aria-label="Open screenshot: Declared resource names do not create a hardware or MuJoCo connection."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-resources.jpg" alt="Declared resource names do not create a hardware or MuJoCo connection." loading="lazy" decoding="async"></a><figcaption>Declared resource names do not create a hardware or MuJoCo connection.</figcaption></figure>
 </li>
-<li><p>Enter <code>Add tutorial position controller and assumed drive bench</code> in <strong>Change note</strong>,
-then click <strong>Save (commit)</strong>.</p>
-<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--5.jpg" aria-label="Open screenshot: Save the controller configuration as a normal manual commit."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--5.jpg" alt="Save the controller configuration as a normal manual commit." loading="lazy" decoding="async"></a><figcaption>Save the controller configuration as a normal manual commit.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Read each drive’s simulation block: frequency_hz 4.0, damping_ratio 1.0, and assumption provenance. Add a meaningful Change note and Save (commit).</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-model.jpg" aria-label="Open screenshot: The response model is explicitly an assumption rather than identified MG90S dynamics."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-model.jpg" alt="The response model is explicitly an assumption rather than identified MG90S dynamics." loading="lazy" decoding="async"></a><figcaption>The response model is explicitly an assumption rather than identified MG90S dynamics.</figcaption></figure>
 </li>
-<li><p>Open <strong>Control</strong>. You should see <strong>Rotate the arm</strong>. Choose <strong>Open Rotate the arm</strong>.</p>
-<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--6 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--6.jpg" aria-label="Open screenshot: The saved configuration exposes Rotate the arm as a named function."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--6.jpg" alt="The saved configuration exposes Rotate the arm as a named function." loading="lazy" decoding="async"></a><figcaption>The saved configuration exposes Rotate the arm as a named function.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Open <strong>Control → Robot functions → Move the pen</strong>. Open Engineering details and follow target → path → pan_drive/tilt_drive, with model-state feedback to path.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-graph.jpg" aria-label="Open screenshot: The function is discovered from the declared components and typed connections."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-graph.jpg" alt="The function is discovered from the declared components and typed connections." loading="lazy" decoding="async"></a><figcaption>The function is discovered from the declared components and typed connections.</figcaption></figure>
 </li>
-<li><p>Open <strong>Engineering details</strong> to inspect the components and their interfaces.
-Read declarations and model assumptions. A valid declaration says the graph
-is consistent; it does not say a real drive exists.</p>
-<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--7 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--7.jpg" aria-label="Open screenshot: Engineering details shows the typed graph and its assumed model support."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--7.jpg" alt="Engineering details shows the typed graph and its assumed model support." loading="lazy" decoding="async"></a><figcaption>Engineering details shows the typed graph and its assumed model support.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Open Tests, select <strong>Pan 15 and tilt 10 degrees</strong> and choose Run test. Read process output rather than treating a queued job as completed.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-run.jpg" aria-label="Open screenshot: The same named test is used in both manual and AI projects."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-run.jpg" alt="The same named test is used in both manual and AI projects." loading="lazy" decoding="async"></a><figcaption>The same named test is used in both manual and AI projects.</figcaption></figure>
 </li>
-<li><p>Open <strong>Tests</strong>, select <strong>Arm tracks 30 degrees</strong>, and choose <strong>Run test</strong>.</p>
-<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--8 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--8.jpg" aria-label="Open screenshot: Choose Arm tracks 30 degrees and run its declared test."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--8.jpg" alt="Choose Arm tracks 30 degrees and run its declared test." loading="lazy" decoding="async"></a><figcaption>Choose Arm tracks 30 degrees and run its declared test.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>After completion, read all four criteria. Both axes must follow the limited command and reach their final target. Keep the scope label: control model only.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-result.jpg" aria-label="Open screenshot: A completed model experiment can pass or fail performance criteria independently of process success."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-result.jpg" alt="A completed model experiment can pass or fail performance criteria independently of process success." loading="lazy" decoding="async"></a><figcaption>A completed model experiment can pass or fail performance criteria independently of process success.</figcaption></figure>
 </li>
-<li><p>Wait for completed output. Read both criteria and their values. If the Run
-output panel covers the result, close that panel after checking it.</p>
-<!-- step-shot:06-control--do-it-yourself-create-the-complete-source--9 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--9.jpg" aria-label="Open screenshot: Read both criterion values after the sandbox test completes."><img src="{{root}}assets/studio-tutorial/assets/steps/06-control--do-it-yourself-create-the-complete-source--9.jpg" alt="Read both criterion values after the sandbox test completes." loading="lazy" decoding="async"></a><figcaption>Read both criterion values after the sandbox test completes.</figcaption></figure>
-<!-- /step-shot --></li>
 </ol>
-<figure><a href="{{root}}assets/studio-tutorial/assets/06-control-file.png" aria-label="Open screenshot: The exact architecture file open in Studio Files"><img src="{{root}}assets/studio-tutorial/assets/06-control-file.png" alt="The exact architecture file open in Studio Files" loading="lazy" decoding="async"></a><figcaption>The exact architecture file open in Studio Files</figcaption></figure>
-<p><em>The YAML file defines the function, its resource, components, signal connections,
-mode and experiment. Saving this source is a normal manual project edit.</em></p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/07-control-function.png" aria-label="Open screenshot: Control showing the named Rotate the arm function"><img src="{{root}}assets/studio-tutorial/assets/07-control-function.png" alt="Control showing the named Rotate the arm function" loading="lazy" decoding="async"></a><figcaption>Control showing the named Rotate the arm function</figcaption></figure>
-<p><em>Open the named function before its Tests. Other robot examples can show other
-functions; this lesson does not require a rover template.</em></p>
-<h2 id="read-the-source-without-learning-all-yaml-at-once">Read the source without learning all YAML at once</h2>
-<ul>
-<li><code>schema</code> identifies the supported format; leave it unchanged.</li>
-<li><code>subsystems</code> names the function you see in the interface.</li>
-<li><code>resources</code> declares the rotary axis, its units/limits and its model assumptions.</li>
-<li><code>components</code> lists the three executable model adapters and their parameters.</li>
-<li><code>ports</code> names each signal direction, units and freshness requirements.</li>
-<li><code>connections</code> wires the target, velocity command and measured feedback.</li>
-<li><code>modes</code> selects which components participate together.</li>
-<li><code>experiments</code> defines the stimulus, duration and numerical pass criteria.</li>
-</ul>
-<p>Indentation matters. <code>kp</code> and <code>ki</code> are one-element lists because this controller
-can have multiple axes. For this lesson, keep one axis and one number per list.
-Never connect radians directly to radians per second to bypass an error: that
-would connect different physical quantities.</p>
-<h2 id="with-beitlab-ai">With Beitlab AI</h2>
-<p>You can create the same file manually in both projects and use AI to explain it.
-To practise AI-assisted creation, open the empty Control stage of the AI project,
-open its assistant and send:</p>
+<p>The first test requests (15°,10°) after0.5 s. In radians that is approximately
+(0.261799,0.174533). Its command-rate limit ramps the targets rather than stepping
+physical servos instantly. With the reference assumptions, pan/tilt limited-command
+RMS errors are about 0.009875/0.007906 rad; both final errors are below0.01 rad.
+Read your own saved values and their units. Numerical output is model evidence.</p>
+<h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
 <blockquote>
-<p>Create the same <code>control/architecture.yaml</code> as the supplied tutorial bench.
-Use schema <code>beitlab.control-architecture/1</code>, function id <code>arm_motion</code>, title
-Rotate the arm; resource <code>pivot_axis</code> with no joint binding, rotary, velocity
-interface, ±pi/3 position range, max velocity 1.5 rad/s. At 100 Hz connect
-<code>reference_axes</code> target (size 1, rotary) → <code>axis_position_pi</code> position_pi
-(kp [4.0], ki [0.2], limit [1.0]) → <code>axis_velocity_drive</code> pivot_drive
-(rotary, tau_s 0.08 explicitly an assumption), and feed its position back
-to measured. Define rotate mode and pivot_step / Arm tracks 30 degrees:
-6 s, target [pi/6] at 0.5 s; position_pi tracking_rms ≤0.15 rad and
-tracking_final_abs ≤0.01 rad. Use typed supported ports. Do not add a
-board, real driver or readiness claim. Explain each component and propose
-the complete file for my review.</p>
+<p>Create control/architecture.yaml from the supplied two-MG90S course reference.
+Use position interfaces and assumed manufacturer internal position models, not
+an external velocity command for a hobby servo. Preserve [pan,tilt] channel order,
+radian units,50 Hz model rates,20-degree/s path limits, course joint ranges,
+frequency 4 Hz/damping 1 assumptions and all three tests. Keep the bench unbound.
+Propose the file; after my apply, run the declared test through supported APIs
+and explain its actual saved criteria. Do not infer real shaft feedback or PWM.</p>
 </blockquote>
-<p>Compare the proposed file with the supplied YAML before applying it. IDs, adapters,
-ports, units, connections and experiment criteria should agree; comments and
-formatting can differ. If exact reproduction is the priority, paste the supplied
-file and ask the agent to explain it instead of regenerating it. Then perform
-the same Open function → Tests → Run test sequence.</p>
+<p>Use the same dimensions, sources and checks as the manual route. Read the proposed
+file in the central review, compare the whole file as well as the diff, keep only
+the intended changes, and use <strong>Apply what I kept</strong> yourself. Then perform the
+same saved build or test. A reply alone is not an executed result.</p>
 <h2 id="check-your-result">Check your result</h2>
-<p>Both projects have the same saved controller parameters and test specification.
-A successful baseline is approximately RMS <code>0.1062</code> rad and final error <code>0.00173</code>
-rad in the checked model implementation. Use your saved run's actual values and
-SDK version; the next lesson shows where to find them. Both criteria should pass.
-No complete robot Control ready or hardware qualification follows from this
-scoped model test.</p>
-<p>If Control says there are no files, check the exact path, save status and YAML.
-If model support is missing, check the adapter and complete ports against the
-reference instead of selecting a similarly named unrelated robot family.</p>
-<p>Next: <a href="07-experiments.html">run a comparison that can actually fail</a>.</p>
-<h2 id="complete-reference-configuration">Complete reference configuration</h2>
-<p>The download above and the following text are the same starting configuration.
-Copy this whole code block when working entirely in the browser.</p>
-<pre><code class="language-yaml">schema: beitlab.control-architecture/1
-title: Tutorial rotary arm control bench
-subsystems:
-- id: arm_motion
-  title: Rotate the arm
-  presentation:
-    visibility: function
-    purpose: Track a 30 degree reference in an assumed rotary drive model
-resources:
-- id: pivot_axis
-  subsystem: arm_motion
-  kind: rotary
-  command_interfaces:
-  - velocity
-  max_velocity: 1.5
-  position_range:
-  - -1.0471975511965976
-  - 1.0471975511965976
-  provenance:
-    kind: assumption
-    reference: Unbound tutorial rotary axis; not a MuJoCo or hardware actuator binding.
-components:
-- id: target
-  title: Axis position targets
-  subsystem: arm_motion
-  kind: reference
-  adapter: reference_axes
-  rate_hz: 100.0
-  params:
-    coordinate: rotary
-    size: 1.0
-  ports:
-  - id: target
-    direction: output
-    kind: reference
-    units:
-    - rad
-    frame: joint_space
-    max_age_s: 0.1
-- id: position_pi
-  title: Position control on velocity drives
-  subsystem: arm_motion
-  kind: controller
-  adapter: axis_position_pi
-  rate_hz: 100.0
-  params:
-    coordinate: rotary
-    size: 1.0
-    kp:
-    - 4.0
-    ki:
-    - 0.2
-    limit:
-    - 1.0
-  ports:
-  - id: reference
-    direction: input
-    kind: reference
-    units:
-    - rad
-    frame: joint_space
-    max_age_s: 0.1
-  - id: measured
-    direction: input
-    units:
-    - rad
-    frame: joint_space
-    max_age_s: 0.1
-  - id: command
-    direction: output
-    kind: command
-    units:
-    - rad/s
-    frame: joint_space
-    max_age_s: 0.1
-- id: pivot_drive
-  title: Provided axis velocity loop
-  subsystem: arm_motion
-  kind: drive
-  adapter: axis_velocity_drive
-  implementation: manufacturer
-  resource: pivot_axis
-  interface: velocity
-  rate_hz: 100.0
-  params:
-    coordinate: rotary
-  simulation:
-    params:
-      tau_s: 0.08
-    provenance:
-      reference: Tutorial assumption; no purchased drive, measured response or hardware
-        driver.
-  ports:
-  - id: reference
-    direction: input
-    kind: command
-    units:
-    - rad/s
-    frame: joint_space
-    max_age_s: 0.1
-  - id: position
-    direction: output
-    units:
-    - rad
-    frame: joint_space
-    max_age_s: 0.1
-  - id: velocity
-    direction: output
-    units:
-    - rad/s
-    frame: joint_space
-    max_age_s: 0.1
-  - id: fault
-    direction: output
-    units:
-    - bool
-    dtype: bool
-    max_age_s: 0.1
-connections:
-- id: target_pi
-  source:
-    component: target
-    port: target
-  target:
-    component: position_pi
-    port: reference
-- id: command_drive
-  source:
-    component: position_pi
-    port: command
-  target:
-    component: pivot_drive
-    port: reference
-- id: feedback_pi
-  source:
-    component: pivot_drive
-    port: position
-  target:
-    component: position_pi
-    port: measured
-modes:
-- id: rotate
-  title: Rotate
-  components:
-  - target
-  - position_pi
-  - pivot_drive
-experiments:
-- id: pivot_step
-  title: Arm tracks 30 degrees
-  scope: arm_motion
-  mode: rotate
-  duration_s: 6
-  stimuli:
-  - component: target
-    at_s: 0.5
-    value:
-    - 0.5235987755982988
-  criteria:
-  - title: RMS position error
-    metric: tracking_rms
-    component: position_pi
-    maximum: 0.15
-    unit: rad
-  - title: Final position error
-    metric: tracking_final_abs
-    component: position_pi
-    maximum: 0.01
-    unit: rad
-</code></pre>
+<p>You can name both target channels, locate the speed limit and explain which signal
+is a reference, model response or future physical command. Neither a function name
+nor a passing component test means that the simulated CAD moved or a pen drew.</p>
+<p>Next: <a href="07-experiments.html">compare baseline and slow-tilt experiments</a>.</p>
 <nav class="course-nav" aria-label="Course lessons"><a href="05-import.html">← Previous</a><a href="index.html">Course contents</a><a href="07-experiments.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/06-control.md">Markdown source</a></nav>
 </div>

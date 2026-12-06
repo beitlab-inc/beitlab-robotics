@@ -1,5 +1,5 @@
 <!--meta
-title: 9. CAD tools in small exercises · Beitlab Studio
+title: 9. Practise Studio CAD on a mounting plate · Beitlab Studio
 description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
 layout: docs
 section: docs
@@ -34,158 +34,72 @@ section: docs
 </style>
 <div class="studio-course">
 <p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="08-analysis-simulation.html">← Previous</a><a href="index.html">Course contents</a><a href="10-feature-reference.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/09-cad-recipes.md">Markdown source</a></nav><h1>9. CAD tools in small exercises</h1>
-<p>These optional exercises extend the plate workflow without changing the core
-course. Make a separate practice project or a deliberate saved checkpoint first.
-Use the manual tool, then ask AI for the same smallest source change. Build and
-inspect each operation before adding the next one.</p>
-<h2 id="draw-instead-of-typing-a-primitive">Draw instead of typing a primitive</h2>
+<nav class="course-nav" aria-label="Course lessons"><a href="08-analysis-simulation.html">← Previous</a><a href="index.html">Course contents</a><a href="10-feature-reference.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/09-cad-recipes.md">Markdown source</a></nav><h1>9. Practise Studio CAD on a mounting plate</h1>
+<p>Use a separate practice project so extra solids do not interfere with the main
+pan–tilt assembly. A view's Isolate action hides other parts; it does not remove
+them from a full-project collision check. Keep a single independent plate per
+practice project before a full build.</p>
+<h2 id="do-it-yourself-small-sketch-exercises">Do it yourself: small sketch exercises</h2>
 <ol>
-<li><p>Add a practice part and choose <strong>Draw center rectangle</strong>.</p>
-<!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--1.jpg" aria-label="Open screenshot: Add a practice part and choose the centre-rectangle drawing tool."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--1.jpg" alt="Add a practice part and choose the centre-rectangle drawing tool." loading="lazy" decoding="async"></a><figcaption>Add a practice part and choose the centre-rectangle drawing tool.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Add a practice plate, choose <strong>Draw center rectangle</strong>, draw approximately and enter exact64 × 54 mm dimensions. Keep XY and zero offsets.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-rectangle.jpg" aria-label="Open screenshot: Draw approximately, then enter dimensions; screen pixels are not millimetres."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-rectangle.jpg" alt="Draw approximately, then enter dimensions; screen pixels are not millimetres." loading="lazy" decoding="async"></a><figcaption>Draw approximately, then enter dimensions; screen pixels are not millimetres.</figcaption></figure>
 </li>
-<li><p>Click a centre, then an opposite corner. Set width and height numerically to
-60 and 40 mm afterward; approximate mouse placement is only the first draft.</p>
-<!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--2.jpg" aria-label="Open screenshot: Draw approximately, then enter exact 60 × 40 mm dimensions."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--2.jpg" alt="Draw approximately, then enter exact 60 × 40 mm dimensions." loading="lazy" decoding="async"></a><figcaption>Draw approximately, then enter exact 60 × 40 mm dimensions.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Use <strong>Dimension</strong>, set an exact dimension, then try sketch Undo/Redo. A numeric lock prevents an accidental drag changing the supported value; it is not a universal constraint solver.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-dimension.jpg" aria-label="Open screenshot: The active sketch has its own numeric constraints and Undo/Redo."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-dimension.jpg" alt="The active sketch has its own numeric constraints and Undo/Redo." loading="lazy" decoding="async"></a><figcaption>The active sketch has its own numeric constraints and Undo/Redo.</figcaption></figure>
 </li>
-<li><p>Click <strong>Dimension</strong> (shortcut D where available), select a dimension and set
-its exact number. A fixed dimension protects against accidental drag edits.</p>
-<!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--3.jpg" aria-label="Open screenshot: Set a precise dimension and keep it fixed against dragging."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--3.jpg" alt="Set a precise dimension and keep it fixed against dragging." loading="lazy" decoding="async"></a><figcaption>Set a precise dimension and keep it fixed against dragging.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>In a fresh practice part choose <strong>Draw line outline</strong>, make a closed rectangle and Finish line outline. Inspect its ordered vertices.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-outline.jpg" aria-label="Open screenshot: A valid polygon must close without crossing its edges."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-outline.jpg" alt="A valid polygon must close without crossing its edges." loading="lazy" decoding="async"></a><figcaption>A valid polygon must close without crossing its edges.</figcaption></figure>
 </li>
-<li><p>Try dragging a handle, then <strong>Undo sketch</strong> and <strong>Redo sketch</strong>.</p>
-<!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--4.jpg" aria-label="Open screenshot: Sketch Undo/Redo works inside the active sketch before Apply."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--4.jpg" alt="Sketch Undo/Redo works inside the active sketch before Apply." loading="lazy" decoding="async"></a><figcaption>Sketch Undo/Redo works inside the active sketch before Apply.</figcaption></figure>
-<!-- /step-shot -->
+<li><p>Choose an edge in <strong>Sketch edge</strong>, apply Horizontal or Vertical, and move a connected vertex. Inspect how equal coordinates propagate. Finish and extrude only after checking the profile.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-constraint.jpg" aria-label="Open screenshot: Supported H/V constraints preserve edge alignment during vertex edits."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-constraint.jpg" alt="Supported H/V constraints preserve edge alignment during vertex edits." loading="lazy" decoding="async"></a><figcaption>Supported H/V constraints preserve edge alignment during vertex edits.</figcaption></figure>
 </li>
-<li><p>Finish sketch, extrude 8 mm and Apply. Workshop Undo/Redo now refers to applied
-draft operations, which is a separate history from sketch Undo/Redo.</p>
-<!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--5.jpg" aria-label="Open screenshot: Apply the 8 mm extrusion; workshop Undo/Redo is a separate draft history."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--5.jpg" alt="Apply the 8 mm extrusion; workshop Undo/Redo is a separate draft history." loading="lazy" decoding="async"></a><figcaption>Apply the 8 mm extrusion; workshop Undo/Redo is a separate draft history.</figcaption></figure>
-<!-- /step-shot --></li>
+<li><p>On an independent64 × 54 × 4 plate, cut one diameter 3 hole at(−26,−21,0), Forward 4. Add a linear pattern with2 instances and StepU 52, StepV 0.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-pattern.jpg" aria-label="Open screenshot: Two nominal mounting holes are spaced52 mm across the plate."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-pattern.jpg" alt="Two nominal mounting holes are spaced52 mm across the plate." loading="lazy" decoding="async"></a><figcaption>Two nominal mounting holes are spaced52 mm across the plate.</figcaption></figure>
+</li>
+<li><p>Preview the native solid and inspect every hole before saving/building. A second row can be a separate cut pair atY+21; keep the same source and measured hardware pattern when designing real mounts.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-preview.jpg" aria-label="Open screenshot: Native preview verifies the actual solid rather than just the sketch outline."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-preview.jpg" alt="Native preview verifies the actual solid rather than just the sketch outline." loading="lazy" decoding="async"></a><figcaption>Native preview verifies the actual solid rather than just the sketch outline.</figcaption></figure>
+</li>
 </ol>
-<p>AI prompt: “Propose a 60×40 mm XY rectangle, depth 8 mm, with its width fixed
-against dragging. Explain which metadata keeps it editable; preserve other parts.”</p>
-<h2 id="outline-polygon-and-horizontalvertical-constraints">Outline, polygon and horizontal/vertical constraints</h2>
-<ol>
-<li><p>In another practice sketch choose <strong>Draw line outline</strong>. Click four corners
-and finish the outline. Shift aligns a line segment while drawing.</p>
-<!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1.jpg" aria-label="Open screenshot: Finish a closed four-edge outline; aligned edges infer H/V constraints."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1.jpg" alt="Finish a closed four-edge outline; aligned edges infer H/V constraints." loading="lazy" decoding="async"></a><figcaption>Finish a closed four-edge outline; aligned edges infer H/V constraints.</figcaption></figure>
-<!-- /step-shot -->
-</li>
-<li><p>Select an edge and add <strong>Horizontal</strong> or <strong>Vertical</strong> as appropriate.</p>
-<!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2.jpg" aria-label="Open screenshot: Select an edge and apply the supported horizontal constraint."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2.jpg" alt="Select an edge and apply the supported horizontal constraint." loading="lazy" decoding="async"></a><figcaption>Select an edge and apply the supported horizontal constraint.</figcaption></figure>
-<!-- /step-shot -->
-</li>
-<li><p>Move a corner: connected constrained edges should retain the equal coordinate.</p>
-<!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3.jpg" aria-label="Open screenshot: Moving a vertex propagates equal coordinates along constrained edges."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3.jpg" alt="Moving a vertex propagates equal coordinates along constrained edges." loading="lazy" decoding="async"></a><figcaption>Moving a vertex propagates equal coordinates along constrained edges.</figcaption></figure>
-<!-- /step-shot -->
-</li>
-<li><p>Enter exact vertex coordinates in the inspector for a controlled shape.</p>
-<!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4.jpg" aria-label="Open screenshot: Enter numeric vertices for an exact closed profile."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4.jpg" alt="Enter numeric vertices for an exact closed profile." loading="lazy" decoding="async"></a><figcaption>Enter numeric vertices for an exact closed profile.</figcaption></figure>
-<!-- /step-shot -->
-</li>
-<li><p>Undo a change, redo it, then finish and extrude.</p>
-<!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5.jpg" aria-label="Open screenshot: Finish the constrained profile and apply its solid feature."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5.jpg" alt="Finish the constrained profile and apply its solid feature." loading="lazy" decoding="async"></a><figcaption>Finish the constrained profile and apply its solid feature.</figcaption></figure>
-<!-- /step-shot --></li>
-</ol>
-<p>These are closed-profile tools with numeric locks and H/V constraints. They are
-not a general multi-entity CAD solver. Do not expect an unsupported spline,
-open curve or arbitrary constraint to become a valid solid. Changing topology
-can clear incompatible constraints; inspect them again after removing a vertex.</p>
-<p>AI prompt: “Explain the saved polygon's H/V constraints and propose one vertex
-change that preserves them. Do not replace the part or claim a complete constraint solver.”</p>
-<h2 id="circle-and-three-point-circle">Circle and three-point circle</h2>
-<p>A centre/diameter circle is best for a known bore. A three-point circle is useful
-when three measured points on its circumference are known. Pick three non-collinear
-points, then verify the resulting diameter numerically. Three points on one
-straight line cannot define a finite circle.</p>
-<p>Practice a diameter-8 through cut in an 8 mm plate. Set all offsets explicitly:
-a new feature can inherit the previous feature's position. Reset them to zero
-when you want a centred bore.</p>
-<h2 id="slot-mirror-and-profile-offset">Slot, mirror and profile offset</h2>
-<p>Try a closed rounded slot on an isolated practice plate. Define its width and
-length numerically and ensure it remains inside the plate before cutting through.
-Use supported U/V mirror controls to reflect a profile. Mirroring a sketch does
-not automatically mirror all parts and joints in the assembly.</p>
-<p>A supported primitive profile offset expands/contracts that profile. It is not
-an extrusion depth. Polygon offset can be disabled with an explanation; do not
-substitute a different tool without checking what it changes.</p>
-<p>AI prompt: “Add one centred slot cut to this practice plate, preserving one
-valid solid. State its exact dimensions and offset before proposing the source.”</p>
-<h2 id="linear-and-circular-patterns">Linear and circular patterns</h2>
-<p>Use a separate project for each independent plate exercise. Parts left on top
-of one another can fail full-project collision checks even when you isolate
-one part for viewing. Isolation changes the view; it does not remove other solids.</p>
-<ol>
-<li><p>Make one diameter-4 cut in a 60×40×8 mm practice plate at (−20,−10,0).</p>
-<!-- step-shot:09-cad-recipes--linear-and-circular-patterns--1 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--1.jpg" aria-label="Open screenshot: Make a diameter-4 through cut at (−20,−10) on the 8 mm practice plate."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--1.jpg" alt="Make a diameter-4 through cut at (−20,−10) on the 8 mm practice plate." loading="lazy" decoding="async"></a><figcaption>Make a diameter-4 through cut at (−20,−10) on the 8 mm practice plate.</figcaption></figure>
-<!-- /step-shot -->
-</li>
-<li><p>Add a <strong>linear pattern</strong> to that feature with count 2 and 40 mm spacing along
-X. Inspect holes at X = −20 and +20, Y = −10.</p>
-<!-- step-shot:09-cad-recipes--linear-and-circular-patterns--2 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--2.jpg" aria-label="Open screenshot: Linear pattern: two instances, 40 mm step along sketch U (X)."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--2.jpg" alt="Linear pattern: two instances, 40 mm step along sketch U (X)." loading="lazy" decoding="async"></a><figcaption>Linear pattern: two instances, 40 mm step along sketch U (X).</figcaption></figure>
-<!-- /step-shot -->
-</li>
-<li><p>For a circular exercise use a separate plate and a diameter-4 bore at radius
-12 mm from its centre. Pattern four copies at 90° about its centre.</p>
-<!-- step-shot:09-cad-recipes--linear-and-circular-patterns--3 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--3.jpg" aria-label="Open screenshot: Circular pattern: four holes about the origin, giving 90° spacing."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--3.jpg" alt="Circular pattern: four holes about the origin, giving 90° spacing." loading="lazy" decoding="async"></a><figcaption>Circular pattern: four holes about the origin, giving 90° spacing.</figcaption></figure>
-<!-- /step-shot -->
-</li>
-<li><p>Inspect every copy and the native solid preview, then save/build.</p>
-<!-- step-shot:09-cad-recipes--linear-and-circular-patterns--4 --><figure><a href="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--4.jpg" aria-label="Open screenshot: Inspect the four holes in the circular-pattern plate. Keep each independent exercise in its own project before a full build."><img src="{{root}}assets/studio-tutorial/assets/steps/09-cad-recipes--linear-and-circular-patterns--4.jpg" alt="Inspect the four holes in the circular-pattern plate. Keep each independent exercise in its own project before a full build." loading="lazy" decoding="async"></a><figcaption>Inspect the four holes in the circular-pattern plate. Keep each independent exercise in its own project before a full build.</figcaption></figure>
-<!-- /step-shot --></li>
-</ol>
-<p>The pattern repeats a supported extrusion feature, not the whole robot. Avoid
-copies outside the part, self-intersecting profiles and zero spacing. Counts
-and geometry have bounded limits; use the form's actual validation messages.</p>
-<p>AI prompt: “Propose a four-hole circular cut pattern of diameter 4 mm at radius
-12 mm, 90° spacing, through this 8 mm plate. Preserve the exterior and show all
-four intended centres.”</p>
-<h2 id="fillet-and-chamfer">Fillet and chamfer</h2>
-<p>Select supported edge groups on a practice solid and try a 1 mm fillet or chamfer.
-Preview the native solid before applying. Edge treatment is an ordered feature:
-a later bore or extrusion can change which edges exist. A radius too large for
-the remaining material may fail legitimately. Reduce it or choose the intended
-edge group instead of ignoring the failure.</p>
-<p>AI prompt: “Propose a 1 mm outside-edge chamfer on this plate using the supported
-feature format. Identify the edge group and preserve the bore diameters.”</p>
-<h2 id="revolve">Revolve</h2>
-<p>A revolution turns a closed profile around an in-plane axis. In a separate practice
-part use a rectangle next to the chosen U/V axis, choose <strong>Tool → Revolve</strong>, check
-the axis offset and angle, then preview. For a full turn use 360°. The shape must
-remain one valid connected solid, without an unintended self-intersection.</p>
-<p>Do not use a disconnected revolved boss as an extra island in an existing plate.
-If it should be a separate purchased component, keep it separate and classified
-correctly instead of pretending it is printable material.</p>
-<h2 id="start-a-feature-on-a-face">Start a feature on a face</h2>
-<p>Open the native solid preview for a practice part. Pick a supported principal
-planar face, then start an additive boss or subtractive pocket from it. Check
-the highlighted face and sketch normal before applying. <strong>Through part</strong> sets
-a cut depth to the current far side; it is not an unlimited future cut.</p>
-<p>Where <strong>Measure from → Minimum face bounds</strong> is offered, the dimensions start
-at that face's full minimum bounds. Switching to <strong>Part origin</strong> changes the
-measurement reference, not the intended physical point. Cylindrical or oblique
-surfaces are not a general arbitrary-face sketch plane.</p>
-<p>AI prompt: “Explain the selected face's coordinate system. Propose one centred
-boss on its principal planar face, without changing the part placement or holes.”</p>
-<h2 id="purchased-hardware-and-openbuilds">Purchased hardware and OpenBuilds</h2>
-<p>A purchased screw, servo or board can be visible in CAD and contribute to the BOM
-and mass. It should remain purchased hardware, outside the designed-parts printable
-ZIP. The supported standard library and licensed OpenBuilds parts have their own
-IDs, dimensions, source notes and placement fields. Copy actual IDs and named
-mounting datums from the library, not a guessed product name.</p>
-<p>In editable feature CAD, hardware placements are preserved while you edit the
-manufactured parts. Advanced placement can require editing the supported source;
-there is not a universal drag-and-drop electronics design tool. Inspect the
-installed BOM and source licenses before ordering or redistributing anything.</p>
-<p>AI prompt: “Find a supported library part for this purchased component. Show its
-actual ID and dimensional source, state unknown fit values, and propose a host-bound
-placement. Keep it purchased and excluded from printable parts.”</p>
-<h2 id="check-your-result">Check your result</h2>
-<p>For each exercise record the feature, dimensions, local frame and native build
-outcome. Reload the saved project and verify it stays editable. Compare manual
-and AI-assisted source changes, including any extra features the AI proposed.
-No exercise establishes printed fit, load capacity or hardware operation.</p>
+<h2 id="circular-patterns-slots-and-three-point-circles">Circular patterns, slots and three-point circles</h2>
+<p>A circular pattern repeats a feature about its declared localU/V centre. For four
+copies at radius 10, use an independent plate, a diameter 3 cut at(X 10,Y 0), count 4
+and centre(0,0). Verify all copies fit inside the part and do not cross the edge.
+A linear StepU is along the sketchU axis, which is not always worldX.</p>
+<p>A rounded slot needs an overall length greater than its width. Enter its dimensions
+and verify that a cut removes material while leaving one connected solid. A
+three-point circle needs three non-collinear points. For the course's known bore,
+centre/diameter is the simpler choice. Neither tool measures your physical pen.</p>
+<h2 id="mirror-offsets-revolves-and-edge-finishing">Mirror, offsets, revolves and edge finishing</h2>
+<p>U/V mirror reflects the supported profile, not the whole robot's joint tree.
+A profile offset expands/contracts the sketch; it is not extrusion depth. Some
+polygon offsets are explicitly unsupported. Revolve uses a closed section and a
+supported axisU/V, which must not cross the section's interior. A full revolution
+is360°, not an instruction to turn the physical servo360°.</p>
+<p>Fillet and chamfer are ordered solid features. Start with a small radius/distance,
+select the intended edge rule and inspect the native result. They can fail when
+they consume a thin wall or conflict with later cuts. A pretty rounded model
+still needs actual strength, fabrication and clearance evidence.</p>
+<h2 id="sketch-on-a-real-face">Sketch on a real face</h2>
+<p>Use Sketch on face after previewing the current native solid. Pick a supported
+planar face and inspect the resulting local frame before adding/cutting. If you
+choose an isolated part, keep its local dimensions distinct from its assembly
+placement. Applying a face feature changes the draft; preview and Save are separate.
+Read any “draft changed” warning rather than reusing a stale picked face.</p>
+<h2 id="purchased-parts-and-dimensions">Purchased parts and dimensions</h2>
+<p>Library screws, MG90S servos, bearings and OpenBuilds parts are purchased geometry.
+Keep source/license information and exclude them from the printable parts ZIP.
+A matching model name or body envelope does not qualify a spline, hole pattern,
+servo current or bearing arrangement. Use actual library IDs and named datums.</p>
+<h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
+<blockquote>
+<p>In this independent practice project, propose only a64×54×4 plate with two
+diameter 3 through holes atX±26,Y−21. Keep editable feature-cad/2 and a linear
+pattern with2 instances and52 mm spacing. Explain its local plane and ordered
+operations. Do not change my main pan–tilt project or invent a measured MG90S
+hole pattern. Let me inspect the source and native result before applying it.</p>
+</blockquote>
+<p>For other tools, ask for one operation at a time and retain the same manual
+acceptance check: source dimensions, native solid, saved revision and honest limits.</p>
+<p>Next: <a href="10-feature-reference.html">feature reference</a>.</p>
 <nav class="course-nav" aria-label="Course lessons"><a href="08-analysis-simulation.html">← Previous</a><a href="index.html">Course contents</a><a href="10-feature-reference.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/09-cad-recipes.md">Markdown source</a></nav>
 </div>

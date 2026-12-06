@@ -1,188 +1,87 @@
-# 3. Assemble and generate the model
+# 3. Assemble pan and tilt and build the model
 
-**Goal:** connect the base and arm, then move one articulated joint. Begin with
-the two parts from [lesson 2](02-cad.md). A CAD solid describes shape. A robot
-model adds which body is the parent, where it attaches, how it moves, its mass
-properties and simulation description.
+**Goal:** connect three parts with two axes, then verify their separate motions.
+The same exact joint values apply to both manual and AI projects.
 
-## Understand the two anchor coordinates
+## Understand the anchors
 
-Each part has its own origin. The base's top is Z = 8 mm. We put its parent
-anchor at Z = 10 mm, so the arm's bottom sits 2 mm above the plate. The arm's
-own anchor is (0,0,0), at the bottom centre of its bore. Joining aligns these
-two points; it does not require both numbers to be equal.
+Pan attaches the yoke's local zero to base Z 38. Tilt attaches the holder's local
+zero to yoke Z 23. The axes intersect at world (0,0,61) because 38+23=61. They
+need not have coincident motor cases. The virtual pen centreline points along
+holder +X. Physical contact mapping later assumes a sliding pen on that line.
 
-The axis `[0,0,1]` means rotation around +Z, like a pointer on a horizontal dial.
-The arm turns in XY. It does not pitch up from the table.
+| Field | Pan | Tilt |
+| --- | --- | --- |
+| Joint name | pan | tilt |
+| Type | Revolute | Revolute |
+| Parent | base | pan_yoke |
+| Child | pan_yoke | pen_holder |
+| Parent anchor, mm | (0,0,38) | (0,0,23) |
+| Child anchor, mm | (0,0,0) | (0,0,0) |
+| Axis in parent frame | (0,0,1) | (0,−1,0) |
+| Min/max, degrees | −30 / +30 | −20 / +20 |
+
+These are conservative **course ranges**, not measured MG90S hard stops. Positive
+pan points towards +Y. Positive tilt about −Y raises +X towards +Z. Reversing the
+tilt axis changes the sign in the drawing equations.
 
 ## Do it yourself
+1. Open **Joints → Add joint** and enter the Pan column exactly. Apply it.
 
-1. Open **CAD → Part workshop → Joints → Add joint**.
+   ![Pan connects base to pan_yoke around the vertical +Z axis.](assets/pan-tilt/joint-pan.jpg)
 
-   <!-- step-shot:03-assembly-model--do-it-yourself--1 -->
+2. Add the Tilt column exactly, including Axis Y=−1. Apply it. The holder must be a child of the yoke, not another child of the base.
 
-   ![Add joint opens the assembly connection dialog.](assets/steps/03-assembly-model--do-it-yourself--1.jpg)
+   ![Tilt is the second joint in the serial tree.](assets/pan-tilt/joint-tilt.jpg)
 
-   <!-- /step-shot -->
+3. Choose **Save and build**. Wait for the actual CAD report. Inspect failures and scope; an animation or spinner is not a completed build.
 
-2. Enter the following exact settings:
+   ![A completed CAD outcome records valid solids and the authored zero-pose geometry.](assets/pan-tilt/cad-result.jpg)
 
-   <!-- step-shot:03-assembly-model--do-it-yourself--2 -->
+4. Open Model and choose **Build model**. Read the report, including passive-joint/no-actuator warnings. The CAD tree alone does not install motor drivers.
 
-   ![Enter base → arm, +Z, parent Z10, child Z0 and ±60° travel.](assets/steps/03-assembly-model--do-it-yourself--2.jpg)
+   ![Model records a connected three-link tree and its actual checks.](assets/pan-tilt/model-result.jpg)
 
-   <!-- /step-shot -->
+5. Open Options if needed. Leave tilt at0 and move pan to+10°. The yoke and holder turn together while the base stays fixed.
 
-| Field | Value |
-| --- | --- |
-| Joint name | `pivot` |
-| Joint type | Revolute |
-| Parent part | `base` |
-| Child part | `arm` |
-| Parent anchor X / Y / Z (mm) | 0 / 0 / 10 |
-| Child anchor X / Y / Z (mm) | 0 / 0 / 0 |
-| Axis X / Y / Z | 0 / 0 / 1 |
-| Minimum / Maximum travel | −60 / +60 degrees |
+   ![Pan changes the direction of the entire child assembly.](assets/pan-tilt/model-pan.jpg)
 
-3. If an anchor reference chooser is present, you may use a feature centre to
-   populate fields, then enter the exact numbers above. References copy numbers;
-   moving that feature later means checking or picking its anchor again.
+6. Keep pan at+10° and move tilt to+10°. Only the holder adds elevation. Check both controls and the actual collision diagnostic.
 
-   <!-- step-shot:03-assembly-model--do-it-yourself--3 -->
+   ![The second axis raises the pen direction in the already-panned frame.](assets/pan-tilt/model-both.jpg)
 
-   ![Anchor references can copy a feature point; verify the final numeric anchors.](assets/steps/03-assembly-model--do-it-yourself--3.jpg)
+7. Return both sliders to0. Compare the holder centreline and the two local anchor values with the source.
 
-   <!-- /step-shot -->
+   ![The zero pose is the reference for export and calibration.](assets/pan-tilt/model-zero.jpg)
 
-4. Click **Apply**, then **Save and build**. Wait for CAD's result, open its
-   checks, and investigate any failure. A spinner shows work, not completion.
+8. Keep **Stop at collisions** enabled. It checks nonadjacent displayed meshes; directly connected links are excluded, so inspect the yoke/holder locally as well.
 
-   <!-- step-shot:03-assembly-model--do-it-yourself--4 -->
+   ![The browser guard is a kinematic aid, not a physical clearance certificate.](assets/pan-tilt/model-collisions.jpg)
 
-   ![Saved CAD build checks: read the recorded result.](assets/steps/03-assembly-model--do-it-yourself--4.jpg)
+9. Choose **Download URDF ZIP** for a portable articulation. Keep the editable feature source separately.
 
-   <!-- /step-shot -->
+   ![The URDF ZIP includes the built description and meshes.](assets/pan-tilt/model-export.jpg)
 
-5. Inspect the arm above the plate. Orbit by dragging, zoom to see the gap and
-   use the viewer's fit action if the object has moved out of view.
+## Repeat with Beitlab AI
 
-   <!-- step-shot:03-assembly-model--do-it-yourself--5 -->
+> Add only the course pan and tilt joints to the existing three-part feature CAD.
+> Use the exact table above: pan +Z with parentZ38 and ±30 degrees; tilt −Y with
+> parentZ23 and ±20 degrees. Both child anchors are zero. Explain worldZ61 and
+> positive elevation. Preserve every feature. After my explicit apply, help me read
+> the real CAD/Model results and test zero, pan-only and combined10-degree poses.
+> Do not add an actuator or claim that a physical servo moved.
 
-   ![Orbit and zoom to inspect the arm 2 mm above the base.](assets/steps/03-assembly-model--do-it-yourself--5.jpg)
+Use the same dimensions, sources and checks as the manual route. Read the proposed
+file in the central review, compare the whole file as well as the diff, keep only
+the intended changes, and use **Apply what I kept** yourself. Then perform the
+same saved build or test. A reply alone is not an executed result.
 
-   <!-- /step-shot -->
+## Diagnose a different result
 
-![The pivot dialog with parent and child, local anchors and travel limits](assets/03-pivot-joint.png)
+- A disconnected Model needs the missing parent/child joint, not an arbitrary part translation.
+- A base that moves indicates reversed parent/child ownership.
+- A downward-positive tilt indicates the wrong axis sign or calibration sign.
+- A holder passing through an ear still requires physical fit review even when an adjacent-link guard excludes it.
+- A model slider has no PWM output. Lesson6's bench and lesson 11's hardware path are separate.
 
-*Compare the parent Z = 10 and child Z = 0 entries. The axis belongs to the
-joint definition; changing a part's camera view does not change that axis.*
-
-![The two tutorial parts after the CAD build](assets/04-cad-built.png)
-
-*The saved geometry is a build result. The upper arm has its bore aligned above
-the base's bore, with a 2 mm geometric gap.*
-
-## Build the articulated model
-
-1. Click **Open model**, then **Build model**.
-
-   <!-- step-shot:03-assembly-model--build-the-articulated-model--1 -->
-
-   ![Open Model and choose Build model.](assets/steps/03-assembly-model--build-the-articulated-model--1.jpg)
-
-   <!-- /step-shot -->
-
-2. Wait for the result. Model builds the articulation and its checks; CAD success
-   alone is not Model success.
-
-   <!-- step-shot:03-assembly-model--build-the-articulated-model--2 -->
-
-   ![Wait for Model results and read its warnings independently of CAD.](assets/steps/03-assembly-model--build-the-articulated-model--2.jpg)
-
-   <!-- /step-shot -->
-
-3. Open **Options** if joint controls are hidden. Find the `pivot` slider.
-
-   <!-- step-shot:03-assembly-model--build-the-articulated-model--3 -->
-
-   ![Options contains the single pivot joint slider.](assets/steps/03-assembly-model--build-the-articulated-model--3.jpg)
-
-   <!-- /step-shot -->
-
-4. Move from 0° to +30°, then −30°, then back to 0°. If the slider displays
-   radians, 30° is `0.5235987756` rad. Read the actual label instead of entering
-   `30` in a field marked rad.
-
-   <!-- step-shot:03-assembly-model--build-the-articulated-model--4 -->
-
-   ![Move pivot to +30° (about 0.5236 rad).](assets/steps/03-assembly-model--build-the-articulated-model--4.jpg)
-
-   <!-- /step-shot -->
-
-5. Check that the base stays fixed and the bore axis does not wander. Only the
-   arm should rotate.
-
-   <!-- step-shot:03-assembly-model--build-the-articulated-model--5 -->
-
-   ![At −30°, the base is still fixed and the arm rotates about the same bore.](assets/steps/03-assembly-model--build-the-articulated-model--5.jpg)
-
-   <!-- /step-shot -->
-
-6. Leave **Stop at collisions** enabled. Its adjacent-link exclusions mean that
-   directly joint-connected parts are not a certified clearance test. Inspect
-   the local pivot and gap yourself too.
-
-   <!-- step-shot:03-assembly-model--build-the-articulated-model--6 -->
-
-   ![Keep Stop at collisions enabled; adjacent-link exclusions are not a clearance certificate.](assets/steps/03-assembly-model--build-the-articulated-model--6.jpg)
-
-   <!-- /step-shot -->
-
-7. Use **Download URDF ZIP** for a portable articulated export. Keep your feature
-   source; a URDF ZIP is not an editable sketch document.
-
-   <!-- step-shot:03-assembly-model--build-the-articulated-model--7 -->
-
-   ![Download URDF ZIP exports the articulation and meshes, not sketch history.](assets/steps/03-assembly-model--build-the-articulated-model--7.jpg)
-
-   <!-- /step-shot -->
-
-![The built Model with a single pivot joint and the arm posed](assets/05-model-30-degrees.png)
-
-*The slider explores kinematics. This picture is not evidence that a motor or a
-controller has moved a real arm.*
-
-## With Beitlab AI
-
-In the AI project's chat send:
-
-> Add exactly one joint to the existing feature CAD: id `pivot`, revolute,
-> parent `base`, child `arm`, parent_anchor_mm [0,0,10], child_anchor_mm
-> [0,0,0], axis [0,0,1], limits [-60,60] degrees. Preserve both parts and
-> their four features. Explain why these anchors leave a 2 mm gap. Propose
-> the smallest edit. After I apply it, help me build CAD and Model and read
-> their actual checks. Do not add an actuator or claim hardware readiness.
-
-Review the diff, apply only that joint change, and perform the same CAD/Model
-build and slider checks above. A reply saying the model is ready is not a
-substitute for a recorded successful build.
-
-## Check your result
-
-Both projects have one root (`base`), one child (`arm`) and one joint (`pivot`).
-Travel is ±60°, and zero pose matches the CAD assembly. The full reference is
-[features.json](downloads/features.json). Extra UI metadata such as dimension
-locks can differ while geometry and joint values agree.
-
-## Fix common assembly mistakes
-
-| Symptom | Check and correction |
-| --- | --- |
-| Model says parts are disconnected | Create the joint; CAD may build loose parts, Model needs one connected tree |
-| Base moves while arm stays still | Parent and child are reversed; base must be parent |
-| Arm swings out of the table | Axis should be +Z, not X or Y |
-| Arm sits inside the base | Parent anchor Z should be 10 mm |
-| Several joints fight over one child | Remove the extra parent connection; this model is a tree |
-| Joint cannot travel to the expected pose | Check limits and collision feedback; do not disable guards to hide an error |
-
-Next: [make a controlled file edit](04-files.md).
+Next: [add servo references and practise source edits](04-files.md).

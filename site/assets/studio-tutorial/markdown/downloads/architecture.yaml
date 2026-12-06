@@ -1,169 +1,735 @@
 schema: beitlab.control-architecture/1
-title: Tutorial rotary arm control bench
+title: 'Two MG90S pan–tilt pen: assumed position-servo bench'
 subsystems:
-- id: arm_motion
-  title: Rotate the arm
+- id: pen_motion
+  title: Move the pen
   presentation:
     visibility: function
-    purpose: Track a 30 degree reference in an assumed rotary drive model
+    purpose: Two angle commands through assumed internal position loops; model-only.
+    order: 0
 resources:
-- id: pivot_axis
-  subsystem: arm_motion
+- id: pan_axis
+  subsystem: pen_motion
   kind: rotary
   command_interfaces:
-  - velocity
-  max_velocity: 1.5
+  - position
+  max_velocity: 0.5235987755982988
   position_range:
-  - -1.0471975511965976
-  - 1.0471975511965976
+  - -0.5235987755982988
+  - 0.5235987755982988
   provenance:
     kind: assumption
-    reference: Unbound tutorial rotary axis; not a MuJoCo or hardware actuator binding.
+    reference: Unbound course bench; no PWM, MuJoCo joint or physical feedback binding.
+- id: tilt_axis
+  subsystem: pen_motion
+  kind: rotary
+  command_interfaces:
+  - position
+  max_velocity: 0.5235987755982988
+  position_range:
+  - -0.3490658503988659
+  - 0.3490658503988659
+  provenance:
+    kind: assumption
+    reference: Unbound course bench; no PWM, MuJoCo joint or physical feedback binding.
 components:
 - id: target
   title: Axis position targets
-  subsystem: arm_motion
+  subsystem: pen_motion
   kind: reference
   adapter: reference_axes
-  rate_hz: 100.0
+  capability:
+    internal_loops: []
+    feedback: []
+  implementation: studio
+  configuration_access: configurable
+  rate_hz: 50.0
   params:
     coordinate: rotary
-    size: 1.0
+    size: 2.0
   ports:
   - id: target
     direction: output
     kind: reference
     units:
     - rad
+    - rad
     frame: joint_space
+    dtype: float
     max_age_s: 0.1
-- id: position_pi
-  title: Position control on velocity drives
-  subsystem: arm_motion
+  provenance:
+    kind: assumption
+    reference: Unverified starting model
+- id: path
+  title: Axis trajectory
+  subsystem: pen_motion
   kind: controller
-  adapter: axis_position_pi
-  rate_hz: 100.0
+  adapter: axis_trajectory
+  capability:
+    internal_loops: []
+    feedback: []
+  implementation: studio
+  configuration_access: configurable
+  rate_hz: 50.0
   params:
     coordinate: rotary
-    size: 1.0
-    kp:
-    - 4.0
-    ki:
-    - 0.2
-    limit:
-    - 1.0
+    velocity_limits:
+    - 0.3490658503988659
+    - 0.3490658503988659
+    tolerance: 0.005
   ports:
-  - id: reference
+  - id: target
     direction: input
     kind: reference
     units:
     - rad
+    - rad
     frame: joint_space
+    dtype: float
     max_age_s: 0.1
   - id: measured
     direction: input
+    kind: state
     units:
     - rad
+    - rad
     frame: joint_space
+    dtype: float
     max_age_s: 0.1
-  - id: command
+  - id: reference
     direction: output
     kind: command
     units:
-    - rad/s
+    - rad
+    - rad
     frame: joint_space
+    dtype: float
     max_age_s: 0.1
-- id: pivot_drive
-  title: Provided axis velocity loop
-  subsystem: arm_motion
+  - id: moving
+    direction: output
+    kind: state
+    units:
+    - bool
+    dtype: bool
+    max_age_s: 0.1
+  provenance:
+    kind: assumption
+    reference: Unverified starting model
+- id: pan_drive
+  title: Provided axis position loop
+  subsystem: pen_motion
   kind: drive
-  adapter: axis_velocity_drive
+  adapter: axis_position_drive
+  capability:
+    internal_loops: []
+    feedback: []
   implementation: manufacturer
-  resource: pivot_axis
-  interface: velocity
-  rate_hz: 100.0
+  configuration_access: configurable
+  resource: pan_axis
+  interface: position
+  rate_hz: 50.0
   params:
     coordinate: rotary
   simulation:
     params:
-      tau_s: 0.08
+      frequency_hz: 4.0
+      damping_ratio: 1.0
     provenance:
-      reference: Tutorial assumption; no purchased drive, measured response or hardware
-        driver.
+      kind: assumption
+      reference: Illustrative position-servo dynamics, not identified MG90S response.
   ports:
   - id: reference
     direction: input
     kind: command
     units:
-    - rad/s
+    - rad
     frame: joint_space
+    dtype: float
     max_age_s: 0.1
   - id: position
     direction: output
+    kind: state
     units:
     - rad
     frame: joint_space
+    dtype: float
     max_age_s: 0.1
   - id: velocity
     direction: output
+    kind: state
     units:
     - rad/s
     frame: joint_space
+    dtype: float
     max_age_s: 0.1
   - id: fault
     direction: output
+    kind: state
     units:
     - bool
     dtype: bool
     max_age_s: 0.1
+  provenance:
+    kind: assumption
+    reference: Unverified starting model
+- id: tilt_drive
+  title: Provided axis position loop
+  subsystem: pen_motion
+  kind: drive
+  adapter: axis_position_drive
+  capability:
+    internal_loops: []
+    feedback: []
+  implementation: manufacturer
+  configuration_access: configurable
+  resource: tilt_axis
+  interface: position
+  rate_hz: 50.0
+  params:
+    coordinate: rotary
+  simulation:
+    params:
+      frequency_hz: 4.0
+      damping_ratio: 1.0
+    provenance:
+      kind: assumption
+      reference: Illustrative position-servo dynamics, not identified MG90S response.
+  ports:
+  - id: reference
+    direction: input
+    kind: command
+    units:
+    - rad
+    frame: joint_space
+    dtype: float
+    max_age_s: 0.1
+  - id: position
+    direction: output
+    kind: state
+    units:
+    - rad
+    frame: joint_space
+    dtype: float
+    max_age_s: 0.1
+  - id: velocity
+    direction: output
+    kind: state
+    units:
+    - rad/s
+    frame: joint_space
+    dtype: float
+    max_age_s: 0.1
+  - id: fault
+    direction: output
+    kind: state
+    units:
+    - bool
+    dtype: bool
+    max_age_s: 0.1
+  provenance:
+    kind: assumption
+    reference: Unverified starting model
 connections:
-- id: target_pi
+- id: target_path
   source:
     component: target
     port: target
   target:
-    component: position_pi
-    port: reference
-- id: command_drive
+    component: path
+    port: target
+  modes: []
+- id: pan_command
   source:
-    component: position_pi
-    port: command
+    component: path
+    port: reference
+    channel: 0
   target:
-    component: pivot_drive
+    component: pan_drive
     port: reference
-- id: feedback_pi
+  modes: []
+- id: pan_feedback
   source:
-    component: pivot_drive
+    component: pan_drive
     port: position
   target:
-    component: position_pi
+    component: path
     port: measured
+    channel: 0
+  modes: []
+- id: tilt_command
+  source:
+    component: path
+    port: reference
+    channel: 1
+  target:
+    component: tilt_drive
+    port: reference
+  modes: []
+- id: tilt_feedback
+  source:
+    component: tilt_drive
+    port: position
+  target:
+    component: path
+    port: measured
+    channel: 1
+  modes: []
 modes:
-- id: rotate
-  title: Rotate
+- id: draw
+  title: Draw continuous shapes
   components:
   - target
-  - position_pi
-  - pivot_drive
+  - path
+  - pan_drive
+  - tilt_drive
 experiments:
-- id: pivot_step
-  title: Arm tracks 30 degrees
-  scope: arm_motion
-  mode: rotate
-  duration_s: 6
+- id: two_axis_step
+  title: Pan 15 and tilt 10 degrees
+  scope: pen_motion
+  mode: draw
+  duration_s: 4.0
   stimuli:
   - component: target
     at_s: 0.5
     value:
-    - 0.5235987755982988
+    - 0.2617993877991494
+    - 0.17453292519943295
+  fault: none
+  fault_at_s: 3.0
+  fault_duration_s: 1.0
+  wheel_slip: 0.0
+  seed: 17
+  measurement_noise: 0.0
   criteria:
-  - title: RMS position error
-    metric: tracking_rms
-    component: position_pi
-    maximum: 0.15
+  - title: pan follows the limited command
+    metric: signal_rms
+    signal:
+      component: pan_drive
+      port: position
+    reference_signal:
+      component: path
+      port: reference
+      channel: 0
+    start_s: 0
+    channel: 0
+    maximum: 0.03
     unit: rad
-  - title: Final position error
-    metric: tracking_final_abs
-    component: position_pi
+  - title: pan reaches the final target
+    metric: signal_final_abs
+    signal:
+      component: pan_drive
+      port: position
+    reference_signal:
+      component: target
+      port: target
+      channel: 0
+    start_s: 0
+    channel: 0
+    maximum: 0.01
+    unit: rad
+  - title: tilt follows the limited command
+    metric: signal_rms
+    signal:
+      component: tilt_drive
+      port: position
+    reference_signal:
+      component: path
+      port: reference
+      channel: 1
+    start_s: 0
+    channel: 0
+    maximum: 0.03
+    unit: rad
+  - title: tilt reaches the final target
+    metric: signal_final_abs
+    signal:
+      component: tilt_drive
+      port: position
+    reference_signal:
+      component: target
+      port: target
+      channel: 1
+    start_s: 0
+    channel: 0
+    maximum: 0.01
+    unit: rad
+- id: circle_trace
+  title: Circle on upright paper
+  scope: pen_motion
+  mode: draw
+  duration_s: 14.0
+  stimuli:
+  - component: target
+    at_s: 0.0
+    value:
+    - 0.09966865249116202
+    - 0.0
+  - component: target
+    at_s: 2.4
+    value:
+    - 0.09629384618186036
+    - 0.025756305180813968
+  - component: target
+    at_s: 2.8
+    value:
+    - 0.08638700311698805
+    - 0.04977240710042201
+  - component: target
+    at_s: 3.2
+    value:
+    - 0.07059317928404737
+    - 0.07041793678320862
+  - component: target
+    at_s: 3.6
+    value:
+    - 0.04995839572194277
+    - 0.08627975584566526
+  - component: target
+    at_s: 4.0
+    value:
+    - 0.02587612763576091
+    - 0.09626180885838576
+  - component: target
+    at_s: 4.4
+    value:
+    - 6.123233995736766e-18
+    - 0.09966865249116202
+  - component: target
+    at_s: 4.800000000000001
+    value:
+    - -0.0258761276357609
+    - 0.09626180885838576
+  - component: target
+    at_s: 5.2
+    value:
+    - -0.049958395721942744
+    - 0.08627975584566527
+  - component: target
+    at_s: 5.6
+    value:
+    - -0.07059317928404736
+    - 0.07041793678320864
+  - component: target
+    at_s: 6.0
+    value:
+    - -0.08638700311698805
+    - 0.04977240710042201
+  - component: target
+    at_s: 6.4
+    value:
+    - -0.09629384618186035
+    - 0.025756305180813996
+  - component: target
+    at_s: 6.800000000000001
+    value:
+    - -0.09966865249116202
+    - 1.2185691100232393e-17
+  - component: target
+    at_s: 7.2
+    value:
+    - -0.09629384618186036
+    - -0.025756305180813975
+  - component: target
+    at_s: 7.6000000000000005
+    value:
+    - -0.08638700311698806
+    - -0.049772407100421995
+  - component: target
+    at_s: 8.0
+    value:
+    - -0.0705931792840474
+    - -0.0704179367832086
+  - component: target
+    at_s: 8.4
+    value:
+    - -0.04995839572194281
+    - -0.08627975584566525
+  - component: target
+    at_s: 8.8
+    value:
+    - -0.0258761276357609
+    - -0.09626180885838576
+  - component: target
+    at_s: 9.2
+    value:
+    - -1.8369701987210294e-17
+    - -0.09966865249116202
+  - component: target
+    at_s: 9.600000000000001
+    value:
+    - 0.025876127635760866
+    - -0.09626180885838577
+  - component: target
+    at_s: 10.0
+    value:
+    - 0.04995839572194277
+    - -0.08627975584566526
+  - component: target
+    at_s: 10.4
+    value:
+    - 0.07059317928404735
+    - -0.07041793678320865
+  - component: target
+    at_s: 10.8
+    value:
+    - 0.086387003116988
+    - -0.049772407100422064
+  - component: target
+    at_s: 11.200000000000001
+    value:
+    - 0.09629384618186035
+    - -0.025756305180814055
+  - component: target
+    at_s: 11.600000000000001
+    value:
+    - 0.09966865249116202
+    - -2.4371382200464787e-17
+  fault: none
+  fault_at_s: 3.0
+  fault_duration_s: 1.0
+  wheel_slip: 0.0
+  seed: 17
+  measurement_noise: 0.0
+  criteria:
+  - title: pan follows the limited command
+    metric: signal_rms
+    signal:
+      component: pan_drive
+      port: position
+    reference_signal:
+      component: path
+      port: reference
+      channel: 0
+    start_s: 0
+    channel: 0
+    maximum: 0.03
+    unit: rad
+  - title: pan reaches the final target
+    metric: signal_final_abs
+    signal:
+      component: pan_drive
+      port: position
+    reference_signal:
+      component: target
+      port: target
+      channel: 0
+    start_s: 0
+    channel: 0
+    maximum: 0.01
+    unit: rad
+  - title: tilt follows the limited command
+    metric: signal_rms
+    signal:
+      component: tilt_drive
+      port: position
+    reference_signal:
+      component: path
+      port: reference
+      channel: 1
+    start_s: 0
+    channel: 0
+    maximum: 0.03
+    unit: rad
+  - title: tilt reaches the final target
+    metric: signal_final_abs
+    signal:
+      component: tilt_drive
+      port: position
+    reference_signal:
+      component: target
+      port: target
+      channel: 1
+    start_s: 0
+    channel: 0
+    maximum: 0.01
+    unit: rad
+- id: square_trace
+  title: Square on upright paper
+  scope: pen_motion
+  mode: draw
+  duration_s: 14.0
+  stimuli:
+  - component: target
+    at_s: 0.0
+    value:
+    - 0.09966865249116202
+    - -0.09917726107940236
+  - component: target
+    at_s: 2.4
+    value:
+    - 0.09966865249116202
+    - -0.06623876652408185
+  - component: target
+    at_s: 2.8
+    value:
+    - 0.09966865249116202
+    - -0.03315575158033242
+  - component: target
+    at_s: 3.2
+    value:
+    - 0.09966865249116202
+    - 0.0
+  - component: target
+    at_s: 3.6
+    value:
+    - 0.09966865249116202
+    - 0.033155751580332425
+  - component: target
+    at_s: 4.0
+    value:
+    - 0.09966865249116202
+    - 0.06623876652408187
+  - component: target
+    at_s: 4.4
+    value:
+    - 0.09966865249116202
+    - 0.09917726107940236
+  - component: target
+    at_s: 4.800000000000001
+    value:
+    - 0.0665681637758238
+    - 0.09944935638437861
+  - component: target
+    at_s: 5.2
+    value:
+    - 0.033320995878247196
+    - 0.09961369248412456
+  - component: target
+    at_s: 5.6
+    value:
+    - 0.0
+    - 0.09966865249116202
+  - component: target
+    at_s: 6.0
+    value:
+    - -0.0333209958782472
+    - 0.09961369248412456
+  - component: target
+    at_s: 6.4
+    value:
+    - -0.06656816377582382
+    - 0.09944935638437861
+  - component: target
+    at_s: 6.800000000000001
+    value:
+    - -0.09966865249116202
+    - 0.09917726107940236
+  - component: target
+    at_s: 7.2
+    value:
+    - -0.09966865249116202
+    - 0.06623876652408185
+  - component: target
+    at_s: 7.6000000000000005
+    value:
+    - -0.09966865249116202
+    - 0.03315575158033242
+  - component: target
+    at_s: 8.0
+    value:
+    - -0.09966865249116202
+    - 0.0
+  - component: target
+    at_s: 8.4
+    value:
+    - -0.09966865249116202
+    - -0.033155751580332425
+  - component: target
+    at_s: 8.8
+    value:
+    - -0.09966865249116202
+    - -0.06623876652408187
+  - component: target
+    at_s: 9.2
+    value:
+    - -0.09966865249116202
+    - -0.09917726107940236
+  - component: target
+    at_s: 9.600000000000001
+    value:
+    - -0.0665681637758238
+    - -0.09944935638437861
+  - component: target
+    at_s: 10.0
+    value:
+    - -0.033320995878247196
+    - -0.09961369248412456
+  - component: target
+    at_s: 10.4
+    value:
+    - 0.0
+    - -0.09966865249116202
+  - component: target
+    at_s: 10.8
+    value:
+    - 0.0333209958782472
+    - -0.09961369248412456
+  - component: target
+    at_s: 11.200000000000001
+    value:
+    - 0.06656816377582382
+    - -0.09944935638437861
+  - component: target
+    at_s: 11.600000000000001
+    value:
+    - 0.09966865249116202
+    - -0.09917726107940236
+  fault: none
+  fault_at_s: 3.0
+  fault_duration_s: 1.0
+  wheel_slip: 0.0
+  seed: 17
+  measurement_noise: 0.0
+  criteria:
+  - title: pan follows the limited command
+    metric: signal_rms
+    signal:
+      component: pan_drive
+      port: position
+    reference_signal:
+      component: path
+      port: reference
+      channel: 0
+    start_s: 0
+    channel: 0
+    maximum: 0.03
+    unit: rad
+  - title: pan reaches the final target
+    metric: signal_final_abs
+    signal:
+      component: pan_drive
+      port: position
+    reference_signal:
+      component: target
+      port: target
+      channel: 0
+    start_s: 0
+    channel: 0
+    maximum: 0.01
+    unit: rad
+  - title: tilt follows the limited command
+    metric: signal_rms
+    signal:
+      component: tilt_drive
+      port: position
+    reference_signal:
+      component: path
+      port: reference
+      channel: 1
+    start_s: 0
+    channel: 0
+    maximum: 0.03
+    unit: rad
+  - title: tilt reaches the final target
+    metric: signal_final_abs
+    signal:
+      component: tilt_drive
+      port: position
+    reference_signal:
+      component: target
+      port: target
+      channel: 1
+    start_s: 0
+    channel: 0
     maximum: 0.01
     unit: rad

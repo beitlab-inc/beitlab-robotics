@@ -1,239 +1,84 @@
-# 9. CAD tools in small exercises
+# 9. Practise Studio CAD on a mounting plate
 
-These optional exercises extend the plate workflow without changing the core
-course. Make a separate practice project or a deliberate saved checkpoint first.
-Use the manual tool, then ask AI for the same smallest source change. Build and
-inspect each operation before adding the next one.
+Use a separate practice project so extra solids do not interfere with the main
+pan–tilt assembly. A view's Isolate action hides other parts; it does not remove
+them from a full-project collision check. Keep a single independent plate per
+practice project before a full build.
 
-## Draw instead of typing a primitive
+## Do it yourself: small sketch exercises
+1. Add a practice plate, choose **Draw center rectangle**, draw approximately and enter exact64 × 54 mm dimensions. Keep XY and zero offsets.
 
-1. Add a practice part and choose **Draw center rectangle**.
+   ![Draw approximately, then enter dimensions; screen pixels are not millimetres.](assets/pan-tilt/recipe-rectangle.jpg)
 
-   <!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--1 -->
+2. Use **Dimension**, set an exact dimension, then try sketch Undo/Redo. A numeric lock prevents an accidental drag changing the supported value; it is not a universal constraint solver.
 
-   ![Add a practice part and choose the centre-rectangle drawing tool.](assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--1.jpg)
+   ![The active sketch has its own numeric constraints and Undo/Redo.](assets/pan-tilt/recipe-dimension.jpg)
 
-   <!-- /step-shot -->
+3. In a fresh practice part choose **Draw line outline**, make a closed rectangle and Finish line outline. Inspect its ordered vertices.
 
-2. Click a centre, then an opposite corner. Set width and height numerically to
-   60 and 40 mm afterward; approximate mouse placement is only the first draft.
+   ![A valid polygon must close without crossing its edges.](assets/pan-tilt/recipe-outline.jpg)
 
-   <!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--2 -->
+4. Choose an edge in **Sketch edge**, apply Horizontal or Vertical, and move a connected vertex. Inspect how equal coordinates propagate. Finish and extrude only after checking the profile.
 
-   ![Draw approximately, then enter exact 60 × 40 mm dimensions.](assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--2.jpg)
+   ![Supported H/V constraints preserve edge alignment during vertex edits.](assets/pan-tilt/recipe-constraint.jpg)
 
-   <!-- /step-shot -->
+5. On an independent64 × 54 × 4 plate, cut one diameter 3 hole at(−26,−21,0), Forward 4. Add a linear pattern with2 instances and StepU 52, StepV 0.
 
-3. Click **Dimension** (shortcut D where available), select a dimension and set
-   its exact number. A fixed dimension protects against accidental drag edits.
+   ![Two nominal mounting holes are spaced52 mm across the plate.](assets/pan-tilt/recipe-pattern.jpg)
 
-   <!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--3 -->
+6. Preview the native solid and inspect every hole before saving/building. A second row can be a separate cut pair atY+21; keep the same source and measured hardware pattern when designing real mounts.
 
-   ![Set a precise dimension and keep it fixed against dragging.](assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--3.jpg)
+   ![Native preview verifies the actual solid rather than just the sketch outline.](assets/pan-tilt/recipe-preview.jpg)
 
-   <!-- /step-shot -->
+## Circular patterns, slots and three-point circles
 
-4. Try dragging a handle, then **Undo sketch** and **Redo sketch**.
+A circular pattern repeats a feature about its declared localU/V centre. For four
+copies at radius 10, use an independent plate, a diameter 3 cut at(X 10,Y 0), count 4
+and centre(0,0). Verify all copies fit inside the part and do not cross the edge.
+A linear StepU is along the sketchU axis, which is not always worldX.
 
-   <!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--4 -->
+A rounded slot needs an overall length greater than its width. Enter its dimensions
+and verify that a cut removes material while leaving one connected solid. A
+three-point circle needs three non-collinear points. For the course's known bore,
+centre/diameter is the simpler choice. Neither tool measures your physical pen.
 
-   ![Sketch Undo/Redo works inside the active sketch before Apply.](assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--4.jpg)
+## Mirror, offsets, revolves and edge finishing
 
-   <!-- /step-shot -->
+U/V mirror reflects the supported profile, not the whole robot's joint tree.
+A profile offset expands/contracts the sketch; it is not extrusion depth. Some
+polygon offsets are explicitly unsupported. Revolve uses a closed section and a
+supported axisU/V, which must not cross the section's interior. A full revolution
+is360°, not an instruction to turn the physical servo360°.
 
-5. Finish sketch, extrude 8 mm and Apply. Workshop Undo/Redo now refers to applied
-   draft operations, which is a separate history from sketch Undo/Redo.
+Fillet and chamfer are ordered solid features. Start with a small radius/distance,
+select the intended edge rule and inspect the native result. They can fail when
+they consume a thin wall or conflict with later cuts. A pretty rounded model
+still needs actual strength, fabrication and clearance evidence.
 
-   <!-- step-shot:09-cad-recipes--draw-instead-of-typing-a-primitive--5 -->
+## Sketch on a real face
 
-   ![Apply the 8 mm extrusion; workshop Undo/Redo is a separate draft history.](assets/steps/09-cad-recipes--draw-instead-of-typing-a-primitive--5.jpg)
+Use Sketch on face after previewing the current native solid. Pick a supported
+planar face and inspect the resulting local frame before adding/cutting. If you
+choose an isolated part, keep its local dimensions distinct from its assembly
+placement. Applying a face feature changes the draft; preview and Save are separate.
+Read any “draft changed” warning rather than reusing a stale picked face.
 
-   <!-- /step-shot -->
+## Purchased parts and dimensions
 
-AI prompt: “Propose a 60×40 mm XY rectangle, depth 8 mm, with its width fixed
-against dragging. Explain which metadata keeps it editable; preserve other parts.”
+Library screws, MG90S servos, bearings and OpenBuilds parts are purchased geometry.
+Keep source/license information and exclude them from the printable parts ZIP.
+A matching model name or body envelope does not qualify a spline, hole pattern,
+servo current or bearing arrangement. Use actual library IDs and named datums.
 
-## Outline, polygon and horizontal/vertical constraints
+## Repeat with Beitlab AI
 
-1. In another practice sketch choose **Draw line outline**. Click four corners
-   and finish the outline. Shift aligns a line segment while drawing.
+> In this independent practice project, propose only a64×54×4 plate with two
+> diameter 3 through holes atX±26,Y−21. Keep editable feature-cad/2 and a linear
+> pattern with2 instances and52 mm spacing. Explain its local plane and ordered
+> operations. Do not change my main pan–tilt project or invent a measured MG90S
+> hole pattern. Let me inspect the source and native result before applying it.
 
-   <!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1 -->
+For other tools, ask for one operation at a time and retain the same manual
+acceptance check: source dimensions, native solid, saved revision and honest limits.
 
-   ![Finish a closed four-edge outline; aligned edges infer H/V constraints.](assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--1.jpg)
-
-   <!-- /step-shot -->
-
-2. Select an edge and add **Horizontal** or **Vertical** as appropriate.
-
-   <!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2 -->
-
-   ![Select an edge and apply the supported horizontal constraint.](assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--2.jpg)
-
-   <!-- /step-shot -->
-
-3. Move a corner: connected constrained edges should retain the equal coordinate.
-
-   <!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3 -->
-
-   ![Moving a vertex propagates equal coordinates along constrained edges.](assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--3.jpg)
-
-   <!-- /step-shot -->
-
-4. Enter exact vertex coordinates in the inspector for a controlled shape.
-
-   <!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4 -->
-
-   ![Enter numeric vertices for an exact closed profile.](assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--4.jpg)
-
-   <!-- /step-shot -->
-
-5. Undo a change, redo it, then finish and extrude.
-
-   <!-- step-shot:09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5 -->
-
-   ![Finish the constrained profile and apply its solid feature.](assets/steps/09-cad-recipes--outline-polygon-and-horizontal-vertical-constraints--5.jpg)
-
-   <!-- /step-shot -->
-
-These are closed-profile tools with numeric locks and H/V constraints. They are
-not a general multi-entity CAD solver. Do not expect an unsupported spline,
-open curve or arbitrary constraint to become a valid solid. Changing topology
-can clear incompatible constraints; inspect them again after removing a vertex.
-
-AI prompt: “Explain the saved polygon's H/V constraints and propose one vertex
-change that preserves them. Do not replace the part or claim a complete constraint solver.”
-
-## Circle and three-point circle
-
-A centre/diameter circle is best for a known bore. A three-point circle is useful
-when three measured points on its circumference are known. Pick three non-collinear
-points, then verify the resulting diameter numerically. Three points on one
-straight line cannot define a finite circle.
-
-Practice a diameter-8 through cut in an 8 mm plate. Set all offsets explicitly:
-a new feature can inherit the previous feature's position. Reset them to zero
-when you want a centred bore.
-
-## Slot, mirror and profile offset
-
-Try a closed rounded slot on an isolated practice plate. Define its width and
-length numerically and ensure it remains inside the plate before cutting through.
-Use supported U/V mirror controls to reflect a profile. Mirroring a sketch does
-not automatically mirror all parts and joints in the assembly.
-
-A supported primitive profile offset expands/contracts that profile. It is not
-an extrusion depth. Polygon offset can be disabled with an explanation; do not
-substitute a different tool without checking what it changes.
-
-AI prompt: “Add one centred slot cut to this practice plate, preserving one
-valid solid. State its exact dimensions and offset before proposing the source.”
-
-## Linear and circular patterns
-
-Use a separate project for each independent plate exercise. Parts left on top
-of one another can fail full-project collision checks even when you isolate
-one part for viewing. Isolation changes the view; it does not remove other solids.
-
-1. Make one diameter-4 cut in a 60×40×8 mm practice plate at (−20,−10,0).
-
-   <!-- step-shot:09-cad-recipes--linear-and-circular-patterns--1 -->
-
-   ![Make a diameter-4 through cut at (−20,−10) on the 8 mm practice plate.](assets/steps/09-cad-recipes--linear-and-circular-patterns--1.jpg)
-
-   <!-- /step-shot -->
-
-2. Add a **linear pattern** to that feature with count 2 and 40 mm spacing along
-   X. Inspect holes at X = −20 and +20, Y = −10.
-
-   <!-- step-shot:09-cad-recipes--linear-and-circular-patterns--2 -->
-
-   ![Linear pattern: two instances, 40 mm step along sketch U (X).](assets/steps/09-cad-recipes--linear-and-circular-patterns--2.jpg)
-
-   <!-- /step-shot -->
-
-3. For a circular exercise use a separate plate and a diameter-4 bore at radius
-   12 mm from its centre. Pattern four copies at 90° about its centre.
-
-   <!-- step-shot:09-cad-recipes--linear-and-circular-patterns--3 -->
-
-   ![Circular pattern: four holes about the origin, giving 90° spacing.](assets/steps/09-cad-recipes--linear-and-circular-patterns--3.jpg)
-
-   <!-- /step-shot -->
-
-4. Inspect every copy and the native solid preview, then save/build.
-
-   <!-- step-shot:09-cad-recipes--linear-and-circular-patterns--4 -->
-
-   ![Inspect the four holes in the circular-pattern plate. Keep each independent exercise in its own project before a full build.](assets/steps/09-cad-recipes--linear-and-circular-patterns--4.jpg)
-
-   <!-- /step-shot -->
-
-The pattern repeats a supported extrusion feature, not the whole robot. Avoid
-copies outside the part, self-intersecting profiles and zero spacing. Counts
-and geometry have bounded limits; use the form's actual validation messages.
-
-AI prompt: “Propose a four-hole circular cut pattern of diameter 4 mm at radius
-12 mm, 90° spacing, through this 8 mm plate. Preserve the exterior and show all
-four intended centres.”
-
-## Fillet and chamfer
-
-Select supported edge groups on a practice solid and try a 1 mm fillet or chamfer.
-Preview the native solid before applying. Edge treatment is an ordered feature:
-a later bore or extrusion can change which edges exist. A radius too large for
-the remaining material may fail legitimately. Reduce it or choose the intended
-edge group instead of ignoring the failure.
-
-AI prompt: “Propose a 1 mm outside-edge chamfer on this plate using the supported
-feature format. Identify the edge group and preserve the bore diameters.”
-
-## Revolve
-
-A revolution turns a closed profile around an in-plane axis. In a separate practice
-part use a rectangle next to the chosen U/V axis, choose **Tool → Revolve**, check
-the axis offset and angle, then preview. For a full turn use 360°. The shape must
-remain one valid connected solid, without an unintended self-intersection.
-
-Do not use a disconnected revolved boss as an extra island in an existing plate.
-If it should be a separate purchased component, keep it separate and classified
-correctly instead of pretending it is printable material.
-
-## Start a feature on a face
-
-Open the native solid preview for a practice part. Pick a supported principal
-planar face, then start an additive boss or subtractive pocket from it. Check
-the highlighted face and sketch normal before applying. **Through part** sets
-a cut depth to the current far side; it is not an unlimited future cut.
-
-Where **Measure from → Minimum face bounds** is offered, the dimensions start
-at that face's full minimum bounds. Switching to **Part origin** changes the
-measurement reference, not the intended physical point. Cylindrical or oblique
-surfaces are not a general arbitrary-face sketch plane.
-
-AI prompt: “Explain the selected face's coordinate system. Propose one centred
-boss on its principal planar face, without changing the part placement or holes.”
-
-## Purchased hardware and OpenBuilds
-
-A purchased screw, servo or board can be visible in CAD and contribute to the BOM
-and mass. It should remain purchased hardware, outside the designed-parts printable
-ZIP. The supported standard library and licensed OpenBuilds parts have their own
-IDs, dimensions, source notes and placement fields. Copy actual IDs and named
-mounting datums from the library, not a guessed product name.
-
-In editable feature CAD, hardware placements are preserved while you edit the
-manufactured parts. Advanced placement can require editing the supported source;
-there is not a universal drag-and-drop electronics design tool. Inspect the
-installed BOM and source licenses before ordering or redistributing anything.
-
-AI prompt: “Find a supported library part for this purchased component. Show its
-actual ID and dimensional source, state unknown fit values, and propose a host-bound
-placement. Keep it purchased and excluded from printable parts.”
-
-## Check your result
-
-For each exercise record the feature, dimensions, local frame and native build
-outcome. Reload the saved project and verify it stays editable. Compare manual
-and AI-assisted source changes, including any extra features the AI proposed.
-No exercise establishes printed fit, load capacity or hardware operation.
+Next: [feature reference](10-feature-reference.md).

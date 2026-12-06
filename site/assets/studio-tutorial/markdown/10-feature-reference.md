@@ -1,6 +1,6 @@
-# 10. Studio feature reference
+# 10. Studio feature reference for the pan–tilt course
 
-Use this as an index while following the course. The tutorial project exercises
+Use this as an index while following the two-MG90S pan–tilt pen course. The tutorial project exercises
 CAD, Model, Files and scoped control-model experiments. Other capabilities depend
 on the chosen robot, account role, model bindings and available compute. A hidden,
 disabled or unsupported action is not made available merely by asking AI.

@@ -1,317 +1,80 @@
-# 5. Import the same design
+# 5. Export and import the pan–tilt project
 
-**Goal:** recognise three different import jobs and reproduce the tutorial arm
-without confusing exchanged geometry with editable sketches. Keep your original
-project. Every import below creates a separate copy.
+**Goal:** preserve geometry and review articulation while learning three input
+routes. Use only the course exports or files whose source rights you actually own.
+Keep the editable native project: STEP/STL do not preserve its feature history.
 
-## Choose the right format
+## Do it yourself: portable URDF
+1. From the successful current Model, choose **Download URDF ZIP**. Keep its meshes inside the ZIP.
 
-| What you have | Use | What still needs your attention |
-| --- | --- | --- |
-| Placed solids in one CAD assembly | STEP | Up axis, links, proposed joint axes and limits |
-| A robot description with its meshes | URDF ZIP | Fixed/floating base, mesh paths, masses and joints |
-| Separate unassembled part files | Loose parts | Units, placement, mates, link groups and joints |
-| Studio's editable sketch history | Existing feature project / feature JSON | Keep using the manual workshop; STEP does not carry this history |
+   ![The built pan–tilt URDF carries both revolute joints.](assets/pan-tilt/model-export.jpg)
 
-A STEP export keeps solid geometry and placement but does not guarantee meaningful
-robot joints. A URDF ZIP keeps a robot description but does not reconstruct a
-rectangle sketch or dimension lock. Automatic rebuilding of imported meshes into
-parametric CAD is currently disabled; do not expect an Edit sketch action on an
-arbitrary imported STL.
+2. On My robots choose **Import a design**, upload pan-tilt-urdf.zip and wait for the report. Read every warning and inferred value.
 
-## Do it yourself: round-trip the URDF
+   ![The actual portable-description import report is the checkpoint.](assets/pan-tilt/import-urdf.jpg)
 
-This is the most direct way to reproduce the original articulation.
+3. Name the copy, choose **Fixed base**, and truthfully confirm source rights before Create robot.
 
-1. In the original 100 mm arm project, build Model successfully, then choose
-   **Download URDF ZIP**. Or use the [course's exported URDF ZIP](downloads/rotary-arm-urdf.zip).
+   ![Source declaration and base selection are explicit operator decisions.](assets/pan-tilt/import-create.jpg)
 
-   <!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--1 -->
+4. Read the built Model and pose pan and tilt. Check names, −Y tilt sign, ranges, link ownership and the same zero pose. Imported simulation drives, if present, are not physical MG90S drivers.
 
-   ![Export the built 100 mm baseline as a portable URDF ZIP.](assets/steps/05-import--do-it-yourself-round-trip-the-urdf--1.jpg)
+   ![The imported articulation must match the native two-axis tree.](assets/pan-tilt/import-model.jpg)
 
-   <!-- /step-shot -->
+URDF lengths are metres and joint angles are radians. Pan parent Z 38 mm becomes
+0.038 m; the tilt origin23 mm becomes0.023 m. ±30° is ±0.523599 rad; ±20° is
+±0.349066 rad. Read the export's frames rather than assuming mesh units.
 
-2. Go to **My robots → Import a design**.
+## Do it yourself: STEP geometry
+1. From the completed CAD result, download STEP. It includes the purchased reference solids; use the printable ZIP when you want only designed parts.
 
-   <!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--2 -->
+   ![Exact STEP solids and printable designed parts have different scopes.](assets/pan-tilt/cad-step.jpg)
 
-   ![My robots → Import a design opens the reviewed upload form.](assets/steps/05-import--do-it-yourself-round-trip-the-urdf--2.jpg)
+2. Import pan-tilt.step in a new named fixed-base copy. Inspect its units, orientation and actual geometry report.
 
-   <!-- /step-shot -->
+   ![A STEP report establishes geometry and any inferred articulation separately.](assets/pan-tilt/import-step.jpg)
 
-3. Under **CAD file (STEP or ZIP)**, choose that ZIP. Keep its folder structure;
-   do not upload the URDF XML alone when it refers to separate mesh files.
+3. Read the proposed joint description in Model or Files. STEP contains no native feature history or authoritative robot joint tree: compare each proposal with the known pan/tilt table before confirming.
 
-   <!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--3 -->
+   ![Do not confirm a guessed STEP articulation merely because its solids look correct.](assets/pan-tilt/import-step-review.jpg)
 
-   ![Upload the ZIP containing the URDF and all its meshes.](assets/steps/05-import--do-it-yourself-round-trip-the-urdf--3.jpg)
+A STEP import that has no valid two-axis articulation is still a useful geometry
+copy. Correct or author the supported joint source before claiming equivalence;
+use the portable URDF route when your goal is the known articulation.
 
-   <!-- /step-shot -->
+## Do it yourself: loose designed parts
+1. Choose **Loose parts**, upload pan-tilt-parts.zip, wait for checks and confirm mm for these course STLs. Read the density assumption.
 
-4. Wait for the import checks. Read errors, warnings and any inferred values.
+   ![Loose mesh units and estimated mass are explicit import inputs.](assets/pan-tilt/import-loose.jpg)
 
-   <!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--4 -->
+2. Create a fixed-base copy and read CAD Assemble. Keep base in the root link; the yoke and holder need different links for independent motion.
 
-   ![Read the actual URDF import checks, warnings and inferred values.](assets/steps/05-import--do-it-yourself-round-trip-the-urdf--4.jpg)
+   ![A loose-part tree begins without an accepted articulated placement.](assets/pan-tilt/assemble-tree.jpg)
 
-   <!-- /step-shot -->
+3. Inspect a selected part’s feature list and residual move. Clear an import staging move before mating. Use actual bores/faces or source coordinates, not feature IDs copied from a different mesh.
 
-5. Name the new project `Tutorial arm — URDF import`.
+   ![Residual moves apply after mates and can offset an otherwise solved part.](assets/pan-tilt/assemble-part.jpg)
 
-   <!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--5 -->
+This optional mesh exercise deliberately stops at placement review. The yoke's
+small bores and the holder's guided insert are not a complete pair of concentric
+shaft interfaces: do not invent a mate to an absent bearing. Use the native
+feature source or the portable URDF for the exact course tree. If you complete a
+new assembly, its actual placements, connected links and reviewed joints need
+explicit save, joint confirmation and Model checks. An uploaded mesh alone cannot
+supply that evidence.
 
-   ![Give the imported copy its own name.](assets/steps/05-import--do-it-yourself-round-trip-the-urdf--5.jpg)
+## Repeat with Beitlab AI
 
-   <!-- /step-shot -->
+> Review this pan-tilt import against the course's native three-part/two-joint
+> source. State the actual units, source rights, purchased-vs-printable geometry,
+> base type, inferred joints and missing information. Preserve imported originals.
+> Check pan +Z / ±30°, tilt −Y / ±20° and the0.038/0.023 metre origins. Leave joint
+> confirmation to me. Do not claim that STEP recovers sketch history or that an
+> imported simulation actuator can command MG90S PWM.
 
-6. Choose **Fixed base**: our base is attached to the workbench, not free-falling.
+Use the same dimensions, sources and checks as the manual route. Read the proposed
+file in the central review, compare the whole file as well as the diff, keep only
+the intended changes, and use **Apply what I kept** yourself. Then perform the
+same saved build or test. A reply alone is not an executed result.
 
-   <!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--6 -->
-
-   ![Choose Fixed base for the table-mounted tutorial arm.](assets/steps/05-import--do-it-yourself-round-trip-the-urdf--6.jpg)
-
-   <!-- /step-shot -->
-
-7. Read the ownership/license declaration and choose the statement that is
-   actually true for your source. Do not claim third-party files as your own.
-
-   <!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--7 -->
-
-   ![Confirm the source-rights declaration truthfully before creation.](assets/steps/05-import--do-it-yourself-round-trip-the-urdf--7.jpg)
-
-   <!-- /step-shot -->
-
-8. Click **Create robot**. Let its model build and inspect the result.
-
-   <!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--8 -->
-
-   ![Create imports a separate project and builds its articulated model.](assets/steps/05-import--do-it-yourself-round-trip-the-urdf--8.jpg)
-
-   <!-- /step-shot -->
-
-9. Move the `pivot` joint, check the ±60° range and compare the zero pose with
-   lesson 3. You should see the same placed geometry, not the feature history.
-
-   <!-- step-shot:05-import--do-it-yourself-round-trip-the-urdf--9 -->
-
-   ![Check the imported pivot and ±60° range against the native design.](assets/steps/05-import--do-it-yourself-round-trip-the-urdf--9.jpg)
-
-   <!-- /step-shot -->
-
-![The tutorial URDF import report with fixed-base and source-rights choices](assets/13-import-urdf.png)
-
-*The report precedes project creation. Read the actual warnings before confirming the import.*
-
-![The imported tutorial arm after its Model build](assets/14-imported-model.png)
-
-*The portable ZIP preserves the articulated pivot. The import may add simulation-only position drives; this does not select physical electronics.*
-
-## Do it yourself: import the STEP assembly
-
-1. Download **STEP** from the successful CAD result, or use
-   [rotary-arm.step](downloads/rotary-arm.step).
-
-   <!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--1 -->
-
-   ![Export exact solids from the successful baseline CAD result.](assets/steps/05-import--do-it-yourself-import-the-step-assembly--1.jpg)
-
-   <!-- /step-shot -->
-
-2. In My robots choose **Import a design**, select this STEP file, and wait for
-   its geometry report. Expect two tutorial solids. Do not accept a 1,000× scale
-   difference just because the viewer can fit the object on screen.
-
-   <!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--2 -->
-
-   ![The tutorial STEP report should identify two placed solids.](assets/steps/05-import--do-it-yourself-import-the-step-assembly--2.jpg)
-
-   <!-- /step-shot -->
-
-3. Inspect the reported units and choose **+Z up** for this file. Choose a fixed
-   base and give the copy a different name.
-
-   <!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--3 -->
-
-   ![Verify the units and +Z up orientation, then select fixed base.](assets/steps/05-import--do-it-yourself-import-the-step-assembly--3.jpg)
-
-   <!-- /step-shot -->
-
-4. Read and complete the actual source-rights declaration, then **Create robot**.
-
-   <!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--4 -->
-
-   ![Create only after reviewing geometry, orientation and source rights.](assets/steps/05-import--do-it-yourself-import-the-step-assembly--4.jpg)
-
-   <!-- /step-shot -->
-
-5. In Model, review **Joints from the CAD import**, if offered. Use **Show** on
-   each joint to inspect its axis. Geometry heuristics may suggest a different
-   articulation; their output is a draft.
-
-   <!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--5 -->
-
-   ![Review any inferred STEP joints; CAD geometry alone does not confirm articulation.](assets/steps/05-import--do-it-yourself-import-the-step-assembly--5.jpg)
-
-   <!-- /step-shot -->
-
-6. Compare the draft with the known design: base → arm, local anchors
-   (0,0,10) and (0,0,0) mm, axis +Z, revolute, limits ±60°. Correct the editable
-   joint definition through its file link if it differs.
-
-   <!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--6 -->
-
-   ![Compare the imported joint definition with the known parent, axis and travel before confirming.](assets/steps/05-import--do-it-yourself-import-the-step-assembly--6.jpg)
-
-   <!-- /step-shot -->
-
-7. Only then **Confirm** the reviewed joint and build Model again. A confirmed
-   joint is your judgement, not an AI assertion. If no joint was inferred, use
-   the known URDF route for an exact articulated copy rather than guessing.
-
-   <!-- step-shot:05-import--do-it-yourself-import-the-step-assembly--7 -->
-
-   ![Use Confirm only after checking the actual draft; then rebuild Model.](assets/steps/05-import--do-it-yourself-import-the-step-assembly--7.jpg)
-
-   <!-- /step-shot -->
-
-A STEP import's generated CAD builder may start when you open CAD as owner. Read
-its actual completion status. Merely viewing the imported assembly does not
-establish that its model or a controller passed.
-
-![STEP import report for the same two tutorial solids](assets/13-import-step.png)
-
-*Units, up axis and base are explicit. A geometry report does not confirm the robot joints.*
-
-## Loose parts: assembly practice
-
-For the same geometry, download the tutorial's **printable parts ZIP** from CAD.
-It contains the two designed STLs; extracting a ZIP in your computer's normal file
-manager does not require installing CAD software. This is an optional assembly
-exercise after the native joint lesson, not a way to preserve sketch history.
-
-1. Choose **Import a design → Loose parts**. Select `base.stl` and `arm.stl`, or
-   their ZIP, using **Part files (STEP, STL or OBJ, or one ZIP of them)**.
-
-   <!-- step-shot:05-import--loose-parts-assembly-practice--1 -->
-
-   ![Choose Loose parts and upload the two tutorial STL parts together.](assets/steps/05-import--loose-parts-assembly-practice--1.jpg)
-
-   <!-- /step-shot -->
-
-2. Wait for part checks. Confirm **mm** for these exported STLs; STL itself has
-   no reliable unit metadata. Read the density assumption too.
-
-   <!-- step-shot:05-import--loose-parts-assembly-practice--2 -->
-
-   ![Confirm millimetres for both exported meshes and read the material-density assumption.](assets/steps/05-import--loose-parts-assembly-practice--2.jpg)
-
-   <!-- /step-shot -->
-
-3. Create a named fixed-base copy with the appropriate source declaration.
-
-   <!-- step-shot:05-import--loose-parts-assembly-practice--3 -->
-
-   ![Create a separate fixed-base assembly project after source review.](assets/steps/05-import--loose-parts-assembly-practice--3.jpg)
-
-   <!-- /step-shot -->
-
-4. In CAD open **Assemble**. Keep the base in the root link. Give the moving
-   arm its own child link in step 7; parts in the same link move rigidly together.
-
-   <!-- step-shot:05-import--loose-parts-assembly-practice--4 -->
-
-   ![Assemble shows imported parts and link groups; the moving arm needs its own link.](assets/steps/05-import--loose-parts-assembly-practice--4.jpg)
-
-   <!-- /step-shot -->
-
-5. Select `arm` and choose **Clear the move** to remove its import-staging
-   displacement. Residual moves apply after mates, so keeping that staging
-   offset would separate already mated parts. Use feature lists or 3D picks
-   to align the two bore axes concentrically.
-   Set the arm bottom 2 mm above the base top using the face/offset mate or
-   residual placement. For the supplied ZIP, select `arm`, add a Concentric mate
-   `arm.h0` → `base.h0` with Same direction, then a Coincident mate
-   `arm.p0` (bottom) → `base.p1` (top), Face to face, Offset `2` mm.
-   Read the feature descriptions to verify these IDs. Use the known zero pose
-   as your reference.
-
-   <!-- step-shot:05-import--loose-parts-assembly-practice--5 -->
-
-   ![Clear the imported staging move. The bore mate and bottom/top face mate with offset2 now give the intended zero pose.](assets/steps/05-import--loose-parts-assembly-practice--5.jpg)
-
-   <!-- /step-shot -->
-
-6. Concentric and coincident placement can leave a free turn. If the solver
-   reports it, use its **Add an angle mate** action to define the zero pose.
-   This placement angle is different from the model's moving-joint travel.
-
-   <!-- step-shot:05-import--loose-parts-assembly-practice--6 -->
-
-   ![The actual solver reports the remaining free turn and offers Add an angle mate.](assets/steps/05-import--loose-parts-assembly-practice--6.jpg)
-
-   <!-- /step-shot -->
-
-7. With `arm` selected, choose **New link from this part**, name it `arm_link`,
-   and change its proposed joint to Revolute. Keep `base_link` as parent,
-   `arm_link` as child, choose the `base.h0` bore axis and enter −60° / +60°
-   limits. Leave Actuator at None (a passive joint). Choose **Update joint**
-   and inspect its motion preview.
-
-   <!-- step-shot:05-import--loose-parts-assembly-practice--7 -->
-
-   ![Revolute: base_link → arm_link about base.h0, −60° to +60°, passive joint; inspect the aligned zero pose.](assets/steps/05-import--loose-parts-assembly-practice--7.jpg)
-
-   <!-- /step-shot -->
-
-8. Save `cad/assembly.yaml`, explicitly confirm the joint and **Build model**.
-   Correct contradictory or under-specified mate diagnostics rather than
-   piling on additional mates.
-
-   <!-- step-shot:05-import--loose-parts-assembly-practice--8 -->
-
-   ![CAD reports mesh-derived estimates; Model passes with the confirmed revolute joint and aligned bores.](assets/steps/05-import--loose-parts-assembly-practice--8.jpg)
-
-   <!-- /step-shot -->
-
-Feature IDs come from the imported geometry and can vary. Pick the features by
-what they represent, not by copying a random `h0` or `p3` from another assembly.
-The imported mesh source is read-only; the editable assembly is separate. The
-Assemble editor is read-only on phones and for a teacher inspecting another
-user's project. Use a desktop in your own project for this optional exercise.
-
-## With Beitlab AI
-
-Upload, choose units/base and confirm source rights yourself using the same import
-form. In the imported project send:
-
-> Help me review this tutorial arm import against the original design: base
-> 60×40×8 mm, arm 100×18×6 mm, both bores 8 mm, arm pivot 10 mm from its
-> left end. Fixed base; arm bottom 10 mm above the base origin. One revolute
-> joint base→arm, +Z, ±60°. Explain the actual report and flag unknowns.
-> Propose corrections only to the editable joint or assembly source. Keep
-> imported originals, licenses and provenance. Leave proposed imported
-> joints unconfirmed for me to inspect and confirm. Do not claim that the
-> import recovers editable sketch history or a qualified actuator.
-
-Review any edits, then use exactly the same zero-pose and joint checks as the
-manual route. The agent can help interpret a refused import; it cannot remove
-the need for valid meshes, a connected tree or your joint confirmation.
-
-## Check your result and diagnose errors
-
-- A URDF round-trip shows one moving joint and the same zero pose/range.
-- A STEP round-trip shows the same geometry; articulation is separately reviewed.
-- A loose-parts assembly has defined placements, links and a confirmed joint.
-- **Missing mesh:** include every referenced mesh inside the ZIP with matching
-  relative paths. The importer does not fetch arbitrary remote meshes.
-- **Import huge/tiny:** check mm versus m. CAD fields are mm; URDF lengths are m.
-- **Mass/inertia refused:** inspect positive masses, valid inertia and closed
-  meshes. Do not invent a measured mass to silence a diagnostic.
-- **Read-only import:** edit the supported joint/assembly description, or return
-  to the original editable feature project.
-
-Imported projects retain simulation-only deployment restrictions. Not verified
-on hardware.
-
-Next: [create the position-control bench](06-control.md).
+Next: [make the two-servo control bench](06-control.md).

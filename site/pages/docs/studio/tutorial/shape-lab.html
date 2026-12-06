@@ -1,0 +1,43 @@
+<!--meta
+title: Pan–tilt pen shape lab · Beitlab Studio
+description: Browser-only geometry and model-result inspection for the two-MG90S pen.
+layout: docs
+section: docs
+-->
+<style>
+.shape-lab{min-width:0;overflow-wrap:anywhere}.shape-lab .lab-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:1rem}.shape-lab canvas{width:100%;height:auto;background:#f5f8fc;border:1px solid #afbdcd;border-radius:12px}.shape-lab label{display:block;margin:.8rem 0}.shape-lab input,.shape-lab select{display:block;box-sizing:border-box;max-width:100%;padding:.45rem;font:inherit}.shape-lab button{padding:.6rem .85rem;margin:.25rem;border-radius:6px;border:1px solid #8295ad;font:inherit;cursor:pointer}.shape-lab .scope{padding:1rem;background:#edf3ff;color:#173653;border-left:4px solid #3869bb}.shape-lab .readout{font-variant-numeric:tabular-nums;padding:.8rem;border:1px solid #aab8c7;border-radius:8px}.shape-lab table{display:table;width:100%;font-size:.88rem}.shape-lab td,.shape-lab th{padding:.45rem;text-align:left}.shape-lab .table-scroll{max-width:100%;overflow:auto}.shape-lab .legend{display:flex;flex-wrap:wrap;gap:.8rem}.shape-lab output{white-space:pre-line}.shape-lab #lab-error{color:#b82620}@media(max-width:700px){.shape-lab .lab-grid{grid-template-columns:1fr}}
+</style>
+<div class="shape-lab">
+<p><a href="08-analysis-simulation.html">← Drawing lesson</a> · <a href="index.html">Course contents</a></p>
+<h1>Pan–tilt pen: 2D shape lab</h1>
+<p class="scope"><strong>Teaching geometry, no hardware connection.</strong> Preview the commanded path of an ideal intersecting-axis mechanism with a passive axial pen slide. Loaded Studio traces are separately labelled model response. Neither line is measured ink or physical servo feedback. Nothing here sends AI, PWM or payment requests.</p>
+<div class="lab-grid">
+<section aria-label="Paper-space drawing">
+<canvas id="paper" width="800" height="640" role="img" aria-label="Planned drawing on upright paper and any loaded model response"></canvas>
+<p class="legend"><span>● Blue: Cartesian plan, 24 intervals</span><span>● Orange: loaded Studio model response</span><span>● Green: current ideal pen target</span></p>
+<div><button id="lab-play" type="button">Play ideal path</button><button id="lab-reset" type="button">Reset preview</button><button id="lab-export" type="button">Download control YAML</button><button id="lab-csv" type="button">Download target CSV</button></div>
+<p id="lab-message" role="status">Choose a shape, inspect the axes and contact travel, then preview it.</p><p id="lab-error" role="alert"></p>
+</section>
+<section aria-label="Shape settings">
+<label>Shape<select id="lab-shape"><option value="circle">Circle</option><option value="square">Square</option></select></label>
+<label>Paper distance D (mm)<input id="lab-distance" type="number" min="60" max="200" step="1" value="100"></label>
+<label>Radius / square half-size (mm)<input id="lab-size" type="number" min="2" max="20" step="1" value="10"></label>
+<label>Reference speed limit (degrees/s)<input id="lab-speed" type="number" min="2" max="20" step="1" value="20"></label>
+<label>Seconds between samples<input id="lab-interval" type="number" min="0.2" max="0.8" step="0.1" value="0.4"></label>
+<div class="readout"><h2>Current target</h2><output id="lab-readout"></output></div>
+<p id="lab-range"></p><p><strong>Channel order:</strong> [pan, tilt]. Positive pan is +Y on the page. Positive tilt raises +X towards +Z, about the −Y joint axis. Joint range: pan±30°, tilt±20°.</p>
+</section>
+</div>
+<h2>Target table</h2>
+<p>Use millimetres for D/U/V, radians in the control architecture and degrees only where the interface says degrees. Square sides are sampled before angle conversion. Independent joint speed limiting can still change the actual stroke.</p>
+<div class="table-scroll"><table><thead><tr><th>Point</th><th>Time, s</th><th>U / V, mm</th><th>Pan / tilt, degrees</th><th>Extra reach, mm</th></tr></thead><tbody id="lab-points"></tbody></table></div>
+<h2>Load an actual Studio experiment record</h2>
+<p>In Experiments, open a saved result → More details → <strong>Download experiment record</strong>. Load its JSON here. The traces need outputs <code>pan_drive.position</code> and <code>tilt_drive.position</code>. The file is read locally in this browser. The orange trace shows the nominal stroke window from2 s onward; the initial pen-raised approach is omitted. Actual contact timing remains an operator/driver responsibility. The displayed paper distance determines the projection; use the same distance as the saved target-generation source.</p>
+<label>Saved experiment JSON<input id="lab-file" type="file" accept=".json,application/json"></label><p id="lab-loaded" role="status">No Studio record loaded. Only the planned path is displayed.</p><button id="lab-clear" type="button">Clear loaded model data</button>
+<h2>Physical pen and PWM calibration worksheet</h2>
+<p>The pen needs passive axial travel: a rigid tip draws on a sphere. For the default square, corner reach is100.995 mm; a free reach102 mm gives about1.005 mm remaining compression. A3 mm guide stroke and2 mm centre preload are illustrative geometry, not qualified spring-force values. Pen lifting is manual.</p>
+<p>The conversion below is an <strong>illustrative worksheet only</strong>. The neutral, direction, slope and bounds must be replaced by your actual calibrated driver values. The maker page does not qualify universal pulse endpoints.</p>
+<div class="readout" id="lab-calibration"><code>pulse_us = neutral_us + direction × us_per_degree × angle_deg</code><p>Example arithmetic: neutral1500 μs, direction+1, slope10 μs/degree gives1600 μs at+10°. This arithmetic does not authorize that pulse, travel or voltage for your actual servo.</p><p>Board: pending actual selected and supported controller. No physical pins are inferred. Update both channels through its qualified position-servo PWM driver.</p></div>
+<p><a href="11-hardware.html">Read the physical setup, actual board and deployment prerequisites →</a></p>
+</div>
+<script type="module" src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab.js"></script>
