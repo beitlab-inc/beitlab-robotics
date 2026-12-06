@@ -25,6 +25,21 @@ URDF lengths are metres and joint angles are radians. Pan parent Z 38 mm becomes
 0.038 m; the tilt origin23 mm becomes0.023 m. ±30° is ±0.523599 rad; ±20° is
 ±0.349066 rad. Read the export's frames rather than assuming mesh units.
 
+## CAD and portable-model axes are different coordinate frames
+
+The native model export uses the SDK's CAD-to-URDF rotation:
+`(X_urdf,Y_urdf,Z_urdf) = (Y_cad,−X_cad,Z_cad−Z_root)/1000`.
+For this course Z_root=0. Thus the CAD tilt axis(0,−1,0) is exported as
+**(−1,0,0) in URDF**, while pan remains(0,0,1). The holder's zero pointing
+axis+X in CAD becomes−Y in URDF. This is an intentional frame conversion,
+not a lost tilt axis. Do not overwrite the exported vector to make its text
+match the CAD vector. Test the same physical motion after transforming frames.
+
+The CAD drawing planeX100 mm becomes URDF Y−0.100 m. A CAD paper point
+(100,U,61+V) mm becomes(U,−100,61+V)/1000 m. Keep lesson8's drawing equations
+in its explicitly declared CAD/paper frame, or transform the whole geometry
+consistently before using a portable model.
+
 ## Do it yourself: STEP geometry
 1. From the completed CAD result, download STEP. It includes the purchased reference solids; use the printable ZIP when you want only designed parts.
 
@@ -68,7 +83,7 @@ supply that evidence.
 > Review this pan-tilt import against the course's native three-part/two-joint
 > source. State the actual units, source rights, purchased-vs-printable geometry,
 > base type, inferred joints and missing information. Preserve imported originals.
-> Check pan +Z / ±30°, tilt −Y / ±20° and the0.038/0.023 metre origins. Leave joint
+> Check the CAD pan +Z / ±30°, tilt −Y / ±20° and the corresponding transformed URDF axes and the0.038/0.023 metre origins. Leave joint
 > confirmation to me. Do not claim that STEP recovers sketch history or that an
 > imported simulation actuator can command MG90S PWM.
 

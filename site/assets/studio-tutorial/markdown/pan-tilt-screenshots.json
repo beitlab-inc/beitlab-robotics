@@ -199,7 +199,7 @@
   },
   "ai-project": {
     "image": "assets/pan-tilt/ai-project.jpg",
-    "caption": "The separate AI project and exact brief are ready; this screen does not show an executed AI response.",
+    "caption": "The updated exact CAD brief is ready in a separate project; no AI prompt has been sent.",
     "sha256": "4ce2b486b28ce67444b813f55912644770a1450411c5cb10cfdba4a84aeff3ca",
     "capture": "actual Studio browser; orange outline marks the control"
   },
