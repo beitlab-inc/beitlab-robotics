@@ -1,5 +1,5 @@
 <!--meta
-title: 4. Add two MG90S references and make a controlled revision · Beitlab Studio
+title: 4. Add the MG90S references and revise the pen sleeve · Beitlab Studio
 description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
 layout: docs
 section: docs
@@ -34,92 +34,69 @@ section: docs
 </style>
 <div class="studio-course">
 <p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="03-assembly-model.html">← Previous</a><a href="index.html">Course contents</a><a href="05-import.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/04-files.md">Markdown source</a></nav><h1>4. Add two MG90S references and make a controlled revision</h1>
-<p><strong>Goal:</strong> preserve editable CAD while learning Files, purchased-part ownership,
-change notes, history and versions. The complete reference is a teaching layout;
-missing bracket interfaces stay listed as measurements.</p>
-<h2 id="do-it-yourself-inspect-and-add-the-servo-references">Do it yourself: inspect and add the servo references</h2>
+<nav class="course-nav" aria-label="Course lessons"><a href="03-assembly-model.html">← Previous</a><a href="index.html">Course contents</a><a href="05-import.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/04-files.md">Markdown source</a></nav><h1>4. Add the MG90S references and revise the pen sleeve</h1>
+<p>The two MG90S models show where the purchased servos sit in the assembly. You will add their source, check which component carries each case, then revise two dimensions without disturbing the hinge axes.</p>
+<h2 id="add-the-purchased-references">Add the purchased references</h2>
 <ol>
-<li><p>Open CAD Options and the <strong>Parts library</strong>. Search <code>mg90s</code>; open the TowerPro MG90S entry and read its simplified-envelope and source notes.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/library-mg90s.jpg" aria-label="Open screenshot: The library entry identifies the purchased servo and its actual provenance."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/library-mg90s.jpg" alt="The library entry identifies the purchased servo and its actual provenance." loading="lazy" decoding="async"></a><figcaption>The library entry identifies the purchased servo and its actual provenance.</figcaption></figure>
+<li><p>In Studio's CAD <strong>Options</strong>, open <strong>Parts library</strong>, search for <code>mg90s</code>, and inspect the maker, nominal dimensions and source notes. The simplified model locates an envelope. Measure the actual horn, spline, screw holes and output axis before making the mount.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-library.jpg" aria-label="Open screenshot: The Studio library records the MG90S and its source."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-library.jpg" alt="The Studio library records the MG90S and its source." loading="lazy" decoding="async"></a><figcaption>The Studio library records the MG90S and its source.</figcaption></figure>
 </li>
-<li><p>Open <strong>Files → cad/features.json</strong>. Compare the saved three-part/two-joint source with features-mechanism.json before replacing anything.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/files-cad.jpg" aria-label="Open screenshot: Files shows the authored features and explicit Save (commit) action."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/files-cad.jpg" alt="Files shows the authored features and explicit Save (commit) action." loading="lazy" decoding="async"></a><figcaption>Files shows the authored features and explicit Save (commit) action.</figcaption></figure>
+<li><p>Open the <a href="{{root}}assets/studio-tutorial/downloads/bettercad/with-servos.json">beitlab CAD checkpoint with both servos</a> in your browser. Copy the entire JSON. In your <strong>own tutorial project</strong>, replace the contents of <strong>Files → cad/bettercad.json</strong>, write “Add purchased pan and tilt MG90S references” in <strong>Change note</strong>, then choose <strong>Save (commit)</strong>. The file includes the reference geometry so the exercise works without finding or downloading a third-party model.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-file-edit.jpg" aria-label="Open screenshot: The beitlab CAD project source can be reviewed and replaced in Files."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-file-edit.jpg" alt="The beitlab CAD project source can be reviewed and replaced in Files." loading="lazy" decoding="async"></a><figcaption>The beitlab CAD project source can be reviewed and replaced in Files.</figcaption></figure>
 </li>
-<li><p>In this tutorial-only project, paste the complete features.json reference, including <code>hardware</code> and <code>mechanical</code>. Add the change note “Add two purchased MG90S teaching references” and save.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/files-hardware.jpg" aria-label="Open screenshot: The hardware list hosts pan_servo on base and tilt_servo on pan_yoke."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/files-hardware.jpg" alt="The hardware list hosts pan_servo on base and tilt_servo on pan_yoke." loading="lazy" decoding="async"></a><figcaption>The hardware list hosts pan_servo on base and tilt_servo on pan_yoke.</figcaption></figure>
+<li><p>Return to beitlab CAD. Open <strong>Browser</strong> and expand the bodies and components. Find <code>pan_servo</code> on the base and <code>tilt_servo</code> on <code>pan_yoke</code>. Both are reference bodies. Save in beitlab CAD with <strong>Ctrl+S</strong> (⌘S on macOS) before continuing, so Studio stores the two imported reference files with the project.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-servos.jpg" aria-label="Open screenshot: Two MG90S references sit alongside the three editable designed bodies."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-servos.jpg" alt="Two MG90S references sit alongside the three editable designed bodies." loading="lazy" decoding="async"></a><figcaption>Two MG90S references sit alongside the three editable designed bodies.</figcaption></figure>
 </li>
-<li><p>Return to CAD, build, and inspect the actual report and purchased-part list. The two MG90S entries are purchased geometry, excluded from printable parts. Read the MEASURE notes rather than treating the layout as fabricated.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/cad-servos.jpg" aria-label="Open screenshot: The completed assembly includes two purchased MG90S references and three designed parts."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/cad-servos.jpg" alt="The completed assembly includes two purchased MG90S references and three designed parts." loading="lazy" decoding="async"></a><figcaption>The completed assembly includes two purchased MG90S references and three designed parts.</figcaption></figure>
+<li><p>Choose <strong>Show built CAD</strong> and <strong>Build CAD</strong>. In CAD Options inspect the designed and purchased lists. Expect <strong>three printable bodies</strong> and <strong>two purchased references</strong>. The latter stay out of the printable-parts ZIP.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-cad-result.jpg" aria-label="Open screenshot: The saved beitlab CAD assembly builds with separate printable and purchased parts."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-cad-result.jpg" alt="The saved beitlab CAD assembly builds with separate printable and purchased parts." loading="lazy" decoding="async"></a><figcaption>The saved beitlab CAD assembly builds with separate printable and purchased parts.</figcaption></figure>
 </li>
-<li><p>Build Model again and inspect both joint controls. The tilt-servo case follows the yoke; the pen holder alone tilts around its output axis. Hardware host ownership does not bind the controller bench.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/model-servos.jpg" aria-label="Open screenshot: Purchased geometry follows its declared host link in Model."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/model-servos.jpg" alt="Purchased geometry follows its declared host link in Model." loading="lazy" decoding="async"></a><figcaption>Purchased geometry follows its declared host link in Model.</figcaption></figure>
+<li><p>Build <strong>Model</strong>, set pan to +10° and tilt to +10°. The yoke carries the tilt servo case as it pans; the holder changes elevation relative to that case. The base carries the pan servo case.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-model-both.jpg" aria-label="Open screenshot: The model poses the two hinges and their component-owned geometry."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-model-both.jpg" alt="The model poses the two hinges and their component-owned geometry." loading="lazy" decoding="async"></a><figcaption>The model poses the two hinges and their component-owned geometry.</figcaption></figure>
 </li>
 </ol>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Purchased instance</th>
-<th>Library ID</th>
-<th>Host</th>
-<th>Position in host, mm</th>
-<th>Rotation, degrees</th>
+<th>Purchased body</th>
+<th>Owner</th>
+<th>Position relative to owner, mm</th>
+<th>Rotation in owner frame</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>pan_servo</td>
-<td>mg90s</td>
 <td>base</td>
-<td>(0,0,24)</td>
-<td>(0,0,0)</td>
+<td>(0, 0, 24)</td>
+<td>(0°, 0°, 0°)</td>
 </tr>
 <tr>
 <td>tilt_servo</td>
-<td>mg90s</td>
 <td>pan_yoke</td>
-<td>(0,26.5,23)</td>
-<td>(90,0,0)</td>
+<td>(0, 26.5, 23)</td>
+<td>(90°, 0°, 0°)</td>
 </tr>
 </tbody></table></div>
-<p>The maker envelope is not a complete mounting drawing. Servo support below the
-yoke, outboard tilt mounting, horn attachment, fasteners and pen insert remain
-unqualified. Do not print these educational parts expecting an assembled, tested
-plotter without completing those measurements.</p>
-<h2 id="do-it-yourself-revise-the-holder">Do it yourself: revise the holder</h2>
+<h2 id="change-the-sleeve-and-bore-together">Change the sleeve and bore together</h2>
 <ol>
-<li><p>Open Part workshop, select pen_holder and edit its second feature. Change its sleeve depth from30 to34; its start stays X 8.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/edit-sleeve.jpg" aria-label="Open screenshot: The sleeve length changes without moving the pen centreline or either joint."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/edit-sleeve.jpg" alt="The sleeve length changes without moving the pen centreline or either joint." loading="lazy" decoding="async"></a><figcaption>The sleeve length changes without moving the pen centreline or either joint.</figcaption></figure>
+<li><p>In beitlab CAD double-click <strong>Extrude pen_holder 2</strong> in the timeline. Set <strong>Distance</strong> to <strong>34 mm</strong> and choose <strong>OK</strong>. The unchanged start at X 8 puts the new sleeve end at X 42.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-revise-2.jpg" aria-label="Open screenshot: The revised sleeve extends 34 mm from the backing plate."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-revise-2.jpg" alt="The revised sleeve extends 34 mm from the backing plate." loading="lazy" decoding="async"></a><figcaption>The revised sleeve extends 34 mm from the backing plate.</figcaption></figure>
 </li>
-<li><p>Edit its cut feature and change bore depth from38 to42 so it still cuts all the way through. Apply, Save and build CAD/Model.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/edit-bore.jpg" aria-label="Open screenshot: A longer sleeve requires a longer through bore; changing only the outside can close the end."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/edit-bore.jpg" alt="A longer sleeve requires a longer through bore; changing only the outside can close the end." loading="lazy" decoding="async"></a><figcaption>A longer sleeve requires a longer through bore; changing only the outside can close the end.</figcaption></figure>
+<li><p>Edit <strong>Extrude pen_holder 3</strong>, set <strong>Distance</strong> to <strong>42 mm</strong>, choose <strong>OK</strong> and save in beitlab CAD. The bore starts at X 0 and must reach the new end. Inspect the opening before rebuilding.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-revise-3.jpg" aria-label="Open screenshot: The matching 42 mm cut opens the revised sleeve all the way through."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-revise-3.jpg" alt="The matching 42 mm cut opens the revised sleeve all the way through." loading="lazy" decoding="async"></a><figcaption>The matching 42 mm cut opens the revised sleeve all the way through.</figcaption></figure>
 </li>
-<li><p>Open History. Read your change note and compare the new commit with the earlier30/38 pair. History is saved source evidence, not the workshop Undo stack.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/history.jpg" aria-label="Open screenshot: History retains the original and revised source checkpoints."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/history.jpg" alt="History retains the original and revised source checkpoints." loading="lazy" decoding="async"></a><figcaption>History retains the original and revised source checkpoints.</figcaption></figure>
+<li><p>Open <strong>History</strong>. Compare the beitlab CAD save with the reference you committed in Files. Locate the two depth changes. Undo inside a sketch and a saved project revision address different points in the editing process.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-history.jpg" aria-label="Open screenshot: The project history includes the beitlab CAD model revision."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-history.jpg" alt="The project history includes the beitlab CAD model revision." loading="lazy" decoding="async"></a><figcaption>The project history includes the beitlab CAD model revision.</figcaption></figure>
 </li>
-<li><p>Restore the supplied features.json for the later lessons, save with a clear note and rebuild. In Versions, review the form for a named checkpoint only after the actual intended checks.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/version.jpg" aria-label="Open screenshot: A version names a complete project checkpoint; a title alone does not qualify hardware."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/version.jpg" alt="A version names a complete project checkpoint; a title alone does not qualify hardware." loading="lazy" decoding="async"></a><figcaption>A version names a complete project checkpoint; a title alone does not qualify hardware.</figcaption></figure>
+<li><p>For the rest of the course, return those two distances to <strong>30 mm</strong> and <strong>38 mm</strong>, then save and rebuild. Open <strong>Versions</strong> and name a checkpoint after reading the build results.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-version.jpg" aria-label="Open screenshot: A version can record the complete project checkpoint."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-version.jpg" alt="A version can record the complete project checkpoint." loading="lazy" decoding="async"></a><figcaption>A version can record the complete project checkpoint.</figcaption></figure>
 </li>
 </ol>
 <h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
+<p>Load and save the same purchased-reference checkpoint in the AI project. Use the existing geometry as the input for this brief.</p>
 <blockquote>
-<p>Inspect the current pan-tilt source. First propose the two exact purchased MG90S
-placements from the course, preserve their provenance and unresolved mechanical
-measurements, and keep them nonprintable. Separately propose a minimal holder
-revision: sleeve depth 30→34 and bore depth 38→42, without changing the axes, back
-plate or controller. Explain why both lengths change. Leave each edit for review;
-restore the baseline before the next lesson. Do not replace unrelated files.</p>
+<p>Read cad/bettercad.json. Identify the two purchased MG90S references and the links that carry them. Use cad_edit to update only the holder sleeve extrusion from 30 to 34 mm and its bore from 38 to 42 mm. Preserve the imported reference files, component ownership, joint axes, base and yoke. Show the two changed feature IDs and the CAD check result before I decide what to apply.</p>
 </blockquote>
-<p>Use the same dimensions, sources and checks as the manual route. Read the proposed
-file in the central review, compare the whole file as well as the diff, keep only
-the intended changes, and use <strong>Apply what I kept</strong> yourself. Then perform the
-same saved build or test. A reply alone is not an executed result.</p>
-<h2 id="more-files-tools">More Files tools</h2>
-<p>New file creates a path in the project; Delete file is an explicit saved source
-change. Change note explains why. Save (commit) records source; Build makes derived
-outputs. A red/stale result means its inputs differ from current source. Generated
-or imported originals may be read-only. Use the declared editable source rather
-than trying to overwrite a generated artifact. The feature reference covers the
-remaining explorer, log and review controls.</p>
-<p>Next: <a href="05-import.html">export and import the same project</a>.</p>
+<p>After applying the reviewed change, compare the same two distances in beitlab CAD. Restore the baseline before the import and control lessons. Motor currents, fixture stiffness, pen contact and the mechanical interface still require measurement. <strong>Not verified on hardware.</strong></p>
+<p>Next: <a href="05-import.html">export and import the project</a>.</p>
 <nav class="course-nav" aria-label="Course lessons"><a href="03-assembly-model.html">← Previous</a><a href="index.html">Course contents</a><a href="05-import.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/04-files.md">Markdown source</a></nav>
 </div>

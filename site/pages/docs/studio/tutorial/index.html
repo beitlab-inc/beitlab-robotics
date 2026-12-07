@@ -44,14 +44,18 @@ edits, imports, position control, saved experiments and the conversion of a 2D
 shape into coordinated servo commands. You need a Studio invitation and a desktop
 browser for authoring. No CAD software, terminal, Python or Arduino installation
 is required to complete the Studio course.</p>
-<p><strong>Checked:</strong> 2026-12-06. Pictures are actual browser captures of the local invited
+<p>For both course projects, choose <strong>Build manually</strong> and start in <strong>beitlab CAD</strong>.
+The manual and AI exercises work on the same editable timeline in <code>cad/bettercad.json</code>.
+Lesson 2 supplies a practice model with eight positioned sketches. You inspect
+the profiles, finish their extrusion dimensions and check the resulting three bodies.</p>
+<p><strong>Checked:</strong> 2026-12-07. Pictures are actual browser captures of the local invited
 demo, with orange outlines identifying controls. Click website pictures for full
-resolution. All 93 numbered procedures/checkpoints have an adjacent screenshot.
+resolution. Each numbered procedure has an adjacent screenshot.
 The documentation website is not the Studio login; use your invitation's address.</p>
 <p><strong>Hardware scope:</strong> this is a CAD teaching layout and an assumed servo-response
 bench. MG90S bracket fit, the compliant insert, bearings/horns, wiring, force and
 actual ink traces still need qualification. <strong>Not verified on hardware.</strong></p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/cad-servos.jpg" aria-label="Open screenshot: The actual Studio CAD teaching assembly with two purchased MG90S references and three designed parts"><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/cad-servos.jpg" alt="The actual Studio CAD teaching assembly with two purchased MG90S references and three designed parts" loading="lazy" decoding="async"></a><figcaption>The actual Studio CAD teaching assembly with two purchased MG90S references and three designed parts</figcaption></figure>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-servos.jpg" aria-label="Open screenshot: The three designed bodies and two MG90S references in the beitlab CAD editor"><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-servos.jpg" alt="The three designed bodies and two MG90S references in the beitlab CAD editor" loading="lazy" decoding="async"></a><figcaption>The three designed bodies and two MG90S references in the beitlab CAD editor</figcaption></figure>
 <h2 id="why-the-pen-needs-a-sliding-holder">Why the pen needs a sliding holder</h2>
 <p>A fixed pen tip at a fixed distance from two intersecting rotary axes stays on a
 sphere. A sheet of paper is flat. Tilting a rigid pen therefore loses contact or
@@ -141,11 +145,11 @@ nothing. Sending it uses the current account allowance.</p>
 </tr>
 <tr>
 <td>Yoke ears</td>
-<td>26 × 3 mm at Y ±16.5, Z 3; extrude 30 mm</td>
+<td>26 × 3 mm at world Y ±16.5, Z 41; extrude 30 mm</td>
 </tr>
 <tr>
 <td>Ear bores</td>
-<td>Nominal diameter 12, XZ at (0,18,23), Forward 36</td>
+<td>Nominal diameter 12, XZ at world (0, 18, 61), Forward 36</td>
 </tr>
 <tr>
 <td>Holder back plate</td>
@@ -161,15 +165,15 @@ nothing. Sending it uses the current account allowance.</p>
 </tr>
 <tr>
 <td>Pan</td>
-<td>base → pan_yoke; parent (0,0,38), child zero; +Z; ±30°</td>
+<td>base → pan_yoke; world origin (0, 0, 38); +Z; ±30°</td>
 </tr>
 <tr>
 <td>Tilt</td>
-<td>pan_yoke → pen_holder; parent (0,0,23), child zero; −Y; ±20°</td>
+<td>pan_yoke → pen_holder; world origin (0, 0, 61); −Y; ±20°</td>
 </tr>
 <tr>
 <td>Drawing origin O</td>
-<td>World (0,0,61) mm in the reference zero pose</td>
+<td>World (0, 0, 61) mm in the reference zero pose</td>
 </tr>
 <tr>
 <td>Paper</td>
@@ -177,21 +181,23 @@ nothing. Sending it uses the current account allowance.</p>
 </tr>
 <tr>
 <td>First shapes</td>
-<td>Radius10 circle; square corners (±10,±10), in mm</td>
+<td>Radius 10 circle; square corners (±10, ±10), in mm</td>
 </tr>
 <tr>
 <td>Command order</td>
 <td>[pan, tilt], in radians in the control file</td>
 </tr>
 </tbody></table></div>
-<p>The yoke and holder are teaching geometry. A diameter 12 bore is not a qualified
-spring-pen cartridge, and a diameter 3 ear bore is not a measured MG90S horn interface.
+<p>The yoke and holder are teaching geometry. The holder's Ø12 through bore is
+clearance for a sliding insert. The yoke's separate Ø12 transverse bore locates
+the tilt axis. Measure the actual insert, horn and supporting bearings before fabrication.
 The two library servo instances show purchased envelopes and host ownership. They
 do not supply missing fasteners, support bearings or electronic control bindings.</p>
 <h2 id="download-the-files">Download the files</h2>
 <ul>
-<li><a href="{{root}}assets/studio-tutorial/downloads/features-mechanism.json">Mechanism CAD</a>: exact three designed parts and two joints.</li>
-<li><a href="{{root}}assets/studio-tutorial/downloads/features.json">CAD with two MG90S references</a>: the lesson 4 checkpoint.</li>
+<li><a href="{{root}}assets/studio-tutorial/downloads/bettercad/practice.json">beitlab CAD practice model</a> with eight editable sketch and extrusion pairs.</li>
+<li><a href="{{root}}assets/studio-tutorial/downloads/bettercad/parts.json">Finished parts</a> and <a href="{{root}}assets/studio-tutorial/downloads/bettercad/mechanism.json">assembled mechanism</a> for checking your work.</li>
+<li><a href="{{root}}assets/studio-tutorial/downloads/bettercad/with-servos.json">beitlab CAD with two MG90S references</a>, used in <a href="04-files.html">lesson 4</a>.</li>
 <li><a href="{{root}}assets/studio-tutorial/downloads/architecture.yaml">Control architecture</a>: the complete two-axis bench and three tests.</li>
 <li><a href="{{root}}assets/studio-tutorial/downloads/architecture-slow.yaml">Slow-tilt comparison</a>: one model-frequency change.</li>
 <li><a href="{{root}}assets/studio-tutorial/downloads/shape-targets.csv">Shape target table</a>: mm, radians, degrees and extra pen reach.</li>

@@ -45,22 +45,22 @@ A process can complete normally while its performance criteria fail.</p>
 <li><p>Select the recorded pan and tilt position signals and compare them with the limited command. Check rad versus degrees and the time axis.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-plot.jpg" aria-label="Open screenshot: The saved response plot uses actual experiment samples."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-plot.jpg" alt="The saved response plot uses actual experiment samples." loading="lazy" decoding="async"></a><figcaption>The saved response plot uses actual experiment samples.</figcaption></figure>
 </li>
-<li><p>Open Specifications and read the scope, RMS 0.03 rad and final-error0.01 rad criteria. These are axis-error tests, not ink-path criteria in millimetres.</p>
+<li><p>Open Specifications and read the scope, RMS 0.03 rad and final-error 0.01 rad criteria. These are axis-error tests, not ink-path criteria in millimetres.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-spec.jpg" aria-label="Open screenshot: A declared numerical criterion says precisely what was evaluated."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-spec.jpg" alt="A declared numerical criterion says precisely what was evaluated." loading="lazy" decoding="async"></a><figcaption>A declared numerical criterion says precisely what was evaluated.</figcaption></figure>
 </li>
-<li><p>Open Logs and then More details → Saved parameters. Check the process output and both saved frequency values of4.0.</p>
+<li><p>Open Logs and then More details → Saved parameters. Check the process output and both saved frequency values of 4.0.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-parameters.jpg" aria-label="Open screenshot: A historical run retains its input settings even after the project changes."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-parameters.jpg" alt="A historical run retains its input settings even after the project changes." loading="lazy" decoding="async"></a><figcaption>A historical run retains its input settings even after the project changes.</figcaption></figure>
 </li>
 </ol>
 <h2 id="do-it-yourself-slow-only-tilt">Do it yourself: slow only tilt</h2>
 <ol>
-<li><p>In Files, locate the simulation block for <code>tilt_drive</code>. Change only frequency_hz 4.0 to0.5. Keep pan, damping, target, duration, rate and criteria unchanged.</p>
+<li><p>In Files, locate the simulation block for <code>tilt_drive</code>. Change only frequency_hz 4.0 to 0.5. Keep pan, damping, target, duration, rate and criteria unchanged.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-edit.jpg" aria-label="Open screenshot: One assumed tilt response parameter changes; this is not an MG90S PWM frequency."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-edit.jpg" alt="One assumed tilt response parameter changes; this is not an MG90S PWM frequency." loading="lazy" decoding="async"></a><figcaption>One assumed tilt response parameter changes; this is not an MG90S PWM frequency.</figcaption></figure>
 </li>
 <li><p>Save with an explanatory note, return to Move the pen → Tests and rerun the same step test.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-run.jpg" aria-label="Open screenshot: A new saved run uses the new source revision."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-run.jpg" alt="A new saved run uses the new source revision." loading="lazy" decoding="async"></a><figcaption>A new saved run uses the new source revision.</figcaption></figure>
 </li>
-<li><p>Read the completed result. The slow tilt has approximately 0.046958 rad limited-command RMS, above the0.03 threshold, although it nearly reaches the final position.</p>
+<li><p>Read the completed result. The slow tilt has approximately 0.046958 rad limited-command RMS, above the 0.03 threshold, although it nearly reaches the final position.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-result.jpg" aria-label="Open screenshot: The process completed but the tilt tracking criterion failed."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-result.jpg" alt="The process completed but the tilt tracking criterion failed." loading="lazy" decoding="async"></a><figcaption>The process completed but the tilt tracking criterion failed.</figcaption></figure>
 </li>
 <li><p>Open <strong>Saved runs</strong>, select this run and the earlier baseline, and <strong>Compare selected runs</strong>. Verify the changed tilt frequency alongside the measured values.</p>
@@ -78,14 +78,14 @@ A process can complete normally while its performance criteria fail.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td>Assumed4 Hz /4 Hz</td>
+<td>Assumed 4 Hz / 4 Hz</td>
 <td>0.009875</td>
 <td>0.007906</td>
-<td>less than0.000001</td>
+<td>less than 0.000001</td>
 <td>All four criteria pass</td>
 </tr>
 <tr>
-<td>Assumed4 Hz /0.5 Hz</td>
+<td>Assumed 4 Hz / 0.5 Hz</td>
 <td>0.009875</td>
 <td>0.046958</td>
 <td>about 0.000120</td>
@@ -103,7 +103,7 @@ matter more than matching a screenshot's timestamp.</p>
 <blockquote>
 <p>Explain the latest baseline and slow-tilt step results using their saved
 parameters and criterion values. Change only tilt_drive.simulation.params.frequency_hz
-from4 to0.5 for the comparison; preserve all other inputs. Explain why this response
+from 4 to 0.5 for the comparison; preserve all other inputs. Explain why this response
 frequency is not PWM repetition frequency, and why small final error can coexist
 with failed RMS tracking. After my review, help restore the baseline. Do not
 claim an observed ink trace or a physical servo measurement.</p>

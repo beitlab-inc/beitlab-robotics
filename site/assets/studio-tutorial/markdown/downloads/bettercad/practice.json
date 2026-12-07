@@ -1,0 +1,889 @@
+{
+  "schema": 3,
+  "app": "bettercad",
+  "version": "0.1.0",
+  "created": "2026-12-07T14:38:31.476Z",
+  "modified": "2026-12-07T14:38:31.476Z",
+  "name": "MG90S pan–tilt pen",
+  "document": {
+    "format": "bettercad",
+    "version": 2,
+    "name": "MG90S pan–tilt pen",
+    "features": [
+      {
+        "type": "sketch",
+        "id": "s0_0_0",
+        "name": "base 1",
+        "sketch": {
+          "id": "s0_0_0",
+          "name": "base 1",
+          "plane": {
+            "kind": "world",
+            "plane": "XY",
+            "offset": 0,
+            "frame": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "entities": [
+            {
+              "kind": "point",
+              "id": "p0",
+              "x": -32.0,
+              "y": -27.0
+            },
+            {
+              "kind": "point",
+              "id": "p1",
+              "x": 32.0,
+              "y": -27.0
+            },
+            {
+              "kind": "point",
+              "id": "p2",
+              "x": 32.0,
+              "y": 27.0
+            },
+            {
+              "kind": "point",
+              "id": "p3",
+              "x": -32.0,
+              "y": 27.0
+            },
+            {
+              "kind": "line",
+              "id": "e4",
+              "a": "p0",
+              "b": "p1"
+            },
+            {
+              "kind": "line",
+              "id": "e5",
+              "a": "p1",
+              "b": "p2"
+            },
+            {
+              "kind": "line",
+              "id": "e6",
+              "a": "p2",
+              "b": "p3"
+            },
+            {
+              "kind": "line",
+              "id": "e7",
+              "a": "p3",
+              "b": "p0"
+            }
+          ],
+          "constraints": [
+            {
+              "id": "k0",
+              "type": "horizontal",
+              "e": "e4"
+            },
+            {
+              "id": "k1",
+              "type": "vertical",
+              "e": "e5"
+            },
+            {
+              "id": "k2",
+              "type": "horizontal",
+              "e": "e6"
+            },
+            {
+              "id": "k3",
+              "type": "vertical",
+              "e": "e7"
+            }
+          ],
+          "dimensions": []
+        }
+      },
+      {
+        "sketch": "s0_0_0",
+        "id": "f0_0_0",
+        "seeds": [
+          [
+            0,
+            0
+          ]
+        ],
+        "operation": "new",
+        "body": {
+          "id": "p0",
+          "name": "base"
+        },
+        "type": "extrude",
+        "name": "Extrude base 1",
+        "direction": "one",
+        "distance": 2
+      },
+      {
+        "type": "sketch",
+        "id": "s1_0_0",
+        "name": "pan_yoke 1",
+        "sketch": {
+          "id": "s1_0_0",
+          "name": "pan_yoke 1",
+          "plane": {
+            "kind": "world",
+            "plane": "XY",
+            "offset": 0,
+            "frame": {
+              "origin": [
+                0.0,
+                0.0,
+                38.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "entities": [
+            {
+              "kind": "point",
+              "id": "p0",
+              "x": -20.0,
+              "y": -18.0
+            },
+            {
+              "kind": "point",
+              "id": "p1",
+              "x": 20.0,
+              "y": -18.0
+            },
+            {
+              "kind": "point",
+              "id": "p2",
+              "x": 20.0,
+              "y": 18.0
+            },
+            {
+              "kind": "point",
+              "id": "p3",
+              "x": -20.0,
+              "y": 18.0
+            },
+            {
+              "kind": "line",
+              "id": "e4",
+              "a": "p0",
+              "b": "p1"
+            },
+            {
+              "kind": "line",
+              "id": "e5",
+              "a": "p1",
+              "b": "p2"
+            },
+            {
+              "kind": "line",
+              "id": "e6",
+              "a": "p2",
+              "b": "p3"
+            },
+            {
+              "kind": "line",
+              "id": "e7",
+              "a": "p3",
+              "b": "p0"
+            }
+          ],
+          "constraints": [
+            {
+              "id": "k0",
+              "type": "horizontal",
+              "e": "e4"
+            },
+            {
+              "id": "k1",
+              "type": "vertical",
+              "e": "e5"
+            },
+            {
+              "id": "k2",
+              "type": "horizontal",
+              "e": "e6"
+            },
+            {
+              "id": "k3",
+              "type": "vertical",
+              "e": "e7"
+            }
+          ],
+          "dimensions": []
+        }
+      },
+      {
+        "sketch": "s1_0_0",
+        "id": "f1_0_0",
+        "seeds": [
+          [
+            0,
+            0
+          ]
+        ],
+        "operation": "new",
+        "body": {
+          "id": "p1",
+          "name": "pan_yoke"
+        },
+        "type": "extrude",
+        "name": "Extrude pan_yoke 1",
+        "direction": "one",
+        "distance": 3
+      },
+      {
+        "type": "sketch",
+        "id": "s1_1_0",
+        "name": "pan_yoke 2",
+        "sketch": {
+          "id": "s1_1_0",
+          "name": "pan_yoke 2",
+          "plane": {
+            "kind": "world",
+            "plane": "XY",
+            "offset": 0,
+            "frame": {
+              "origin": [
+                0.0,
+                -16.5,
+                41.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "entities": [
+            {
+              "kind": "point",
+              "id": "p0",
+              "x": -13.0,
+              "y": -1.5
+            },
+            {
+              "kind": "point",
+              "id": "p1",
+              "x": 13.0,
+              "y": -1.5
+            },
+            {
+              "kind": "point",
+              "id": "p2",
+              "x": 13.0,
+              "y": 1.5
+            },
+            {
+              "kind": "point",
+              "id": "p3",
+              "x": -13.0,
+              "y": 1.5
+            },
+            {
+              "kind": "line",
+              "id": "e4",
+              "a": "p0",
+              "b": "p1"
+            },
+            {
+              "kind": "line",
+              "id": "e5",
+              "a": "p1",
+              "b": "p2"
+            },
+            {
+              "kind": "line",
+              "id": "e6",
+              "a": "p2",
+              "b": "p3"
+            },
+            {
+              "kind": "line",
+              "id": "e7",
+              "a": "p3",
+              "b": "p0"
+            }
+          ],
+          "constraints": [
+            {
+              "id": "k0",
+              "type": "horizontal",
+              "e": "e4"
+            },
+            {
+              "id": "k1",
+              "type": "vertical",
+              "e": "e5"
+            },
+            {
+              "id": "k2",
+              "type": "horizontal",
+              "e": "e6"
+            },
+            {
+              "id": "k3",
+              "type": "vertical",
+              "e": "e7"
+            }
+          ],
+          "dimensions": []
+        }
+      },
+      {
+        "sketch": "s1_1_0",
+        "id": "f1_1_0",
+        "seeds": [
+          [
+            0,
+            0
+          ]
+        ],
+        "operation": "join",
+        "body": {
+          "id": "tool1_1_0",
+          "name": "pan_yoke"
+        },
+        "target": "p1",
+        "type": "extrude",
+        "name": "Extrude pan_yoke 2",
+        "direction": "one",
+        "distance": 25
+      },
+      {
+        "type": "sketch",
+        "id": "s1_2_0",
+        "name": "pan_yoke 3",
+        "sketch": {
+          "id": "s1_2_0",
+          "name": "pan_yoke 3",
+          "plane": {
+            "kind": "world",
+            "plane": "XY",
+            "offset": 0,
+            "frame": {
+              "origin": [
+                0.0,
+                16.5,
+                41.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "entities": [
+            {
+              "kind": "point",
+              "id": "p0",
+              "x": -13.0,
+              "y": -1.5
+            },
+            {
+              "kind": "point",
+              "id": "p1",
+              "x": 13.0,
+              "y": -1.5
+            },
+            {
+              "kind": "point",
+              "id": "p2",
+              "x": 13.0,
+              "y": 1.5
+            },
+            {
+              "kind": "point",
+              "id": "p3",
+              "x": -13.0,
+              "y": 1.5
+            },
+            {
+              "kind": "line",
+              "id": "e4",
+              "a": "p0",
+              "b": "p1"
+            },
+            {
+              "kind": "line",
+              "id": "e5",
+              "a": "p1",
+              "b": "p2"
+            },
+            {
+              "kind": "line",
+              "id": "e6",
+              "a": "p2",
+              "b": "p3"
+            },
+            {
+              "kind": "line",
+              "id": "e7",
+              "a": "p3",
+              "b": "p0"
+            }
+          ],
+          "constraints": [
+            {
+              "id": "k0",
+              "type": "horizontal",
+              "e": "e4"
+            },
+            {
+              "id": "k1",
+              "type": "vertical",
+              "e": "e5"
+            },
+            {
+              "id": "k2",
+              "type": "horizontal",
+              "e": "e6"
+            },
+            {
+              "id": "k3",
+              "type": "vertical",
+              "e": "e7"
+            }
+          ],
+          "dimensions": []
+        }
+      },
+      {
+        "sketch": "s1_2_0",
+        "id": "f1_2_0",
+        "seeds": [
+          [
+            0,
+            0
+          ]
+        ],
+        "operation": "join",
+        "body": {
+          "id": "tool1_2_0",
+          "name": "pan_yoke"
+        },
+        "target": "p1",
+        "type": "extrude",
+        "name": "Extrude pan_yoke 3",
+        "direction": "one",
+        "distance": 25
+      },
+      {
+        "type": "sketch",
+        "id": "s1_3_0",
+        "name": "pan_yoke 4",
+        "sketch": {
+          "id": "s1_3_0",
+          "name": "pan_yoke 4",
+          "plane": {
+            "kind": "world",
+            "plane": "XZ",
+            "offset": 0,
+            "frame": {
+              "origin": [
+                0.0,
+                18.0,
+                61.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "normal": [
+                0.0,
+                -1.0,
+                0.0
+              ]
+            }
+          },
+          "entities": [
+            {
+              "kind": "point",
+              "id": "p0",
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "kind": "circle",
+              "id": "e1",
+              "c": "p0",
+              "r": 6.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      {
+        "sketch": "s1_3_0",
+        "id": "f1_3_0",
+        "seeds": [
+          [
+            0,
+            0
+          ]
+        ],
+        "operation": "cut",
+        "body": {
+          "id": "tool1_3_0",
+          "name": "pan_yoke"
+        },
+        "target": "p1",
+        "type": "extrude",
+        "name": "Extrude pan_yoke 4",
+        "direction": "one",
+        "distance": 34
+      },
+      {
+        "type": "sketch",
+        "id": "s2_0_0",
+        "name": "pen_holder 1",
+        "sketch": {
+          "id": "s2_0_0",
+          "name": "pen_holder 1",
+          "plane": {
+            "kind": "world",
+            "plane": "YZ",
+            "offset": 0,
+            "frame": {
+              "origin": [
+                0.0,
+                0.0,
+                61.0
+              ],
+              "x": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "normal": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "entities": [
+            {
+              "kind": "point",
+              "id": "p0",
+              "x": -12.0,
+              "y": -9.0
+            },
+            {
+              "kind": "point",
+              "id": "p1",
+              "x": 12.0,
+              "y": -9.0
+            },
+            {
+              "kind": "point",
+              "id": "p2",
+              "x": 12.0,
+              "y": 9.0
+            },
+            {
+              "kind": "point",
+              "id": "p3",
+              "x": -12.0,
+              "y": 9.0
+            },
+            {
+              "kind": "line",
+              "id": "e4",
+              "a": "p0",
+              "b": "p1"
+            },
+            {
+              "kind": "line",
+              "id": "e5",
+              "a": "p1",
+              "b": "p2"
+            },
+            {
+              "kind": "line",
+              "id": "e6",
+              "a": "p2",
+              "b": "p3"
+            },
+            {
+              "kind": "line",
+              "id": "e7",
+              "a": "p3",
+              "b": "p0"
+            }
+          ],
+          "constraints": [
+            {
+              "id": "k0",
+              "type": "horizontal",
+              "e": "e4"
+            },
+            {
+              "id": "k1",
+              "type": "vertical",
+              "e": "e5"
+            },
+            {
+              "id": "k2",
+              "type": "horizontal",
+              "e": "e6"
+            },
+            {
+              "id": "k3",
+              "type": "vertical",
+              "e": "e7"
+            }
+          ],
+          "dimensions": []
+        }
+      },
+      {
+        "sketch": "s2_0_0",
+        "id": "f2_0_0",
+        "seeds": [
+          [
+            0,
+            0
+          ]
+        ],
+        "operation": "new",
+        "body": {
+          "id": "p2",
+          "name": "pen_holder"
+        },
+        "type": "extrude",
+        "name": "Extrude pen_holder 1",
+        "direction": "one",
+        "distance": 8
+      },
+      {
+        "type": "sketch",
+        "id": "s2_1_0",
+        "name": "pen_holder 2",
+        "sketch": {
+          "id": "s2_1_0",
+          "name": "pen_holder 2",
+          "plane": {
+            "kind": "world",
+            "plane": "YZ",
+            "offset": 0,
+            "frame": {
+              "origin": [
+                8.0,
+                0.0,
+                61.0
+              ],
+              "x": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "normal": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "entities": [
+            {
+              "kind": "point",
+              "id": "p0",
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "kind": "circle",
+              "id": "e1",
+              "c": "p0",
+              "r": 9.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      {
+        "sketch": "s2_1_0",
+        "id": "f2_1_0",
+        "seeds": [
+          [
+            0,
+            0
+          ]
+        ],
+        "operation": "join",
+        "body": {
+          "id": "tool2_1_0",
+          "name": "pen_holder"
+        },
+        "target": "p2",
+        "type": "extrude",
+        "name": "Extrude pen_holder 2",
+        "direction": "one",
+        "distance": 26
+      },
+      {
+        "type": "sketch",
+        "id": "s2_2_0",
+        "name": "pen_holder 3",
+        "sketch": {
+          "id": "s2_2_0",
+          "name": "pen_holder 3",
+          "plane": {
+            "kind": "world",
+            "plane": "YZ",
+            "offset": 0,
+            "frame": {
+              "origin": [
+                0.0,
+                0.0,
+                61.0
+              ],
+              "x": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "normal": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "entities": [
+            {
+              "kind": "point",
+              "id": "p0",
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "kind": "circle",
+              "id": "e1",
+              "c": "p0",
+              "r": 6.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      {
+        "sketch": "s2_2_0",
+        "id": "f2_2_0",
+        "seeds": [
+          [
+            0,
+            0
+          ]
+        ],
+        "operation": "cut",
+        "body": {
+          "id": "tool2_2_0",
+          "name": "pen_holder"
+        },
+        "target": "p2",
+        "type": "extrude",
+        "name": "Extrude pen_holder 3",
+        "direction": "one",
+        "distance": 34
+      }
+    ],
+    "looks": {
+      "p0": {
+        "colour": "#52a79c",
+        "reference": false
+      },
+      "p1": {
+        "colour": "#637da5",
+        "reference": false
+      },
+      "p2": {
+        "colour": "#ca9965",
+        "reference": false
+      }
+    },
+    "studioMigration": {
+      "schema": "beitlab.bettercad-migration/1",
+      "source_schema": "beitlab.feature-cad/2",
+      "source_sha256": "615d01a48b9dc5852c56fbc05a317fc9635f5fd548e8f8b12e91a6ba026dccca",
+      "root": "base",
+      "root_origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodies": {
+        "p0": {
+          "part": "base",
+          "representation": "sketch",
+          "index": 0
+        },
+        "p1": {
+          "part": "pan_yoke",
+          "representation": "sketch",
+          "index": 0
+        },
+        "p2": {
+          "part": "pen_holder",
+          "representation": "sketch",
+          "index": 0
+        }
+      },
+      "allowed_contacts": [],
+      "mechanical": {},
+      "drivers": {
+        "j0": "pan",
+        "j1": "tilt"
+      },
+      "joints": {
+        "j0": {
+          "confirmed": false
+        },
+        "j1": {
+          "confirmed": false
+        }
+      }
+    }
+  }
+}

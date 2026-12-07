@@ -11,16 +11,21 @@ shape into coordinated servo commands. You need a Studio invitation and a deskto
 browser for authoring. No CAD software, terminal, Python or Arduino installation
 is required to complete the Studio course.
 
-**Checked:** 2026-12-06. Pictures are actual browser captures of the local invited
+For both course projects, choose **Build manually** and start in **beitlab CAD**.
+The manual and AI exercises work on the same editable timeline in `cad/bettercad.json`.
+Lesson 2 supplies a practice model with eight positioned sketches. You inspect
+the profiles, finish their extrusion dimensions and check the resulting three bodies.
+
+**Checked:** 2026-12-07. Pictures are actual browser captures of the local invited
 demo, with orange outlines identifying controls. Click website pictures for full
-resolution. All 93 numbered procedures/checkpoints have an adjacent screenshot.
+resolution. Each numbered procedure has an adjacent screenshot.
 The documentation website is not the Studio login; use your invitation's address.
 
 **Hardware scope:** this is a CAD teaching layout and an assumed servo-response
 bench. MG90S bracket fit, the compliant insert, bearings/horns, wiring, force and
 actual ink traces still need qualification. **Not verified on hardware.**
 
-![The actual Studio CAD teaching assembly with two purchased MG90S references and three designed parts](assets/pan-tilt/cad-servos.jpg)
+![The three designed bodies and two MG90S references in the beitlab CAD editor](assets/pan-tilt/bc-servos.jpg)
 
 ## Why the pen needs a sliding holder
 
@@ -63,27 +68,29 @@ nothing. Sending it uses the current account allowance.
 | --- | --- |
 | Base | 64 × 54 × 4 mm, XY, centred at zero |
 | Yoke floor | 40 × 36 × 3 mm |
-| Yoke ears | 26 × 3 mm at Y ±16.5, Z 3; extrude 30 mm |
-| Ear bores | Nominal diameter 12, XZ at (0,18,23), Forward 36 |
+| Yoke ears | 26 × 3 mm at world Y ±16.5, Z 41; extrude 30 mm |
+| Ear bores | Nominal diameter 12, XZ at world (0, 18, 61), Forward 36 |
 | Holder back plate | YZ 24 × 18 mm, Forward 8 along +X |
 | Holder sleeve | YZ diameter 18 at X 8, Forward 30 |
 | Holder bore | YZ diameter 12 at X 0, Forward 38 |
-| Pan | base → pan_yoke; parent (0,0,38), child zero; +Z; ±30° |
-| Tilt | pan_yoke → pen_holder; parent (0,0,23), child zero; −Y; ±20° |
-| Drawing origin O | World (0,0,61) mm in the reference zero pose |
+| Pan | base → pan_yoke; world origin (0, 0, 38); +Z; ±30° |
+| Tilt | pan_yoke → pen_holder; world origin (0, 0, 61); −Y; ±20° |
+| Drawing origin O | World (0, 0, 61) mm in the reference zero pose |
 | Paper | Upright plane X 100 relative to O; U=+Y, V=+Z |
-| First shapes | Radius10 circle; square corners (±10,±10), in mm |
+| First shapes | Radius 10 circle; square corners (±10, ±10), in mm |
 | Command order | [pan, tilt], in radians in the control file |
 
-The yoke and holder are teaching geometry. A diameter 12 bore is not a qualified
-spring-pen cartridge, and a diameter 3 ear bore is not a measured MG90S horn interface.
+The yoke and holder are teaching geometry. The holder's Ø12 through bore is
+clearance for a sliding insert. The yoke's separate Ø12 transverse bore locates
+the tilt axis. Measure the actual insert, horn and supporting bearings before fabrication.
 The two library servo instances show purchased envelopes and host ownership. They
 do not supply missing fasteners, support bearings or electronic control bindings.
 
 ## Download the files
 
-- [Mechanism CAD](downloads/features-mechanism.json): exact three designed parts and two joints.
-- [CAD with two MG90S references](downloads/features.json): the lesson 4 checkpoint.
+- [beitlab CAD practice model](downloads/bettercad/practice.json) with eight editable sketch and extrusion pairs.
+- [Finished parts](downloads/bettercad/parts.json) and [assembled mechanism](downloads/bettercad/mechanism.json) for checking your work.
+- [beitlab CAD with two MG90S references](downloads/bettercad/with-servos.json), used in [lesson 4](04-files.md).
 - [Control architecture](downloads/architecture.yaml): the complete two-axis bench and three tests.
 - [Slow-tilt comparison](downloads/architecture-slow.yaml): one model-frequency change.
 - [Shape target table](downloads/shape-targets.csv): mm, radians, degrees and extra pen reach.

@@ -46,7 +46,7 @@ upright paper fixture and a suitable separately powered servo rail. Retain the
 pen mechanically so spring force cannot eject it. Neither the native CAD holder
 nor the MG90S library envelope supplies all those interfaces.</p>
 <p>The maker's <a href="https://towerpro.com.tw/product/mg90s-3/">MG90S page</a> lists external
-power and a4.8 V operating entry. Verify your units and their permitted supply
+power and a 4.8 V operating entry. Verify your units and their permitted supply
 before connecting them. Do not power two moving servos from a GPIO or assume a
 USB/board regulator can supply them. Use a documented, suitably rated external
 supply, common signal ground and the supported board driver. Stall-current
@@ -62,14 +62,14 @@ the actual board documentation. Servo PWM duty must be derived from the calibrat
 pulse duration and frame period, not copied from an unrelated motor example.</p>
 <h2 id="review-the-prerequisites-in-studio">Review the prerequisites in Studio</h2>
 <ol>
-<li><p>Open Requirements. Record two MG90S servos, upright paper, a20 mm drawing window, passive axial contact travel and manual pen lift. Record actual remaining dimensions and loads as unknowns.</p>
+<li><p>Open Requirements. Record two MG90S servos, upright paper, a 20 mm drawing window, passive axial contact travel and manual pen lift. Record actual remaining dimensions and loads as unknowns.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-requirements.jpg" aria-label="Open screenshot: Requirements states the physical task and unresolved measurements."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-requirements.jpg" alt="Requirements states the physical task and unresolved measurements." loading="lazy" decoding="async"></a><figcaption>Requirements states the physical task and unresolved measurements.</figcaption></figure>
 </li>
 <li><p>Open Electronics and inspect the actual brain and two servo declarations. Select a real supported controller; if it is not configured, keep the missing-input diagnostic visible.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-electronics.jpg" aria-label="Open screenshot: A device declaration and a supported physical pin/driver binding are separate requirements."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-electronics.jpg" alt="A device declaration and a supported physical pin/driver binding are separate requirements." loading="lazy" decoding="async"></a><figcaption>A device declaration and a supported physical pin/driver binding are separate requirements.</figcaption></figure>
 </li>
 <li><p>Inspect the MG90S device/library provenance. Confirm what is a maker value, a board allowance or an assumption; do not turn an estimate into an identified measurement.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/library-mg90s.jpg" aria-label="Open screenshot: The purchased servo entry gives scoped source notes, not universal calibration."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/library-mg90s.jpg" alt="The purchased servo entry gives scoped source notes, not universal calibration." loading="lazy" decoding="async"></a><figcaption>The purchased servo entry gives scoped source notes, not universal calibration.</figcaption></figure>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-library.jpg" aria-label="Open screenshot: The purchased servo entry gives scoped source notes, not universal calibration."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-library.jpg" alt="The purchased servo entry gives scoped source notes, not universal calibration." loading="lazy" decoding="async"></a><figcaption>The purchased servo entry gives scoped source notes, not universal calibration.</figcaption></figure>
 </li>
 <li><p>Use the shape lab calibration worksheet to understand neutral/sign/slope and clamped pulse conversion. Replace illustrative values only with measurements from your own qualified setup.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-calibration.jpg" aria-label="Open screenshot: The worksheet is an explanation of calibration, not a command to connected hardware."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-calibration.jpg" alt="The worksheet is an explanation of calibration, not a command to connected hardware." loading="lazy" decoding="async"></a><figcaption>The worksheet is an explanation of calibration, not a command to connected hardware.</figcaption></figure>
@@ -89,7 +89,7 @@ range without driving against a stop. Record actual safe pulse limits and the
 angle-to-pulse fit. If the fit is nonlinear, a single slope may be insufficient.
 Use a documented physical driver and an immediate way to inhibit power/motion.</p>
 <p>Then measure the axis intersection, pen centreline and paper pose. Place the
-paper atD100 mm in the reference frame only if the actual mechanism matches it.
+paper at D = 100 mm in the reference frame only if the actual mechanism matches it.
 Check centre and corner reach with the compliant holder, its spring preload and
 stroke. Use light contact and a small motion window. Capture and measure an actual
 ink trace before claiming a drawing error or increasing speed/size.</p>

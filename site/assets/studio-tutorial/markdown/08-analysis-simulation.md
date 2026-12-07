@@ -9,7 +9,7 @@ the mechanical pen fixture have been qualified. The actual ink drawing remains
 
 Put the paper upright in a rigid holder,100 mm in front of the pan/tilt axis
 intersection O. At joint zero, the sliding pen centreline points along +X to the
-paper centre. Let U run along +Y and V along +Z on the page. Thus a point(U,V)
+paper centre. Let U run along +Y and V along +Z on the page. Thus a point (U,V)
 is world (100,U,61+V) mm in the reference CAD.
 
 The picture is an ideal intersecting-axis model. Real horn offsets, a pen that
@@ -38,15 +38,15 @@ V = D * tan(tilt_rad) / cos(pan_rad)
 
 Keep D,U,V in the same length unit and the trigonometric inputs in radians. This
 explains why directly assigning U to pan and V to tilt deforms larger drawings.
-For(U,V)=(10,10) and D 100, pan is about 5.7106° and tilt about 5.6824°, not10° each.
+For (U,V)=(10, 10) and D 100, pan is about 5.7106° and tilt about 5.6824°, not 10° each.
 
 ## Keep a real pen in contact
 
-Required tip reach is `L=sqrt(D*D+U*U+V*V)`. A10 mm radius circle needsL100.499 mm;
-a square corner(10,10) needsL100.995 mm. A fixed100 mm pen cannot reach both.
+Required tip reach is `L=sqrt(D*D+U*U+V*V)`. A 10 mm radius circle needs L = 100.499 mm;
+a square corner (10, 10) needs L = 100.995 mm. A fixed 100 mm pen cannot reach both.
 
-An illustrative setup uses at least3 mm of guided axial travel and a free tip
-reach of102 mm. Centre compression is2 mm; square-corner compression is about
+An illustrative setup uses at least 3 mm of guided axial travel and a free tip
+reach of 102 mm. Centre compression is 2 mm; square-corner compression is about
 1.005 mm. Those numbers show geometric feasibility, **not a specified spring
 force**. Choose and measure a light spring, guide friction, retention, actual
 travel and nib behavior. It must neither lose contact nor reach its end stop.
@@ -58,7 +58,7 @@ For physical operation, wait for a separate operator start before tracing. The
 model's initial settling interval is not a safe replacement for that handshake.
 
 ## Do it yourself: plan and test the paths
-1. Open the **2D shape lab** link below. Keep paper distance100 mm and half-size/radius 10 mm; choose Circle. Read the scope label and channel order.
+1. Open the **2D shape lab** link below. Keep paper distance 100 mm and half-size/radius 10 mm; choose Circle. Read the scope label and channel order.
 
    ![The browser lab previews ideal geometry and assumed response; it is not a physical drawing.](assets/pan-tilt/shape-lab-circle.jpg)
 
@@ -78,7 +78,7 @@ model's initial settling interval is not a safe replacement for that handshake.
 
    ![The declared circle is a real bounded Studio model experiment.](assets/pan-tilt/circle-run.jpg)
 
-6. Read the recorded two-axis position response and all criteria. The course circle is a closed24-segment polygonal approximation, not an analytically continuous circle.
+6. Read the recorded two-axis position response and all criteria. The course circle is a closed 24-segment polygonal approximation, not an analytically continuous circle.
 
    ![Angle tracking criteria use the actual saved model samples.](assets/pan-tilt/circle-result.jpg)
 
@@ -102,9 +102,9 @@ model's initial settling interval is not a safe replacement for that handshake.
 uses no AI request, checkout or hardware connection. A generated path is a plan.
 A loaded Studio run is model execution evidence. Neither claims ink on paper.
 
-The reference shape tests start with the first target at time0 and hold it before
-the subsequent24 point changes. Each change is0.4 s apart; the total test is14 s,
-with a settling interval at the end. The architecture permits at most32 stimuli
+The reference shape tests start with the first target at time 0 and hold it before
+the subsequent 24 point changes. Each change is 0.4 s apart; the total test is 14 s,
+with a settling interval at the end. The architecture permits at most 32 stimuli
 per test, so do not paste hundreds of points and expect them to execute. Use the
 lab's bounded sample count or a separately supported trajectory implementation.
 
@@ -125,7 +125,7 @@ pulse_us[i] = neutral_us[i] + direction[i] * us_per_degree[i] * angle_deg[i]
 ```
 
 Determine neutral, direction, usable slope, safe pulse limits and mechanical range
-from your own assembled units. Do not copy a universal1000–2000 or500–2500 μs range
+from your own assembled units. Do not copy a universal 1000–2000 or 500–2500 μs range
 as if TowerPro had qualified it for every MG90S. The maker page does not provide
 those endpoint values. A protocol reference and your calibration must agree.
 
@@ -161,7 +161,7 @@ limits visible rather than claiming the path test simulated contact drawing.
 
 ## Repeat with Beitlab AI
 
-> Use the exact pan-tilt pen coordinate conventions: paperX=D 100 relative to the
+> Use the exact pan-tilt pen coordinate conventions: paper X=D 100 relative to the
 > intersecting axes, U=+Y, V=+Z, positive tilt about−Y. Explain and verify the inverse
 > and forward maps. Generate the same radius 10 circle and ±10 square,24 intervals,
 > in [pan,tilt] radians, within the course ranges and bounded stimulus count. Preserve

@@ -7,7 +7,7 @@ Keep the editable native project: STEP/STL do not preserve its feature history.
 ## Do it yourself: portable URDF
 1. From the successful current Model, choose **Download URDF ZIP**. Keep its meshes inside the ZIP.
 
-   ![The built pan–tilt URDF carries both revolute joints.](assets/pan-tilt/model-export.jpg)
+   ![The built pan–tilt URDF carries both revolute joints.](assets/pan-tilt/bc-urdf.jpg)
 
 2. On My robots choose **Import a design**, upload pan-tilt-urdf.zip and wait for the report. Read every warning and inferred value.
 
@@ -22,28 +22,28 @@ Keep the editable native project: STEP/STL do not preserve its feature history.
    ![The imported articulation must match the native two-axis tree.](assets/pan-tilt/import-model.jpg)
 
 URDF lengths are metres and joint angles are radians. Pan parent Z 38 mm becomes
-0.038 m; the tilt origin23 mm becomes0.023 m. ±30° is ±0.523599 rad; ±20° is
+0.038 m; the tilt origin 23 mm becomes 0.023 m. ±30° is ±0.523599 rad; ±20° is
 ±0.349066 rad. Read the export's frames rather than assuming mesh units.
 
 ## CAD and portable-model axes are different coordinate frames
 
-The native model export uses the SDK's CAD-to-URDF rotation:
+beitlab CAD defines both joint origins in world coordinates (Z 38 and Z 61 mm). URDF expresses the second origin relative to the first, giving 23 mm. The Studio export also uses the SDK's CAD-to-URDF rotation:
 `(X_urdf,Y_urdf,Z_urdf) = (Y_cad,−X_cad,Z_cad−Z_root)/1000`.
-For this course Z_root=0. Thus the CAD tilt axis(0,−1,0) is exported as
-**(−1,0,0) in URDF**, while pan remains(0,0,1). The holder's zero pointing
+For this course Z_root=0. Thus the CAD tilt axis (0, −1, 0) is exported as
+**(−1, 0, 0) in URDF**, while pan remains(0, 0, 1). The holder's zero pointing
 axis+X in CAD becomes−Y in URDF. This is an intentional frame conversion,
 not a lost tilt axis. Do not overwrite the exported vector to make its text
 match the CAD vector. Test the same physical motion after transforming frames.
 
-The CAD drawing planeX100 mm becomes URDF Y−0.100 m. A CAD paper point
-(100,U,61+V) mm becomes(U,−100,61+V)/1000 m. Keep lesson8's drawing equations
+The CAD drawing plane X = 100 mm becomes URDF Y = −0.100 m. A CAD paper point
+(100,U,61+V) mm becomes(U,−100, 61+V)/1000 m. Keep lesson 8's drawing equations
 in its explicitly declared CAD/paper frame, or transform the whole geometry
 consistently before using a portable model.
 
 ## Do it yourself: STEP geometry
 1. From the completed CAD result, download STEP. It includes the purchased reference solids; use the printable ZIP when you want only designed parts.
 
-   ![Exact STEP solids and printable designed parts have different scopes.](assets/pan-tilt/cad-step.jpg)
+   ![Exact STEP solids and printable designed parts have different scopes.](assets/pan-tilt/bc-step.jpg)
 
 2. Import pan-tilt.step in a new named fixed-base copy. Inspect its units, orientation and actual geometry report.
 
@@ -83,7 +83,7 @@ supply that evidence.
 > Review this pan-tilt import against the course's native three-part/two-joint
 > source. State the actual units, source rights, purchased-vs-printable geometry,
 > base type, inferred joints and missing information. Preserve imported originals.
-> Check the CAD pan +Z / ±30°, tilt −Y / ±20° and the corresponding transformed URDF axes and the0.038/0.023 metre origins. Leave joint
+> Check the CAD pan +Z / ±30°, tilt −Y / ±20° and the corresponding transformed URDF axes and the 0.038/0.023 metre origins. Leave joint
 > confirmation to me. Do not claim that STEP recovers sketch history or that an
 > imported simulation actuator can command MG90S PWM.
 

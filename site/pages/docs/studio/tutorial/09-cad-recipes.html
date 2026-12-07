@@ -1,5 +1,5 @@
 <!--meta
-title: 9. Practise Studio CAD on a mounting plate · Beitlab Studio
+title: 9. Sketch and extrude a mounting plate from scratch · Beitlab Studio
 description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
 layout: docs
 section: docs
@@ -34,72 +34,38 @@ section: docs
 </style>
 <div class="studio-course">
 <p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="08-analysis-simulation.html">← Previous</a><a href="index.html">Course contents</a><a href="10-feature-reference.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/09-cad-recipes.md">Markdown source</a></nav><h1>9. Practise Studio CAD on a mounting plate</h1>
-<p>Use a separate practice project so extra solids do not interfere with the main
-pan–tilt assembly. A view's Isolate action hides other parts; it does not remove
-them from a full-project collision check. Keep a single independent plate per
-practice project before a full build.</p>
-<h2 id="do-it-yourself-small-sketch-exercises">Do it yourself: small sketch exercises</h2>
+<nav class="course-nav" aria-label="Course lessons"><a href="08-analysis-simulation.html">← Previous</a><a href="index.html">Course contents</a><a href="10-feature-reference.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/09-cad-recipes.md">Markdown source</a></nav><h1>9. Sketch and extrude a mounting plate from scratch</h1>
+<p>Open a separate empty <strong>beitlab CAD</strong> project for this exercise. You will draw an XY rectangle and create the same 64 × 54 × 4 mm plate used as the course base. Here you can place the first corner anywhere convenient on XY. In the mechanism the first corner is at (−32, −27) so the plate is centred on the pan origin. Use the positioned sketch in lesson 2 for that assembly.</p>
+<h2 id="create-the-plate">Create the plate</h2>
 <ol>
-<li><p>Add a practice plate, choose <strong>Draw center rectangle</strong>, draw approximately and enter exact64 × 54 mm dimensions. Keep XY and zero offsets.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-rectangle.jpg" aria-label="Open screenshot: Draw approximately, then enter dimensions; screen pixels are not millimetres."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-rectangle.jpg" alt="Draw approximately, then enter dimensions; screen pixels are not millimetres." loading="lazy" decoding="async"></a><figcaption>Draw approximately, then enter dimensions; screen pixels are not millimetres.</figcaption></figure>
+<li><p>Open <strong>Browser</strong> in the editor. Expand <strong>Origin</strong>, right-click <strong>XY plane</strong>, and choose <strong>Sketch on the XY plane</strong>. The view turns to face XY and the sketch tools appear.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-plane.jpg" aria-label="Open screenshot: The XY plane’s context menu starts a sketch in a known coordinate frame."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-plane.jpg" alt="The XY plane’s context menu starts a sketch in a known coordinate frame." loading="lazy" decoding="async"></a><figcaption>The XY plane’s context menu starts a sketch in a known coordinate frame.</figcaption></figure>
 </li>
-<li><p>Use <strong>Dimension</strong>, set an exact dimension, then try sketch Undo/Redo. A numeric lock prevents an accidental drag changing the supported value; it is not a universal constraint solver.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-dimension.jpg" aria-label="Open screenshot: The active sketch has its own numeric constraints and Undo/Redo."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-dimension.jpg" alt="The active sketch has its own numeric constraints and Undo/Redo." loading="lazy" decoding="async"></a><figcaption>The active sketch has its own numeric constraints and Undo/Redo.</figcaption></figure>
+<li><p>Choose <strong>Rectangle</strong> (R). Click once for the first corner, then move diagonally towards the opposite corner. Enter <strong>64</strong> for Width, press Tab, enter <strong>54</strong> for Height and press Enter. The unit for both fields is millimetres.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-rectangle.jpg" aria-label="Open screenshot: Two numeric fields set the rectangle's exact size after its starting point is placed."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-rectangle.jpg" alt="Two numeric fields set the rectangle's exact size after its starting point is placed." loading="lazy" decoding="async"></a><figcaption>Two numeric fields set the rectangle's exact size after its starting point is placed.</figcaption></figure>
 </li>
-<li><p>In a fresh practice part choose <strong>Draw line outline</strong>, make a closed rectangle and Finish line outline. Inspect its ordered vertices.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-outline.jpg" aria-label="Open screenshot: A valid polygon must close without crossing its edges."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-outline.jpg" alt="A valid polygon must close without crossing its edges." loading="lazy" decoding="async"></a><figcaption>A valid polygon must close without crossing its edges.</figcaption></figure>
+<li><p>Inspect the <strong>64 mm</strong> and <strong>54 mm</strong> dimension labels. Width and height fix size; an unconstrained corner can still move the whole rectangle. Horizontal and vertical constraints keep the edges aligned with the sketch axes.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-dimension.jpg" aria-label="Open screenshot: The sketch displays its accepted dimensions and constraints."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-dimension.jpg" alt="The sketch displays its accepted dimensions and constraints." loading="lazy" decoding="async"></a><figcaption>The sketch displays its accepted dimensions and constraints.</figcaption></figure>
 </li>
-<li><p>Choose an edge in <strong>Sketch edge</strong>, apply Horizontal or Vertical, and move a connected vertex. Inspect how equal coordinates propagate. Finish and extrude only after checking the profile.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-constraint.jpg" aria-label="Open screenshot: Supported H/V constraints preserve edge alignment during vertex edits."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-constraint.jpg" alt="Supported H/V constraints preserve edge alignment during vertex edits." loading="lazy" decoding="async"></a><figcaption>Supported H/V constraints preserve edge alignment during vertex edits.</figcaption></figure>
+<li><p>Press Esc to leave Rectangle, then choose <strong>Finish sketch</strong>. The closed profile becomes <strong>Sketch 1</strong> in the timeline. To revise it later, double-click its timeline icon.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-sketch-finished.jpg" aria-label="Open screenshot: The completed XY profile becomes a feature in the timeline."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-sketch-finished.jpg" alt="The completed XY profile becomes a feature in the timeline." loading="lazy" decoding="async"></a><figcaption>The completed XY profile becomes a feature in the timeline.</figcaption></figure>
 </li>
-<li><p>On an independent64 × 54 × 4 plate, cut one diameter 3 hole at(−26,−21,0), Forward 4. Add a linear pattern with2 instances and StepU 52, StepV 0.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-pattern.jpg" aria-label="Open screenshot: Two nominal mounting holes are spaced52 mm across the plate."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-pattern.jpg" alt="Two nominal mounting holes are spaced52 mm across the plate." loading="lazy" decoding="async"></a><figcaption>Two nominal mounting holes are spaced52 mm across the plate.</figcaption></figure>
+<li><p>Choose <strong>Extrude</strong> (E), click inside the rectangle and keep <strong>New body</strong>. Set <strong>Distance</strong> to <strong>4 mm</strong> and press Enter. If the tool asks for a profile, click in the closed interior.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-new-extrude.jpg" aria-label="Open screenshot: Extrude uses the closed rectangle as a profile and 4 mm as the distance."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-new-extrude.jpg" alt="Extrude uses the closed rectangle as a profile and 4 mm as the distance." loading="lazy" decoding="async"></a><figcaption>Extrude uses the closed rectangle as a profile and 4 mm as the distance.</figcaption></figure>
 </li>
-<li><p>Preview the native solid and inspect every hole before saving/building. A second row can be a separate cut pair atY+21; keep the same source and measured hardware pattern when designing real mounts.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-preview.jpg" aria-label="Open screenshot: Native preview verifies the actual solid rather than just the sketch outline."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/recipe-preview.jpg" alt="Native preview verifies the actual solid rather than just the sketch outline." loading="lazy" decoding="async"></a><figcaption>Native preview verifies the actual solid rather than just the sketch outline.</figcaption></figure>
+<li><p>Inspect <strong>Extrude 1</strong> and the new body in <strong>Browser</strong>. Orbit to see its thickness; use <strong>Fit</strong> to reframe it. Save to your project with Ctrl+S or ⌘S. A solid of these dimensions occupies 13,824 mm³.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-new-body.jpg" aria-label="Open screenshot: The new extrusion is an editable timeline feature and produces a solid."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-new-body.jpg" alt="The new extrusion is an editable timeline feature and produces a solid." loading="lazy" decoding="async"></a><figcaption>The new extrusion is an editable timeline feature and produces a solid.</figcaption></figure>
 </li>
 </ol>
-<h2 id="circular-patterns-slots-and-three-point-circles">Circular patterns, slots and three-point circles</h2>
-<p>A circular pattern repeats a feature about its declared localU/V centre. For four
-copies at radius 10, use an independent plate, a diameter 3 cut at(X 10,Y 0), count 4
-and centre(0,0). Verify all copies fit inside the part and do not cross the edge.
-A linear StepU is along the sketchU axis, which is not always worldX.</p>
-<p>A rounded slot needs an overall length greater than its width. Enter its dimensions
-and verify that a cut removes material while leaving one connected solid. A
-three-point circle needs three non-collinear points. For the course's known bore,
-centre/diameter is the simpler choice. Neither tool measures your physical pen.</p>
-<h2 id="mirror-offsets-revolves-and-edge-finishing">Mirror, offsets, revolves and edge finishing</h2>
-<p>U/V mirror reflects the supported profile, not the whole robot's joint tree.
-A profile offset expands/contracts the sketch; it is not extrusion depth. Some
-polygon offsets are explicitly unsupported. Revolve uses a closed section and a
-supported axisU/V, which must not cross the section's interior. A full revolution
-is360°, not an instruction to turn the physical servo360°.</p>
-<p>Fillet and chamfer are ordered solid features. Start with a small radius/distance,
-select the intended edge rule and inspect the native result. They can fail when
-they consume a thin wall or conflict with later cuts. A pretty rounded model
-still needs actual strength, fabrication and clearance evidence.</p>
-<h2 id="sketch-on-a-real-face">Sketch on a real face</h2>
-<p>Use Sketch on face after previewing the current native solid. Pick a supported
-planar face and inspect the resulting local frame before adding/cutting. If you
-choose an isolated part, keep its local dimensions distinct from its assembly
-placement. Applying a face feature changes the draft; preview and Save are separate.
-Read any “draft changed” warning rather than reusing a stale picked face.</p>
-<h2 id="purchased-parts-and-dimensions">Purchased parts and dimensions</h2>
-<p>Library screws, MG90S servos, bearings and OpenBuilds parts are purchased geometry.
-Keep source/license information and exclude them from the printable parts ZIP.
-A matching model name or body envelope does not qualify a spline, hole pattern,
-servo current or bearing arrangement. Use actual library IDs and named datums.</p>
+<h2 id="use-the-same-skills-on-the-pen-assembly">Use the same skills on the pen assembly</h2>
+<p>The yoke starts as a second body. Its two <strong>Join</strong> operations add material to the yoke; <strong>Cut</strong> removes material for the bore. <strong>New body</strong> leaves solids separate so joints can move them independently. Compare all eight operations against <a href="02-cad.html#read-the-planes-first">lesson 2's dimension table</a>.</p>
+<p>To practise a mounting hole on this separate plate, start a sketch on its top face, choose Circle, mark its centre, enter a diameter of 3 mm, and finish the sketch. Extrude the circular region as a Cut through the plate. The real MG90S fastener diameter, clearance and hole positions require measurements.</p>
+<p>A <strong>Pattern</strong> repeats selected geometry; set its direction, count and spacing and inspect the copies. A <strong>Mirror</strong> reflects it across a selected plane. Use <strong>Fillet</strong> or <strong>Chamfer</strong> with a small value on selected edges and inspect the resulting solid. A <strong>Revolve</strong> needs a closed section and an axis. Use <strong>Undo</strong> if a new operation removes a thin wall or breaks the next timeline step.</p>
 <h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
 <blockquote>
-<p>In this independent practice project, propose only a64×54×4 plate with two
-diameter 3 through holes atX±26,Y−21. Keep editable feature-cad/2 and a linear
-pattern with2 instances and52 mm spacing. Explain its local plane and ordered
-operations. Do not change my main pan–tilt project or invent a measured MG90S
-hole pattern. Let me inspect the source and native result before applying it.</p>
+<p>In my independent beitlab CAD practice project, use cad_edit to add a closed 64 × 54 mm XY rectangle centred at zero. Extrude it 4 mm in +Z as one new body. Explain its bounds and verify its volume. Leave the edit for review. Keep my main pan–tilt project separate.</p>
 </blockquote>
-<p>For other tools, ask for one operation at a time and retain the same manual
-acceptance check: source dimensions, native solid, saved revision and honest limits.</p>
+<p>Compare the accepted dimensions, extrusion operation, body count and volume for both routes before adding holes.</p>
 <p>Next: <a href="10-feature-reference.html">feature reference</a>.</p>
 <nav class="course-nav" aria-label="Course lessons"><a href="08-analysis-simulation.html">← Previous</a><a href="index.html">Course contents</a><a href="10-feature-reference.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/09-cad-recipes.md">Markdown source</a></nav>
 </div>

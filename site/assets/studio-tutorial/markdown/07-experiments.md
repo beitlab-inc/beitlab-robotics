@@ -12,16 +12,16 @@ A process can complete normally while its performance criteria fail.
 
    ![The saved response plot uses actual experiment samples.](assets/pan-tilt/experiments-plot.jpg)
 
-3. Open Specifications and read the scope, RMS 0.03 rad and final-error0.01 rad criteria. These are axis-error tests, not ink-path criteria in millimetres.
+3. Open Specifications and read the scope, RMS 0.03 rad and final-error 0.01 rad criteria. These are axis-error tests, not ink-path criteria in millimetres.
 
    ![A declared numerical criterion says precisely what was evaluated.](assets/pan-tilt/experiments-spec.jpg)
 
-4. Open Logs and then More details → Saved parameters. Check the process output and both saved frequency values of4.0.
+4. Open Logs and then More details → Saved parameters. Check the process output and both saved frequency values of 4.0.
 
    ![A historical run retains its input settings even after the project changes.](assets/pan-tilt/experiments-parameters.jpg)
 
 ## Do it yourself: slow only tilt
-1. In Files, locate the simulation block for `tilt_drive`. Change only frequency_hz 4.0 to0.5. Keep pan, damping, target, duration, rate and criteria unchanged.
+1. In Files, locate the simulation block for `tilt_drive`. Change only frequency_hz 4.0 to 0.5. Keep pan, damping, target, duration, rate and criteria unchanged.
 
    ![One assumed tilt response parameter changes; this is not an MG90S PWM frequency.](assets/pan-tilt/slow-edit.jpg)
 
@@ -29,7 +29,7 @@ A process can complete normally while its performance criteria fail.
 
    ![A new saved run uses the new source revision.](assets/pan-tilt/slow-run.jpg)
 
-3. Read the completed result. The slow tilt has approximately 0.046958 rad limited-command RMS, above the0.03 threshold, although it nearly reaches the final position.
+3. Read the completed result. The slow tilt has approximately 0.046958 rad limited-command RMS, above the 0.03 threshold, although it nearly reaches the final position.
 
    ![The process completed but the tilt tracking criterion failed.](assets/pan-tilt/slow-result.jpg)
 
@@ -39,8 +39,8 @@ A process can complete normally while its performance criteria fail.
 
 | Case | Pan RMS, rad | Tilt RMS, rad | Final tilt, rad | Outcome |
 | --- | --- | --- | --- | --- |
-| Assumed4 Hz /4 Hz | 0.009875 | 0.007906 | less than0.000001 | All four criteria pass |
-| Assumed4 Hz /0.5 Hz | 0.009875 | 0.046958 | about 0.000120 | Tilt RMS fails |
+| Assumed 4 Hz / 4 Hz | 0.009875 | 0.007906 | less than 0.000001 | All four criteria pass |
+| Assumed 4 Hz / 0.5 Hz | 0.009875 | 0.046958 | about 0.000120 | Tilt RMS fails |
 
 These are reference mathematical results; your saved execution is the evidence
 for your project. Reaching the end eventually does not establish good tracking
@@ -55,7 +55,7 @@ matter more than matching a screenshot's timestamp.
 
 > Explain the latest baseline and slow-tilt step results using their saved
 > parameters and criterion values. Change only tilt_drive.simulation.params.frequency_hz
-> from4 to0.5 for the comparison; preserve all other inputs. Explain why this response
+> from 4 to 0.5 for the comparison; preserve all other inputs. Explain why this response
 > frequency is not PWM repetition frequency, and why small final error can coexist
 > with failed RMS tracking. After my review, help restore the baseline. Do not
 > claim an observed ink trace or a physical servo measurement.

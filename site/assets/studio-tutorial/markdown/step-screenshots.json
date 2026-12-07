@@ -10,29 +10,29 @@
     "instruction": "Sign in at the Studio address in your invitation. On **My robots**, identify the idea box and **Build manually**. Typing in the idea box does not send an AI request."
   },
   "01-start--do-it-yourself--2": {
-    "image": "assets/pan-tilt/new-project.jpg",
-    "caption": "The new private project has an explicit manual-route name.",
-    "sha256": "ae0f6122e910e5eb729d0fa05062ecc30fbcffd7d5e342290fccc3a6bcdb2d6b",
+    "image": "assets/pan-tilt/bc-new-project.jpg",
+    "caption": "The New robot dialog shows beitlab CAD selected for the manual course project.",
+    "sha256": "a128467f7f9f7c668fb4d95e3cf032de866a5a207272087361fa47e52d469a41",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "01-start.md",
     "section": "Do it yourself",
     "step": 2,
-    "instruction": "Choose **Build manually**, name the project `Pan\u2013tilt pen \u2014 manual`, and choose **Create**."
+    "instruction": "Choose **Build manually**. Keep **beitlab CAD** in **Start from**, name the project `Pan\u2013tilt pen \u2014 manual`, then choose **Create**."
   },
   "01-start--do-it-yourself--3": {
-    "image": "assets/pan-tilt/workspace.jpg",
-    "caption": "Parts and Joints are separate concepts in the workshop.",
-    "sha256": "cc57a375040efb296d60778b03ca4b612804a4a85d6f96d7c0549d48dcd396a6",
+    "image": "assets/pan-tilt/bc-empty.jpg",
+    "caption": "beitlab CAD shows the CAD tools, viewport and feature timeline.",
+    "sha256": "f14e26b5baec699ffd3d3a490a32172ed49180e6cea8e042660aec827f140329",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "01-start.md",
     "section": "Do it yourself",
     "step": 3,
-    "instruction": "Read the empty **Part workshop**. Parts hold solid features; Joints connect different moving bodies. Nothing has been built yet."
+    "instruction": "Open **CAD**. Look for **beitlab CAD** above the grid. The Model tools include **Sketch** and **Extrude**; the timeline below the grid records your operations in order."
   },
   "01-start--do-it-yourself--4": {
-    "image": "assets/pan-tilt/files-start.jpg",
-    "caption": "Files exposes the saved project sources and explicit commit action.",
-    "sha256": "3fa800cc085ba4e83db9677f5b11bd1669e2dc8164651a6aebf21c8db1cbb8f5",
+    "image": "assets/pan-tilt/bc-files.jpg",
+    "caption": "The Files tab shows the saved beitlab CAD source and its project commit action.",
+    "sha256": "0d7ad2a922cbeb18199e771dabeae7ed21114a871fea8029981f62ec9776b601",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "01-start.md",
     "section": "Do it yourself",
@@ -40,209 +40,159 @@
     "instruction": "Open **Files** through the stage bar or **All tools**. Identify the project tree, editor, Change note and Save action; return to CAD."
   },
   "01-start--do-it-yourself--5": {
-    "image": "assets/pan-tilt/ai-project.jpg",
-    "caption": "A second private project gives the AI route its own history.",
-    "sha256": "4ce2b486b28ce67444b813f55912644770a1450411c5cb10cfdba4a84aeff3ca",
+    "image": "assets/pan-tilt/bc-ai-brief.jpg",
+    "caption": "The beitlab CAD project brief is ready in chat before sending.",
+    "sha256": "4859a5eb5be55275805f6d849573c71676598aad7ec5cab762d2cfa3de1b76c7",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "01-start.md",
     "section": "Do it yourself",
     "step": 5,
-    "instruction": "Return to My robots and create `Pan\u2013tilt pen \u2014 AI` as another blank private project. Keep this project separate even if you will initially work without an AI allowance."
+    "instruction": "Return to **My robots** and repeat step 2 with **beitlab CAD** selected. Name this project `Pan\u2013tilt pen \u2014 AI`. Open its chat and enter the brief below. Each copy has its own project history."
   },
-  "02-cad--do-it-yourself-make-the-base--1": {
-    "image": "assets/pan-tilt/cad-base-1.jpg",
-    "caption": "Base sketch: XY rectangle64 \u00d7 54 at local zero.",
-    "sha256": "c4fd2b69618fb3b4c841f8a1f3cc72ea7453759987a3b669eed1b32aed592574",
+  "02-cad--load-the-practice-model--1": {
+    "image": "assets/pan-tilt/bc-file-edit.jpg",
+    "caption": "Files opens the editable beitlab CAD model and records an explicit source revision.",
+    "sha256": "56bdc6a31bc204a6fd5f70c4b548a8ec6bee324acc4ec997fb85c506fa34c6f1",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "02-cad.md",
-    "section": "Do it yourself: make the base",
+    "section": "Load the practice model",
     "step": 1,
-    "instruction": "Choose **Add part** and name it `base`. Keep Add material, Rectangle and XY. Set Width 64, Height 54 and offsets (0,0,0)."
+    "instruction": "Open the [beitlab CAD practice source](downloads/bettercad/practice.json) in your browser and copy the entire JSON document. In your manual project's **Files**, select `cad/bettercad.json`, click in its editor and replace the contents. Enter \u201cStart the MG90S extrusion exercise\u201d in **Change note**, then choose **Save (commit)**."
   },
-  "02-cad--do-it-yourself-make-the-base--2": {
-    "image": "assets/pan-tilt/extrude-base-1.jpg",
-    "caption": "A Forward 4 extrusion makes the base plate.",
-    "sha256": "6bed2b4e746e5e87a9f6f1070db29e8fa4d16765ed80c7922b2b3c8cbe768ded",
+  "02-cad--load-the-practice-model--2": {
+    "image": "assets/pan-tilt/bc-workspace.jpg",
+    "caption": "The timeline starts with the base sketch and its extrusion.",
+    "sha256": "481784d8cd96dbe41d0f87bbd655f8b8db13405e91da5f7bb2c24f54c36af38b",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "02-cad.md",
-    "section": "Do it yourself: make the base",
+    "section": "Load the practice model",
     "step": 2,
-    "instruction": "Choose **Finish sketch**. Set Depth 4 and Forward, then **Apply**. Apply updates the draft; it is not a project commit."
+    "instruction": "Open **CAD** and its editor. The timeline contains eight pairs. Point at a timeline icon to read its name. A sketch defines a closed profile on a plane. Its following extrusion turns the profile into a new body, joins it to an existing body or cuts material away."
   },
-  "02-cad--do-it-yourself-make-the-yoke--1": {
-    "image": "assets/pan-tilt/cad-pan_yoke-1.jpg",
-    "caption": "The yoke starts as its own 40 \u00d7 36 floor.",
-    "sha256": "b36a008fbeafe77efa2f2b631b9d1b41b6d4582750358f1e47012d4099079aee",
+  "02-cad--finish-the-parts-by-hand--1": {
+    "image": "assets/pan-tilt/bc-base-sketch.jpg",
+    "caption": "The native base sketch opens in beitlab CAD's Sketch tools.",
+    "sha256": "67a28d5b09f7ca0382d499766e9337c5f7a9c17b8a062b81cffb9f4274c6e686",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "02-cad.md",
-    "section": "Do it yourself: make the yoke",
+    "section": "Finish the parts by hand",
     "step": 1,
-    "instruction": "Choose **Add part**, name it `pan_yoke`, and use an XY additive rectangle40 \u00d7 36 at (0,0,0)."
+    "instruction": "Double-click **base 1** in the timeline to open its sketch. Inspect the four joined rectangle edges in the sketch plane. Their corners are (\u221232, \u221227), (32, \u221227), (32, 27) and (\u221232, 27). Choose **Finish sketch**."
   },
-  "02-cad--do-it-yourself-make-the-yoke--2": {
-    "image": "assets/pan-tilt/extrude-pan_yoke-1.jpg",
-    "caption": "The floor is 3 mm thick.",
-    "sha256": "b4111d6522bae793040b07d1d557fc1f7c7919a44e92a1cf6960c072721801a2",
+  "02-cad--finish-the-parts-by-hand--2": {
+    "image": "assets/pan-tilt/bc-base-1.jpg",
+    "caption": "The base plate is a one-sided 4 mm extrusion.",
+    "sha256": "867e39a95d97692f89f2875c81250d96cdea4915f29d09a93ec398487cf0a971",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "02-cad.md",
-    "section": "Do it yourself: make the yoke",
+    "section": "Finish the parts by hand",
     "step": 2,
-    "instruction": "Finish the sketch, set Forward depth 3 and Apply."
+    "instruction": "Double-click **Extrude base 1**. Keep **New body**, enter **4** in **Distance**, then press Enter or choose **OK**. The result is the stationary base plate. Use the same edit action for each following extrusion."
   },
-  "02-cad--do-it-yourself-make-the-yoke--3": {
-    "image": "assets/pan-tilt/cad-pan_yoke-2.jpg",
-    "caption": "The first ear begins on the floor and spans Y\u221218 to \u221215.",
-    "sha256": "2e53b7675184c239dd04f3846a9db79c764731e316c0c51bc2f4fd57e76503d5",
+  "02-cad--finish-the-parts-by-hand--3": {
+    "image": "assets/pan-tilt/bc-pan_yoke-1.jpg",
+    "caption": "The yoke floor has its own body and a 3 mm depth.",
+    "sha256": "a81a18a18f4837ff5e35fd6d5023f7f9399d5702fea474709d0b1c6a22d2a4d2",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "02-cad.md",
-    "section": "Do it yourself: make the yoke",
+    "section": "Finish the parts by hand",
     "step": 3,
-    "instruction": "Select pan_yoke and choose **Add feature**. Add an XY rectangle26 \u00d7 3 at (0,\u221216.5,3)."
+    "instruction": "Set **Extrude pan_yoke 1** to **3 mm**. Confirm **New body** so the yoke can later rotate separately from the base. Its floor spans Z 38\u201341."
   },
-  "02-cad--do-it-yourself-make-the-yoke--4": {
-    "image": "assets/pan-tilt/extrude-pan_yoke-2.jpg",
-    "caption": "An additive30 extrusion forms the first connected ear.",
-    "sha256": "e0a985cd2e68d79307db6dfe36b10a86e745ca55294f34fac3f14a8fa45a0805",
+  "02-cad--finish-the-parts-by-hand--4": {
+    "image": "assets/pan-tilt/bc-pan_yoke-2.jpg",
+    "caption": "The first ear joins the floor and reaches Z 71.",
+    "sha256": "cd24bda57ab72fb192a44785104703947c02360fff2ef63214ccf2bd0b6277dc",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "02-cad.md",
-    "section": "Do it yourself: make the yoke",
+    "section": "Finish the parts by hand",
     "step": 4,
-    "instruction": "Finish, use Forward depth 30 and Apply. The ear reaches local Z 33."
+    "instruction": "Set **Extrude pan_yoke 2** to **30 mm**. Confirm **Join** targets the yoke. The ear starts at the top of the floor, at Y \u221216.5."
   },
-  "02-cad--do-it-yourself-make-the-yoke--5": {
-    "image": "assets/pan-tilt/cad-pan_yoke-3.jpg",
-    "caption": "The second ear is symmetric across Y 0.",
-    "sha256": "1f4b1776c29b6dd49216c134ab11b97ef09497ad668e08bd00f8bedf9aa0c39c",
+  "02-cad--finish-the-parts-by-hand--5": {
+    "image": "assets/pan-tilt/bc-pan_yoke-3.jpg",
+    "caption": "The second ear joins the same body on the opposite side.",
+    "sha256": "a3822f96bfcda28a911e1077c3807d8916add1505043eaea2a55bcd9b7aa0457",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "02-cad.md",
-    "section": "Do it yourself: make the yoke",
+    "section": "Finish the parts by hand",
     "step": 5,
-    "instruction": "Add the second XY rectangle26 \u00d7 3 at (0,+16.5,3). Keep the positive sign on Y."
+    "instruction": "Set **Extrude pan_yoke 3** to **30 mm**. Its sketch is on the opposite side at Y +16.5. Both ears now stand the same height."
   },
-  "02-cad--do-it-yourself-make-the-yoke--6": {
-    "image": "assets/pan-tilt/extrude-pan_yoke-3.jpg",
-    "caption": "The second ear has the same height.",
-    "sha256": "222ce08087122a21465314336e706162d863e355aee150357bb7026d3470ac32",
+  "02-cad--finish-the-parts-by-hand--6": {
+    "image": "assets/pan-tilt/bc-pan_yoke-4.jpg",
+    "caption": "The XZ bore cuts both ears along the future tilt axis.",
+    "sha256": "5eb2cdf9fa006e76b7833897d3f8feebfd4852eaa4ded57209ebe3bff687e0e5",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "02-cad.md",
-    "section": "Do it yourself: make the yoke",
+    "section": "Finish the parts by hand",
     "step": 6,
-    "instruction": "Finish, use Forward depth 30 and Apply."
+    "instruction": "Set **Extrude pan_yoke 4** to **36 mm**. Confirm **Cut** targets the yoke. Starting at Y +18 on XZ and moving \u221236 along Y puts a nominal \u00d812 hole through both ears at world Z 61."
   },
-  "02-cad--do-it-yourself-make-the-yoke--7": {
-    "image": "assets/pan-tilt/cad-pan_yoke-4.jpg",
-    "caption": "XZ has normal\u2212Y: this bore passes across both ears.",
-    "sha256": "e6b5f66a061a74fee1f485973d127a1cfa9eac1f6ef3a7fff9df6048ec3f1e68",
+  "02-cad--finish-the-parts-by-hand--7": {
+    "image": "assets/pan-tilt/bc-pen_holder-1.jpg",
+    "caption": "The holder begins with an independent 8 mm backing plate.",
+    "sha256": "a7fd0a201b943c69d072d2ae9fcf7b8afad18fcd2385323322f304f8f6eeb435",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "02-cad.md",
-    "section": "Do it yourself: make the yoke",
+    "section": "Finish the parts by hand",
     "step": 7,
-    "instruction": "Add a **Cut material** circle, diameter 12, on XZ with offset (0,18,23). This locates the horizontal tilt axis."
+    "instruction": "Set **Extrude pen_holder 1** to **8 mm**. Its YZ rectangle creates the third body. Positive distance follows +X."
   },
-  "02-cad--do-it-yourself-make-the-yoke--8": {
-    "image": "assets/pan-tilt/extrude-pan_yoke-4.jpg",
-    "caption": "Forward 36 cuts from Y+18 to Y\u221218 through both ears.",
-    "sha256": "225654a98246869174bf772c5243b00778eb1b056ab09db98a7b99f560b65095",
+  "02-cad--finish-the-parts-by-hand--8": {
+    "image": "assets/pan-tilt/bc-pen_holder-2.jpg",
+    "caption": "The sleeve grows outward from the plate toward positive X.",
+    "sha256": "f67553012176f21c308cd447588ebd5f9ee73a6fcc9ea534e7f38dffad18a2f8",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "02-cad.md",
-    "section": "Do it yourself: make the yoke",
+    "section": "Finish the parts by hand",
     "step": 8,
-    "instruction": "Finish, use Forward depth 36 and Apply. Read the feature order: floor, ear, ear, cut. The bore is nominal teaching geometry, not a qualified servo spline."
+    "instruction": "Set **Extrude pen_holder 2** to **30 mm**. The \u00d818 sleeve joins the backing plate at X 8 and extends to X 38."
   },
-  "02-cad--do-it-yourself-make-the-holder-envelope--1": {
-    "image": "assets/pan-tilt/cad-pen_holder-1.jpg",
-    "caption": "The YZ back plate has width alongY and height alongZ.",
-    "sha256": "7d444e5b03962643d5090bd6b897c809422155d74c2b64e0a22cfdf762338b1d",
+  "02-cad--finish-the-parts-by-hand--9": {
+    "image": "assets/pan-tilt/bc-pen_holder-3.jpg",
+    "caption": "The final cut reaches the sleeve end and leaves a hole for the sliding insert.",
+    "sha256": "4c97580576e67311d3b8fcd253722f97cde7e91218c1a13f8af6053beca21b37",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "02-cad.md",
-    "section": "Do it yourself: make the holder envelope",
-    "step": 1,
-    "instruction": "Choose **Add part**, name it `pen_holder`, and add a YZ rectangle24 \u00d7 18 at (0,0,0)."
-  },
-  "02-cad--do-it-yourself-make-the-holder-envelope--2": {
-    "image": "assets/pan-tilt/extrude-pen_holder-1.jpg",
-    "caption": "The holder back plate occupies X 0 through8.",
-    "sha256": "74de4a8dc8f186f8244471ee43cff4dab2974aa2c4d67ebb68bdcd2292e2b62a",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "02-cad.md",
-    "section": "Do it yourself: make the holder envelope",
-    "step": 2,
-    "instruction": "Finish, use Forward depth 8 and Apply. This extends the plate along +X."
-  },
-  "02-cad--do-it-yourself-make-the-holder-envelope--3": {
-    "image": "assets/pan-tilt/cad-pen_holder-2.jpg",
-    "caption": "The sleeve begins at the front of the back plate.",
-    "sha256": "e775e887022a3dbeb099e855d2ef99e3ceecc760e487b769e3a5283d93ef812c",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "02-cad.md",
-    "section": "Do it yourself: make the holder envelope",
-    "step": 3,
-    "instruction": "Add an additive YZ circle, diameter 18, at (8,0,0)."
-  },
-  "02-cad--do-it-yourself-make-the-holder-envelope--4": {
-    "image": "assets/pan-tilt/extrude-pen_holder-2.jpg",
-    "caption": "The sleeve and back plate fuse into one part.",
-    "sha256": "7ec0be3e9f9e9beeaa64f7d016c06d9d3bc21aa35d55d0e191a0b79e30604431",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "02-cad.md",
-    "section": "Do it yourself: make the holder envelope",
-    "step": 4,
-    "instruction": "Finish, use Forward depth 30 and Apply. It touches the back plate and ends at X 38."
-  },
-  "02-cad--do-it-yourself-make-the-holder-envelope--5": {
-    "image": "assets/pan-tilt/cad-pen_holder-3.jpg",
-    "caption": "The bore is on the holder axis and passes through the entire part.",
-    "sha256": "77ef1b0dab47e158f496bfc75f8bf300f7fcfb015257a3f788b9bfbe8b636d8b",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "02-cad.md",
-    "section": "Do it yourself: make the holder envelope",
-    "step": 5,
-    "instruction": "Add a YZ **Cut material** circle, diameter 12, at (0,0,0)."
-  },
-  "02-cad--do-it-yourself-make-the-holder-envelope--6": {
-    "image": "assets/pan-tilt/extrude-pen_holder-3.jpg",
-    "caption": "The nominal12 bore leaves an annular sleeve and a mounting back plate.",
-    "sha256": "a032e1e016d7a91cbb7d7e16b582afc2c4f501041036a829b4cccbca2218f488",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "02-cad.md",
-    "section": "Do it yourself: make the holder envelope",
-    "step": 6,
-    "instruction": "Finish, use Forward depth 38 and Apply. Read the three-feature history. This envelope locates a separately measured sliding pen insert; it does not implement its spring or retention."
+    "section": "Finish the parts by hand",
+    "step": 9,
+    "instruction": "Set **Extrude pen_holder 3** to **38 mm**. The \u00d812 cut starts at X 0, passes through the plate and opens the far end of the sleeve. Confirm the operation, then press **Ctrl+S** (\u2318S on macOS) in beitlab CAD to save the project."
   },
   "03-assembly-model--do-it-yourself--1": {
-    "image": "assets/pan-tilt/joint-pan.jpg",
-    "caption": "Pan connects base to pan_yoke around the vertical +Z axis.",
-    "sha256": "8d61a276f639c287179015672fa95794f7725fdf4eb2b34f01281c282843c82b",
+    "image": "assets/pan-tilt/bc-joint-pan.jpg",
+    "caption": "The beitlab CAD pan hinge moves the yoke relative to the base.",
+    "sha256": "11a14cb85bfce62a71963eba047ba38e5b21ccc7927ec81d8946cf39937400e6",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "03-assembly-model.md",
     "section": "Do it yourself",
     "step": 1,
-    "instruction": "Open **Joints \u2192 Add joint** and enter the Pan column exactly. Apply it."
+    "instruction": "Open the [mechanism checkpoint](downloads/bettercad/mechanism.json). Compare its three bodies with your finished parts. In **Files**, the two `link` and two `joint` records at the end of `document.features` define the assembly. In your course project, copy those four records to the end of the feature list, keeping JSON commas and brackets valid, or replace the file with the complete checkpoint. Save with the note \u201cAdd the pan and tilt hinges\u201d. In beitlab CAD, double-click **pan** in the timeline and check **Moves: pan_yoke**, **Hangs from: Base**, Hinge and \u00b130\u00b0."
   },
   "03-assembly-model--do-it-yourself--2": {
-    "image": "assets/pan-tilt/joint-tilt.jpg",
-    "caption": "Tilt is the second joint in the serial tree.",
-    "sha256": "4b62b4b3a2649505d5d02219bfa97d725784400303dc7d1b702b17f70faf814c",
+    "image": "assets/pan-tilt/bc-joint-tilt.jpg",
+    "caption": "The tilt hinge connects the holder to the yoke and limits elevation travel.",
+    "sha256": "858d4a48a6ed2afabd873872b002505b299b3a06b96f84d851421186d0fb2ac4",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "03-assembly-model.md",
     "section": "Do it yourself",
     "step": 2,
-    "instruction": "Add the Tilt column exactly, including Axis Y=\u22121. Apply it. The holder must be a child of the yoke, not another child of the base."
+    "instruction": "Close the pan panel, then double-click **tilt**. Check that the holder moves relative to the yoke and its limits are \u00b120\u00b0. In the source, `origin` is [0, 0, 61] and `axis` is [0, \u22121, 0]. The holder elevates when positive rotation around \u2212Y tips its +X direction upward. Close the panel when finished."
   },
   "03-assembly-model--do-it-yourself--3": {
-    "image": "assets/pan-tilt/cad-result.jpg",
-    "caption": "A completed CAD outcome records valid solids and the authored zero-pose geometry.",
-    "sha256": "462a28b32f3faabef0fe1113d470d92532f9d9103c1cf848bbc143e19c35bb63",
+    "image": "assets/pan-tilt/bc-parts-cad-result.jpg",
+    "caption": "Studio shows the CAD check result calculated from the saved beitlab CAD source.",
+    "sha256": "c8afd9405c324783f08ec09f5cbb1ec739f18289f94bf1b98037f72aef4ccb5c",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "03-assembly-model.md",
     "section": "Do it yourself",
     "step": 3,
-    "instruction": "Choose **Save and build**. Wait for the actual CAD report. Inspect failures and scope; an animation or spinner is not a completed build."
+    "instruction": "Save any editor changes. Choose **Show built CAD** and **Build CAD**. Wait for the report and inspect the part volumes and check results. You should see three designed bodies."
   },
   "03-assembly-model--do-it-yourself--4": {
-    "image": "assets/pan-tilt/model-result.jpg",
+    "image": "assets/pan-tilt/bc-parts-model.jpg",
     "caption": "Model records a connected three-link tree and its actual checks.",
-    "sha256": "ad45b4de4b3db5ed39b4e384c93db87c3fb4f5f79521092ff8da28fee5d386bd",
+    "sha256": "a0e69866aa66516320135d1d632b4777ca7191d1f4499c0088c8405b34626978",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "03-assembly-model.md",
     "section": "Do it yourself",
@@ -250,39 +200,39 @@
     "instruction": "Open Model and choose **Build model**. Read the report, including passive-joint/no-actuator warnings. The CAD tree alone does not install motor drivers."
   },
   "03-assembly-model--do-it-yourself--5": {
-    "image": "assets/pan-tilt/model-pan.jpg",
+    "image": "assets/pan-tilt/bc-parts-model-pan.jpg",
     "caption": "Pan changes the direction of the entire child assembly.",
-    "sha256": "cfd6e7ac447b68cbf3b78e69b2f53f7b39933a48c3860e60526c860434d65c59",
+    "sha256": "bbf7f204a24385b873b2a8180c48a9d89653877b0437a574ee7a64b5b07bffeb",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "03-assembly-model.md",
     "section": "Do it yourself",
     "step": 5,
-    "instruction": "Open Options if needed. Leave tilt at0 and move pan to+10\u00b0. The yoke and holder turn together while the base stays fixed."
+    "instruction": "Open Options if needed. Leave tilt at 0 and move pan to +10\u00b0. The yoke and holder turn together while the base stays fixed."
   },
   "03-assembly-model--do-it-yourself--6": {
-    "image": "assets/pan-tilt/model-both.jpg",
+    "image": "assets/pan-tilt/bc-parts-model-both.jpg",
     "caption": "The second axis raises the pen direction in the already-panned frame.",
-    "sha256": "ed488e01812763a870e6fdedd07ff2439b7da11b1f66eeed0332cc0ac911623a",
+    "sha256": "88dac2f0afef817ba81fc798b52da831362647f22401e6319e5892f81c93f390",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "03-assembly-model.md",
     "section": "Do it yourself",
     "step": 6,
-    "instruction": "Keep pan at+10\u00b0 and move tilt to+10\u00b0. Only the holder adds elevation. Check both controls and the actual collision diagnostic."
+    "instruction": "Keep pan at +10\u00b0 and move tilt to +10\u00b0. Only the holder adds elevation. Check both controls and the actual collision diagnostic."
   },
   "03-assembly-model--do-it-yourself--7": {
-    "image": "assets/pan-tilt/model-zero.jpg",
+    "image": "assets/pan-tilt/bc-parts-model-zero.jpg",
     "caption": "The zero pose is the reference for export and calibration.",
-    "sha256": "e7be97c1bd7201700439069d43c87cd2c61eeff892c8901908d36299617b5457",
+    "sha256": "0d642ba56c6c1bb6eb7ba50d5ed47b9f064defac7321f6b685fec62390e258e3",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "03-assembly-model.md",
     "section": "Do it yourself",
     "step": 7,
-    "instruction": "Return both sliders to0. Compare the holder centreline and the two local anchor values with the source."
+    "instruction": "Return both sliders to 0. Compare the holder centreline and the two world hinge origins with the source."
   },
   "03-assembly-model--do-it-yourself--8": {
-    "image": "assets/pan-tilt/model-collisions.jpg",
+    "image": "assets/pan-tilt/bc-parts-model-guard.jpg",
     "caption": "The browser guard is a kinematic aid, not a physical clearance certificate.",
-    "sha256": "cec52887a766731be5d8855afe71a470356211c98738f2d630b3add4b745a34a",
+    "sha256": "68aafca8d77b0eec4909df82ea53460cc60b481fcd7bbf5ed5083703f110df35",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "03-assembly-model.md",
     "section": "Do it yourself",
@@ -290,109 +240,109 @@
     "instruction": "Keep **Stop at collisions** enabled. It checks nonadjacent displayed meshes; directly connected links are excluded, so inspect the yoke/holder locally as well."
   },
   "03-assembly-model--do-it-yourself--9": {
-    "image": "assets/pan-tilt/model-export.jpg",
+    "image": "assets/pan-tilt/bc-parts-urdf.jpg",
     "caption": "The URDF ZIP includes the built description and meshes.",
-    "sha256": "147dbc11a023079507352150e58f8fe18b1b0f27a2e150b9366e794c2d392cc8",
+    "sha256": "cffaa2f15c3ceb8c76c729c03f146427a58a4a34dafb7d36831bb244a666f496",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "03-assembly-model.md",
     "section": "Do it yourself",
     "step": 9,
-    "instruction": "Choose **Download URDF ZIP** for a portable articulation. Keep the editable feature source separately."
+    "instruction": "Choose **Download URDF ZIP** for a portable articulation. Keep the editable beitlab CAD source separately."
   },
-  "04-files--do-it-yourself-inspect-and-add-the-servo-references--1": {
-    "image": "assets/pan-tilt/library-mg90s.jpg",
-    "caption": "The library entry identifies the purchased servo and its actual provenance.",
-    "sha256": "616eafb95f10e0bb7a370302f5fa6d29abbd1e88bec43e651c1f0e87fcab8a80",
+  "04-files--add-the-purchased-references--1": {
+    "image": "assets/pan-tilt/bc-library.jpg",
+    "caption": "The Studio library records the MG90S and its source.",
+    "sha256": "0488a08565d529fe64067ef46f02d9da03dcc7fa9871b2448cca99acac87636a",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "04-files.md",
-    "section": "Do it yourself: inspect and add the servo references",
+    "section": "Add the purchased references",
     "step": 1,
-    "instruction": "Open CAD Options and the **Parts library**. Search `mg90s`; open the TowerPro MG90S entry and read its simplified-envelope and source notes."
+    "instruction": "In Studio's CAD **Options**, open **Parts library**, search for `mg90s`, and inspect the maker, nominal dimensions and source notes. The simplified model locates an envelope. Measure the actual horn, spline, screw holes and output axis before making the mount."
   },
-  "04-files--do-it-yourself-inspect-and-add-the-servo-references--2": {
-    "image": "assets/pan-tilt/files-cad.jpg",
-    "caption": "Files shows the authored features and explicit Save (commit) action.",
-    "sha256": "c33e1e4fb9609351fec6150226513b2ef498b4fda282efaf4a6596a36ba9ada7",
+  "04-files--add-the-purchased-references--2": {
+    "image": "assets/pan-tilt/bc-file-edit.jpg",
+    "caption": "The beitlab CAD project source can be reviewed and replaced in Files.",
+    "sha256": "56bdc6a31bc204a6fd5f70c4b548a8ec6bee324acc4ec997fb85c506fa34c6f1",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "04-files.md",
-    "section": "Do it yourself: inspect and add the servo references",
+    "section": "Add the purchased references",
     "step": 2,
-    "instruction": "Open **Files \u2192 cad/features.json**. Compare the saved three-part/two-joint source with features-mechanism.json before replacing anything."
+    "instruction": "Open the [beitlab CAD checkpoint with both servos](downloads/bettercad/with-servos.json) in your browser. Copy the entire JSON. In your **own tutorial project**, replace the contents of **Files \u2192 cad/bettercad.json**, write \u201cAdd purchased pan and tilt MG90S references\u201d in **Change note**, then choose **Save (commit)**. The file includes the reference geometry so the exercise works without finding or downloading a third-party model."
   },
-  "04-files--do-it-yourself-inspect-and-add-the-servo-references--3": {
-    "image": "assets/pan-tilt/files-hardware.jpg",
-    "caption": "The hardware list hosts pan_servo on base and tilt_servo on pan_yoke.",
-    "sha256": "35f461cc749b16d8d09866b5e2bd1883eee2adad9735991b2cfe62d3cd3e523c",
+  "04-files--add-the-purchased-references--3": {
+    "image": "assets/pan-tilt/bc-servos.jpg",
+    "caption": "Two MG90S references sit alongside the three editable designed bodies.",
+    "sha256": "4fbb5c86c9e194a8b0e76421902db101b5aed55fcbdaa566b32ecb9d925eb349",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "04-files.md",
-    "section": "Do it yourself: inspect and add the servo references",
+    "section": "Add the purchased references",
     "step": 3,
-    "instruction": "In this tutorial-only project, paste the complete features.json reference, including `hardware` and `mechanical`. Add the change note \u201cAdd two purchased MG90S teaching references\u201d and save."
+    "instruction": "Return to beitlab CAD. Open **Browser** and expand the bodies and components. Find `pan_servo` on the base and `tilt_servo` on `pan_yoke`. Both are reference bodies. Save in beitlab CAD with **Ctrl+S** (\u2318S on macOS) before continuing, so Studio stores the two imported reference files with the project."
   },
-  "04-files--do-it-yourself-inspect-and-add-the-servo-references--4": {
-    "image": "assets/pan-tilt/cad-servos.jpg",
-    "caption": "The completed assembly includes two purchased MG90S references and three designed parts.",
-    "sha256": "e0175ffd869b1bda0422a5f01127905e68c0530d20f4452fdd7ddf53b4c449a0",
+  "04-files--add-the-purchased-references--4": {
+    "image": "assets/pan-tilt/bc-cad-result.jpg",
+    "caption": "The saved beitlab CAD assembly builds with separate printable and purchased parts.",
+    "sha256": "2dcab50a727ceccbb648427f29a14cc960c94c92b1390d089d12158a8efe8d66",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "04-files.md",
-    "section": "Do it yourself: inspect and add the servo references",
+    "section": "Add the purchased references",
     "step": 4,
-    "instruction": "Return to CAD, build, and inspect the actual report and purchased-part list. The two MG90S entries are purchased geometry, excluded from printable parts. Read the MEASURE notes rather than treating the layout as fabricated."
+    "instruction": "Choose **Show built CAD** and **Build CAD**. In CAD Options inspect the designed and purchased lists. Expect **three printable bodies** and **two purchased references**. The latter stay out of the printable-parts ZIP."
   },
-  "04-files--do-it-yourself-inspect-and-add-the-servo-references--5": {
-    "image": "assets/pan-tilt/model-servos.jpg",
-    "caption": "Purchased geometry follows its declared host link in Model.",
-    "sha256": "45d02de2b7e4598a747bf586592c624ba2eed899f68a3e887b2b6f8da5383356",
+  "04-files--add-the-purchased-references--5": {
+    "image": "assets/pan-tilt/bc-model-both.jpg",
+    "caption": "The model poses the two hinges and their component-owned geometry.",
+    "sha256": "97805eacae299c7eecab6be73f453142510a27e50128c1494e8977a78cd267de",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "04-files.md",
-    "section": "Do it yourself: inspect and add the servo references",
+    "section": "Add the purchased references",
     "step": 5,
-    "instruction": "Build Model again and inspect both joint controls. The tilt-servo case follows the yoke; the pen holder alone tilts around its output axis. Hardware host ownership does not bind the controller bench."
+    "instruction": "Build **Model**, set pan to +10\u00b0 and tilt to +10\u00b0. The yoke carries the tilt servo case as it pans; the holder changes elevation relative to that case. The base carries the pan servo case."
   },
-  "04-files--do-it-yourself-revise-the-holder--1": {
-    "image": "assets/pan-tilt/edit-sleeve.jpg",
-    "caption": "The sleeve length changes without moving the pen centreline or either joint.",
-    "sha256": "4a8fcc5853760fc184e57db68d31ab630914a90af962fdf2b4d84b2a0e57f969",
+  "04-files--change-the-sleeve-and-bore-together--1": {
+    "image": "assets/pan-tilt/bc-revise-2.jpg",
+    "caption": "The revised sleeve extends 34 mm from the backing plate.",
+    "sha256": "978cca2bb2b7525ab32b959a2833f3350fe8f44089f7ba62a8e360e03fc2a01d",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "04-files.md",
-    "section": "Do it yourself: revise the holder",
+    "section": "Change the sleeve and bore together",
     "step": 1,
-    "instruction": "Open Part workshop, select pen_holder and edit its second feature. Change its sleeve depth from30 to34; its start stays X 8."
+    "instruction": "In beitlab CAD double-click **Extrude pen_holder 2** in the timeline. Set **Distance** to **34 mm** and choose **OK**. The unchanged start at X 8 puts the new sleeve end at X 42."
   },
-  "04-files--do-it-yourself-revise-the-holder--2": {
-    "image": "assets/pan-tilt/edit-bore.jpg",
-    "caption": "A longer sleeve requires a longer through bore; changing only the outside can close the end.",
-    "sha256": "a0dfef7882f9a6188d642cfcaedbc60376a5978f5644c634c272dddebc9c0cdc",
+  "04-files--change-the-sleeve-and-bore-together--2": {
+    "image": "assets/pan-tilt/bc-revise-3.jpg",
+    "caption": "The matching 42 mm cut opens the revised sleeve all the way through.",
+    "sha256": "1aaf6e7d87af7f1f3475392f68f5ed243c240e898b11e3826baeb3e351fb55c1",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "04-files.md",
-    "section": "Do it yourself: revise the holder",
+    "section": "Change the sleeve and bore together",
     "step": 2,
-    "instruction": "Edit its cut feature and change bore depth from38 to42 so it still cuts all the way through. Apply, Save and build CAD/Model."
+    "instruction": "Edit **Extrude pen_holder 3**, set **Distance** to **42 mm**, choose **OK** and save in beitlab CAD. The bore starts at X 0 and must reach the new end. Inspect the opening before rebuilding."
   },
-  "04-files--do-it-yourself-revise-the-holder--3": {
-    "image": "assets/pan-tilt/history.jpg",
-    "caption": "History retains the original and revised source checkpoints.",
-    "sha256": "8c3d2e99e413327d029f675ae826f4fb743c66ac6adc35750957216fc127110b",
+  "04-files--change-the-sleeve-and-bore-together--3": {
+    "image": "assets/pan-tilt/bc-history.jpg",
+    "caption": "The project history includes the beitlab CAD model revision.",
+    "sha256": "9b8ff1475f070aa70ce37ed7ebc5e39a483ad42fc47193951772dcf49a0c038c",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "04-files.md",
-    "section": "Do it yourself: revise the holder",
+    "section": "Change the sleeve and bore together",
     "step": 3,
-    "instruction": "Open History. Read your change note and compare the new commit with the earlier30/38 pair. History is saved source evidence, not the workshop Undo stack."
+    "instruction": "Open **History**. Compare the beitlab CAD save with the reference you committed in Files. Locate the two depth changes. Undo inside a sketch and a saved project revision address different points in the editing process."
   },
-  "04-files--do-it-yourself-revise-the-holder--4": {
-    "image": "assets/pan-tilt/version.jpg",
-    "caption": "A version names a complete project checkpoint; a title alone does not qualify hardware.",
-    "sha256": "68b044f74ba18619553294519e117244e3628ba1c88b96a1c4bcfeccd676ee73",
+  "04-files--change-the-sleeve-and-bore-together--4": {
+    "image": "assets/pan-tilt/bc-version.jpg",
+    "caption": "A version can record the complete project checkpoint.",
+    "sha256": "b8082cad29db0aff2d7a7940161f8700439d865c3dcad59b0d7e46c9fabecb0b",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "04-files.md",
-    "section": "Do it yourself: revise the holder",
+    "section": "Change the sleeve and bore together",
     "step": 4,
-    "instruction": "Restore the supplied features.json for the later lessons, save with a clear note and rebuild. In Versions, review the form for a named checkpoint only after the actual intended checks."
+    "instruction": "For the rest of the course, return those two distances to **30 mm** and **38 mm**, then save and rebuild. Open **Versions** and name a checkpoint after reading the build results."
   },
   "05-import--do-it-yourself-portable-urdf--1": {
-    "image": "assets/pan-tilt/model-export.jpg",
+    "image": "assets/pan-tilt/bc-urdf.jpg",
     "caption": "The built pan\u2013tilt URDF carries both revolute joints.",
-    "sha256": "147dbc11a023079507352150e58f8fe18b1b0f27a2e150b9366e794c2d392cc8",
+    "sha256": "6e0b9df660cb911d948528eb60e269b1fb0d57b359e3f3165215293bbbe46609",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "05-import.md",
     "section": "Do it yourself: portable URDF",
@@ -430,9 +380,9 @@
     "instruction": "Read the built Model and pose pan and tilt. Check names, \u2212Y tilt sign, ranges, link ownership and the same zero pose. Imported simulation drives, if present, are not physical MG90S drivers."
   },
   "05-import--do-it-yourself-step-geometry--1": {
-    "image": "assets/pan-tilt/cad-step.jpg",
+    "image": "assets/pan-tilt/bc-step.jpg",
     "caption": "Exact STEP solids and printable designed parts have different scopes.",
-    "sha256": "b0b351616c0bf63e6103150c9cf386092cb459696a065b2b897d63bd1b785f3d",
+    "sha256": "21298712b08ebd38da5acebcdff408bbe92d6690d511ab6d04e7a2e1f434e2ac",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "05-import.md",
     "section": "Do it yourself: STEP geometry",
@@ -511,7 +461,7 @@
   },
   "06-control--do-it-yourself--3": {
     "image": "assets/pan-tilt/control-target.jpg",
-    "caption": "Channel0 is pan and channel 1 is tilt.",
+    "caption": "Channel 0 is pan and channel 1 is tilt.",
     "sha256": "cc7c6097e664266160f090e75a4dbd9a4d54fee324634b9000da75d44944d3fa",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "06-control.md",
@@ -597,7 +547,7 @@
     "chapter": "07-experiments.md",
     "section": "Do it yourself: read the baseline",
     "step": 3,
-    "instruction": "Open Specifications and read the scope, RMS 0.03 rad and final-error0.01 rad criteria. These are axis-error tests, not ink-path criteria in millimetres."
+    "instruction": "Open Specifications and read the scope, RMS 0.03 rad and final-error 0.01 rad criteria. These are axis-error tests, not ink-path criteria in millimetres."
   },
   "07-experiments--do-it-yourself-read-the-baseline--4": {
     "image": "assets/pan-tilt/experiments-parameters.jpg",
@@ -607,7 +557,7 @@
     "chapter": "07-experiments.md",
     "section": "Do it yourself: read the baseline",
     "step": 4,
-    "instruction": "Open Logs and then More details \u2192 Saved parameters. Check the process output and both saved frequency values of4.0."
+    "instruction": "Open Logs and then More details \u2192 Saved parameters. Check the process output and both saved frequency values of 4.0."
   },
   "07-experiments--do-it-yourself-slow-only-tilt--1": {
     "image": "assets/pan-tilt/slow-edit.jpg",
@@ -617,7 +567,7 @@
     "chapter": "07-experiments.md",
     "section": "Do it yourself: slow only tilt",
     "step": 1,
-    "instruction": "In Files, locate the simulation block for `tilt_drive`. Change only frequency_hz 4.0 to0.5. Keep pan, damping, target, duration, rate and criteria unchanged."
+    "instruction": "In Files, locate the simulation block for `tilt_drive`. Change only frequency_hz 4.0 to 0.5. Keep pan, damping, target, duration, rate and criteria unchanged."
   },
   "07-experiments--do-it-yourself-slow-only-tilt--2": {
     "image": "assets/pan-tilt/slow-run.jpg",
@@ -637,7 +587,7 @@
     "chapter": "07-experiments.md",
     "section": "Do it yourself: slow only tilt",
     "step": 3,
-    "instruction": "Read the completed result. The slow tilt has approximately 0.046958 rad limited-command RMS, above the0.03 threshold, although it nearly reaches the final position."
+    "instruction": "Read the completed result. The slow tilt has approximately 0.046958 rad limited-command RMS, above the 0.03 threshold, although it nearly reaches the final position."
   },
   "07-experiments--do-it-yourself-slow-only-tilt--4": {
     "image": "assets/pan-tilt/experiment-compare.jpg",
@@ -657,7 +607,7 @@
     "chapter": "08-analysis-simulation.md",
     "section": "Do it yourself: plan and test the paths",
     "step": 1,
-    "instruction": "Open the **2D shape lab** link below. Keep paper distance100 mm and half-size/radius 10 mm; choose Circle. Read the scope label and channel order."
+    "instruction": "Open the **2D shape lab** link below. Keep paper distance 100 mm and half-size/radius 10 mm; choose Circle. Read the scope label and channel order."
   },
   "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--2": {
     "image": "assets/pan-tilt/shape-lab-angles.jpg",
@@ -707,7 +657,7 @@
     "chapter": "08-analysis-simulation.md",
     "section": "Do it yourself: plan and test the paths",
     "step": 6,
-    "instruction": "Read the recorded two-axis position response and all criteria. The course circle is a closed24-segment polygonal approximation, not an analytically continuous circle."
+    "instruction": "Read the recorded two-axis position response and all criteria. The course circle is a closed 24-segment polygonal approximation, not an analytically continuous circle."
   },
   "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--7": {
     "image": "assets/pan-tilt/square-run.jpg",
@@ -749,65 +699,65 @@
     "step": 10,
     "instruction": "Compare the slow-tilt square using the single frequency 0.5 change from lesson 7. Read its failed tilt RMS, then restore the baseline."
   },
-  "09-cad-recipes--do-it-yourself-small-sketch-exercises--1": {
-    "image": "assets/pan-tilt/recipe-rectangle.jpg",
-    "caption": "Draw approximately, then enter dimensions; screen pixels are not millimetres.",
-    "sha256": "71387335b1b8c27edde2088cc8087eb06e871f7720c02ab82f49b650bfbe7881",
+  "09-cad-recipes--create-the-plate--1": {
+    "image": "assets/pan-tilt/bc-plane.jpg",
+    "caption": "The XY plane\u2019s context menu starts a sketch in a known coordinate frame.",
+    "sha256": "a58873b35adaec5cd717d620238f112a5405f6fed60c11f95bf82ab32b13c307",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "09-cad-recipes.md",
-    "section": "Do it yourself: small sketch exercises",
+    "section": "Create the plate",
     "step": 1,
-    "instruction": "Add a practice plate, choose **Draw center rectangle**, draw approximately and enter exact64 \u00d7 54 mm dimensions. Keep XY and zero offsets."
+    "instruction": "Open **Browser** in the editor. Expand **Origin**, right-click **XY plane**, and choose **Sketch on the XY plane**. The view turns to face XY and the sketch tools appear."
   },
-  "09-cad-recipes--do-it-yourself-small-sketch-exercises--2": {
-    "image": "assets/pan-tilt/recipe-dimension.jpg",
-    "caption": "The active sketch has its own numeric constraints and Undo/Redo.",
-    "sha256": "4a1841e253aad73ffa969db58d3ad83d78c6d9358262d40bb5d0f1abe946e131",
+  "09-cad-recipes--create-the-plate--2": {
+    "image": "assets/pan-tilt/bc-rectangle.jpg",
+    "caption": "Two numeric fields set the rectangle's exact size after its starting point is placed.",
+    "sha256": "1e768feaec33531494e794fead8537f8c5d61779256febdba1280dbe01fff172",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "09-cad-recipes.md",
-    "section": "Do it yourself: small sketch exercises",
+    "section": "Create the plate",
     "step": 2,
-    "instruction": "Use **Dimension**, set an exact dimension, then try sketch Undo/Redo. A numeric lock prevents an accidental drag changing the supported value; it is not a universal constraint solver."
+    "instruction": "Choose **Rectangle** (R). Click once for the first corner, then move diagonally towards the opposite corner. Enter **64** for Width, press Tab, enter **54** for Height and press Enter. The unit for both fields is millimetres."
   },
-  "09-cad-recipes--do-it-yourself-small-sketch-exercises--3": {
-    "image": "assets/pan-tilt/recipe-outline.jpg",
-    "caption": "A valid polygon must close without crossing its edges.",
-    "sha256": "61f6e7207b830dd638e162971545b2f050b3cd55483bf8fe16738cc6edfc862e",
+  "09-cad-recipes--create-the-plate--3": {
+    "image": "assets/pan-tilt/bc-dimension.jpg",
+    "caption": "The sketch displays its accepted dimensions and constraints.",
+    "sha256": "4736785584782363f7168b82b9575e8f17e1135fe4547cdff0c42c56ffcc6934",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "09-cad-recipes.md",
-    "section": "Do it yourself: small sketch exercises",
+    "section": "Create the plate",
     "step": 3,
-    "instruction": "In a fresh practice part choose **Draw line outline**, make a closed rectangle and Finish line outline. Inspect its ordered vertices."
+    "instruction": "Inspect the **64 mm** and **54 mm** dimension labels. Width and height fix size; an unconstrained corner can still move the whole rectangle. Horizontal and vertical constraints keep the edges aligned with the sketch axes."
   },
-  "09-cad-recipes--do-it-yourself-small-sketch-exercises--4": {
-    "image": "assets/pan-tilt/recipe-constraint.jpg",
-    "caption": "Supported H/V constraints preserve edge alignment during vertex edits.",
-    "sha256": "8d4a2f6f3715fb8327da012911324d1a6fffc1108fe5d61267eddd80b2cd9f19",
+  "09-cad-recipes--create-the-plate--4": {
+    "image": "assets/pan-tilt/bc-sketch-finished.jpg",
+    "caption": "The completed XY profile becomes a feature in the timeline.",
+    "sha256": "7e8963e11d108beabd52beb23246dfd1e5ef07bb7dd2967775d10de1c6363d86",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "09-cad-recipes.md",
-    "section": "Do it yourself: small sketch exercises",
+    "section": "Create the plate",
     "step": 4,
-    "instruction": "Choose an edge in **Sketch edge**, apply Horizontal or Vertical, and move a connected vertex. Inspect how equal coordinates propagate. Finish and extrude only after checking the profile."
+    "instruction": "Press Esc to leave Rectangle, then choose **Finish sketch**. The closed profile becomes **Sketch 1** in the timeline. To revise it later, double-click its timeline icon."
   },
-  "09-cad-recipes--do-it-yourself-small-sketch-exercises--5": {
-    "image": "assets/pan-tilt/recipe-pattern.jpg",
-    "caption": "Two nominal mounting holes are spaced52 mm across the plate.",
-    "sha256": "6946ee391b4ec2777653147972fb4f3c7f24b674c971b3e2c71185bf64b0b086",
+  "09-cad-recipes--create-the-plate--5": {
+    "image": "assets/pan-tilt/bc-new-extrude.jpg",
+    "caption": "Extrude uses the closed rectangle as a profile and 4 mm as the distance.",
+    "sha256": "eaaf62981c1e69e95c40daf3fe3981956c64c63536078ebf660b6454c739955d",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "09-cad-recipes.md",
-    "section": "Do it yourself: small sketch exercises",
+    "section": "Create the plate",
     "step": 5,
-    "instruction": "On an independent64 \u00d7 54 \u00d7 4 plate, cut one diameter 3 hole at(\u221226,\u221221,0), Forward 4. Add a linear pattern with2 instances and StepU 52, StepV 0."
+    "instruction": "Choose **Extrude** (E), click inside the rectangle and keep **New body**. Set **Distance** to **4 mm** and press Enter. If the tool asks for a profile, click in the closed interior."
   },
-  "09-cad-recipes--do-it-yourself-small-sketch-exercises--6": {
-    "image": "assets/pan-tilt/recipe-preview.jpg",
-    "caption": "Native preview verifies the actual solid rather than just the sketch outline.",
-    "sha256": "1d07172496b91ed2bfbdc54fb01bd892fb0c0f496a0d17c511fed41d6611ddf2",
+  "09-cad-recipes--create-the-plate--6": {
+    "image": "assets/pan-tilt/bc-new-body.jpg",
+    "caption": "The new extrusion is an editable timeline feature and produces a solid.",
+    "sha256": "0f924b4a5e8f441e78e36ec7fd1fbeaa31227a941b6e0abbbfa244d9c75e6ef4",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "09-cad-recipes.md",
-    "section": "Do it yourself: small sketch exercises",
+    "section": "Create the plate",
     "step": 6,
-    "instruction": "Preview the native solid and inspect every hole before saving/building. A second row can be a separate cut pair atY+21; keep the same source and measured hardware pattern when designing real mounts."
+    "instruction": "Inspect **Extrude 1** and the new body in **Browser**. Orbit to see its thickness; use **Fit** to reframe it. Save to your project with Ctrl+S or \u2318S. A solid of these dimensions occupies 13,824 mm\u00b3."
   },
   "11-hardware--review-the-prerequisites-in-studio--1": {
     "image": "assets/pan-tilt/hardware-requirements.jpg",
@@ -817,7 +767,7 @@
     "chapter": "11-hardware.md",
     "section": "Review the prerequisites in Studio",
     "step": 1,
-    "instruction": "Open Requirements. Record two MG90S servos, upright paper, a20 mm drawing window, passive axial contact travel and manual pen lift. Record actual remaining dimensions and loads as unknowns."
+    "instruction": "Open Requirements. Record two MG90S servos, upright paper, a 20 mm drawing window, passive axial contact travel and manual pen lift. Record actual remaining dimensions and loads as unknowns."
   },
   "11-hardware--review-the-prerequisites-in-studio--2": {
     "image": "assets/pan-tilt/hardware-electronics.jpg",
@@ -830,9 +780,9 @@
     "instruction": "Open Electronics and inspect the actual brain and two servo declarations. Select a real supported controller; if it is not configured, keep the missing-input diagnostic visible."
   },
   "11-hardware--review-the-prerequisites-in-studio--3": {
-    "image": "assets/pan-tilt/library-mg90s.jpg",
+    "image": "assets/pan-tilt/bc-library.jpg",
     "caption": "The purchased servo entry gives scoped source notes, not universal calibration.",
-    "sha256": "616eafb95f10e0bb7a370302f5fa6d29abbd1e88bec43e651c1f0e87fcab8a80",
+    "sha256": "0488a08565d529fe64067ef46f02d9da03dcc7fa9871b2448cca99acac87636a",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "11-hardware.md",
     "section": "Review the prerequisites in Studio",
@@ -887,12 +837,12 @@
     "chapter": "12-teaching.md",
     "section": "Questions to check understanding",
     "step": 2,
-    "instruction": "For(U,V)=(10,10) mm and D 100 mm, explain why the two target angles are approximately 5.7106\u00b0 and5.6824\u00b0, not equal to the coordinates."
+    "instruction": "For (U,V)=(10, 10) mm and D 100 mm, explain why the two target angles are approximately 5.7106\u00b0 and 5.6824\u00b0, not equal to the coordinates."
   },
   "12-teaching--questions-to-check-understanding--3": {
-    "image": "assets/pan-tilt/joint-tilt.jpg",
+    "image": "assets/pan-tilt/bc-joint-tilt.jpg",
     "caption": "Joint geometry and physical PWM calibration are distinct conventions.",
-    "sha256": "4b62b4b3a2649505d5d02219bfa97d725784400303dc7d1b702b17f70faf814c",
+    "sha256": "858d4a48a6ed2afabd873872b002505b299b3a06b96f84d851421186d0fb2ac4",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "12-teaching.md",
     "section": "Questions to check understanding",

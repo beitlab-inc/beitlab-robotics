@@ -14,7 +14,7 @@ pen mechanically so spring force cannot eject it. Neither the native CAD holder
 nor the MG90S library envelope supplies all those interfaces.
 
 The maker's [MG90S page](https://towerpro.com.tw/product/mg90s-3/) lists external
-power and a4.8 V operating entry. Verify your units and their permitted supply
+power and a 4.8 V operating entry. Verify your units and their permitted supply
 before connecting them. Do not power two moving servos from a GPIO or assume a
 USB/board regulator can supply them. Use a documented, suitably rated external
 supply, common signal ground and the supported board driver. Stall-current
@@ -33,7 +33,7 @@ the actual board documentation. Servo PWM duty must be derived from the calibrat
 pulse duration and frame period, not copied from an unrelated motor example.
 
 ## Review the prerequisites in Studio
-1. Open Requirements. Record two MG90S servos, upright paper, a20 mm drawing window, passive axial contact travel and manual pen lift. Record actual remaining dimensions and loads as unknowns.
+1. Open Requirements. Record two MG90S servos, upright paper, a 20 mm drawing window, passive axial contact travel and manual pen lift. Record actual remaining dimensions and loads as unknowns.
 
    ![Requirements states the physical task and unresolved measurements.](assets/pan-tilt/hardware-requirements.jpg)
 
@@ -43,7 +43,7 @@ pulse duration and frame period, not copied from an unrelated motor example.
 
 3. Inspect the MG90S device/library provenance. Confirm what is a maker value, a board allowance or an assumption; do not turn an estimate into an identified measurement.
 
-   ![The purchased servo entry gives scoped source notes, not universal calibration.](assets/pan-tilt/library-mg90s.jpg)
+   ![The purchased servo entry gives scoped source notes, not universal calibration.](assets/pan-tilt/bc-library.jpg)
 
 4. Use the shape lab calibration worksheet to understand neutral/sign/slope and clamped pulse conversion. Replace illustrative values only with measurements from your own qualified setup.
 
@@ -67,7 +67,7 @@ angle-to-pulse fit. If the fit is nonlinear, a single slope may be insufficient.
 Use a documented physical driver and an immediate way to inhibit power/motion.
 
 Then measure the axis intersection, pen centreline and paper pose. Place the
-paper atD100 mm in the reference frame only if the actual mechanism matches it.
+paper at D = 100 mm in the reference frame only if the actual mechanism matches it.
 Check centre and corner reach with the compliant holder, its spring preload and
 stroke. Use light contact and a small motion window. Capture and measure an actual
 ink trace before claiming a drawing error or increasing speed/size.

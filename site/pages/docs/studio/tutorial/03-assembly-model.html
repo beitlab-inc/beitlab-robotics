@@ -38,8 +38,8 @@ section: docs
 <p><strong>Goal:</strong> connect three parts with two axes, then verify their separate motions.
 The same exact joint values apply to both manual and AI projects.</p>
 <h2 id="understand-the-anchors">Understand the anchors</h2>
-<p>Pan attaches the yoke's local zero to base Z 38. Tilt attaches the holder's local
-zero to yoke Z 23. The axes intersect at world (0,0,61) because 38+23=61. They
+<p>beitlab CAD stores the hinge point and axis in world coordinates at the home pose.
+Pan passes through world Z 38. Tilt passes through world Z 61, 23 mm above the pan origin. The axes intersect at world (0, 0, 61) because 38+23=61. They
 need not have coincident motor cases. The virtual pen centreline points along
 holder +X. Physical contact mapping later assumes a sliding pen on that line.</p>
 <div class="table-wrap"><table>
@@ -71,19 +71,14 @@ holder +X. Physical contact mapping later assumes a sliding pen on that line.</p
 <td>pen_holder</td>
 </tr>
 <tr>
-<td>Parent anchor, mm</td>
-<td>(0,0,38)</td>
-<td>(0,0,23)</td>
+<td>World origin at home, mm</td>
+<td>(0, 0, 38)</td>
+<td>(0, 0, 61)</td>
 </tr>
 <tr>
-<td>Child anchor, mm</td>
-<td>(0,0,0)</td>
-<td>(0,0,0)</td>
-</tr>
-<tr>
-<td>Axis in parent frame</td>
-<td>(0,0,1)</td>
-<td>(0,−1,0)</td>
+<td>World axis at home</td>
+<td>(0, 0, 1)</td>
+<td>(0, −1, 0)</td>
 </tr>
 <tr>
 <td>Min/max, degrees</td>
@@ -96,42 +91,37 @@ pan points towards +Y. Positive tilt about −Y raises +X towards +Z. Reversing 
 tilt axis changes the sign in the drawing equations.</p>
 <h2 id="do-it-yourself">Do it yourself</h2>
 <ol>
-<li><p>Open <strong>Joints → Add joint</strong> and enter the Pan column exactly. Apply it.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/joint-pan.jpg" aria-label="Open screenshot: Pan connects base to pan_yoke around the vertical +Z axis."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/joint-pan.jpg" alt="Pan connects base to pan_yoke around the vertical +Z axis." loading="lazy" decoding="async"></a><figcaption>Pan connects base to pan_yoke around the vertical +Z axis.</figcaption></figure>
+<li><p>Open the <a href="{{root}}assets/studio-tutorial/downloads/bettercad/mechanism.json">mechanism checkpoint</a>. Compare its three bodies with your finished parts. In <strong>Files</strong>, the two <code>link</code> and two <code>joint</code> records at the end of <code>document.features</code> define the assembly. In your course project, copy those four records to the end of the feature list, keeping JSON commas and brackets valid, or replace the file with the complete checkpoint. Save with the note “Add the pan and tilt hinges”. In beitlab CAD, double-click <strong>pan</strong> in the timeline and check <strong>Moves: pan_yoke</strong>, <strong>Hangs from: Base</strong>, Hinge and ±30°.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-joint-pan.jpg" aria-label="Open screenshot: The beitlab CAD pan hinge moves the yoke relative to the base."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-joint-pan.jpg" alt="The beitlab CAD pan hinge moves the yoke relative to the base." loading="lazy" decoding="async"></a><figcaption>The beitlab CAD pan hinge moves the yoke relative to the base.</figcaption></figure>
 </li>
-<li><p>Add the Tilt column exactly, including Axis Y=−1. Apply it. The holder must be a child of the yoke, not another child of the base.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/joint-tilt.jpg" aria-label="Open screenshot: Tilt is the second joint in the serial tree."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/joint-tilt.jpg" alt="Tilt is the second joint in the serial tree." loading="lazy" decoding="async"></a><figcaption>Tilt is the second joint in the serial tree.</figcaption></figure>
+<li><p>Close the pan panel, then double-click <strong>tilt</strong>. Check that the holder moves relative to the yoke and its limits are ±20°. In the source, <code>origin</code> is [0, 0, 61] and <code>axis</code> is [0, −1, 0]. The holder elevates when positive rotation around −Y tips its +X direction upward. Close the panel when finished.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-joint-tilt.jpg" aria-label="Open screenshot: The tilt hinge connects the holder to the yoke and limits elevation travel."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-joint-tilt.jpg" alt="The tilt hinge connects the holder to the yoke and limits elevation travel." loading="lazy" decoding="async"></a><figcaption>The tilt hinge connects the holder to the yoke and limits elevation travel.</figcaption></figure>
 </li>
-<li><p>Choose <strong>Save and build</strong>. Wait for the actual CAD report. Inspect failures and scope; an animation or spinner is not a completed build.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/cad-result.jpg" aria-label="Open screenshot: A completed CAD outcome records valid solids and the authored zero-pose geometry."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/cad-result.jpg" alt="A completed CAD outcome records valid solids and the authored zero-pose geometry." loading="lazy" decoding="async"></a><figcaption>A completed CAD outcome records valid solids and the authored zero-pose geometry.</figcaption></figure>
+<li><p>Save any editor changes. Choose <strong>Show built CAD</strong> and <strong>Build CAD</strong>. Wait for the report and inspect the part volumes and check results. You should see three designed bodies.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-cad-result.jpg" aria-label="Open screenshot: Studio shows the CAD check result calculated from the saved beitlab CAD source."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-cad-result.jpg" alt="Studio shows the CAD check result calculated from the saved beitlab CAD source." loading="lazy" decoding="async"></a><figcaption>Studio shows the CAD check result calculated from the saved beitlab CAD source.</figcaption></figure>
 </li>
 <li><p>Open Model and choose <strong>Build model</strong>. Read the report, including passive-joint/no-actuator warnings. The CAD tree alone does not install motor drivers.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/model-result.jpg" aria-label="Open screenshot: Model records a connected three-link tree and its actual checks."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/model-result.jpg" alt="Model records a connected three-link tree and its actual checks." loading="lazy" decoding="async"></a><figcaption>Model records a connected three-link tree and its actual checks.</figcaption></figure>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-model.jpg" aria-label="Open screenshot: Model records a connected three-link tree and its actual checks."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-model.jpg" alt="Model records a connected three-link tree and its actual checks." loading="lazy" decoding="async"></a><figcaption>Model records a connected three-link tree and its actual checks.</figcaption></figure>
 </li>
-<li><p>Open Options if needed. Leave tilt at0 and move pan to+10°. The yoke and holder turn together while the base stays fixed.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/model-pan.jpg" aria-label="Open screenshot: Pan changes the direction of the entire child assembly."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/model-pan.jpg" alt="Pan changes the direction of the entire child assembly." loading="lazy" decoding="async"></a><figcaption>Pan changes the direction of the entire child assembly.</figcaption></figure>
+<li><p>Open Options if needed. Leave tilt at 0 and move pan to +10°. The yoke and holder turn together while the base stays fixed.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-model-pan.jpg" aria-label="Open screenshot: Pan changes the direction of the entire child assembly."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-model-pan.jpg" alt="Pan changes the direction of the entire child assembly." loading="lazy" decoding="async"></a><figcaption>Pan changes the direction of the entire child assembly.</figcaption></figure>
 </li>
-<li><p>Keep pan at+10° and move tilt to+10°. Only the holder adds elevation. Check both controls and the actual collision diagnostic.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/model-both.jpg" aria-label="Open screenshot: The second axis raises the pen direction in the already-panned frame."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/model-both.jpg" alt="The second axis raises the pen direction in the already-panned frame." loading="lazy" decoding="async"></a><figcaption>The second axis raises the pen direction in the already-panned frame.</figcaption></figure>
+<li><p>Keep pan at +10° and move tilt to +10°. Only the holder adds elevation. Check both controls and the actual collision diagnostic.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-model-both.jpg" aria-label="Open screenshot: The second axis raises the pen direction in the already-panned frame."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-model-both.jpg" alt="The second axis raises the pen direction in the already-panned frame." loading="lazy" decoding="async"></a><figcaption>The second axis raises the pen direction in the already-panned frame.</figcaption></figure>
 </li>
-<li><p>Return both sliders to0. Compare the holder centreline and the two local anchor values with the source.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/model-zero.jpg" aria-label="Open screenshot: The zero pose is the reference for export and calibration."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/model-zero.jpg" alt="The zero pose is the reference for export and calibration." loading="lazy" decoding="async"></a><figcaption>The zero pose is the reference for export and calibration.</figcaption></figure>
+<li><p>Return both sliders to 0. Compare the holder centreline and the two world hinge origins with the source.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-model-zero.jpg" aria-label="Open screenshot: The zero pose is the reference for export and calibration."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-model-zero.jpg" alt="The zero pose is the reference for export and calibration." loading="lazy" decoding="async"></a><figcaption>The zero pose is the reference for export and calibration.</figcaption></figure>
 </li>
 <li><p>Keep <strong>Stop at collisions</strong> enabled. It checks nonadjacent displayed meshes; directly connected links are excluded, so inspect the yoke/holder locally as well.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/model-collisions.jpg" aria-label="Open screenshot: The browser guard is a kinematic aid, not a physical clearance certificate."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/model-collisions.jpg" alt="The browser guard is a kinematic aid, not a physical clearance certificate." loading="lazy" decoding="async"></a><figcaption>The browser guard is a kinematic aid, not a physical clearance certificate.</figcaption></figure>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-model-guard.jpg" aria-label="Open screenshot: The browser guard is a kinematic aid, not a physical clearance certificate."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-model-guard.jpg" alt="The browser guard is a kinematic aid, not a physical clearance certificate." loading="lazy" decoding="async"></a><figcaption>The browser guard is a kinematic aid, not a physical clearance certificate.</figcaption></figure>
 </li>
-<li><p>Choose <strong>Download URDF ZIP</strong> for a portable articulation. Keep the editable feature source separately.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/model-export.jpg" aria-label="Open screenshot: The URDF ZIP includes the built description and meshes."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/model-export.jpg" alt="The URDF ZIP includes the built description and meshes." loading="lazy" decoding="async"></a><figcaption>The URDF ZIP includes the built description and meshes.</figcaption></figure>
+<li><p>Choose <strong>Download URDF ZIP</strong> for a portable articulation. Keep the editable beitlab CAD source separately.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-urdf.jpg" aria-label="Open screenshot: The URDF ZIP includes the built description and meshes."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-parts-urdf.jpg" alt="The URDF ZIP includes the built description and meshes." loading="lazy" decoding="async"></a><figcaption>The URDF ZIP includes the built description and meshes.</figcaption></figure>
 </li>
 </ol>
 <h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
 <blockquote>
-<p>Add only the course pan and tilt joints to the existing three-part feature CAD.
-Use the exact table above: pan +Z with parentZ38 and ±30 degrees; tilt −Y with
-parentZ23 and ±20 degrees. Both child anchors are zero. Explain worldZ61 and
-positive elevation. Preserve every feature. After my explicit apply, help me read
-the real CAD/Model results and test zero, pan-only and combined10-degree poses.
-Do not add an actuator or claim that a physical servo moved.</p>
+<p>Use cad_edit on cad/bettercad.json. Keep the three solids. Make the yoke and holder separate components. The base stays fixed. Add pan, a hinge from base to yoke, at world (0, 0, 38) mm, axis +Z, limits ±30°. Add tilt from yoke to holder at world (0, 0, 61) mm, axis −Y, limits ±20°. Propose the changes and show how you checked the joint tree. After I apply them, help me verify zero, pan only, and combined +10° poses. Keep both hinges passive.</p>
 </blockquote>
 <p>Use the same dimensions, sources and checks as the manual route. Read the proposed
 file in the central review, compare the whole file as well as the diff, keep only
@@ -143,7 +133,7 @@ same saved build or test. A reply alone is not an executed result.</p>
 <li>A base that moves indicates reversed parent/child ownership.</li>
 <li>A downward-positive tilt indicates the wrong axis sign or calibration sign.</li>
 <li>A holder passing through an ear still requires physical fit review even when an adjacent-link guard excludes it.</li>
-<li>A model slider has no PWM output. Lesson6's bench and lesson 11's hardware path are separate.</li>
+<li>A model slider has no PWM output. Lesson 6's bench and lesson 11's hardware path are separate.</li>
 </ul>
 <p>Next: <a href="04-files.html">add servo references and practise source edits</a>.</p>
 <nav class="course-nav" aria-label="Course lessons"><a href="02-cad.html">← Previous</a><a href="index.html">Course contents</a><a href="04-files.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/03-assembly-model.md">Markdown source</a></nav>

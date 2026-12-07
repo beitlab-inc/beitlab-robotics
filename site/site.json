@@ -34,7 +34,7 @@
         },
         {
           "page": "docs/studio/tutorial/02-cad.html",
-          "label": "2. Design the base, yoke and pen holder"
+          "label": "2. Design the base, yoke and pen holder in beitlab CAD"
         },
         {
           "page": "docs/studio/tutorial/03-assembly-model.html",
@@ -42,7 +42,7 @@
         },
         {
           "page": "docs/studio/tutorial/04-files.html",
-          "label": "4. Add two MG90S references and make a controlled revision"
+          "label": "4. Add the MG90S references and revise the pen sleeve"
         },
         {
           "page": "docs/studio/tutorial/05-import.html",
@@ -62,7 +62,7 @@
         },
         {
           "page": "docs/studio/tutorial/09-cad-recipes.html",
-          "label": "9. Practise Studio CAD on a mounting plate"
+          "label": "9. Sketch and extrude a mounting plate from scratch"
         },
         {
           "page": "docs/studio/tutorial/10-feature-reference.html",

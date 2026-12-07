@@ -11,7 +11,7 @@ disabled or unsupported action is not made available merely by asking AI.
 | --- | --- |
 | My robots | Resume an owned project; check its name before editing |
 | Idea box | Describe task, dimensions and known parts; submitting starts AI work |
-| Build manually | Create an empty private CAD project without an AI message |
+| Build manually | Create a private beitlab CAD project and begin without an AI message |
 | More ways to start | Reveal the remaining supported start choices |
 | Example preview | Orbit, zoom, fit and inspect before Create; preview alone makes no project |
 | Example copy | Explicitly create a private copy; later changes belong to its own history |
@@ -54,52 +54,36 @@ disabled or unsupported action is not made available merely by asking AI.
 
 ## CAD sketch and feature tools
 
-| Feature | Procedure / distinction |
+beitlab CAD stores the editable timeline in `cad/bettercad.json`. Use **Browser** to find bodies, sketches, components and joints. Hover over a timeline icon for its name and operation; double-click to edit it.
+
+| Feature | How to use it |
 | --- | --- |
-| Add part | Name a separate solid; choose initial closed profile and plane |
-| Edit parts | Reopen saved native feature CAD; imported meshes are different |
-| Edit sketch | Change a profile behind an existing solid feature |
-| XY / XZ / YZ | Pick principal plane; XY extrudes +Z, XZ forward is −Y, YZ forward is +X |
-| Rectangle / centre rectangle | Draw or enter exact centred dimensions and offset |
-| Circle | Set centre and diameter; use a cut for a bore |
-| Three-point circle | Choose three non-collinear perimeter points and verify diameter |
-| Closed line outline | Click connected corners, finish the closed outline; Shift aligns a segment |
-| Polygon | Edit ordered vertices; avoid crossing edges and invalid closure |
-| Rounded slot | Make a supported closed slot and verify its dimensions |
-| Dimension / numeric labels | Enter precise values rather than relying on mouse placement |
-| Dimension / vertex locks | Protect supported values against drag edits |
-| H/V constraints | Preserve equal vertex coordinates on supported polygon edges |
-| U/V mirror | Reflect the supported profile in its plane; inspect offset and orientation |
-| Profile offset | Expand/contract supported primitive profiles; not a thickness setting |
-| Sketch undo/redo | Undo profile drawing and numeric edits inside the active sketch |
-| Finish sketch | Advance to the feature stage without saving the project |
-| Return to sketch | Reopen the profile before applying the feature |
-| Add extrusion | Add connected material along the chosen normal |
-| Cut extrusion | Remove existing material; check depth and direction |
-| Forward / Reverse | Choose signed feature direction; especially relevant on a face |
-| Revolve | Rotate a closed profile around U/V axis and chosen offset |
-| Linear pattern | Repeat a supported feature by count, direction and spacing |
-| Circular pattern | Repeat around a defined centre/axis and angular increment |
-| Fillet | Round a supported edge group with a feasible radius |
-| Chamfer | Bevel a supported edge group with a feasible size |
-| Face selection | Start on a supported principal planar face of the native draft |
-| Minimum face bounds | Enter face-relative placement while preserving part-local geometry |
-| Through part | Set a face cut to the current far side |
-| Preview feature / solid | Inspect an unsaved native build; isolated preview is not the whole assembly |
-| Apply | Change the local workshop draft |
-| Workshop undo/redo | Change applied draft operations; separate from sketch history |
-| Save | Commit the workshop's source with conflict protection |
-| Save and build | Commit the source, then build native geometry |
-| View code / Edit in Files | Inspect the source that drives the graphical tool |
+| Sketch | Choose a flat face or origin plane. In Browser, right-click a plane and use its Sketch command |
+| XY / XZ / YZ | Use the named principal plane or an offset plane. Their positive normals are +Z, −Y and +X |
+| Rectangle / circle / line / slot / polygon | Sketch the profile, enter its dimensions and close the outline before extruding |
+| Dimensions and constraints | Set exact lengths, diameters and supported geometric relationships; inspect the remaining degrees of freedom |
+| Finish sketch | Accept the profile and return to the solid tools |
+| Extrude | Pick a closed region, enter Distance and choose New body, Join, Cut or Intersect |
+| Profile / direction / extent | Check the selected region, side and termination in the extrusion panel |
+| Revolve | Spin a planar section about a selected axis |
+| Loft / sweep | Connect sections or move one profile along a path |
+| Fillet / chamfer | Select intended edges and inspect the preview before accepting the size |
+| Plane / Construct | Make a reference for sketches away from the origin |
+| Pattern / Mirror | Repeat geometry with declared spacing, count or symmetry plane |
+| Undo / redo | Revisit the last model edit |
+| Timeline rollback | Step back to inspect the result at an earlier feature. Return to the end before checking the final assembly |
+| Parameters | Name a dimension, use it in an expression and inspect dependent features after a change |
+| Save | Commit the current beitlab CAD model to the Studio project |
+| Show built CAD / Build CAD | Inspect the last server result or rebuild the saved source |
+| Files | Read the saved beitlab CAD source, add a change note and compare history |
 
 ## Assembly and 3D inspection
 
-| Feature | Procedure / distinction |
+| Feature | How to use it |
 | --- | --- |
-| Place part | Set loose position/rotation; attached translation comes from its mate |
-| Local anchors | Specify one point in each part's frame, then align them |
-| Feature anchor chooser | Copy a feature start/end centre; check again after moving that feature |
-| Use feature normal | Populate the joint axis from the selected compatible feature |
+| New component | Group the bodies that must move together. Ungrouped bodies belong to the fixed base in the course |
+| Joint | Select the component that moves, its parent, joint kind, axis, origin and limits |
+| World hinge origin | Define the axis in world coordinates at the home pose. The pen example uses Z 38 and Z 61 mm |
 | Fixed joint | Connect bodies rigidly |
 | Revolute joint | Rotate around an axis with angular travel |
 | Prismatic joint | Translate along an axis with linear travel |

@@ -544,5 +544,275 @@
     "caption": "The slow-tilt square completed, with the actual model tracking criterion failed.",
     "sha256": "f26a3d33316f42b8b93a9b0083e010b8e30e81de20d6d2f981a180faefc1bda9",
     "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-workspace": {
+    "image": "assets/pan-tilt/bc-workspace.jpg",
+    "caption": "The beitlab CAD timeline holds the dimensioned sketches and extrusions.",
+    "sha256": "481784d8cd96dbe41d0f87bbd655f8b8db13405e91da5f7bb2c24f54c36af38b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-base-sketch": {
+    "image": "assets/pan-tilt/bc-base-sketch.jpg",
+    "caption": "Open the native base sketch and inspect the four connected edges.",
+    "sha256": "67a28d5b09f7ca0382d499766e9337c5f7a9c17b8a062b81cffb9f4274c6e686",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-base-1": {
+    "image": "assets/pan-tilt/bc-base-1.jpg",
+    "caption": "base 1: confirm the operation and set the distance to 4 mm.",
+    "sha256": "867e39a95d97692f89f2875c81250d96cdea4915f29d09a93ec398487cf0a971",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-pan_yoke-1": {
+    "image": "assets/pan-tilt/bc-pan_yoke-1.jpg",
+    "caption": "pan_yoke 1: confirm the operation and set the distance to 3 mm.",
+    "sha256": "a81a18a18f4837ff5e35fd6d5023f7f9399d5702fea474709d0b1c6a22d2a4d2",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-pan_yoke-2": {
+    "image": "assets/pan-tilt/bc-pan_yoke-2.jpg",
+    "caption": "pan_yoke 2: confirm the operation and set the distance to 30 mm.",
+    "sha256": "cd24bda57ab72fb192a44785104703947c02360fff2ef63214ccf2bd0b6277dc",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-pan_yoke-3": {
+    "image": "assets/pan-tilt/bc-pan_yoke-3.jpg",
+    "caption": "pan_yoke 3: confirm the operation and set the distance to 30 mm.",
+    "sha256": "a3822f96bfcda28a911e1077c3807d8916add1505043eaea2a55bcd9b7aa0457",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-pan_yoke-4": {
+    "image": "assets/pan-tilt/bc-pan_yoke-4.jpg",
+    "caption": "pan_yoke 4: confirm the operation and set the distance to 36 mm.",
+    "sha256": "5eb2cdf9fa006e76b7833897d3f8feebfd4852eaa4ded57209ebe3bff687e0e5",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-pen_holder-1": {
+    "image": "assets/pan-tilt/bc-pen_holder-1.jpg",
+    "caption": "pen_holder 1: confirm the operation and set the distance to 8 mm.",
+    "sha256": "a7fd0a201b943c69d072d2ae9fcf7b8afad18fcd2385323322f304f8f6eeb435",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-pen_holder-2": {
+    "image": "assets/pan-tilt/bc-pen_holder-2.jpg",
+    "caption": "pen_holder 2: confirm the operation and set the distance to 30 mm.",
+    "sha256": "f67553012176f21c308cd447588ebd5f9ee73a6fcc9ea534e7f38dffad18a2f8",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-pen_holder-3": {
+    "image": "assets/pan-tilt/bc-pen_holder-3.jpg",
+    "caption": "pen_holder 3: confirm the operation and set the distance to 38 mm.",
+    "sha256": "4c97580576e67311d3b8fcd253722f97cde7e91218c1a13f8af6053beca21b37",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-solids": {
+    "image": "assets/pan-tilt/bc-solids.jpg",
+    "caption": "The saved three-body model is ready for its component and joint tree.",
+    "sha256": "550001f3bb297fde5719af0f2f26921bfc24cafd628f7203851b13c5e88aa07a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-new-project": {
+    "image": "assets/pan-tilt/bc-new-project.jpg",
+    "caption": "The manual course project starts in beitlab CAD.",
+    "sha256": "a128467f7f9f7c668fb4d95e3cf032de866a5a207272087361fa47e52d469a41",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-joint-pan": {
+    "image": "assets/pan-tilt/bc-joint-pan.jpg",
+    "caption": "The pan hinge in the beitlab CAD timeline.",
+    "sha256": "11a14cb85bfce62a71963eba047ba38e5b21ccc7927ec81d8946cf39937400e6",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-joint-tilt": {
+    "image": "assets/pan-tilt/bc-joint-tilt.jpg",
+    "caption": "The tilt hinge in the beitlab CAD timeline.",
+    "sha256": "858d4a48a6ed2afabd873872b002505b299b3a06b96f84d851421186d0fb2ac4",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-servos": {
+    "image": "assets/pan-tilt/bc-servos.jpg",
+    "caption": "Three designed parts and the two purchased MG90S reference bodies in beitlab CAD.",
+    "sha256": "4fbb5c86c9e194a8b0e76421902db101b5aed55fcbdaa566b32ecb9d925eb349",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-files": {
+    "image": "assets/pan-tilt/bc-files.jpg",
+    "caption": "Files shows cad/bettercad.json alongside the project history.",
+    "sha256": "0d7ad2a922cbeb18199e771dabeae7ed21114a871fea8029981f62ec9776b601",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-file-edit": {
+    "image": "assets/pan-tilt/bc-file-edit.jpg",
+    "caption": "Save the edited beitlab CAD source as a project commit with a change note.",
+    "sha256": "56bdc6a31bc204a6fd5f70c4b548a8ec6bee324acc4ec997fb85c506fa34c6f1",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-revise-2": {
+    "image": "assets/pan-tilt/bc-revise-2.jpg",
+    "caption": "Set the sleeve depth to 34 mm.",
+    "sha256": "978cca2bb2b7525ab32b959a2833f3350fe8f44089f7ba62a8e360e03fc2a01d",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-revise-3": {
+    "image": "assets/pan-tilt/bc-revise-3.jpg",
+    "caption": "Set the through bore depth to 42 mm.",
+    "sha256": "1aaf6e7d87af7f1f3475392f68f5ed243c240e898b11e3826baeb3e351fb55c1",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-history": {
+    "image": "assets/pan-tilt/bc-history.jpg",
+    "caption": "History includes the saved beitlab CAD revision.",
+    "sha256": "9b8ff1475f070aa70ce37ed7ebc5e39a483ad42fc47193951772dcf49a0c038c",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-version": {
+    "image": "assets/pan-tilt/bc-version.jpg",
+    "caption": "A named version records the intended source checkpoint.",
+    "sha256": "b8082cad29db0aff2d7a7940161f8700439d865c3dcad59b0d7e46c9fabecb0b",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-cad-result": {
+    "image": "assets/pan-tilt/bc-cad-result.jpg",
+    "caption": "Studio reports the CAD checks on the saved beitlab CAD source.",
+    "sha256": "2dcab50a727ceccbb648427f29a14cc960c94c92b1390d089d12158a8efe8d66",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-empty": {
+    "image": "assets/pan-tilt/bc-empty.jpg",
+    "caption": "A new beitlab CAD project opens with an empty feature timeline.",
+    "sha256": "f14e26b5baec699ffd3d3a490a32172ed49180e6cea8e042660aec827f140329",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-ai-brief": {
+    "image": "assets/pan-tilt/bc-ai-brief.jpg",
+    "caption": "The project brief is ready; it has not been sent.",
+    "sha256": "4859a5eb5be55275805f6d849573c71676598aad7ec5cab762d2cfa3de1b76c7",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-step": {
+    "image": "assets/pan-tilt/bc-step.jpg",
+    "caption": "The built beitlab CAD assembly is available as exact STEP.",
+    "sha256": "21298712b08ebd38da5acebcdff408bbe92d6690d511ab6d04e7a2e1f434e2ac",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-plane": {
+    "image": "assets/pan-tilt/bc-plane.jpg",
+    "caption": "Start a sketch on the XY origin plane from the Browser.",
+    "sha256": "a58873b35adaec5cd717d620238f112a5405f6fed60c11f95bf82ab32b13c307",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-model": {
+    "image": "assets/pan-tilt/bc-model.jpg",
+    "caption": "A three-link, two-hinge model built from the beitlab CAD source.",
+    "sha256": "6e93a9aa2851d73ae84bce91187129ba833feec19ee4a3499accede87d111190",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-model-pan": {
+    "image": "assets/pan-tilt/bc-model-pan.jpg",
+    "caption": "Pan at +10 degrees, tilt at zero.",
+    "sha256": "99fb123940a005d08c7b3a47f9bb953d79b618ca6c0b5663ff7b964b7b607c32",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-model-both": {
+    "image": "assets/pan-tilt/bc-model-both.jpg",
+    "caption": "Pan and tilt both at +10 degrees.",
+    "sha256": "97805eacae299c7eecab6be73f453142510a27e50128c1494e8977a78cd267de",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-model-zero": {
+    "image": "assets/pan-tilt/bc-model-zero.jpg",
+    "caption": "Return both hinges to their zero pose.",
+    "sha256": "d677fab7a16a4476c0a2840e723bee25f180ac84de1691d717f72ffc351ea936",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-model-guard": {
+    "image": "assets/pan-tilt/bc-model-guard.jpg",
+    "caption": "Read the browser's pose collision guard.",
+    "sha256": "c96cddabcfcf42554978fd40be5c3dbee945e3eea447ef2c980bcc6cc7503f08",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-urdf": {
+    "image": "assets/pan-tilt/bc-urdf.jpg",
+    "caption": "Download the built CAD-derived robot description with both joints.",
+    "sha256": "6e0b9df660cb911d948528eb60e269b1fb0d57b359e3f3165215293bbbe46609",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-rectangle": {
+    "image": "assets/pan-tilt/bc-rectangle.jpg",
+    "caption": "Enter the exact width and height in millimetres.",
+    "sha256": "1e768feaec33531494e794fead8537f8c5d61779256febdba1280dbe01fff172",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-dimension": {
+    "image": "assets/pan-tilt/bc-dimension.jpg",
+    "caption": "The accepted sketch displays its dimensional constraints.",
+    "sha256": "4736785584782363f7168b82b9575e8f17e1135fe4547cdff0c42c56ffcc6934",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-sketch-finished": {
+    "image": "assets/pan-tilt/bc-sketch-finished.jpg",
+    "caption": "A completed, closed XY sketch appears in the timeline.",
+    "sha256": "7e8963e11d108beabd52beb23246dfd1e5ef07bb7dd2967775d10de1c6363d86",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-parts-cad-result": {
+    "image": "assets/pan-tilt/bc-parts-cad-result.jpg",
+    "caption": "Studio reports the CAD checks on the saved beitlab CAD source.",
+    "sha256": "c8afd9405c324783f08ec09f5cbb1ec739f18289f94bf1b98037f72aef4ccb5c",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-parts-model": {
+    "image": "assets/pan-tilt/bc-parts-model.jpg",
+    "caption": "A three-link, two-hinge model built from the beitlab CAD source.",
+    "sha256": "a0e69866aa66516320135d1d632b4777ca7191d1f4499c0088c8405b34626978",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-parts-model-pan": {
+    "image": "assets/pan-tilt/bc-parts-model-pan.jpg",
+    "caption": "Pan at +10 degrees, tilt at zero.",
+    "sha256": "bbf7f204a24385b873b2a8180c48a9d89653877b0437a574ee7a64b5b07bffeb",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-parts-model-both": {
+    "image": "assets/pan-tilt/bc-parts-model-both.jpg",
+    "caption": "Pan and tilt both at +10 degrees.",
+    "sha256": "88dac2f0afef817ba81fc798b52da831362647f22401e6319e5892f81c93f390",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-parts-model-zero": {
+    "image": "assets/pan-tilt/bc-parts-model-zero.jpg",
+    "caption": "Return both hinges to their zero pose.",
+    "sha256": "0d642ba56c6c1bb6eb7ba50d5ed47b9f064defac7321f6b685fec62390e258e3",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-parts-model-guard": {
+    "image": "assets/pan-tilt/bc-parts-model-guard.jpg",
+    "caption": "Read the browser's pose collision guard.",
+    "sha256": "68aafca8d77b0eec4909df82ea53460cc60b481fcd7bbf5ed5083703f110df35",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-parts-urdf": {
+    "image": "assets/pan-tilt/bc-parts-urdf.jpg",
+    "caption": "Download the built CAD-derived robot description with both joints.",
+    "sha256": "cffaa2f15c3ceb8c76c729c03f146427a58a4a34dafb7d36831bb244a666f496",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-new-extrude": {
+    "image": "assets/pan-tilt/bc-new-extrude.jpg",
+    "caption": "Set a 4 mm extrusion on the new closed sketch.",
+    "sha256": "eaaf62981c1e69e95c40daf3fe3981956c64c63536078ebf660b6454c739955d",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-new-body": {
+    "image": "assets/pan-tilt/bc-new-body.jpg",
+    "caption": "The timeline now produces the first solid body.",
+    "sha256": "0f924b4a5e8f441e78e36ec7fd1fbeaa31227a941b6e0abbbfa244d9c75e6ef4",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "bc-library": {
+    "image": "assets/pan-tilt/bc-library.jpg",
+    "caption": "The MG90S library record and its mechanical source notes.",
+    "sha256": "0488a08565d529fe64067ef46f02d9da03dcc7fa9871b2448cca99acac87636a",
+    "capture": "actual Studio browser; orange outline marks the control"
   }
 }

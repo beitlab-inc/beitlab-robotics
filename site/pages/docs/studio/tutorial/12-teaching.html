@@ -38,7 +38,7 @@ section: docs
 <p><strong>Goal:</strong> learners explain how a paper-space shape becomes two coordinated angle
 commands, and separate CAD/model evidence from a real drawing.</p>
 <h2 id="suggested-sessions">Suggested sessions</h2>
-<p>Session 1: start, sketch eight features, assemble two joints and pose both axes.
+<p>Session 1: start, complete eight beitlab CAD extrusions, assemble two joints and pose both axes.
 Session 2: add purchased servo references, revise a bore/length pair and import an
 export. Session 3: run the two-axis bench and slow-axis comparison. Session 4: derive
 the paper map, run circle/square experiments and assess contact/driver prerequisites.
@@ -60,7 +60,7 @@ No hardware or AI allowance is needed to complete the core Studio exercises.</p>
 </tr>
 <tr>
 <td>Assembly</td>
-<td>base → pan_yoke → pen_holder; pan+Z; tilt−Y; world originZ61</td>
+<td>base → pan_yoke → pen_holder; pan +Z; tilt −Y; world origin Z = 61 mm</td>
 </tr>
 <tr>
 <td>Purchased references</td>
@@ -68,7 +68,7 @@ No hardware or AI allowance is needed to complete the core Studio exercises.</p>
 </tr>
 <tr>
 <td>Revision</td>
-<td>Sleeve30→34 and bore38→42 together; old source/history remains readable</td>
+<td>Sleeve 30→34 and bore 38→42 together; old source/history remains readable</td>
 </tr>
 <tr>
 <td>Import</td>
@@ -84,7 +84,7 @@ No hardware or AI allowance is needed to complete the core Studio exercises.</p>
 </tr>
 <tr>
 <td>Shape</td>
-<td>Same24-interval targets, bounded ranges and actual model execution</td>
+<td>Same 24-interval targets, bounded ranges and actual model execution</td>
 </tr>
 <tr>
 <td>Contact</td>
@@ -109,11 +109,11 @@ executed AI turn. Screenshots never stand in for actual physical drawing evidenc
 <li><p>Explain why a rigid pen on a pan–tilt head cannot remain on a flat sheet, and which passive movement solves that contact geometry.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-angles.jpg" aria-label="Open screenshot: Reach changes across a flat page even when two rotation axes intersect."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-angles.jpg" alt="Reach changes across a flat page even when two rotation axes intersect." loading="lazy" decoding="async"></a><figcaption>Reach changes across a flat page even when two rotation axes intersect.</figcaption></figure>
 </li>
-<li><p>For(U,V)=(10,10) mm and D 100 mm, explain why the two target angles are approximately 5.7106° and5.6824°, not equal to the coordinates.</p>
+<li><p>For (U,V)=(10, 10) mm and D 100 mm, explain why the two target angles are approximately 5.7106° and 5.6824°, not equal to the coordinates.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-table.jpg" aria-label="Open screenshot: Length coordinates must be converted through the inverse geometry."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-table.jpg" alt="Length coordinates must be converted through the inverse geometry." loading="lazy" decoding="async"></a><figcaption>Length coordinates must be converted through the inverse geometry.</figcaption></figure>
 </li>
 <li><p>Explain why tilt about−Y gives upward-positive movement in this course, and why servo wiring/horn orientation may still require a separate pulse sign.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/joint-tilt.jpg" aria-label="Open screenshot: Joint geometry and physical PWM calibration are distinct conventions."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/joint-tilt.jpg" alt="Joint geometry and physical PWM calibration are distinct conventions." loading="lazy" decoding="async"></a><figcaption>Joint geometry and physical PWM calibration are distinct conventions.</figcaption></figure>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-joint-tilt.jpg" aria-label="Open screenshot: Joint geometry and physical PWM calibration are distinct conventions."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-joint-tilt.jpg" alt="Joint geometry and physical PWM calibration are distinct conventions." loading="lazy" decoding="async"></a><figcaption>Joint geometry and physical PWM calibration are distinct conventions.</figcaption></figure>
 </li>
 <li><p>Explain how the slow-tilt process can finish and reach its last point while failing the RMS tracking requirement.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/experiment-compare.jpg" aria-label="Open screenshot: Saved metrics describe tracking over time, not just the final pose."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/experiment-compare.jpg" alt="Saved metrics describe tracking over time, not just the final pose." loading="lazy" decoding="async"></a><figcaption>Saved metrics describe tracking over time, not just the final pose.</figcaption></figure>
@@ -142,8 +142,8 @@ executed AI turn. Screenshots never stand in for actual physical drawing evidenc
 <td>A declared origin and axis convention</td>
 </tr>
 <tr>
-<td>Local anchor</td>
-<td>Joint attachment expressed in a part's own coordinates</td>
+<td>World hinge origin</td>
+<td>Point on the rotation axis in beitlab CAD at the home pose</td>
 </tr>
 <tr>
 <td>Inverse map</td>

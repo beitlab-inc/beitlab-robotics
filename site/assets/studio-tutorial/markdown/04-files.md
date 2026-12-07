@@ -1,78 +1,58 @@
-# 4. Add two MG90S references and make a controlled revision
+# 4. Add the MG90S references and revise the pen sleeve
 
-**Goal:** preserve editable CAD while learning Files, purchased-part ownership,
-change notes, history and versions. The complete reference is a teaching layout;
-missing bracket interfaces stay listed as measurements.
+The two MG90S models show where the purchased servos sit in the assembly. You will add their source, check which component carries each case, then revise two dimensions without disturbing the hinge axes.
 
-## Do it yourself: inspect and add the servo references
-1. Open CAD Options and the **Parts library**. Search `mg90s`; open the TowerPro MG90S entry and read its simplified-envelope and source notes.
+## Add the purchased references
 
-   ![The library entry identifies the purchased servo and its actual provenance.](assets/pan-tilt/library-mg90s.jpg)
+1. In Studio's CAD **Options**, open **Parts library**, search for `mg90s`, and inspect the maker, nominal dimensions and source notes. The simplified model locates an envelope. Measure the actual horn, spline, screw holes and output axis before making the mount.
 
-2. Open **Files → cad/features.json**. Compare the saved three-part/two-joint source with features-mechanism.json before replacing anything.
+   ![The Studio library records the MG90S and its source.](assets/pan-tilt/bc-library.jpg)
 
-   ![Files shows the authored features and explicit Save (commit) action.](assets/pan-tilt/files-cad.jpg)
+2. Open the [beitlab CAD checkpoint with both servos](downloads/bettercad/with-servos.json) in your browser. Copy the entire JSON. In your **own tutorial project**, replace the contents of **Files → cad/bettercad.json**, write “Add purchased pan and tilt MG90S references” in **Change note**, then choose **Save (commit)**. The file includes the reference geometry so the exercise works without finding or downloading a third-party model.
 
-3. In this tutorial-only project, paste the complete features.json reference, including `hardware` and `mechanical`. Add the change note “Add two purchased MG90S teaching references” and save.
+   ![The beitlab CAD project source can be reviewed and replaced in Files.](assets/pan-tilt/bc-file-edit.jpg)
 
-   ![The hardware list hosts pan_servo on base and tilt_servo on pan_yoke.](assets/pan-tilt/files-hardware.jpg)
+3. Return to beitlab CAD. Open **Browser** and expand the bodies and components. Find `pan_servo` on the base and `tilt_servo` on `pan_yoke`. Both are reference bodies. Save in beitlab CAD with **Ctrl+S** (⌘S on macOS) before continuing, so Studio stores the two imported reference files with the project.
 
-4. Return to CAD, build, and inspect the actual report and purchased-part list. The two MG90S entries are purchased geometry, excluded from printable parts. Read the MEASURE notes rather than treating the layout as fabricated.
+   ![Two MG90S references sit alongside the three editable designed bodies.](assets/pan-tilt/bc-servos.jpg)
 
-   ![The completed assembly includes two purchased MG90S references and three designed parts.](assets/pan-tilt/cad-servos.jpg)
+4. Choose **Show built CAD** and **Build CAD**. In CAD Options inspect the designed and purchased lists. Expect **three printable bodies** and **two purchased references**. The latter stay out of the printable-parts ZIP.
 
-5. Build Model again and inspect both joint controls. The tilt-servo case follows the yoke; the pen holder alone tilts around its output axis. Hardware host ownership does not bind the controller bench.
+   ![The saved beitlab CAD assembly builds with separate printable and purchased parts.](assets/pan-tilt/bc-cad-result.jpg)
 
-   ![Purchased geometry follows its declared host link in Model.](assets/pan-tilt/model-servos.jpg)
+5. Build **Model**, set pan to +10° and tilt to +10°. The yoke carries the tilt servo case as it pans; the holder changes elevation relative to that case. The base carries the pan servo case.
 
-| Purchased instance | Library ID | Host | Position in host, mm | Rotation, degrees |
-| --- | --- | --- | --- | --- |
-| pan_servo | mg90s | base | (0,0,24) | (0,0,0) |
-| tilt_servo | mg90s | pan_yoke | (0,26.5,23) | (90,0,0) |
+   ![The model poses the two hinges and their component-owned geometry.](assets/pan-tilt/bc-model-both.jpg)
 
-The maker envelope is not a complete mounting drawing. Servo support below the
-yoke, outboard tilt mounting, horn attachment, fasteners and pen insert remain
-unqualified. Do not print these educational parts expecting an assembled, tested
-plotter without completing those measurements.
+| Purchased body | Owner | Position relative to owner, mm | Rotation in owner frame |
+| --- | --- | --- | --- |
+| pan_servo | base | (0, 0, 24) | (0°, 0°, 0°) |
+| tilt_servo | pan_yoke | (0, 26.5, 23) | (90°, 0°, 0°) |
 
-## Do it yourself: revise the holder
-1. Open Part workshop, select pen_holder and edit its second feature. Change its sleeve depth from30 to34; its start stays X 8.
+## Change the sleeve and bore together
 
-   ![The sleeve length changes without moving the pen centreline or either joint.](assets/pan-tilt/edit-sleeve.jpg)
+1. In beitlab CAD double-click **Extrude pen_holder 2** in the timeline. Set **Distance** to **34 mm** and choose **OK**. The unchanged start at X 8 puts the new sleeve end at X 42.
 
-2. Edit its cut feature and change bore depth from38 to42 so it still cuts all the way through. Apply, Save and build CAD/Model.
+   ![The revised sleeve extends 34 mm from the backing plate.](assets/pan-tilt/bc-revise-2.jpg)
 
-   ![A longer sleeve requires a longer through bore; changing only the outside can close the end.](assets/pan-tilt/edit-bore.jpg)
+2. Edit **Extrude pen_holder 3**, set **Distance** to **42 mm**, choose **OK** and save in beitlab CAD. The bore starts at X 0 and must reach the new end. Inspect the opening before rebuilding.
 
-3. Open History. Read your change note and compare the new commit with the earlier30/38 pair. History is saved source evidence, not the workshop Undo stack.
+   ![The matching 42 mm cut opens the revised sleeve all the way through.](assets/pan-tilt/bc-revise-3.jpg)
 
-   ![History retains the original and revised source checkpoints.](assets/pan-tilt/history.jpg)
+3. Open **History**. Compare the beitlab CAD save with the reference you committed in Files. Locate the two depth changes. Undo inside a sketch and a saved project revision address different points in the editing process.
 
-4. Restore the supplied features.json for the later lessons, save with a clear note and rebuild. In Versions, review the form for a named checkpoint only after the actual intended checks.
+   ![The project history includes the beitlab CAD model revision.](assets/pan-tilt/bc-history.jpg)
 
-   ![A version names a complete project checkpoint; a title alone does not qualify hardware.](assets/pan-tilt/version.jpg)
+4. For the rest of the course, return those two distances to **30 mm** and **38 mm**, then save and rebuild. Open **Versions** and name a checkpoint after reading the build results.
+
+   ![A version can record the complete project checkpoint.](assets/pan-tilt/bc-version.jpg)
 
 ## Repeat with Beitlab AI
 
-> Inspect the current pan-tilt source. First propose the two exact purchased MG90S
-> placements from the course, preserve their provenance and unresolved mechanical
-> measurements, and keep them nonprintable. Separately propose a minimal holder
-> revision: sleeve depth 30→34 and bore depth 38→42, without changing the axes, back
-> plate or controller. Explain why both lengths change. Leave each edit for review;
-> restore the baseline before the next lesson. Do not replace unrelated files.
+Load and save the same purchased-reference checkpoint in the AI project. Use the existing geometry as the input for this brief.
 
-Use the same dimensions, sources and checks as the manual route. Read the proposed
-file in the central review, compare the whole file as well as the diff, keep only
-the intended changes, and use **Apply what I kept** yourself. Then perform the
-same saved build or test. A reply alone is not an executed result.
+> Read cad/bettercad.json. Identify the two purchased MG90S references and the links that carry them. Use cad_edit to update only the holder sleeve extrusion from 30 to 34 mm and its bore from 38 to 42 mm. Preserve the imported reference files, component ownership, joint axes, base and yoke. Show the two changed feature IDs and the CAD check result before I decide what to apply.
 
-## More Files tools
+After applying the reviewed change, compare the same two distances in beitlab CAD. Restore the baseline before the import and control lessons. Motor currents, fixture stiffness, pen contact and the mechanical interface still require measurement. **Not verified on hardware.**
 
-New file creates a path in the project; Delete file is an explicit saved source
-change. Change note explains why. Save (commit) records source; Build makes derived
-outputs. A red/stale result means its inputs differ from current source. Generated
-or imported originals may be read-only. Use the declared editable source rather
-than trying to overwrite a generated artifact. The feature reference covers the
-remaining explorer, log and review controls.
-
-Next: [export and import the same project](05-import.md).
+Next: [export and import the project](05-import.md).

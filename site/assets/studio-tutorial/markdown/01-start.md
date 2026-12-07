@@ -17,29 +17,30 @@ The Studio baseline contains three authored parts and two revolute joints.
 
    ![My robots offers manual authoring without an AI request.](assets/pan-tilt/home.jpg)
 
-2. Choose **Build manually**, name the project `Pan–tilt pen — manual`, and choose **Create**.
+2. Choose **Build manually**. Keep **beitlab CAD** in **Start from**, name the project `Pan–tilt pen — manual`, then choose **Create**.
 
-   ![The new private project has an explicit manual-route name.](assets/pan-tilt/new-project.jpg)
+   ![The New robot dialog shows beitlab CAD selected for the manual course project.](assets/pan-tilt/bc-new-project.jpg)
 
-3. Read the empty **Part workshop**. Parts hold solid features; Joints connect different moving bodies. Nothing has been built yet.
+3. Open **CAD**. Look for **beitlab CAD** above the grid. The Model tools include **Sketch** and **Extrude**; the timeline below the grid records your operations in order.
 
-   ![Parts and Joints are separate concepts in the workshop.](assets/pan-tilt/workspace.jpg)
+   ![beitlab CAD shows the CAD tools, viewport and feature timeline.](assets/pan-tilt/bc-empty.jpg)
 
 4. Open **Files** through the stage bar or **All tools**. Identify the project tree, editor, Change note and Save action; return to CAD.
 
-   ![Files exposes the saved project sources and explicit commit action.](assets/pan-tilt/files-start.jpg)
+   ![The Files tab shows the saved beitlab CAD source and its project commit action.](assets/pan-tilt/bc-files.jpg)
 
-5. Return to My robots and create `Pan–tilt pen — AI` as another blank private project. Keep this project separate even if you will initially work without an AI allowance.
+5. Return to **My robots** and repeat step 2 with **beitlab CAD** selected. Name this project `Pan–tilt pen — AI`. Open its chat and enter the brief below. Each copy has its own project history.
 
-   ![A second private project gives the AI route its own history.](assets/pan-tilt/ai-project.jpg)
+   ![The beitlab CAD project brief is ready in chat before sending.](assets/pan-tilt/bc-ai-brief.jpg)
 
 ## Repeat with Beitlab AI
 
 In the AI project, paste the brief below into chat. Choose Learn for explanation
 or Build for me for a complete proposed source. Sending is an explicit action.
 
-> Help me build the Studio two-MG90S pan–tilt pen course. Use the supplied exact
-> feature source and a base → pan_yoke → pen_holder tree. The pen draws on upright
+> Help me build the Studio two-MG90S pan–tilt pen course in beitlab CAD. Read
+> cad/bettercad.json and use cad_edit for timeline changes. Preserve a
+> base → pan_yoke → pen_holder tree. The pen draws on upright
 > paper with a passive axial spring holder and manual pen lift. Do not assume a
 > board, invent physical feedback or claim that the teaching bracket is qualified.
 > Explain one stage at a time. Propose edits for my review before saving them.

@@ -57,7 +57,7 @@ disabled or unsupported action is not made available merely by asking AI.</p>
 </tr>
 <tr>
 <td>Build manually</td>
-<td>Create an empty private CAD project without an AI message</td>
+<td>Create a private beitlab CAD project and begin without an AI message</td>
 </tr>
 <tr>
 <td>More ways to start</td>
@@ -206,152 +206,85 @@ disabled or unsupported action is not made available merely by asking AI.</p>
 </tr>
 </tbody></table></div>
 <h2 id="cad-sketch-and-feature-tools">CAD sketch and feature tools</h2>
+<p>beitlab CAD stores the editable timeline in <code>cad/bettercad.json</code>. Use <strong>Browser</strong> to find bodies, sketches, components and joints. Hover over a timeline icon for its name and operation; double-click to edit it.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Feature</th>
-<th>Procedure / distinction</th>
+<th>How to use it</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Add part</td>
-<td>Name a separate solid; choose initial closed profile and plane</td>
-</tr>
-<tr>
-<td>Edit parts</td>
-<td>Reopen saved native feature CAD; imported meshes are different</td>
-</tr>
-<tr>
-<td>Edit sketch</td>
-<td>Change a profile behind an existing solid feature</td>
+<td>Sketch</td>
+<td>Choose a flat face or origin plane. In Browser, right-click a plane and use its Sketch command</td>
 </tr>
 <tr>
 <td>XY / XZ / YZ</td>
-<td>Pick principal plane; XY extrudes +Z, XZ forward is −Y, YZ forward is +X</td>
+<td>Use the named principal plane or an offset plane. Their positive normals are +Z, −Y and +X</td>
 </tr>
 <tr>
-<td>Rectangle / centre rectangle</td>
-<td>Draw or enter exact centred dimensions and offset</td>
+<td>Rectangle / circle / line / slot / polygon</td>
+<td>Sketch the profile, enter its dimensions and close the outline before extruding</td>
 </tr>
 <tr>
-<td>Circle</td>
-<td>Set centre and diameter; use a cut for a bore</td>
-</tr>
-<tr>
-<td>Three-point circle</td>
-<td>Choose three non-collinear perimeter points and verify diameter</td>
-</tr>
-<tr>
-<td>Closed line outline</td>
-<td>Click connected corners, finish the closed outline; Shift aligns a segment</td>
-</tr>
-<tr>
-<td>Polygon</td>
-<td>Edit ordered vertices; avoid crossing edges and invalid closure</td>
-</tr>
-<tr>
-<td>Rounded slot</td>
-<td>Make a supported closed slot and verify its dimensions</td>
-</tr>
-<tr>
-<td>Dimension / numeric labels</td>
-<td>Enter precise values rather than relying on mouse placement</td>
-</tr>
-<tr>
-<td>Dimension / vertex locks</td>
-<td>Protect supported values against drag edits</td>
-</tr>
-<tr>
-<td>H/V constraints</td>
-<td>Preserve equal vertex coordinates on supported polygon edges</td>
-</tr>
-<tr>
-<td>U/V mirror</td>
-<td>Reflect the supported profile in its plane; inspect offset and orientation</td>
-</tr>
-<tr>
-<td>Profile offset</td>
-<td>Expand/contract supported primitive profiles; not a thickness setting</td>
-</tr>
-<tr>
-<td>Sketch undo/redo</td>
-<td>Undo profile drawing and numeric edits inside the active sketch</td>
+<td>Dimensions and constraints</td>
+<td>Set exact lengths, diameters and supported geometric relationships; inspect the remaining degrees of freedom</td>
 </tr>
 <tr>
 <td>Finish sketch</td>
-<td>Advance to the feature stage without saving the project</td>
+<td>Accept the profile and return to the solid tools</td>
 </tr>
 <tr>
-<td>Return to sketch</td>
-<td>Reopen the profile before applying the feature</td>
+<td>Extrude</td>
+<td>Pick a closed region, enter Distance and choose New body, Join, Cut or Intersect</td>
 </tr>
 <tr>
-<td>Add extrusion</td>
-<td>Add connected material along the chosen normal</td>
-</tr>
-<tr>
-<td>Cut extrusion</td>
-<td>Remove existing material; check depth and direction</td>
-</tr>
-<tr>
-<td>Forward / Reverse</td>
-<td>Choose signed feature direction; especially relevant on a face</td>
+<td>Profile / direction / extent</td>
+<td>Check the selected region, side and termination in the extrusion panel</td>
 </tr>
 <tr>
 <td>Revolve</td>
-<td>Rotate a closed profile around U/V axis and chosen offset</td>
+<td>Spin a planar section about a selected axis</td>
 </tr>
 <tr>
-<td>Linear pattern</td>
-<td>Repeat a supported feature by count, direction and spacing</td>
+<td>Loft / sweep</td>
+<td>Connect sections or move one profile along a path</td>
 </tr>
 <tr>
-<td>Circular pattern</td>
-<td>Repeat around a defined centre/axis and angular increment</td>
+<td>Fillet / chamfer</td>
+<td>Select intended edges and inspect the preview before accepting the size</td>
 </tr>
 <tr>
-<td>Fillet</td>
-<td>Round a supported edge group with a feasible radius</td>
+<td>Plane / Construct</td>
+<td>Make a reference for sketches away from the origin</td>
 </tr>
 <tr>
-<td>Chamfer</td>
-<td>Bevel a supported edge group with a feasible size</td>
+<td>Pattern / Mirror</td>
+<td>Repeat geometry with declared spacing, count or symmetry plane</td>
 </tr>
 <tr>
-<td>Face selection</td>
-<td>Start on a supported principal planar face of the native draft</td>
+<td>Undo / redo</td>
+<td>Revisit the last model edit</td>
 </tr>
 <tr>
-<td>Minimum face bounds</td>
-<td>Enter face-relative placement while preserving part-local geometry</td>
+<td>Timeline rollback</td>
+<td>Step back to inspect the result at an earlier feature. Return to the end before checking the final assembly</td>
 </tr>
 <tr>
-<td>Through part</td>
-<td>Set a face cut to the current far side</td>
-</tr>
-<tr>
-<td>Preview feature / solid</td>
-<td>Inspect an unsaved native build; isolated preview is not the whole assembly</td>
-</tr>
-<tr>
-<td>Apply</td>
-<td>Change the local workshop draft</td>
-</tr>
-<tr>
-<td>Workshop undo/redo</td>
-<td>Change applied draft operations; separate from sketch history</td>
+<td>Parameters</td>
+<td>Name a dimension, use it in an expression and inspect dependent features after a change</td>
 </tr>
 <tr>
 <td>Save</td>
-<td>Commit the workshop's source with conflict protection</td>
+<td>Commit the current beitlab CAD model to the Studio project</td>
 </tr>
 <tr>
-<td>Save and build</td>
-<td>Commit the source, then build native geometry</td>
+<td>Show built CAD / Build CAD</td>
+<td>Inspect the last server result or rebuild the saved source</td>
 </tr>
 <tr>
-<td>View code / Edit in Files</td>
-<td>Inspect the source that drives the graphical tool</td>
+<td>Files</td>
+<td>Read the saved beitlab CAD source, add a change note and compare history</td>
 </tr>
 </tbody></table></div>
 <h2 id="assembly-and-3d-inspection">Assembly and 3D inspection</h2>
@@ -359,24 +292,20 @@ disabled or unsupported action is not made available merely by asking AI.</p>
 <thead>
 <tr>
 <th>Feature</th>
-<th>Procedure / distinction</th>
+<th>How to use it</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Place part</td>
-<td>Set loose position/rotation; attached translation comes from its mate</td>
+<td>New component</td>
+<td>Group the bodies that must move together. Ungrouped bodies belong to the fixed base in the course</td>
 </tr>
 <tr>
-<td>Local anchors</td>
-<td>Specify one point in each part's frame, then align them</td>
+<td>Joint</td>
+<td>Select the component that moves, its parent, joint kind, axis, origin and limits</td>
 </tr>
 <tr>
-<td>Feature anchor chooser</td>
-<td>Copy a feature start/end centre; check again after moving that feature</td>
-</tr>
-<tr>
-<td>Use feature normal</td>
-<td>Populate the joint axis from the selected compatible feature</td>
+<td>World hinge origin</td>
+<td>Define the axis in world coordinates at the home pose. The pen example uses Z 38 and Z 61 mm</td>
 </tr>
 <tr>
 <td>Fixed joint</td>

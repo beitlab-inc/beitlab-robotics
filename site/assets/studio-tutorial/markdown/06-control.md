@@ -19,15 +19,15 @@ The graph is intentionally unbound: resource names are not MuJoCo or PWM binding
 | Component | Job | Units |
 | --- | --- | --- |
 | target | Desired [pan,tilt] | [rad,rad] |
-| path | Limit reference speed to20°/s independently on each axis | [rad,rad] |
+| path | Limit reference speed to 20°/s independently on each axis | [rad,rad] |
 | pan_drive | Assumed internal pan position response | rad |
 | tilt_drive | Assumed internal tilt position response | rad |
 
 The provided-drive model is not the servo's firmware implementation. Studio does
 not regenerate a proprietary internal loop. Its feedback to path belongs to the
 mathematical experiment only. Each axis resource accepts position, with assumed
-maximum velocity30°/s. The components run at50 Hz; this model rate does not prove
-that a physical board generated correctly timed50 Hz PWM.
+maximum velocity 30°/s. The components run at 50 Hz; this model rate does not prove
+that a physical board generated correctly timed 50 Hz PWM.
 
 ## Do it yourself
 1. Open the complete architecture.yaml download as text. Read the four components, two resources, five connections, activation mode and three experiments before copying it.
@@ -40,7 +40,7 @@ that a physical board generated correctly timed50 Hz PWM.
 
 3. Wait until the new blank file has finished loading, then paste the whole source. Find the target port: its order is [pan,tilt], and both channels use radians in joint_space.
 
-   ![Channel0 is pan and channel 1 is tilt.](assets/pan-tilt/control-target.jpg)
+   ![Channel 0 is pan and channel 1 is tilt.](assets/pan-tilt/control-target.jpg)
 
 4. Read the two position resources and their ranges. They deliberately have no `joint` binding; their provenance says unbound model bench.
 
@@ -62,10 +62,10 @@ that a physical board generated correctly timed50 Hz PWM.
 
    ![A completed model experiment can pass or fail performance criteria independently of process success.](assets/pan-tilt/control-result.jpg)
 
-The first test requests (15°,10°) after0.5 s. In radians that is approximately
-(0.261799,0.174533). Its command-rate limit ramps the targets rather than stepping
+The first test requests (15°, 10°) after 0.5 s. In radians that is approximately
+(0.261799, 0.174533). Its command-rate limit ramps the targets rather than stepping
 physical servos instantly. With the reference assumptions, pan/tilt limited-command
-RMS errors are about 0.009875/0.007906 rad; both final errors are below0.01 rad.
+RMS errors are about 0.009875/0.007906 rad; both final errors are below 0.01 rad.
 Read your own saved values and their units. Numerical output is model evidence.
 
 ## Repeat with Beitlab AI
