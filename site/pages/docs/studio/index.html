@@ -1,73 +1,74 @@
 <!--meta
-title: Beitlab Studio · Beitlab Robotics
-description: Beitlab Studio is a browser workspace where a robot goes from a conversation with Beitlab AI to CAD, a URDF and MuJoCo model, analysis, a controller tested in simulation, and firmware for its board. One robot is one versioned project.
+title: Beitlab Studio · Beitlab Studio
+description: Beitlab Studio. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
 layout: docs
 section: docs
 -->
-<p class="kicker"><span class="eyebrow">Beitlab Studio</span></p>
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
 <h1>Beitlab Studio</h1>
-<div class="callout" id="current-tutorials"><span class="title">Current illustrated course</span><p><a href="tutorial/index.html">Build the same robot manually and with Beitlab AI</a>. Follow exact CAD, assembly, model, import, file-editing and controller-experiment steps, with screenshots and downloadable files. The course reflects the December 2026 interface; older illustrations below show an earlier layout.</p></div>
-<p class="lead">A browser workspace for building robots with Beitlab AI. You describe a robot, copy an example or import a CAD design, and Studio carries it through requirements, electronics, CAD, the robot model, analysis, simulation, control and firmware. Every step is one versioned project, and nothing changes until you keep it.</p>
-<div class="meta-row"><span class="badge ok">Verified in simulation</span><span class="badge wip">Demo accounts only</span><span class="badge todo">Not verified on hardware</span></div>
+<p>Start with a drawing you can describe on paper. In the Studio course a two-servo head aims a pen at a small circle or square. You design its three parts in <strong>beitlab CAD</strong>, assemble the hinges, generate a model, and run a control experiment. A second project lets you try the same task with Beitlab AI. <a href="{{root}}docs/studio/tutorial/index.html">Open the illustrated course</a>.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-servos.jpg" aria-label="Open screenshot: The assembled pen and two purchased reference servos in the beitlab CAD workspace."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-servos.jpg" alt="The assembled pen and two purchased reference servos in the beitlab CAD workspace." loading="lazy" decoding="async"></a><figcaption>The assembled pen and two purchased reference servos in the beitlab CAD workspace.</figcaption></figure>
+<h2 id="current-tutorials">Your first session</h2><p>Open the Studio address in your class invitation and choose <strong>My robots → Build manually → beitlab CAD</strong>. The <strong>CAD</strong> stage holds the model you can change. Leave this guide open alongside your project. <a href="{{root}}docs/studio/tutorial/01-start.html">Create the two course projects</a>.</p>
+<h2 id="guides">Find your starting point</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You already have</th>
+<th>Where to go</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>An empty workspace</td>
+<td><a href="{{root}}docs/studio/getting-started.html">Getting started</a></td>
+</tr>
+<tr>
+<td>A part to sketch, extrude or assemble</td>
+<td><a href="{{root}}docs/studio/tutorial/02-cad.html">Design the pen parts</a> and <a href="{{root}}docs/studio/tutorial/03-assembly-model.html">assemble two hinges</a></td>
+</tr>
+<tr>
+<td>A STEP assembly, an STL part or a URDF package</td>
+<td><a href="{{root}}docs/studio/import-cad.html">Choose an import route</a></td>
+</tr>
+<tr>
+<td>A model and a motion to try</td>
+<td><a href="{{root}}docs/studio/tutorial/06-control.html">Create the two-axis control</a> and <a href="{{root}}docs/studio/tutorial/08-analysis-simulation.html">draw in two dimensions</a></td>
+</tr>
+<tr>
+<td>A class comparing manual and AI work</td>
+<td><a href="{{root}}docs/studio/teachers.html">Teacher guide</a> and <a href="{{root}}docs/studio/tutorial/12-teaching.html">assessment exercise</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="project">What stays with the robot</h2><p>The project keeps its editable CAD, files, build records, control definitions and versions together. A copy has its own history. That makes two copies a practical way to compare approaches and return to an earlier design decision. <a href="{{root}}docs/studio/tutorial/04-files.html">Edit files and make a version</a>.</p>
+<h2 id="stages">Move through the stages</h2><p>Use <strong>CAD</strong> for geometry and joints, <strong>Model</strong> for the generated links and motion, and <strong>Control</strong> for commands and experiment results. The other stages hold requirements, electronics, analysis, simulation and deployment. <a href="{{root}}docs/studio/stages.html">Stage reference</a>.</p>
+<h2 id="ways">Work by hand or with Beitlab AI</h2><p>A manual save and an accepted AI proposal both update the project. For assisted work, ask for one change, read its proposed file changes, and apply what you want to keep. Run the same downstream check after either route. <a href="{{root}}docs/studio/tutorial/index.html#review-an-ai-proposal">Illustrated review example</a>.</p>
+<h2 id="principles">What the result establishes</h2><p>A successful model run tells you how the assumptions in that run behaved. The drawing lesson saves the requested path and simulated servo positions. The physical build needs calibration and a pen that can slide into contact with the paper. <a href="{{root}}docs/studio/tutorial/11-hardware.html">Physical setup</a>.</p>
 
-<figure>
-  <img src="{{root}}assets/img/studio-balance-robot.jpg" width="1600" height="1084" alt="The Studio robot workspace with the Balance Robot v1 design: the Beitlab AI chat on the left, the robot's model in the 3D view, the stage options on the right, and the stage tabs along the bottom." loading="lazy">
-  <figcaption>The robot workspace: Beitlab AI in the side panel, the stage in the middle, its options on the right, the stage tabs along the bottom. Here, the Balance Robot v1 STEP assembly in the Model tab.</figcaption>
-</figure>
-
-<div class="callout warn">
-  <span class="title">Status</span>
-  <p>Studio runs for demo accounts and demo projects. Everything on these pages works in simulation and against mock boards. Nothing has been run on a real robot yet: firmware runs in <strong>shadow mode</strong>, so the motors stay off, and browser flashing has been tested against recorded serial protocols only. <a href="{{linkedin}}" target="_blank" rel="noopener">Request a demo</a> for your class, lab or team.</p>
+<nav class="course-nav" aria-label="Documentation"><a href="{{root}}docs/studio/tutorial/index.html">Illustrated pen course</a><a href="{{root}}assets/studio-tutorial/markdown/guides/index.md">Markdown source</a></nav>
 </div>
-
-<h2 id="guides">Guides</h2>
-<div class="cards">
-  <a class="card" href="getting-started.html"><span class="tag">Students</span><h4>Getting started</h4><p>Sign in, talk to Beitlab AI, create a robot, review its proposals and make a version.</p></a>
-  <a class="card" href="stages.html"><span class="tag">Everyone</span><h4>The stages</h4><p>Each tab from Overview to Versions: what it shows, what you can do and what it checks.</p></a>
-  <a class="card" href="import-cad.html"><span class="tag">Designers</span><h4>Import a CAD design</h4><p>Bring a STEP assembly or a URDF from Onshape or SolidWorks, confirm its joints, then simulate and control it.</p></a>
-  <a class="card" href="teachers.html"><span class="tag">Teachers</span><h4>For teachers</h4><p>Read students' robots, follow Class progress, lock lesson steps, and deploy through the gates.</p></a>
-  <a class="card" href="how-it-works.html"><span class="tag">Concepts</span><h4>How Studio works</h4><p>Your robot project and its history, the stage pipeline, Beitlab AI's role, the controller contract, and how boards connect.</p></a>
-</div>
-
-<h2 id="project">One robot, one project</h2>
-<p>A robot project holds the whole robot process in one history: requirements, electronics, CAD code and parameters, the URDF and MJCF model, analysis, controllers and their training runs, firmware, builds and deployments. The stages are views of that project, not separate tools.</p>
-<ul class="ticks">
-  <li><strong>Every change is saved in the history.</strong> A manual Save or a kept AI proposal becomes a saved change with you as its author. Changes made with Beitlab AI are marked as assisted.</li>
-  <li><strong>Records.</strong> When a build, an analysis, a SIL test, a training run, a deployment or a lesson grade finishes, Studio keeps a record of it in the project. Neither you nor the AI can edit a record.</li>
-  <li><strong>Versions.</strong> A version marks the whole robot at one saved change and records how far it got: Design ready, Control ready, Firmware ready, Deployed.</li>
-  <li><strong>Made for this design.</strong> Each result remembers the inputs it was made from. Change the wheel diameter and the controllers tested on the old wheels show "made for an older design" until they run again.</li>
-</ul>
-
-<h2 id="stages">The stages</h2>
-<div class="table-wrap"><table>
-  <thead><tr><th>Stage</th><th>What happens</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Requirements</strong></td><td>What the robot must do: task, size, payload, terrain, runtime. Unknown values stay empty; Beitlab AI asks about them instead of inventing them.</td></tr>
-    <tr><td><strong>Electronics</strong></td><td>The brain, the pin map, voltage levels and the power budget, from the parts you have. Custom devices get a generated, read-only self-test.</td></tr>
-    <tr><td><strong>CAD</strong></td><td>Parametric CadQuery code with parameters, an exploded view, sections and interference checks.</td></tr>
-    <tr><td><strong>Model</strong></td><td>URDF and MuJoCo MJCF built from the CAD, with frames, centres of mass, joint sliders and the workspace.</td></tr>
-    <tr><td><strong>Analysis</strong></td><td>Equilibrium, linearization, LQR feasibility, torque and delay margins, passive fall and drop checks.</td></tr>
-    <tr><td><strong>Simulate</strong></td><td>A live MuJoCo session: play, push, change terrain, move actuators, or drive a tested controller.</td></tr>
-    <tr><td><strong>Control</strong></td><td>Any method from the control catalog, from PID to MPC, H∞ and RL, tested in software-in-the-loop (SIL) on one scenario suite and compared.</td></tr>
-    <tr><td><strong>Firmware and Deploy</strong></td><td>Firmware generated from a tested controller, built in Studio, flashed from the browser or deployed to a board through the safety gates.</td></tr>
-    <tr><td><strong>Lessons</strong></td><td>Control theory on your own robot, graded on the same SIL results.</td></tr>
-  </tbody>
-</table></div>
-<p>Read each one in detail in <a href="stages.html">The stages</a>.</p>
-
-<h2 id="ways">Three ways of working</h2>
-<p>Everyone uses the same pipeline, the same checks and the same safety gates. The way of working changes how much Beitlab AI does compared with how much it explains. You set it per chat session and can change it at any time.</p>
-<div class="cards">
-  <div class="card"><span class="tag">Learn</span><h4>Tutor</h4><p>Explains the concept, asks you to predict before showing a result, and gives hints rather than solutions on the steps you do yourself.</p></div>
-  <div class="card"><span class="tag">Build for me</span><h4>Builder</h4><p>Picks sensible defaults, proposes complete steps and stops at every checkpoint. The default.</p></div>
-  <div class="card"><span class="tag">Expert</span><h4>Assistant</h4><p>Answers precisely and proposes changes only when you ask.</p></div>
-</div>
-
-<h2 id="principles">What Studio never does</h2>
-<ul class="ticks">
-  <li><strong>Nothing changes without your click.</strong> Beitlab AI proposes, you keep or reject each change. Accepting a version, choosing a controller and every deploy always need your click.</li>
-  <li><strong>Beitlab AI can only do what you can do.</strong> It works inside your project with your permissions, and every change it makes waits for your review. Code it or you write (CAD, analysis, controllers, firmware) runs on Studio's servers, isolated and without internet access.</li>
-  <li><strong>Studio never connects into your network.</strong> Boards connect out to Studio and accept only a fixed set of Studio actions.</li>
-  <li><strong>A real robot moves only through the gates.</strong> A teacher, a checked board, robot mode on, a controller that passed SIL for this design, and the robot on a stand.</li>
-  <li><strong>Nothing to install.</strong> Studio runs in the browser. Browser flashing needs Chrome or Edge on a computer.</li>
-</ul>

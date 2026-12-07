@@ -3,14 +3,14 @@
 </style>
 <div class="shape-lab">
 <p><a href="08-analysis-simulation.md">← Drawing lesson</a> · <a href="README.md">Course contents</a></p>
-<h1>Pan–tilt pen: 2D shape lab</h1>
-<p class="scope"><strong>Teaching geometry, no hardware connection.</strong> Preview the commanded path of an ideal intersecting-axis mechanism with a passive axial pen slide. Loaded Studio traces are separately labelled model response. Neither line is measured ink or physical servo feedback. Nothing here sends AI, PWM or payment requests.</p>
+<h1>Draw a path for the two-MG90S pen</h1>
+<p class="scope">Choose a shape on upright paper. The blue line is the target, and the green dot plays the planned stroke. Load an experiment record to see where the two simulated joint angles point on the page. To measure ink, use the paper procedure in lesson 11.</p>
 <div class="lab-grid">
 <section aria-label="Paper-space drawing">
-<canvas id="paper" width="800" height="640" role="img" aria-label="Planned drawing on upright paper and any loaded model response"></canvas>
-<p class="legend"><span>● Blue: Cartesian plan, 24 intervals</span><span>● Orange: loaded Studio model response</span><span>● Green: current ideal pen target</span></p>
+<canvas id="paper" width="800" height="640" role="img" aria-label="Planned circle or square and any recorded two-axis model trace projected on upright paper"></canvas>
+<p class="legend"><span>● Blue · target on paper</span><span>● Orange · saved servo model response</span><span>● Green · current planned point</span></p>
 <div><button id="lab-play" type="button">Play ideal path</button><button id="lab-reset" type="button">Reset preview</button><button id="lab-export" type="button">Download control YAML</button><button id="lab-csv" type="button">Download target CSV</button></div>
-<p id="lab-message" role="status">Choose a shape, inspect the axes and contact travel, then preview it.</p><p id="lab-error" role="alert"></p>
+<p id="lab-message" role="status">For the first drawing, keep D at 100 mm and the radius or half-size at 10 mm.</p><p id="lab-error" role="alert"></p>
 </section>
 <section aria-label="Shape settings">
 <label>Shape<select id="lab-shape"><option value="circle">Circle</option><option value="square">Square</option></select></label>
@@ -19,19 +19,21 @@
 <label>Reference speed limit (degrees/s)<input id="lab-speed" type="number" min="2" max="20" step="1" value="20"></label>
 <label>Seconds between samples<input id="lab-interval" type="number" min="0.2" max="0.8" step="0.1" value="0.4"></label>
 <div class="readout"><h2>Current target</h2><output id="lab-readout"></output></div>
-<p id="lab-range"></p><p><strong>Channel order:</strong> [pan, tilt]. Positive pan is +Y on the page. Positive tilt raises +X towards +Z, about the −Y joint axis. Joint range: pan±30°, tilt±20°.</p>
+<p id="lab-range"></p><p>At the home pose, the holder points along +X. Positive pan moves toward +Y on the paper. Positive tilt rotates about −Y and raises the pen toward +Z. Commands use <strong>[pan, tilt]</strong> with limits of ±30° and ±20°, respectively.</p>
 </section>
 </div>
-<h2>Target table</h2>
-<p>Use millimetres for D/U/V, radians in the control architecture and degrees only where the interface says degrees. Square sides are sampled before angle conversion. Independent joint speed limiting can still change the actual stroke.</p>
+<h2>Read and export the targets</h2>
+<p>Point 0 and point 24 coincide. A circle has 24 chords. On a square, every sixth interval reaches a corner. The paper coordinates and extra reach are in millimetres. The extra reach is how much farther the tip must extend than at the page centre.</p>
+<p><strong>Download target CSV</strong> exports the selected shape with both angles in radians. The table below displays degrees. <strong>Download control YAML</strong> exports the full controller, updates the selected shape test, and sets the shared reference speed limit for both axes. In Studio, review and save it as <code>control/architecture.yaml</code>, then run the test for that shape. Playing the green dot uses only this page.</p>
 <div class="table-scroll"><table><thead><tr><th>Point</th><th>Time, s</th><th>U / V, mm</th><th>Pan / tilt, degrees</th><th>Extra reach, mm</th></tr></thead><tbody id="lab-points"></tbody></table></div>
-<h2>Load an actual Studio experiment record</h2>
-<p>In Experiments, open a saved result → More details → <strong>Download experiment record</strong>. Load its JSON here. The traces need outputs <code>pan_drive.position</code> and <code>tilt_drive.position</code>. The file is read locally in this browser. The orange trace shows the nominal stroke window from2 s onward; the initial pen-raised approach is omitted. Actual contact timing remains an operator/driver responsibility. The displayed paper distance determines the projection; use the same distance as the saved target-generation source.</p>
+<h2>Overlay a saved model run</h2>
+<p>Open the saved shape result in Studio’s <strong>Experiments → More details → Download experiment record</strong>. Match the shape, size and paper distance to that execution, then select its JSON below. The file stays in your browser. The orange stroke projects recorded <code>pan_drive.position</code> and <code>tilt_drive.position</code> from 2 s onward. The initial approach is omitted. Its colour records the source of the angles, not an observation of pen contact.</p>
 <label>Saved experiment JSON<input id="lab-file" type="file" accept=".json,application/json"></label><p id="lab-loaded" role="status">No Studio record loaded. Only the planned path is displayed.</p><button id="lab-clear" type="button">Clear loaded model data</button>
-<h2>Physical pen and PWM calibration worksheet</h2>
-<p>The pen needs passive axial travel: a rigid tip draws on a sphere. For the default square, corner reach is100.995 mm; a free reach102 mm gives about1.005 mm remaining compression. A3 mm guide stroke and2 mm centre preload are illustrative geometry, not qualified spring-force values. Pen lifting is manual.</p>
-<p>The conversion below is an <strong>illustrative worksheet only</strong>. The neutral, direction, slope and bounds must be replaced by your actual calibrated driver values. The maker page does not qualify universal pulse endpoints.</p>
-<div class="readout" id="lab-calibration"><code>pulse_us = neutral_us + direction × us_per_degree × angle_deg</code><p>Example arithmetic: neutral1500 μs, direction+1, slope10 μs/degree gives1600 μs at+10°. This arithmetic does not authorize that pulse, travel or voltage for your actual servo.</p><p>Board: pending actual selected and supported controller. No physical pins are inferred. Update both channels through its qualified position-servo PWM driver.</p></div>
-<p><a href="11-hardware.md">Read the physical setup, actual board and deployment prerequisites →</a></p>
+<h2>Prepare a physical calibration sheet</h2>
+<p>At D = 100 mm, the tip must reach 100.499 mm at the circle and 100.995 mm at a square corner. A free length of 102 mm leaves about 1.005 mm compression there. A 3 mm usable slide and 2 mm centre preload are example dimensions. Measure travel, force, guide friction and nib contact on the built fixture. An operator lifts the pen between strokes.</p>
+<div class="readout" id="lab-calibration"><strong>Record a separate fit for each MG90S</strong><p><code>pulse_us = neutral_us + direction × us_per_degree × angle_deg</code></p><p>For arithmetic practice only, a 1,500 μs neutral, positive direction and 10 μs/degree give 1,600 μs at +10°. In the real worksheet record your board and driver, neutral, sign, measured slope, allowed pulse limits and joint limits for each channel.</p><p>Mark the page centre, +U and +V. After calibration, measure the square's width and height, each corner offset and the gap where the stroke closes. Keep the original sheet or a photograph with a ruler.</p></div>
+<section id="lab-paper-fixture"><h3>Check the paper and passive slide</h3><p>Zero both axes with the pen clear. Mark O's projection on the page as the centre. Mark +U along +Y and +V upward along +Z. Measure perpendicular distance D from O to the paper, then confirm that the holder centreline points at the centre.</p><div class="table-scroll"><table><thead><tr><th>Measure on the fixture</th><th>Reference at D = 100 mm</th><th>Your measurement</th></tr></thead><tbody><tr><td>Axis intersection to page centre</td><td>100.000 mm</td><td>_____ mm</td></tr><tr><td>Axis intersection to a square corner</td><td>100.995 mm</td><td>_____ mm</td></tr><tr><td>Free tip reach / usable slide travel</td><td>102 / 3 mm, illustrative</td><td>_____ / _____ mm</td></tr><tr><td>Compression at centre / farthest corner</td><td>2.000 / 1.005 mm, illustrative</td><td>_____ / _____ mm</td></tr></tbody></table></div></section>
+<section id="lab-paper-stroke"><h3>Record the first continuous stroke</h3><p>With the pen raised, the qualified operator positions the tip at the first point, waits for settling, lowers it and explicitly starts the stroke. Hold the closing point and lift the pen before repositioning.</p><div class="table-scroll"><table><thead><tr><th>On the paper</th><th>Expected square</th><th>Measure after the run</th></tr></thead><tbody><tr><td>Horizontal / vertical span</td><td>20 mm / 20 mm</td><td>_____ / _____ mm</td></tr><tr><td>Closure gap between ends</td><td>0 mm ideal</td><td>_____ mm</td></tr><tr><td>Largest displacement from its target corner</td><td>0 mm ideal</td><td>_____ mm</td></tr><tr><td>Missed contact or an approach mark</td><td>Continuous single stroke</td><td>________________</td></tr></tbody></table></div></section>
+<p><a href="11-hardware.md">Prepare and qualify the physical pen fixture →</a></p>
 </div>
 <script type="module" src="assets/pan-tilt/shape-lab.js"></script>

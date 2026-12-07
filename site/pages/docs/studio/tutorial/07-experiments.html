@@ -1,6 +1,6 @@
 <!--meta
-title: 7. Read and compare the actual experiments · Beitlab Studio
-description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+title: 7. Find out why a slower tilt axis misses its target · Beitlab Studio
+description: 7. Find out why a slower tilt axis misses its target. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -33,85 +33,75 @@ section: docs
 .studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
 </style>
 <div class="studio-course">
-<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="06-control.html">← Previous</a><a href="index.html">Course contents</a><a href="08-analysis-simulation.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/07-experiments.md">Markdown source</a></nav><h1>7. Read and compare the actual experiments</h1>
-<p><strong>Goal:</strong> change one assumed response parameter and explain the saved result.
-A process can complete normally while its performance criteria fail.</p>
-<h2 id="do-it-yourself-read-the-baseline">Do it yourself: read the baseline</h2>
+<h1>7. Find out why a slower tilt axis misses its target</h1>
+<p>A pen can finish at the correct point and still make the wrong mark on the way there. You will test that idea on the controller from <a href="{{root}}docs/studio/tutorial/06-control.html">lesson 6</a>. Keep the desired motion, speed limit and pan drive fixed. Change only the assumed response of the tilt drive.</p>
+<h2 id="read-the-baseline">Read the baseline</h2>
 <ol>
-<li><p>Open <strong>Control → Experiments</strong> and choose the latest result for <strong>Pan 15 and tilt 10 degrees</strong>.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-list.jpg" aria-label="Open screenshot: Experiments opens the saved execution rather than an unsaved current configuration."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-list.jpg" alt="Experiments opens the saved execution rather than an unsaved current configuration." loading="lazy" decoding="async"></a><figcaption>Experiments opens the saved execution rather than an unsaved current configuration.</figcaption></figure>
+<li><p>Open <strong>Control → Experiments</strong> in your manual project. Choose <strong>Pan 15 and tilt 10 degrees</strong>, then open its latest result. Check that the run belongs to your four-second step experiment. Write down the run identifier or time so you can pick this same baseline again.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiments-list.jpg" aria-label="Open screenshot: Experiments opens the saved two-axis step result for the pen project."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiments-list.jpg" alt="Experiments opens the saved two-axis step result for the pen project." loading="lazy" decoding="async"></a><figcaption>Experiments opens the saved two-axis step result for the pen project.</figcaption></figure>
 </li>
-<li><p>Select the recorded pan and tilt position signals and compare them with the limited command. Check rad versus degrees and the time axis.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-plot.jpg" aria-label="Open screenshot: The saved response plot uses actual experiment samples."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-plot.jpg" alt="The saved response plot uses actual experiment samples." loading="lazy" decoding="async"></a><figcaption>The saved response plot uses actual experiment samples.</figcaption></figure>
+<li><p>In the plot, use <strong>Recorded signal</strong> to inspect <code>path.reference</code> and then <code>pan_drive.position</code> and <code>tilt_drive.position</code>. Time runs horizontally in seconds. Find the change at 0.5 s, the rising reference, and the flat region after the move. Compare each drive with its own channel.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiments-plot.jpg" aria-label="Open screenshot: The saved plot and signal selector let you inspect the command and modeled response over time."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiments-plot.jpg" alt="The saved plot and signal selector let you inspect the command and modeled response over time." loading="lazy" decoding="async"></a><figcaption>The saved plot and signal selector let you inspect the command and modeled response over time.</figcaption></figure>
 </li>
-<li><p>Open Specifications and read the scope, RMS 0.03 rad and final-error 0.01 rad criteria. These are axis-error tests, not ink-path criteria in millimetres.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-spec.jpg" aria-label="Open screenshot: A declared numerical criterion says precisely what was evaluated."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-spec.jpg" alt="A declared numerical criterion says precisely what was evaluated." loading="lazy" decoding="async"></a><figcaption>A declared numerical criterion says precisely what was evaluated.</figcaption></figure>
+<li><p>Open <strong>Specifications</strong>. Read the limits beside their units. The 0.03 rad RMS limit applies across the run. The 0.01 rad final-error limit applies at the end. A larger error during a turn can affect the first measure even if the pen eventually points in the right direction.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiments-spec.jpg" aria-label="Open screenshot: The specifications identify the tested function, reference signal and acceptance limits."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiments-spec.jpg" alt="The specifications identify the tested function, reference signal and acceptance limits." loading="lazy" decoding="async"></a><figcaption>The specifications identify the tested function, reference signal and acceptance limits.</figcaption></figure>
 </li>
-<li><p>Open Logs and then More details → Saved parameters. Check the process output and both saved frequency values of 4.0.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-parameters.jpg" aria-label="Open screenshot: A historical run retains its input settings even after the project changes."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/experiments-parameters.jpg" alt="A historical run retains its input settings even after the project changes." loading="lazy" decoding="async"></a><figcaption>A historical run retains its input settings even after the project changes.</figcaption></figure>
+<li><p>Open <strong>Logs</strong>, then <strong>More details → Saved parameters</strong>. Find <code>pan_drive</code> and <code>tilt_drive</code>. Both response frequencies should read 4 Hz. These settings belong to this execution and stay available when you edit the current file.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiments-parameters.jpg" aria-label="Open screenshot: Saved parameters show which drive settings produced the baseline result."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiments-parameters.jpg" alt="Saved parameters show which drive settings produced the baseline result." loading="lazy" decoding="async"></a><figcaption>Saved parameters show which drive settings produced the baseline result.</figcaption></figure>
 </li>
 </ol>
-<h2 id="do-it-yourself-slow-only-tilt">Do it yourself: slow only tilt</h2>
+<h2 id="change-one-assumption">Change one assumption</h2>
 <ol>
-<li><p>In Files, locate the simulation block for <code>tilt_drive</code>. Change only frequency_hz 4.0 to 0.5. Keep pan, damping, target, duration, rate and criteria unchanged.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-edit.jpg" aria-label="Open screenshot: One assumed tilt response parameter changes; this is not an MG90S PWM frequency."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-edit.jpg" alt="One assumed tilt response parameter changes; this is not an MG90S PWM frequency." loading="lazy" decoding="async"></a><figcaption>One assumed tilt response parameter changes; this is not an MG90S PWM frequency.</figcaption></figure>
+<li><p>In <strong>Files</strong>, open <code>control/architecture.yaml</code>. Inside the <code>tilt_drive</code> component, change its <code>simulation.params.frequency_hz</code> from <code>4.0</code> to <code>0.5</code>. Keep the pan drive at 4 Hz, both damping ratios at 1, and all other entries intact. Save it with the change note “Slow the tilt response for comparison”. <a href="{{root}}assets/studio-tutorial/downloads/architecture-slow.yaml">Compare with the complete one-change file.</a></p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-slow-edit.jpg" aria-label="Open screenshot: The slower architecture changes the tilt drive in the existing controller source."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-slow-edit.jpg" alt="The slower architecture changes the tilt drive in the existing controller source." loading="lazy" decoding="async"></a><figcaption>The slower architecture changes the tilt drive in the existing controller source.</figcaption></figure>
 </li>
-<li><p>Save with an explanatory note, return to Move the pen → Tests and rerun the same step test.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-run.jpg" aria-label="Open screenshot: A new saved run uses the new source revision."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-run.jpg" alt="A new saved run uses the new source revision." loading="lazy" decoding="async"></a><figcaption>A new saved run uses the new source revision.</figcaption></figure>
+<li><p>Return to <strong>Control → Robot functions → Move the pen → Tests</strong>. Select <strong>Pan 15 and tilt 10 degrees</strong> and run it again. Reusing the same test is what lets you attribute a change in performance to the tilt response.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-slow-run.jpg" aria-label="Open screenshot: Rerun the same four-second step test against the revised source."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-slow-run.jpg" alt="Rerun the same four-second step test against the revised source." loading="lazy" decoding="async"></a><figcaption>Rerun the same four-second step test against the revised source.</figcaption></figure>
 </li>
-<li><p>Read the completed result. The slow tilt has approximately 0.046958 rad limited-command RMS, above the 0.03 threshold, although it nearly reaches the final position.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-result.jpg" aria-label="Open screenshot: The process completed but the tilt tracking criterion failed."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/slow-result.jpg" alt="The process completed but the tilt tracking criterion failed." loading="lazy" decoding="async"></a><figcaption>The process completed but the tilt tracking criterion failed.</figcaption></figure>
+<li><p>Read <strong>Test result</strong>. Check which criterion failed, its measured value and its limit. Tilt RMS should be about 0.046958 rad, while its final error is about 0.000120 rad. Pan should still pass. Explain which part of the motion the final sample misses.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-slow-result.jpg" aria-label="Open screenshot: The slow tilt drive exceeds its RMS limit while the final-error criterion still passes."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-slow-result.jpg" alt="The slow tilt drive exceeds its RMS limit while the final-error criterion still passes." loading="lazy" decoding="async"></a><figcaption>The slow tilt drive exceeds its RMS limit while the final-error criterion still passes.</figcaption></figure>
 </li>
-<li><p>Open <strong>Saved runs</strong>, select this run and the earlier baseline, and <strong>Compare selected runs</strong>. Verify the changed tilt frequency alongside the measured values.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/experiment-compare.jpg" aria-label="Open screenshot: Saved comparison preserves both results and identifies the actual changed parameter."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/experiment-compare.jpg" alt="Saved comparison preserves both results and identifies the actual changed parameter." loading="lazy" decoding="async"></a><figcaption>Saved comparison preserves both results and identifies the actual changed parameter.</figcaption></figure>
+<li><p>In <strong>Experiments</strong>, open the step test, expand <strong>Saved runs</strong>, check the baseline and slow runs and choose <strong>Compare selected runs</strong>. Match the frequency change to the two RMS values. Save the comparison for your report. In <strong>Files</strong>, restore the tilt entry to <code>4.0</code> and commit before lesson 8. The saved runs remain available.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiment-compare.jpg" aria-label="Open screenshot: The comparison pairs the change in saved tilt frequency with its measured consequences."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiment-compare.jpg" alt="The comparison pairs the change in saved tilt frequency with its measured consequences." loading="lazy" decoding="async"></a><figcaption>The comparison pairs the change in saved tilt frequency with its measured consequences.</figcaption></figure>
 </li>
 </ol>
+<h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
+<ol>
+<li><p>In the AI project, run and save its baseline first. Ask for the single change below. In the review, keep only the tilt frequency change, apply it, and rerun the step test yourself. Ask the assistant to interpret the two saved runs once both exist. Finally restore the baseline, checking the reverse change before applying.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-experiments.jpg" aria-label="Open screenshot: The experiment brief asks for one parameter change in the project’s existing controller."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-experiments.jpg" alt="The experiment brief asks for one parameter change in the project’s existing controller." loading="lazy" decoding="async"></a><figcaption>The experiment brief asks for one parameter change in the project’s existing controller.</figcaption></figure>
+</li>
+</ol>
+<blockquote>
+<p>Propose changing only tilt_drive.simulation.params.frequency_hz from 4.0 to 0.5 in control/architecture.yaml. Predict how this could affect RMS and final error. After I run the same step test, compare my two saved runs using their actual values. Identify what the experiment measured and help me restore 4.0.</p>
+</blockquote>
+<p><strong>Compare the two projects.</strong> Record these four quantities for each run. Use radians throughout.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Case</th>
-<th>Pan RMS, rad</th>
-<th>Tilt RMS, rad</th>
-<th>Final tilt, rad</th>
-<th>Outcome</th>
+<th>Drive response, pan / tilt</th>
+<th align="right">Pan RMS</th>
+<th align="right">Tilt RMS</th>
+<th align="right">Tilt final error</th>
+<th>Expected outcome</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Assumed 4 Hz / 4 Hz</td>
-<td>0.009875</td>
-<td>0.007906</td>
-<td>less than 0.000001</td>
+<td>4 Hz / 4 Hz</td>
+<td align="right">0.009875</td>
+<td align="right">0.007906</td>
+<td align="right">less than 0.000001</td>
 <td>All four criteria pass</td>
 </tr>
 <tr>
-<td>Assumed 4 Hz / 0.5 Hz</td>
-<td>0.009875</td>
-<td>0.046958</td>
-<td>about 0.000120</td>
-<td>Tilt RMS fails</td>
+<td>4 Hz / 0.5 Hz</td>
+<td align="right">0.009875</td>
+<td align="right">0.046958</td>
+<td align="right">0.000120</td>
+<td>Tilt RMS exceeds 0.03</td>
 </tr>
 </tbody></table></div>
-<p>These are reference mathematical results; your saved execution is the evidence
-for your project. Reaching the end eventually does not establish good tracking
-along the path. Conversely, an angle criterion can pass while paper contact,
-backlash or pen friction still spoils a physical drawing.</p>
-<p>Restore the baseline architecture.yaml and save it before lesson 8. Keep both runs;
-restoring source should not erase the comparison. A run's date, source and settings
-matter more than matching a screenshot's timestamp.</p>
-<h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
-<blockquote>
-<p>Explain the latest baseline and slow-tilt step results using their saved
-parameters and criterion values. Change only tilt_drive.simulation.params.frequency_hz
-from 4 to 0.5 for the comparison; preserve all other inputs. Explain why this response
-frequency is not PWM repetition frequency, and why small final error can coexist
-with failed RMS tracking. After my review, help restore the baseline. Do not
-claim an observed ink trace or a physical servo measurement.</p>
-</blockquote>
-<p>Use the same dimensions, sources and checks as the manual route. Read the proposed
-file in the central review, compare the whole file as well as the diff, keep only
-the intended changes, and use <strong>Apply what I kept</strong> yourself. Then perform the
-same saved build or test. A reply alone is not an executed result.</p>
-<p>Next: <a href="08-analysis-simulation.html">convert 2D shapes into coordinated motion</a>.</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="06-control.html">← Previous</a><a href="index.html">Course contents</a><a href="08-analysis-simulation.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/07-experiments.md">Markdown source</a></nav>
+<p>If both RMS values change, inspect the saved settings and verify that both records use the same test. If all four values match, check whether you selected the same run twice or forgot to commit the edit. A slower model response changes the assumed mechanics. It leaves the 50 Hz component rate and the physical driver's calibration unchanged.</p>
+<p>Continue to <a href="{{root}}docs/studio/tutorial/08-analysis-simulation.html">lesson 8 to drive the same controller around a circle and a square</a>.</p>
+
+<nav class="course-nav" aria-label="Documentation"><a href="{{root}}docs/studio/tutorial/06-control.html">← Previous</a><a href="{{root}}docs/studio/tutorial/index.html">Course contents</a><a href="{{root}}docs/studio/tutorial/08-analysis-simulation.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/07-experiments.md">Markdown source</a></nav>
 </div>

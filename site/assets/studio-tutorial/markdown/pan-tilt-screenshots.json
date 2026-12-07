@@ -1,716 +1,14 @@
 {
-  "home": {
-    "image": "assets/pan-tilt/home.jpg",
-    "caption": "My robots: choose Build manually for the first project.",
-    "sha256": "02b3b5ec5203aac0fe451e4df35fa91c0c633b9e6a93aac19965ff48d33f8ff1",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "new-project": {
-    "image": "assets/pan-tilt/new-project.jpg",
-    "caption": "Name the private project Pan\u2013tilt pen \u2014 manual.",
-    "sha256": "ae0f6122e910e5eb729d0fa05062ecc30fbcffd7d5e342290fccc3a6bcdb2d6b",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "workspace": {
-    "image": "assets/pan-tilt/workspace.jpg",
-    "caption": "The empty Part workshop is ready for the first designed part.",
-    "sha256": "cc57a375040efb296d60778b03ca4b612804a4a85d6f96d7c0549d48dcd396a6",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "cad-base-1": {
-    "image": "assets/pan-tilt/cad-base-1.jpg",
-    "caption": "base feature 1: add rectangle, XY, offset [0, 0, 0] mm.",
-    "sha256": "c4fd2b69618fb3b4c841f8a1f3cc72ea7453759987a3b669eed1b32aed592574",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "extrude-base-1": {
-    "image": "assets/pan-tilt/extrude-base-1.jpg",
-    "caption": "Finish sketch, use Forward depth 4 mm, then Apply.",
-    "sha256": "6bed2b4e746e5e87a9f6f1070db29e8fa4d16765ed80c7922b2b3c8cbe768ded",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "history-base": {
-    "image": "assets/pan-tilt/history-base.jpg",
-    "caption": "Read the ordered feature history for base.",
-    "sha256": "53e533bc69ecfd674337d38eeef946d35b0c3c370941864ff9e22ffa4361e684",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "cad-pan_yoke-1": {
-    "image": "assets/pan-tilt/cad-pan_yoke-1.jpg",
-    "caption": "pan_yoke feature 1: add rectangle, XY, offset [0, 0, 0] mm.",
-    "sha256": "b36a008fbeafe77efa2f2b631b9d1b41b6d4582750358f1e47012d4099079aee",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "extrude-pan_yoke-1": {
-    "image": "assets/pan-tilt/extrude-pan_yoke-1.jpg",
-    "caption": "Finish sketch, use Forward depth 3 mm, then Apply.",
-    "sha256": "b4111d6522bae793040b07d1d557fc1f7c7919a44e92a1cf6960c072721801a2",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "cad-pan_yoke-2": {
-    "image": "assets/pan-tilt/cad-pan_yoke-2.jpg",
-    "caption": "pan_yoke feature 2: add rectangle, XY, offset [0, -16.5, 3] mm.",
-    "sha256": "2e53b7675184c239dd04f3846a9db79c764731e316c0c51bc2f4fd57e76503d5",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "extrude-pan_yoke-2": {
-    "image": "assets/pan-tilt/extrude-pan_yoke-2.jpg",
-    "caption": "Finish sketch, use Forward depth 30 mm, then Apply.",
-    "sha256": "e0a985cd2e68d79307db6dfe36b10a86e745ca55294f34fac3f14a8fa45a0805",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "cad-pan_yoke-3": {
-    "image": "assets/pan-tilt/cad-pan_yoke-3.jpg",
-    "caption": "pan_yoke feature 3: add rectangle, XY, offset [0, 16.5, 3] mm.",
-    "sha256": "1f4b1776c29b6dd49216c134ab11b97ef09497ad668e08bd00f8bedf9aa0c39c",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "extrude-pan_yoke-3": {
-    "image": "assets/pan-tilt/extrude-pan_yoke-3.jpg",
-    "caption": "Finish sketch, use Forward depth 30 mm, then Apply.",
-    "sha256": "222ce08087122a21465314336e706162d863e355aee150357bb7026d3470ac32",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "cad-pan_yoke-4": {
-    "image": "assets/pan-tilt/cad-pan_yoke-4.jpg",
-    "caption": "Nominal diameter12 XZ clearance bores through both ears; real servo interfaces still need measurement.",
-    "sha256": "e6b5f66a061a74fee1f485973d127a1cfa9eac1f6ef3a7fff9df6048ec3f1e68",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "extrude-pan_yoke-4": {
-    "image": "assets/pan-tilt/extrude-pan_yoke-4.jpg",
-    "caption": "Forward36 cuts fromY+18 toY\u221218 through both ears.",
-    "sha256": "225654a98246869174bf772c5243b00778eb1b056ab09db98a7b99f560b65095",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "history-pan_yoke": {
-    "image": "assets/pan-tilt/history-pan_yoke.jpg",
-    "caption": "Read the ordered feature history for pan_yoke.",
-    "sha256": "550e127ebab97e8f55d990dbbb70024f6dc41472609266285281bf062f1da5b3",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "cad-pen_holder-1": {
-    "image": "assets/pan-tilt/cad-pen_holder-1.jpg",
-    "caption": "pen_holder feature 1: add rectangle, YZ, offset [0, 0, 0] mm.",
-    "sha256": "7d444e5b03962643d5090bd6b897c809422155d74c2b64e0a22cfdf762338b1d",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "extrude-pen_holder-1": {
-    "image": "assets/pan-tilt/extrude-pen_holder-1.jpg",
-    "caption": "Finish sketch, use Forward depth 8 mm, then Apply.",
-    "sha256": "74de4a8dc8f186f8244471ee43cff4dab2974aa2c4d67ebb68bdcd2292e2b62a",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "cad-pen_holder-2": {
-    "image": "assets/pan-tilt/cad-pen_holder-2.jpg",
-    "caption": "pen_holder feature 2: add circle, YZ, offset [8, 0, 0] mm.",
-    "sha256": "e775e887022a3dbeb099e855d2ef99e3ceecc760e487b769e3a5283d93ef812c",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "extrude-pen_holder-2": {
-    "image": "assets/pan-tilt/extrude-pen_holder-2.jpg",
-    "caption": "Finish sketch, use Forward depth 30 mm, then Apply.",
-    "sha256": "7ec0be3e9f9e9beeaa64f7d016c06d9d3bc21aa35d55d0e191a0b79e30604431",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "cad-pen_holder-3": {
-    "image": "assets/pan-tilt/cad-pen_holder-3.jpg",
-    "caption": "pen_holder feature 3: cut circle, YZ, offset [0, 0, 0] mm.",
-    "sha256": "77ef1b0dab47e158f496bfc75f8bf300f7fcfb015257a3f788b9bfbe8b636d8b",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "extrude-pen_holder-3": {
-    "image": "assets/pan-tilt/extrude-pen_holder-3.jpg",
-    "caption": "Finish sketch, use Forward depth 38 mm, then Apply.",
-    "sha256": "a032e1e016d7a91cbb7d7e16b582afc2c4f501041036a829b4cccbca2218f488",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "history-pen_holder": {
-    "image": "assets/pan-tilt/history-pen_holder.jpg",
-    "caption": "Read the ordered feature history for pen_holder.",
-    "sha256": "69789dafaf62e53a9157a2c1132bdf5268d768abc4fab3f4f1f10cfe674dbf05",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "joint-pan": {
-    "image": "assets/pan-tilt/joint-pan.jpg",
-    "caption": "Exact pan local anchors, axis and conservative travel limits.",
-    "sha256": "8d61a276f639c287179015672fa95794f7725fdf4eb2b34f01281c282843c82b",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "joint-tilt": {
-    "image": "assets/pan-tilt/joint-tilt.jpg",
-    "caption": "Exact tilt local anchors, axis and conservative travel limits.",
-    "sha256": "4b62b4b3a2649505d5d02219bfa97d725784400303dc7d1b702b17f70faf814c",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "cad-result": {
-    "image": "assets/pan-tilt/cad-result.jpg",
-    "caption": "Read the actual completed CAD checks and their scope.",
-    "sha256": "462a28b32f3faabef0fe1113d470d92532f9d9103c1cf848bbc143e19c35bb63",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "model-result": {
-    "image": "assets/pan-tilt/model-result.jpg",
-    "caption": "A connected three-link model with two passive joints.",
-    "sha256": "ad45b4de4b3db5ed39b4e384c93db87c3fb4f5f79521092ff8da28fee5d386bd",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "model-pan": {
-    "image": "assets/pan-tilt/model-pan.jpg",
-    "caption": "Pan turns about +Z; yoke and holder move together.",
-    "sha256": "cfd6e7ac447b68cbf3b78e69b2f53f7b39933a48c3860e60526c860434d65c59",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "model-both": {
-    "image": "assets/pan-tilt/model-both.jpg",
-    "caption": "Positive tilt about \u2212Y raises the holder.",
-    "sha256": "ed488e01812763a870e6fdedd07ff2439b7da11b1f66eeed0332cc0ac911623a",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "model-zero": {
-    "image": "assets/pan-tilt/model-zero.jpg",
-    "caption": "Return both axes to zero before comparisons and exports.",
-    "sha256": "e7be97c1bd7201700439069d43c87cd2c61eeff892c8901908d36299617b5457",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "model-collisions": {
-    "image": "assets/pan-tilt/model-collisions.jpg",
-    "caption": "Keep the browser collision guard enabled; adjacent links are excluded.",
-    "sha256": "cec52887a766731be5d8855afe71a470356211c98738f2d630b3add4b745a34a",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "model-export": {
-    "image": "assets/pan-tilt/model-export.jpg",
-    "caption": "Download the built articulated model and its meshes.",
-    "sha256": "147dbc11a023079507352150e58f8fe18b1b0f27a2e150b9366e794c2d392cc8",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "files-start": {
-    "image": "assets/pan-tilt/files-start.jpg",
-    "caption": "Files exposes the saved native project sources.",
-    "sha256": "3fa800cc085ba4e83db9677f5b11bd1669e2dc8164651a6aebf21c8db1cbb8f5",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "files-cad": {
-    "image": "assets/pan-tilt/files-cad.jpg",
-    "caption": "Read the saved three-part and two-joint source before editing it.",
-    "sha256": "c33e1e4fb9609351fec6150226513b2ef498b4fda282efaf4a6596a36ba9ada7",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "ai-project": {
-    "image": "assets/pan-tilt/ai-project.jpg",
-    "caption": "The updated exact CAD brief is ready in a separate project; no AI prompt has been sent.",
-    "sha256": "4ce2b486b28ce67444b813f55912644770a1450411c5cb10cfdba4a84aeff3ca",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "library-mg90s": {
-    "image": "assets/pan-tilt/library-mg90s.jpg",
-    "caption": "Read the actual MG90S purchased envelope and source notes.",
-    "sha256": "616eafb95f10e0bb7a370302f5fa6d29abbd1e88bec43e651c1f0e87fcab8a80",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "files-hardware": {
-    "image": "assets/pan-tilt/files-hardware.jpg",
-    "caption": "The hardware list declares two purchased servo instances and their host frames.",
-    "sha256": "35f461cc749b16d8d09866b5e2bd1883eee2adad9735991b2cfe62d3cd3e523c",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "hardware-requirements": {
-    "image": "assets/pan-tilt/hardware-requirements.jpg",
-    "caption": "State the actual pen task and unresolved physical measurements.",
-    "sha256": "d854770690d6d87431094cd636e1009dd8622d4b63bb16e5fc4baf2e266468a6",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "hardware-electronics": {
-    "image": "assets/pan-tilt/hardware-electronics.jpg",
-    "caption": "No physical board or pin/driver capability is inferred from this model-only project.",
-    "sha256": "70f3eca7ac47f091b29771a8c5f005f4440940f76b7a85c94a8921b417929715",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "hardware-firmware": {
-    "image": "assets/pan-tilt/hardware-firmware.jpg",
-    "caption": "Read the actual firmware prerequisites and unavailable inputs.",
-    "sha256": "bda7677489e11bcd69d637d578817a1c09a4008cffa7674c5a39c985aee6be44",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "hardware-blockers": {
-    "image": "assets/pan-tilt/hardware-blockers.jpg",
-    "caption": "The course has no qualified physical board, evaluation or permitted motion path.",
-    "sha256": "1c84b792f06ef55a158f2214ab334545d2e32c7bdd9658821742e71fcb169740",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "cad-servos": {
-    "image": "assets/pan-tilt/cad-servos.jpg",
-    "caption": "Three designed parts and two purchased MG90S references, with open mechanical qualifications.",
-    "sha256": "e0175ffd869b1bda0422a5f01127905e68c0530d20f4452fdd7ddf53b4c449a0",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "cad-step": {
-    "image": "assets/pan-tilt/cad-step.jpg",
-    "caption": "Download exact geometry separately from the designed-parts ZIP.",
-    "sha256": "b0b351616c0bf63e6103150c9cf386092cb459696a065b2b897d63bd1b785f3d",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "model-servos": {
-    "image": "assets/pan-tilt/model-servos.jpg",
-    "caption": "Purchased servo cases follow their host links; the joints remain passive.",
-    "sha256": "45d02de2b7e4598a747bf586592c624ba2eed899f68a3e887b2b6f8da5383356",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "edit-sleeve": {
-    "image": "assets/pan-tilt/edit-sleeve.jpg",
-    "caption": "Lengthen the sleeve30\u219234 without moving its start or the joint axis.",
-    "sha256": "4a8fcc5853760fc184e57db68d31ab630914a90af962fdf2b4d84b2a0e57f969",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "edit-bore": {
-    "image": "assets/pan-tilt/edit-bore.jpg",
-    "caption": "Extend the through bore38\u219242 to match the longer sleeve.",
-    "sha256": "a0dfef7882f9a6188d642cfcaedbc60376a5978f5644c634c272dddebc9c0cdc",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "history": {
-    "image": "assets/pan-tilt/history.jpg",
-    "caption": "Read saved source history and the previous baseline checkpoint.",
-    "sha256": "8c3d2e99e413327d029f675ae826f4fb743c66ac6adc35750957216fc127110b",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "version": {
-    "image": "assets/pan-tilt/version.jpg",
-    "caption": "A named project version must be assessed against actual current evidence.",
-    "sha256": "68b044f74ba18619553294519e117244e3628ba1c88b96a1c4bcfeccd676ee73",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "control-new-file": {
-    "image": "assets/pan-tilt/control-new-file.jpg",
-    "caption": "Create the exact supported control/architecture.yaml path.",
-    "sha256": "949538064adf1d6e19dea7c20189a2b2cf596fd3a1e2d43991b5161d6e29cc12",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "control-source": {
-    "image": "assets/pan-tilt/control-source.jpg",
-    "caption": "The full source includes two resources, four components and three experiments.",
-    "sha256": "597eaaf31b6f445c0b2fdeb524c843c2f79bb904b82c1b1ea8a18e0d4f8a3643",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "control-target": {
-    "image": "assets/pan-tilt/control-target.jpg",
-    "caption": "The target is an ordered [pan,tilt] vector in radians.",
-    "sha256": "cc7c6097e664266160f090e75a4dbd9a4d54fee324634b9000da75d44944d3fa",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "control-resources": {
-    "image": "assets/pan-tilt/control-resources.jpg",
-    "caption": "Position resources stay explicitly unbound to physical joints.",
-    "sha256": "f5dec42363f85fc4c3bc221e28ba3233521b1ec0a073813c5e083d7cf5da4920",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "control-model": {
-    "image": "assets/pan-tilt/control-model.jpg",
-    "caption": "Frequency4Hz and damping1 are assumed response values, not PWM settings.",
-    "sha256": "99bf9bdd5df2d3855a6542c4f85507d14a9f8e27e34de1fec6ba5bddbbae5146",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "import-urdf": {
-    "image": "assets/pan-tilt/import-urdf.jpg",
-    "caption": "Read the actual two-axis portable URDF report, warnings and inferred fields.",
-    "sha256": "736038010809b71fef858aec169cd54a77a7a7ab4a6736cad2b1fdc19ad14cf2",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "import-create": {
-    "image": "assets/pan-tilt/import-create.jpg",
-    "caption": "A separate name, fixed base and truthful source-rights declaration precede Create robot.",
-    "sha256": "b00e9e7e7b2459bbcad4c39a72c9b906d6fe10280d792bd2679fc4904a157cbd",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "import-model": {
-    "image": "assets/pan-tilt/import-model.jpg",
-    "caption": "The imported model preserves pan and tilt names, signs and ranges.",
-    "sha256": "802ffc2890c37461e0ecfe18ce8bf823c61d5320508b337cd34630b5c1e67353",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "import-step": {
-    "image": "assets/pan-tilt/import-step.jpg",
-    "caption": "STEP geometry is inspected separately from its inferred joint description.",
-    "sha256": "6030ca201ccafb9e61c69d9cf2cdddb64686a89a92573ad7860e4fdad702b0eb",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "import-step-review": {
-    "image": "assets/pan-tilt/import-step-review.jpg",
-    "caption": "Read the actual proposed STEP joint source; appearance does not qualify an articulation.",
-    "sha256": "f1c789b47c403c3bb25fef29b4af07dd7317b60310de4c385a04c7cc7f80f924",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "import-loose": {
-    "image": "assets/pan-tilt/import-loose.jpg",
-    "caption": "Three designed STLs are imported with explicit millimetre units and estimated density.",
-    "sha256": "44df66ec5d001396de067f9c1f91fcdf67edcc7d3bbd21ff65ba213b773bb2ed",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "assemble-tree": {
-    "image": "assets/pan-tilt/assemble-tree.jpg",
-    "caption": "Loose geometry starts in an assembly tree; this is not the accepted native joint tree.",
-    "sha256": "4f55a8579fd65a18df7ba124c317ea7f08934eb53bec932c6d78c54faecc2e84",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "assemble-part": {
-    "image": "assets/pan-tilt/assemble-part.jpg",
-    "caption": "Read actual feature descriptions and the staging residual before attempting placement.",
-    "sha256": "d32cc060972172e1483524dc9ec7adb4bf73e3b91b0f6b9801f637af67dd8c30",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "control-graph": {
-    "image": "assets/pan-tilt/control-graph.jpg",
-    "caption": "The named function shows the typed target, rate limiter and two assumed position drives.",
-    "sha256": "f62c9ad9bab287a3dee03cac0a98062b984181eb49ed6c907390f650854d602a",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "control-run": {
-    "image": "assets/pan-tilt/control-run.jpg",
-    "caption": "Run the declared two_axis_step experiment through Studio\u2019s sandbox.",
-    "sha256": "df86d6a8768bbcce5f9fe0b15a92b18c36d2150f9d92855c09e0ec003b26cb95",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "control-result": {
-    "image": "assets/pan-tilt/control-result.jpg",
-    "caption": "Read the completed two_axis_step criteria and their actual scope.",
-    "sha256": "4cfb8bf8c437da9b5efacf026193d5c28caefbec1444229828cbc4de17305147",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "experiments-list": {
-    "image": "assets/pan-tilt/experiments-list.jpg",
-    "caption": "Experiments retains the declared tests and their saved results.",
-    "sha256": "c712a545b890bb9f20caf77102f14a6a0685bfbed1d59032f8d18f5a646e9f61",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "experiments-plot": {
-    "image": "assets/pan-tilt/experiments-plot.jpg",
-    "caption": "Saved plots display the actual recorded model samples.",
-    "sha256": "e79c72c480034f97d16fc1132568a1bcf9d147443581466767b893dec66aff16",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "experiments-spec": {
-    "image": "assets/pan-tilt/experiments-spec.jpg",
-    "caption": "Read this execution\u2019s scope and exact numerical criteria.",
-    "sha256": "f110b12f5f37393ca8ff16c49373bb589049a21670af0c3213cac1ba8db14b22",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "experiments-parameters": {
-    "image": "assets/pan-tilt/experiments-parameters.jpg",
-    "caption": "Saved parameters belong to this execution, even after the current source changes.",
-    "sha256": "2d8e5913314a2ea49aa779174c6865720c60863e310bea21f77e39d4e1c4a17e",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "slow-edit": {
-    "image": "assets/pan-tilt/slow-edit.jpg",
-    "caption": "Change only the assumed tilt response frequency4\u21920.5Hz.",
-    "sha256": "2714c170f76676f6a929fac1b71c9a16728856d64888933c40d0145568553b5e",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "slow-run": {
-    "image": "assets/pan-tilt/slow-run.jpg",
-    "caption": "Run the declared two_axis_step experiment through Studio\u2019s sandbox.",
-    "sha256": "eef4067b862f0763f77c411251c6e44bceeb416e8dc9f256af93e32ad392260e",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "slow-result": {
-    "image": "assets/pan-tilt/slow-result.jpg",
-    "caption": "Read the completed two_axis_step criteria and their actual scope.",
-    "sha256": "66d6cca4b8f9b98d5e8af9e08723ab53a99f460447d17f4aa677d4f55631b2bb",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "experiment-compare": {
-    "image": "assets/pan-tilt/experiment-compare.jpg",
-    "caption": "The saved comparison shows a tilt-only frequency change and its failed RMS criterion.",
-    "sha256": "b33cf6f1aaef1108810cb84230da886ee162e2c70322ca6dbb29c1fc8ed81c57",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "circle-run": {
-    "image": "assets/pan-tilt/circle-run.jpg",
-    "caption": "Run the declared circle_trace experiment through Studio\u2019s sandbox.",
-    "sha256": "bc83b6f86dd6d7a7cbadeee0e1efb3bdd6aa308faebc97c5bb91b29ddc057c22",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "circle-result": {
-    "image": "assets/pan-tilt/circle-result.jpg",
-    "caption": "Read the completed circle_trace criteria and their actual scope.",
-    "sha256": "ce1fe5b35549537c4ae540cc05fe1456c75f87b80f359e7a6a81e7041f4761dd",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "square-run": {
-    "image": "assets/pan-tilt/square-run.jpg",
-    "caption": "Run the declared square_trace experiment through Studio\u2019s sandbox.",
-    "sha256": "d013d7b6905e463e0ea50970b4e6fc08928c58db020ef80c960ab1241011563a",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "recipe-rectangle": {
-    "image": "assets/pan-tilt/recipe-rectangle.jpg",
-    "caption": "Draw approximately, then enter the exact64\u00d754mm dimensions.",
-    "sha256": "71387335b1b8c27edde2088cc8087eb06e871f7720c02ab82f49b650bfbe7881",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "recipe-dimension": {
-    "image": "assets/pan-tilt/recipe-dimension.jpg",
-    "caption": "An exact dimension and sketch Undo/Redo apply within the active sketch.",
-    "sha256": "4a1841e253aad73ffa969db58d3ad83d78c6d9358262d40bb5d0f1abe946e131",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "square-result": {
-    "image": "assets/pan-tilt/square-result.jpg",
-    "caption": "Read the completed square_trace criteria and their actual scope.",
-    "sha256": "236d6dc34d11576db8a6b2e30b21a8dcc91a8e5e62f65140ea1d11eb98951863",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "recipe-outline": {
-    "image": "assets/pan-tilt/recipe-outline.jpg",
-    "caption": "Finish a closed outline before trying to extrude it.",
-    "sha256": "61f6e7207b830dd638e162971545b2f050b3cd55483bf8fe16738cc6edfc862e",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "recipe-constraint": {
-    "image": "assets/pan-tilt/recipe-constraint.jpg",
-    "caption": "Apply the supported Horizontal constraint to the selected edge.",
-    "sha256": "8d4a2f6f3715fb8327da012911324d1a6fffc1108fe5d61267eddd80b2cd9f19",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "shape-artifacts": {
-    "image": "assets/pan-tilt/shape-artifacts.jpg",
-    "caption": "Download experiment record includes the verified saved model traces and source context.",
-    "sha256": "dca46840564b33028406d04600faf9debd71c1baa7c2b6c33637c46f87c5c30b",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "recipe-pattern": {
-    "image": "assets/pan-tilt/recipe-pattern.jpg",
-    "caption": "Two nominal diameter3 mounting holes are spaced52mm along sketchU.",
-    "sha256": "6946ee391b4ec2777653147972fb4f3c7f24b674c971b3e2c71185bf64b0b086",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "square-slow-run": {
-    "image": "assets/pan-tilt/square-slow-run.jpg",
-    "caption": "Run the declared square_trace experiment through Studio\u2019s sandbox.",
-    "sha256": "6e63125edef543d4d574b2280c9252dbd4e4718276ab3fbf3c49ac2d705ad945",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "recipe-preview": {
-    "image": "assets/pan-tilt/recipe-preview.jpg",
-    "caption": "Inspect both actual through holes in the native single-part solid.",
-    "sha256": "1d07172496b91ed2bfbdc54fb01bd892fb0c0f496a0d17c511fed41d6611ddf2",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "shape-lab-circle": {
-    "image": "assets/pan-tilt/shape-lab-circle.jpg",
-    "caption": "The shape lab is an ideal Cartesian plan, not live hardware or an ink trace.",
-    "sha256": "044f73e173fbff5c4f712f72ff390dad98a78e7bc4824e7f3af3cf12930f2517",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
-  },
-  "shape-lab-angles": {
-    "image": "assets/pan-tilt/shape-lab-angles.jpg",
-    "caption": "Inspect [pan,tilt] angle order, ranges and required axial travel.",
-    "sha256": "be4e336315a13daddbbf4916fe43ff626916bbdad4d8c4d7a864c39a82d9aeeb",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
-  },
-  "shape-lab-square": {
-    "image": "assets/pan-tilt/shape-lab-square.jpg",
-    "caption": "Square sides are sampled in Cartesian space before the inverse angle mapping.",
-    "sha256": "c0d7b194a953f9c8c1fce8943311731d6f2ab456485fe123329470d4a1611d6a",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
-  },
-  "shape-table": {
-    "image": "assets/pan-tilt/shape-table.jpg",
-    "caption": "The same target table gives millimetres, degrees and passive reach.",
-    "sha256": "c361f9a8d2d7736dee4a6004b8d98f3ad591a40ac4f9dd2cf27f96f96544d951",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
-  },
-  "shape-lab-result": {
-    "image": "assets/pan-tilt/shape-lab-result.jpg",
-    "caption": "Orange comes from an actual loaded Studio model record; no physical feedback or measured ink is claimed.",
-    "sha256": "c1a6338fd3a6978a2aa954605b53a8eef78590cce8a87f5f38d354f5c11719cf",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
-  },
-  "hardware-calibration": {
-    "image": "assets/pan-tilt/hardware-calibration.jpg",
-    "caption": "Illustrative calibration worksheet: actual pulse limits and driver values must be measured.",
-    "sha256": "b24cbe3b835cf8d20c97820cba9d80e64651c9ba3e2ee334e7dc6b2d32cfe6fe",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled."
-  },
-  "square-slow-result": {
-    "image": "assets/pan-tilt/square-slow-result.jpg",
-    "caption": "Read the completed square_trace criteria and their actual scope.",
-    "sha256": "edf98a1b64d137e668a7ece2aa3fa04478c5ebe437a85c3bad439307be92b85e",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "square-slow": {
-    "image": "assets/pan-tilt/square-slow.jpg",
-    "caption": "The slow-tilt square completed, with the actual model tracking criterion failed.",
-    "sha256": "f26a3d33316f42b8b93a9b0083e010b8e30e81de20d6d2f981a180faefc1bda9",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-workspace": {
-    "image": "assets/pan-tilt/bc-workspace.jpg",
-    "caption": "The beitlab CAD timeline holds the dimensioned sketches and extrusions.",
-    "sha256": "481784d8cd96dbe41d0f87bbd655f8b8db13405e91da5f7bb2c24f54c36af38b",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-base-sketch": {
-    "image": "assets/pan-tilt/bc-base-sketch.jpg",
-    "caption": "Open the native base sketch and inspect the four connected edges.",
-    "sha256": "67a28d5b09f7ca0382d499766e9337c5f7a9c17b8a062b81cffb9f4274c6e686",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-base-1": {
-    "image": "assets/pan-tilt/bc-base-1.jpg",
-    "caption": "base 1: confirm the operation and set the distance to 4 mm.",
-    "sha256": "867e39a95d97692f89f2875c81250d96cdea4915f29d09a93ec398487cf0a971",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-pan_yoke-1": {
-    "image": "assets/pan-tilt/bc-pan_yoke-1.jpg",
-    "caption": "pan_yoke 1: confirm the operation and set the distance to 3 mm.",
-    "sha256": "a81a18a18f4837ff5e35fd6d5023f7f9399d5702fea474709d0b1c6a22d2a4d2",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-pan_yoke-2": {
-    "image": "assets/pan-tilt/bc-pan_yoke-2.jpg",
-    "caption": "pan_yoke 2: confirm the operation and set the distance to 30 mm.",
-    "sha256": "cd24bda57ab72fb192a44785104703947c02360fff2ef63214ccf2bd0b6277dc",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-pan_yoke-3": {
-    "image": "assets/pan-tilt/bc-pan_yoke-3.jpg",
-    "caption": "pan_yoke 3: confirm the operation and set the distance to 30 mm.",
-    "sha256": "a3822f96bfcda28a911e1077c3807d8916add1505043eaea2a55bcd9b7aa0457",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-pan_yoke-4": {
-    "image": "assets/pan-tilt/bc-pan_yoke-4.jpg",
-    "caption": "pan_yoke 4: confirm the operation and set the distance to 36 mm.",
-    "sha256": "5eb2cdf9fa006e76b7833897d3f8feebfd4852eaa4ded57209ebe3bff687e0e5",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-pen_holder-1": {
-    "image": "assets/pan-tilt/bc-pen_holder-1.jpg",
-    "caption": "pen_holder 1: confirm the operation and set the distance to 8 mm.",
-    "sha256": "a7fd0a201b943c69d072d2ae9fcf7b8afad18fcd2385323322f304f8f6eeb435",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-pen_holder-2": {
-    "image": "assets/pan-tilt/bc-pen_holder-2.jpg",
-    "caption": "pen_holder 2: confirm the operation and set the distance to 30 mm.",
-    "sha256": "f67553012176f21c308cd447588ebd5f9ee73a6fcc9ea534e7f38dffad18a2f8",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-pen_holder-3": {
-    "image": "assets/pan-tilt/bc-pen_holder-3.jpg",
-    "caption": "pen_holder 3: confirm the operation and set the distance to 38 mm.",
-    "sha256": "4c97580576e67311d3b8fcd253722f97cde7e91218c1a13f8af6053beca21b37",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-solids": {
-    "image": "assets/pan-tilt/bc-solids.jpg",
-    "caption": "The saved three-body model is ready for its component and joint tree.",
-    "sha256": "550001f3bb297fde5719af0f2f26921bfc24cafd628f7203851b13c5e88aa07a",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-new-project": {
-    "image": "assets/pan-tilt/bc-new-project.jpg",
-    "caption": "The manual course project starts in beitlab CAD.",
-    "sha256": "a128467f7f9f7c668fb4d95e3cf032de866a5a207272087361fa47e52d469a41",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-joint-pan": {
-    "image": "assets/pan-tilt/bc-joint-pan.jpg",
-    "caption": "The pan hinge in the beitlab CAD timeline.",
-    "sha256": "11a14cb85bfce62a71963eba047ba38e5b21ccc7927ec81d8946cf39937400e6",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-joint-tilt": {
-    "image": "assets/pan-tilt/bc-joint-tilt.jpg",
-    "caption": "The tilt hinge in the beitlab CAD timeline.",
-    "sha256": "858d4a48a6ed2afabd873872b002505b299b3a06b96f84d851421186d0fb2ac4",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-servos": {
-    "image": "assets/pan-tilt/bc-servos.jpg",
-    "caption": "Three designed parts and the two purchased MG90S reference bodies in beitlab CAD.",
-    "sha256": "4fbb5c86c9e194a8b0e76421902db101b5aed55fcbdaa566b32ecb9d925eb349",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-files": {
-    "image": "assets/pan-tilt/bc-files.jpg",
-    "caption": "Files shows cad/bettercad.json alongside the project history.",
-    "sha256": "0d7ad2a922cbeb18199e771dabeae7ed21114a871fea8029981f62ec9776b601",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-file-edit": {
-    "image": "assets/pan-tilt/bc-file-edit.jpg",
-    "caption": "Save the edited beitlab CAD source as a project commit with a change note.",
-    "sha256": "56bdc6a31bc204a6fd5f70c4b548a8ec6bee324acc4ec997fb85c506fa34c6f1",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-revise-2": {
-    "image": "assets/pan-tilt/bc-revise-2.jpg",
-    "caption": "Set the sleeve depth to 34 mm.",
-    "sha256": "978cca2bb2b7525ab32b959a2833f3350fe8f44089f7ba62a8e360e03fc2a01d",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-revise-3": {
-    "image": "assets/pan-tilt/bc-revise-3.jpg",
-    "caption": "Set the through bore depth to 42 mm.",
-    "sha256": "1aaf6e7d87af7f1f3475392f68f5ed243c240e898b11e3826baeb3e351fb55c1",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
   "bc-history": {
     "image": "assets/pan-tilt/bc-history.jpg",
     "caption": "History includes the saved beitlab CAD revision.",
     "sha256": "9b8ff1475f070aa70ce37ed7ebc5e39a483ad42fc47193951772dcf49a0c038c",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-version": {
-    "image": "assets/pan-tilt/bc-version.jpg",
-    "caption": "A named version records the intended source checkpoint.",
-    "sha256": "b8082cad29db0aff2d7a7940161f8700439d865c3dcad59b0d7e46c9fabecb0b",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-cad-result": {
-    "image": "assets/pan-tilt/bc-cad-result.jpg",
-    "caption": "Studio reports the CAD checks on the saved beitlab CAD source.",
-    "sha256": "2dcab50a727ceccbb648427f29a14cc960c94c92b1390d089d12158a8efe8d66",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-empty": {
-    "image": "assets/pan-tilt/bc-empty.jpg",
-    "caption": "A new beitlab CAD project opens with an empty feature timeline.",
-    "sha256": "f14e26b5baec699ffd3d3a490a32172ed49180e6cea8e042660aec827f140329",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-ai-brief": {
-    "image": "assets/pan-tilt/bc-ai-brief.jpg",
-    "caption": "The project brief is ready; it has not been sent.",
-    "sha256": "4859a5eb5be55275805f6d849573c71676598aad7ec5cab762d2cfa3de1b76c7",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-step": {
-    "image": "assets/pan-tilt/bc-step.jpg",
-    "caption": "The built beitlab CAD assembly is available as exact STEP.",
-    "sha256": "21298712b08ebd38da5acebcdff408bbe92d6690d511ab6d04e7a2e1f434e2ac",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-plane": {
-    "image": "assets/pan-tilt/bc-plane.jpg",
-    "caption": "Start a sketch on the XY origin plane from the Browser.",
-    "sha256": "a58873b35adaec5cd717d620238f112a5405f6fed60c11f95bf82ab32b13c307",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-model": {
-    "image": "assets/pan-tilt/bc-model.jpg",
-    "caption": "A three-link, two-hinge model built from the beitlab CAD source.",
-    "sha256": "6e93a9aa2851d73ae84bce91187129ba833feec19ee4a3499accede87d111190",
-    "capture": "actual Studio browser; orange outline marks the control"
-  },
-  "bc-model-pan": {
-    "image": "assets/pan-tilt/bc-model-pan.jpg",
-    "caption": "Pan at +10 degrees, tilt at zero.",
-    "sha256": "99fb123940a005d08c7b3a47f9bb953d79b618ca6c0b5663ff7b964b7b607c32",
+  "bc-library": {
+    "image": "assets/pan-tilt/bc-library.jpg",
+    "caption": "The MG90S library record and its mechanical source notes.",
+    "sha256": "0488a08565d529fe64067ef46f02d9da03dcc7fa9871b2448cca99acac87636a",
     "capture": "actual Studio browser; orange outline marks the control"
   },
   "bc-model-both": {
@@ -719,100 +17,706 @@
     "sha256": "97805eacae299c7eecab6be73f453142510a27e50128c1494e8977a78cd267de",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-model-zero": {
-    "image": "assets/pan-tilt/bc-model-zero.jpg",
-    "caption": "Return both hinges to their zero pose.",
-    "sha256": "d677fab7a16a4476c0a2840e723bee25f180ac84de1691d717f72ffc351ea936",
+  "current-ai-control": {
+    "image": "assets/pan-tilt/current-ai-control.jpg",
+    "caption": "The lesson prompt is typed in the project chat. No request has been sent.",
+    "sha256": "daf909204b5529bf7f1930d1ec322ae95101815b7f7af4ed1f02a43cb6546780",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-model-guard": {
-    "image": "assets/pan-tilt/bc-model-guard.jpg",
-    "caption": "Read the browser's pose collision guard.",
-    "sha256": "c96cddabcfcf42554978fd40be5c3dbee945e3eea447ef2c980bcc6cc7503f08",
+  "current-ai-experiments": {
+    "image": "assets/pan-tilt/current-ai-experiments.jpg",
+    "caption": "The lesson prompt is typed in the project chat. No request has been sent.",
+    "sha256": "47100a88383c3d8b69610ac1a55e4dc664ec80b9ba9d6b5db6088836e0e73f22",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-urdf": {
-    "image": "assets/pan-tilt/bc-urdf.jpg",
-    "caption": "Download the built CAD-derived robot description with both joints.",
-    "sha256": "6e0b9df660cb911d948528eb60e269b1fb0d57b359e3f3165215293bbbe46609",
+  "current-ai-hardware": {
+    "image": "assets/pan-tilt/current-ai-hardware.jpg",
+    "caption": "The lesson prompt is typed in the project chat. No request has been sent.",
+    "sha256": "f2c8b974d08f02db9544c9a48d6bcb611042e13180ab71e724f13c030ce37287",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-rectangle": {
-    "image": "assets/pan-tilt/bc-rectangle.jpg",
-    "caption": "Enter the exact width and height in millimetres.",
-    "sha256": "1e768feaec33531494e794fead8537f8c5d61779256febdba1280dbe01fff172",
+  "current-ai-shapes": {
+    "image": "assets/pan-tilt/current-ai-shapes.jpg",
+    "caption": "The lesson prompt is typed in the project chat. No request has been sent.",
+    "sha256": "96d92ecc109799c616ed0f27660ec1e7d9409e0867abdf0179ab5445cd5a41c3",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-dimension": {
-    "image": "assets/pan-tilt/bc-dimension.jpg",
-    "caption": "The accepted sketch displays its dimensional constraints.",
-    "sha256": "4736785584782363f7168b82b9575e8f17e1135fe4547cdff0c42c56ffcc6934",
+  "current-ai-teaching": {
+    "image": "assets/pan-tilt/current-ai-teaching.jpg",
+    "caption": "The lesson prompt is typed in the project chat. No request has been sent.",
+    "sha256": "aed6d5066c1f01f6bd50b099675957d79f95a44025635786fe5c652214308bca",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-sketch-finished": {
-    "image": "assets/pan-tilt/bc-sketch-finished.jpg",
-    "caption": "A completed, closed XY sketch appears in the timeline.",
-    "sha256": "7e8963e11d108beabd52beb23246dfd1e5ef07bb7dd2967775d10de1c6363d86",
+  "current-analysis": {
+    "image": "assets/pan-tilt/current-analysis.jpg",
+    "caption": "Analysis shows which checks apply to this particular three-link model.",
+    "sha256": "c758daf35537d07747710016d5738cb2c951b52fb132adb92068ecf935d820be",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-parts-cad-result": {
-    "image": "assets/pan-tilt/bc-parts-cad-result.jpg",
-    "caption": "Studio reports the CAD checks on the saved beitlab CAD source.",
-    "sha256": "c8afd9405c324783f08ec09f5cbb1ec739f18289f94bf1b98037f72aef4ccb5c",
+  "current-assemble-part": {
+    "image": "assets/pan-tilt/current-assemble-part.jpg",
+    "caption": "The selected imported pen holder exposes its features and residual placement controls.",
+    "sha256": "6dd48ffa732353a1c116672ee5d644741268ea459d4d119ab0d1a48d1f317460",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-assemble-tree": {
+    "image": "assets/pan-tilt/current-assemble-tree.jpg",
+    "caption": "The loose-parts project has a placement tree for the three imported STLs.",
+    "sha256": "5c26b60f53a061998a0711d56d1a447569ab3d0cbe6df2c846d9529b00f8fd37",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-bc-library": {
+    "image": "assets/pan-tilt/current-bc-library.jpg",
+    "caption": "The MG90S library record shows the manufacturer's part and nominal body envelope.",
+    "sha256": "1f8e104479342abaf96fa1e998003727315afe2cfcc7e696909f97ad9768f3b3",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-bore": {
+    "image": "assets/pan-tilt/current-bore.jpg",
+    "caption": "The cut extrusion has been lengthened to 42 mm so the bore reaches the sleeve end.",
+    "sha256": "286e980ca41e20e8cc4e5678ab2fd17ae8a103e2135c58fb1b03e8f2a7fdb5c8",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-brief": {
+    "image": "assets/pan-tilt/current-brief.jpg",
+    "caption": "The Beitlab AI panel contains a draft about the fixed base, yoke and holder.",
+    "sha256": "6bd6bf25c9e236d8240c50c62a09543de865b786c5f5fb6d2abe183ea47b2d4d",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-built-cad": {
+    "image": "assets/pan-tilt/current-built-cad.jpg",
+    "caption": "The built result for the saved inspection model and the CAD check status are visible.",
+    "sha256": "266125e4eda17b23939d37909c06c151580c45dcc4f8d01d5d9d9c45e2c7e128",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-camera-fit": {
+    "image": "assets/pan-tilt/current-camera-fit.jpg",
+    "caption": "The complete pan–tilt mechanism is framed on the grid, with the Fit control outlined.",
+    "sha256": "4fa0575628c77586276afafe2f5f0c00760fa007c37422e9b557a50a1e9bafcf",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-camera-orbit": {
+    "image": "assets/pan-tilt/current-camera-orbit.jpg",
+    "caption": "The pen mechanism from a rotated viewpoint with the changed orientation cube outlined.",
+    "sha256": "bf24627e2c450289ae99be137441f2ad557a943efd4ea53d93dc88cc789de3df",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-camera-pan": {
+    "image": "assets/pan-tilt/current-camera-pan.jpg",
+    "caption": "The same faces remain visible after the pan shifted the mechanism across the grid.",
+    "sha256": "111bcbc4675670e31503d7d27a4aaeb16d11f9c23dd7718218db5955f4f44472",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-camera-zoom": {
+    "image": "assets/pan-tilt/current-camera-zoom.jpg",
+    "caption": "The wheel zoom brings the pen sleeve closer while preserving the viewing direction.",
+    "sha256": "e8b5fb22542064b045f2b01ab8a97cc6a238c83aa3d4b49ad1ca9ed310891ca2",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-checkpoint": {
+    "image": "assets/pan-tilt/current-checkpoint.jpg",
+    "caption": "The inspection copy’s Files editor contains the reference with its change note ready to save.",
+    "sha256": "68390a436d2032b71ec8928934926e9dabbb92b38594dd7dd12bf89ef9db92fa",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-circle-result": {
+    "image": "assets/pan-tilt/current-circle-result.jpg",
+    "caption": "Read the completed circle_trace criteria and their actual scope.",
+    "sha256": "35096c8e7ba486861bde546211c5d726b0281aafe8762bab8bb9205e86bbca41",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-parts-model": {
-    "image": "assets/pan-tilt/bc-parts-model.jpg",
-    "caption": "A three-link, two-hinge model built from the beitlab CAD source.",
-    "sha256": "a0e69866aa66516320135d1d632b4777ca7191d1f4499c0088c8405b34626978",
+  "current-circle-run": {
+    "image": "assets/pan-tilt/current-circle-run.jpg",
+    "caption": "Run the declared circle_trace experiment through Studio’s sandbox.",
+    "sha256": "29fe380dbe4e29cad97d3fef5dcef8cfa284d6608b0b8b3f6a7a1fa07ef57bf1",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-parts-model-pan": {
-    "image": "assets/pan-tilt/bc-parts-model-pan.jpg",
-    "caption": "Pan at +10 degrees, tilt at zero.",
-    "sha256": "bbf7f204a24385b873b2a8180c48a9d89653877b0437a574ee7a64b5b07bffeb",
+  "current-control-graph": {
+    "image": "assets/pan-tilt/current-control-graph.jpg",
+    "caption": "The named function shows the typed target, rate limiter and two assumed position drives.",
+    "sha256": "de0b20e20775da1ef2211b45ead6e2fd2ee8ab34f8dcbb847d02a5460f34418d",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-parts-model-both": {
-    "image": "assets/pan-tilt/bc-parts-model-both.jpg",
-    "caption": "Pan and tilt both at +10 degrees.",
-    "sha256": "88dac2f0afef817ba81fc798b52da831362647f22401e6319e5892f81c93f390",
+  "current-control-model": {
+    "image": "assets/pan-tilt/current-control-model.jpg",
+    "caption": "Each drive uses an assumed 4 Hz response model with damping ratio 1.",
+    "sha256": "248d1799d4ee340000ed7085225538c9ea0eeda31e88ecadc3414892fa8e4fb9",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-parts-model-zero": {
-    "image": "assets/pan-tilt/bc-parts-model-zero.jpg",
-    "caption": "Return both hinges to their zero pose.",
-    "sha256": "0d642ba56c6c1bb6eb7ba50d5ed47b9f064defac7321f6b685fec62390e258e3",
+  "current-control-new-file": {
+    "image": "assets/pan-tilt/current-control-new-file.jpg",
+    "caption": "Create control/architecture.yaml beside the saved beitlab CAD source.",
+    "sha256": "a1b4349e95c6d6ab3b10ee69d62cef6fd6333922455c9dc148bee8b4653e72ff",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-parts-model-guard": {
-    "image": "assets/pan-tilt/bc-parts-model-guard.jpg",
-    "caption": "Read the browser's pose collision guard.",
-    "sha256": "68aafca8d77b0eec4909df82ea53460cc60b481fcd7bbf5ed5083703f110df35",
+  "current-control-resources": {
+    "image": "assets/pan-tilt/current-control-resources.jpg",
+    "caption": "Each rotary resource accepts a position command within its course limits.",
+    "sha256": "b12a6ce7b41bd7c136ffd3d71bce9ec4ee925964325f17187c2f1f7077826be8",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-parts-urdf": {
-    "image": "assets/pan-tilt/bc-parts-urdf.jpg",
-    "caption": "Download the built CAD-derived robot description with both joints.",
-    "sha256": "cffaa2f15c3ceb8c76c729c03f146427a58a4a34dafb7d36831bb244a666f496",
+  "current-control-result": {
+    "image": "assets/pan-tilt/current-control-result.jpg",
+    "caption": "Read the completed two_axis_step criteria and their actual scope.",
+    "sha256": "5a05291529a70cabfff0c78f1b15fb1bc2c751d48731a419814d3cff4926bae9",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-new-extrude": {
-    "image": "assets/pan-tilt/bc-new-extrude.jpg",
-    "caption": "Set a 4 mm extrusion on the new closed sketch.",
-    "sha256": "eaaf62981c1e69e95c40daf3fe3981956c64c63536078ebf660b6454c739955d",
+  "current-control-run": {
+    "image": "assets/pan-tilt/current-control-run.jpg",
+    "caption": "Run the declared two_axis_step experiment through Studio’s sandbox.",
+    "sha256": "12b2a11ae06505a02f7d96ab8a7140c66420112f8f8970e0c30390101f9e594b",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-new-body": {
-    "image": "assets/pan-tilt/bc-new-body.jpg",
-    "caption": "The timeline now produces the first solid body.",
-    "sha256": "0f924b4a5e8f441e78e36ec7fd1fbeaa31227a941b6e0abbbfa244d9c75e6ef4",
+  "current-control-source": {
+    "image": "assets/pan-tilt/current-control-source.jpg",
+    "caption": "Move the pen groups the resources and the four components.",
+    "sha256": "1615d50b61aa6684d7518aa38ad9f08e8c057bfe3ae6189bed08bb11214c5ff6",
     "capture": "actual Studio browser; orange outline marks the control"
   },
-  "bc-library": {
-    "image": "assets/pan-tilt/bc-library.jpg",
-    "caption": "The MG90S library record and its mechanical source notes.",
-    "sha256": "0488a08565d529fe64067ef46f02d9da03dcc7fa9871b2448cca99acac87636a",
+  "current-control-target": {
+    "image": "assets/pan-tilt/current-control-target.jpg",
+    "caption": "The target component emits pan and tilt in radians.",
+    "sha256": "748ab910bbee520134390bbd27c4b2ff2e54f6f52731e75dd253200fe41c6fe8",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-credit-dialog": {
+    "image": "assets/pan-tilt/current-credit-dialog.png",
+    "caption": "The refused spending action opens the credit choices over the pen project.",
+    "capture": "Local Studio browser, repeated credit prompt acceptance test",
+    "sha256": "a44182409900013ce12e0e5b846ff27cae5302912a48548942ab4ef985ad26ff"
+  },
+  "current-diff": {
+    "image": "assets/pan-tilt/current-diff.jpg",
+    "caption": "The expanded CAD revision shows the two extrusion distance changes in the saved source.",
+    "sha256": "ad9e8a29bc2f39dd5f7b51b7f037f5b88f5bc0f4ac80638b49c419777e71d885",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-edit-readme": {
+    "image": "assets/pan-tilt/current-edit-readme.jpg",
+    "caption": "The note about the two servos has been appended and the change note identifies the edit.",
+    "sha256": "de8f323613b07636e0384ba16ad949d650a2857f778d8e01d706d16ee1a1210e",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-editor-import": {
+    "image": "assets/pan-tilt/current-editor-import.jpg",
+    "caption": "The actual course base STL appears as a body and an Import feature in the editor.",
+    "sha256": "9a5f8afc49e630a773c72563bedf1fb3d667063a6fd2f5cd3098973b63801188",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-empty": {
+    "image": "assets/pan-tilt/current-empty.jpg",
+    "caption": "Empty beitlab CAD workspace with Sketch outlined and both levels of navigation visible.",
+    "sha256": "6d868e5664ef0e892c9bb9f887176797ad13ee3971a74bb1fcecd3a5c01ed7a1",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-experiment-compare": {
+    "image": "assets/pan-tilt/current-experiment-compare.jpg",
+    "caption": "The saved comparison shows a tilt-only frequency change and its failed RMS criterion.",
+    "sha256": "5d877e21c9c522aed3797b1e0d5f0d4311a0d04e8c22c7f3507ccd0396e41616",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-experiments-list": {
+    "image": "assets/pan-tilt/current-experiments-list.jpg",
+    "caption": "Experiments retains the declared tests and their saved results.",
+    "sha256": "c1aa7cdeaceb930a240f4be7b40bbe3b1dac08b8af880e3bf16b16ac51aaad4e",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-experiments-parameters": {
+    "image": "assets/pan-tilt/current-experiments-parameters.jpg",
+    "caption": "Saved parameters belong to this execution, even after the current source changes.",
+    "sha256": "2b6c6aa31dd0121fc6b2221f3afbca85ade984d7c3aecbe23c8ce0341fea2879",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-experiments-plot": {
+    "image": "assets/pan-tilt/current-experiments-plot.jpg",
+    "caption": "Saved plots display the actual recorded model samples.",
+    "sha256": "e23569e3af89b71b4a4a6322d8e57152db305ad60c95eddf0417cbbeeee23fc1",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-experiments-spec": {
+    "image": "assets/pan-tilt/current-experiments-spec.jpg",
+    "caption": "Read this execution’s scope and exact numerical criteria.",
+    "sha256": "a4a8b3b712010513c97f17d8589b40cf7c4ef2ac5432d1739596639971fb6ac8",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-export-parts": {
+    "image": "assets/pan-tilt/current-export-parts.jpg",
+    "caption": "Download printable parts (ZIP) is outlined beside the designed-part results.",
+    "sha256": "d85c0b15c041b3bb109fd7d238bdea04603b496736e74c8784ce61951f174e8c",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-export-step": {
+    "image": "assets/pan-tilt/current-export-step.jpg",
+    "caption": "The Download STEP action is available on the completed CAD build.",
+    "sha256": "c6e17f7c28319d2d486ef99442015803b58886cd7729c0b3bf2b322f13038ef2",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-export-urdf": {
+    "image": "assets/pan-tilt/current-export-urdf.jpg",
+    "caption": "Download URDF ZIP is available in Model after the build.",
+    "sha256": "ab637fd321395337b61f2a71759be6473746dfaf5247b9d616febfe490726d32",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-hardware-blockers": {
+    "image": "assets/pan-tilt/current-hardware-blockers.jpg",
+    "caption": "The course has no qualified physical board, evaluation or permitted motion path.",
+    "sha256": "861c5f531eb501f4b8e500b7cccf6c55d647258ce2f6aee747edb3e7b234bed9",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-hardware-calibration": {
+    "image": "assets/pan-tilt/current-hardware-calibration.jpg",
+    "caption": "Record independent pan and tilt angle-to-pulse calibration and validate paper placement.",
+    "sha256": "f5a0a8b71d3dbc0d202d2c3814be4e14eef3ecf990c9e257355b1973046fd8c9",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces."
+  },
+  "current-hardware-electronics": {
+    "image": "assets/pan-tilt/current-hardware-electronics.jpg",
+    "caption": "The electronics check reports the actual state of the course project.",
+    "sha256": "c0f53318d221f5b787a870a234fa7954c3516514272c59ffc656f20857a93264",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-hardware-firmware": {
+    "image": "assets/pan-tilt/current-hardware-firmware.jpg",
+    "caption": "Read the actual firmware prerequisites and unavailable inputs.",
+    "sha256": "2dd20d6d39ed714ae1fc18775e61bad184f1e14e6698edc2a7bc09ee9776c996",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-hardware-requirements": {
+    "image": "assets/pan-tilt/current-hardware-requirements.jpg",
+    "caption": "The saved job describes the two-servo drawing task and measurements still needed.",
+    "sha256": "170187629fb4d8645d9ff94067260ae676f42e944de471c18980b72429e0144a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-home": {
+    "image": "assets/pan-tilt/current-home.jpg",
+    "caption": "My robots with the Build manually button outlined below the idea box.",
+    "sha256": "be13337f2b856eb3f8a22c6ba4b722751398a36718d8ecb535b87535a68a5466",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-import-brief": {
+    "image": "assets/pan-tilt/current-import-brief.jpg",
+    "caption": "A draft asks the agent to audit the URDF copy's saved joints and mark inferred values.",
+    "sha256": "525a5b79c67a242a909ab66460c67366bf52ad67b3b9c2d4025aee277ade560d",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-import-create": {
+    "image": "assets/pan-tilt/current-import-create.jpg",
+    "caption": "URDF creation form showing the independent name, fixed base and source-rights declaration.",
+    "sha256": "b25936039a17d298afd1f71a992f30095c2cb6d6c01c61f88d5cc2d0ab0accac",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-import-loose": {
+    "image": "assets/pan-tilt/current-import-loose.jpg",
+    "caption": "The loose-parts import report lists the three course parts and their import assumptions.",
+    "sha256": "8e58489b802c30a5954235fec6fec1fb8bbb86488063928162d7047684264456",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-import-model": {
+    "image": "assets/pan-tilt/current-import-model.jpg",
+    "caption": "The reimported robot exposes both joint sliders and a nonzero test pose.",
+    "sha256": "a5aaaebfe0bfb059391480554f0c38760d284eaf6a3bda72832472f50b2a3098",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-import-step-review": {
+    "image": "assets/pan-tilt/current-import-step-review.jpg",
+    "caption": "The STEP copy's joint source shows the inferred arrangement that requires review.",
+    "sha256": "0e8d3da472ef9f7dc54931cddba727eb9a96ee4797ae92d1f149c02993a22e83",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-import-step": {
+    "image": "assets/pan-tilt/current-import-step.jpg",
+    "caption": "The STEP import panel reports what Studio could infer from the supplied solids.",
+    "sha256": "6e072c67ae83467093d23c24e65caea3165172c5fc8fae5099c067a56a37cedc",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-import-urdf": {
+    "image": "assets/pan-tilt/current-import-urdf.jpg",
+    "caption": "The URDF import report shows the mesh count, joint count and the two limit warnings.",
+    "sha256": "42448124d2732f41395a090bc330049385f6041ecb7cbbc936894ccc65ad4fe8",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-native-ai-joints": {
+    "image": "assets/pan-tilt/current-native-ai-joints.jpg",
+    "caption": "The assistant input shows the two required relationships, limits, axes and request to review.",
+    "sha256": "c00307c0d1d744e16d1ff56851d8f5ae7bbc573563920baf5e60d27a88cdf59d",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control. Brief staged in the real input, without sending a paid model request."
+  },
+  "current-native-ai-plate": {
+    "image": "assets/pan-tilt/current-native-ai-plate.jpg",
+    "caption": "The assistant input contains the dimensions and expected result for the separate plate exercise.",
+    "sha256": "41538af4517460726279be3b6e6078bd4533f535a35554dc6a91eaa75c5ccf44",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control. Brief staged in the real input, without sending a paid model request."
+  },
+  "current-native-ai-solids": {
+    "image": "assets/pan-tilt/current-native-ai-solids.jpg",
+    "caption": "The assisted project has the pan–tilt design brief staged in its chat input.",
+    "sha256": "e83711122b879b527a413cc1c95e4ad2b310dce4172d2f072f386e5c13a2a7e7",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control. Brief staged in the real input, without sending a paid model request."
+  },
+  "current-native-base": {
+    "image": "assets/pan-tilt/current-native-base.jpg",
+    "caption": "The selected base plate has a width of 64, a depth of 54 and a height of 4 mm.",
+    "sha256": "51bdc2335a089e6fee1bf4876b7b1183ad8d3782bc2daf7a0bad10b14eb66c1b",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-cad-result": {
+    "image": "assets/pan-tilt/current-native-cad-result.jpg",
+    "caption": "Studio’s completed CAD build shows the three-body manual design and its check status.",
+    "sha256": "b816a54b73145af25e526d746304e9c6a913a538575a135a53405feb492aba9c",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-cut-ears": {
+    "image": "assets/pan-tilt/current-native-cut-ears.jpg",
+    "caption": "The cut preview uses the yoke as the target and the crosswise cylinder as its tool.",
+    "sha256": "6339a50518a80f4aeee529bb6a4f54a20adb051e5f4639f4997dfeb1e93bb4b3",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-cut-sleeve": {
+    "image": "assets/pan-tilt/current-native-cut-sleeve.jpg",
+    "caption": "The last Combine operation cuts the pen passage through the holder.",
+    "sha256": "c592a94f7c1fa05ed2ce79c6b96275d073a8bfe7932a84637398fce980326bb2",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-ear-far": {
+    "image": "assets/pan-tilt/current-native-ear-far.jpg",
+    "caption": "The second upright has the same size, on the opposite edge of the floor.",
+    "sha256": "954fa6bd664e9d19fd2a6d737b3fb4450769576fdeed0681b2aee0e71eedd80a",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-ear-near": {
+    "image": "assets/pan-tilt/current-native-ear-near.jpg",
+    "caption": "The first upright ear meets the floor along its negative-Y edge.",
+    "sha256": "e5e672fdd3d69701a71e754a89017aad052966888dd0f15a348497818e67c59c",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-ear-tool": {
+    "image": "assets/pan-tilt/current-native-ear-tool.jpg",
+    "caption": "The Ø12 cutter runs from Y +18 towards Y −18 at the tilt-axis height.",
+    "sha256": "c8b1bb727eccc69f21f7dbd6ff3443552d1bb784f7758804c5d9564bbcfa9fb1",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-final-pan": {
+    "image": "assets/pan-tilt/current-native-final-pan.jpg",
+    "caption": "The reopened pan hinge shows the saved reference point and moving component.",
+    "sha256": "ba515a3d25a4dea753d26d5299e1bbcf64e769aedd9cfc379c00e1825e983ead",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-final-tilt": {
+    "image": "assets/pan-tilt/current-native-final-tilt.jpg",
+    "caption": "The saved tilt hinge connects the holder to the yoke at the centre of the pen axis.",
+    "sha256": "b21871337a46eeb756e50a2a3201cd6a97e945e272dd0959b0df807dfe02bec3",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-floor": {
+    "image": "assets/pan-tilt/current-native-floor.jpg",
+    "caption": "The yoke starts as a separate floor positioned 38 mm above world zero.",
+    "sha256": "2c01643f386cd23f4cc56fe6ff3910b0889886a2f458c392069694e8ac8c8db1",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-holder": {
+    "image": "assets/pan-tilt/current-native-holder.jpg",
+    "caption": "The holder backing sits between the yoke ears and remains a separate body.",
+    "sha256": "7bed242141b4a0118961d464d86d518e7c49cfa1eb32d664ea1e66cd52d69b39",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-join-ears": {
+    "image": "assets/pan-tilt/current-native-join-ears.jpg",
+    "caption": "The Combine preview joins the two ears to the selected yoke floor.",
+    "sha256": "a122480a765e63fec0caef0980ba742e2a4fc16c45a4abeb490058037c1d8f3c",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-join-sleeve": {
+    "image": "assets/pan-tilt/current-native-join-sleeve.jpg",
+    "caption": "Join makes the backing and its outer sleeve one moving body.",
+    "sha256": "366630589794053e1c852b3218e7e71f73f991e9805f2e1d2f0ee1fd0b9e282f",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-joint-pan": {
+    "image": "assets/pan-tilt/current-native-joint-pan.jpg",
+    "caption": "The Joint panel makes the yoke a component, keeps the base fixed, and shows the initial top-face snap and ±30-degree hinge.",
+    "sha256": "e22072d789472a112993a0e2f691731dcd2b01ef35a136c2f7abf19f565a5877",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-joint-source": {
+    "image": "assets/pan-tilt/current-native-joint-source.jpg",
+    "caption": "The Files editor shows the numerical hinge records and the change note before saving the corrected world frames.",
+    "sha256": "9e2e0415f0a51468ce0094c16c2f87c8ba77079fdc6955e0e435eeb5a5eb8427",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-joint-tilt": {
+    "image": "assets/pan-tilt/current-native-joint-tilt.jpg",
+    "caption": "The holder is the moving component and the yoke is its parent, with a provisional snap on the ear.",
+    "sha256": "ced677f8156caf9abdead93a4deb3e4729dd50f1798bb68dcb1935c4c2b51411",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-library": {
+    "image": "assets/pan-tilt/current-native-library.jpg",
+    "caption": "Library shows the Box and Cylinder commands used to construct the pen head.",
+    "sha256": "1a899e2f8f4f31b8bfcdb6aabb42467bab6324b2613968d0001dc8d9e293df6a",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-model-both": {
+    "image": "assets/pan-tilt/current-native-model-both.jpg",
+    "caption": "Both joint sliders are at +10 degrees and the sleeve has elevated relative to the ears.",
+    "sha256": "c0c08a3b3231e51106c0c2739807c1116719ebaf3bb8febd5137f1824b35d4e4",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-model-guard": {
+    "image": "assets/pan-tilt/current-native-model-guard.jpg",
+    "caption": "The collision control sits beside the Model pose settings.",
+    "sha256": "6193d4a0a6f2433625e1d1c58f586cf7e5cb0ff79f4336112e43d45120666e4c",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-model-pan": {
+    "image": "assets/pan-tilt/current-native-model-pan.jpg",
+    "caption": "With pan at +10 degrees, the yoke and holder turn as one assembly.",
+    "sha256": "412fd924a5506e7322dc1fb89658b1c99e1e1c9b55335246a4efda732a177504",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-model-zero": {
+    "image": "assets/pan-tilt/current-native-model-zero.jpg",
+    "caption": "Returning both sliders to zero restores the horizontal home pose.",
+    "sha256": "485f15d63dc501e0fbd0eee820f196bfa25e7eaef3cfde6a5c18fac63ffd2bb7",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-model": {
+    "image": "assets/pan-tilt/current-native-model.jpg",
+    "caption": "The built three-link Model exposes the pan and tilt joints.",
+    "sha256": "25793cef4a3adf48d86f2e2e0835fe8538a12978f6311c40b823b2218a134d36",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-pen-tool": {
+    "image": "assets/pan-tilt/current-native-pen-tool.jpg",
+    "caption": "A Ø12 cylinder spans the complete depth of both the backing and sleeve.",
+    "sha256": "154c96fda904076918c410c5abca17d2e6e5aaa708c00fb06bebf0a95d85ff35",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-sketch-centred": {
+    "image": "assets/pan-tilt/current-native-sketch-centred.jpg",
+    "caption": "The selected base is centred by its X and Y offsets after the 4 mm extrusion.",
+    "sha256": "b4fede193f573a7c63d6c8d07a33df0c670a13ecfa225d39cee7519d06bef7b9",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-sketch-dimensions": {
+    "image": "assets/pan-tilt/current-native-sketch-dimensions.jpg",
+    "caption": "The accepted rectangle shows both driving dimensions and the corner on the axes.",
+    "sha256": "207d72e3fa096ba5246911f57467e3277bb5e5fad04a69171e87707dca5d47be",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-sketch-extrude": {
+    "image": "assets/pan-tilt/current-native-sketch-extrude.jpg",
+    "caption": "The rectangle is selected for a 4 mm one-sided extrusion into a new body.",
+    "sha256": "ffeac45a09eb16d4a9cb50c8048310099031e4786098f94ac3bb3d99706e054e",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-sketch-finished": {
+    "image": "assets/pan-tilt/current-native-sketch-finished.jpg",
+    "caption": "The finished XY profile is recorded as Sketch 1 in the timeline.",
+    "sha256": "97a18182713614321082344b8a0bfa49ad7a4aae311612964597617977809583",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-sketch-plane": {
+    "image": "assets/pan-tilt/current-native-sketch-plane.jpg",
+    "caption": "The XY plane’s context menu offers Sketch on the XY plane.",
+    "sha256": "1e77d3e3a4500235f5233ae1f62c33bb9790e509d50cf1947d7af0f2c36e9948",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-sketch-size": {
+    "image": "assets/pan-tilt/current-native-sketch-size.jpg",
+    "caption": "After placing the first corner at the origin, the two fields set the width and height in millimetres.",
+    "sha256": "d4642530745d1dbae579732883f1c4d31d5ffcb4081ed2d331559ea0cdc7db7d",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-sleeve": {
+    "image": "assets/pan-tilt/current-native-sleeve.jpg",
+    "caption": "The outer sleeve points along positive X from the holder backing.",
+    "sha256": "a9411cd8a6c2d971d0b98a39e96bb48866e352c310ea2287eb5ab3423612b234",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-three-solids": {
+    "image": "assets/pan-tilt/current-native-three-solids.jpg",
+    "caption": "The manual project contains the three completed, independently selectable bodies.",
+    "sha256": "fa658b56df1af0d6a4b8c6e1023c9eac9da26ed7668ff6b4445e881a05205e04",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-native-urdf": {
+    "image": "assets/pan-tilt/current-native-urdf.jpg",
+    "caption": "The Model export control downloads the verified CAD-derived URDF and meshes.",
+    "sha256": "ff4f9516d3da55ce1629dde519d6248ae0ec1ffe6eb0391d4f90bbe03bb2961b",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+  },
+  "current-new-assisted": {
+    "image": "assets/pan-tilt/current-new-assisted.jpg",
+    "caption": "The second New robot dialog names the separate AI practice project.",
+    "sha256": "222b8ffb23a3a1505065ed3308aed600454aa577dff00e792e9bbead254ee64a",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-new-manual": {
+    "image": "assets/pan-tilt/current-new-manual.jpg",
+    "caption": "New robot dialog with the manual pen project name and beitlab CAD selected.",
+    "sha256": "3265e48f1c4202d0e436ae678df6346dce3d50997dedee2d4599013a6e1b4493",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-new-viewer": {
+    "image": "assets/pan-tilt/current-new-viewer.jpg",
+    "caption": "The start form identifies the inspection copy and native beitlab CAD starting point.",
+    "sha256": "56873e7307534e442e645fe73db6f7e5304f346e67a2b0254a44ef0c086d0f20",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-ownership": {
+    "image": "assets/pan-tilt/current-ownership.jpg",
+    "caption": "Both joint controls and the five-body assembly at a positive pan and tilt pose.",
+    "sha256": "2ecadeb4fe02ab338d6a2a612ca2ab95b8914a9e2c83106417c2ac45a44407d4",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-paper-fixture": {
+    "image": "assets/pan-tilt/current-paper-fixture.jpg",
+    "caption": "The worksheet gives measured fixture quantities and the course reference values.",
+    "sha256": "0613a7195fa4335f337dfbbbc4bd2cbce5ed1fc8f4264caeb1177d303d1a7d9e",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces."
+  },
+  "current-paper-stroke": {
+    "image": "assets/pan-tilt/current-paper-stroke.jpg",
+    "caption": "The physical stroke worksheet leaves the measured results blank until a real drawing exists.",
+    "sha256": "e0f41cb37f00da04a62dd2dfc1f1e46783991803fb9c259c43d192cd0f47f571",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces."
+  },
+  "current-readme-diff": {
+    "image": "assets/pan-tilt/current-readme-diff.jpg",
+    "caption": "The expanded project history entry shows the added README heading and pen description.",
+    "sha256": "98e6a67087eacfd7472eac2c571c606c13283ecc2837620b9d40d8eda44e3de2",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-reference-assemble": {
+    "image": "assets/pan-tilt/current-reference-assemble.jpg",
+    "caption": "The native Assemble ribbon shows Component, Joint, Rigid group, Save pose, Drive link, Clashes and Sweep.",
+    "sha256": "e47194babbe186fb5c2e6f1f33e1b08c9314b26bf593a293cc79155d4dc39f42",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-reference-drawing": {
+    "image": "assets/pan-tilt/current-reference-drawing.jpg",
+    "caption": "Drawing offers a new sheet, a sheet for every part or a drawing from sketches.",
+    "sha256": "e9f030934a466626be7838af29edb758b5c60346a7c293f6100203c0b6478da5",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-reference-inspect": {
+    "image": "assets/pan-tilt/current-reference-inspect.jpg",
+    "caption": "Native Inspect opens measurement, section, overhang, thin-wall and clash controls.",
+    "sha256": "69d4bf4d7f873f5421c080668cb5a1720176c1eebf77460cb0f3657f3dc95eef",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-review-diff": {
+    "image": "assets/pan-tilt/current-review-diff.jpg",
+    "caption": "The whole-file review highlights the added sentence and offers Keep or Reject.",
+    "sha256": "0944a9a7a02263d2f2a73d06713d4afa823b3614a501037cbf42252bd03c751e",
+    "capture": "Local Studio browser with scripted test-provider reply, real project review and save"
+  },
+  "current-review-proposal": {
+    "image": "assets/pan-tilt/current-review-proposal.jpg",
+    "caption": "The proposed change opens from the README.md row in chat.",
+    "sha256": "ee2ceea54f3652d82b0910c35e4244ed9f038c01d27bcfea340d8473defade2c",
+    "capture": "Local Studio browser with scripted test-provider reply, real project review and save"
+  },
+  "current-review-saved": {
+    "image": "assets/pan-tilt/current-review-saved.jpg",
+    "caption": "The saved change is acknowledged in the same project conversation.",
+    "sha256": "0cc1c968f22e611672d333b04a6367887e4140d9874059f281de591c41728cfc",
+    "capture": "Local Studio browser with scripted test-provider reply, real project review and save"
+  },
+  "current-revision-brief": {
+    "image": "assets/pan-tilt/current-revision-brief.jpg",
+    "caption": "The two-distance modification is ready for review as a draft in Beitlab AI.",
+    "sha256": "065f5a4f9444d9fc0ee6bd58081c7617c513364d056cc85bb167d6c7c4a80bff",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-saved-version": {
+    "image": "assets/pan-tilt/current-saved-version.jpg",
+    "caption": "The named Five-body pen baseline appears in the project’s Versions list.",
+    "sha256": "d721c7fa6607b8287a12a67d30e2eb559aff01eb06437d7d49d173540c4f9daf",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-servos": {
+    "image": "assets/pan-tilt/current-servos.jpg",
+    "caption": "The five-body model in beitlab CAD shows both purchased servo cases around the designed parts.",
+    "sha256": "3ddb71fb7a67d4851b048d8905877bc7ccbdb34f09af1b050b6c94282226018a",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-shape-artifacts": {
+    "image": "assets/pan-tilt/current-shape-artifacts.jpg",
+    "caption": "Download experiment record includes the verified saved model traces and source context.",
+    "sha256": "7f4752e3eb374b5a4a4ea08fcb28c5016c1460b4818eb43f40b25ebcc31440f5",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-shape-lab-angles": {
+    "image": "assets/pan-tilt/current-shape-lab-angles.jpg",
+    "caption": "The first circle point is U=10, V=0 with about 5.7106 degrees pan and zero tilt.",
+    "sha256": "59f2a1a6b870939f1d5f0fab5d44126a4db4151de979164dd7b79ab7d3aa1031",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces."
+  },
+  "current-shape-lab-circle": {
+    "image": "assets/pan-tilt/current-shape-lab-circle.jpg",
+    "caption": "The 10 mm radius circle is specified on upright paper 100 mm from the joint intersection.",
+    "sha256": "77d3e5e8cfc0cbd8d801b451b4f6dba469cda276b153311e6a51ce7065acf03a",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces."
+  },
+  "current-shape-lab-result": {
+    "image": "assets/pan-tilt/current-shape-lab-result.jpg",
+    "caption": "The orange curve uses the saved square run. Blue is the requested square on the page.",
+    "sha256": "2c3fdb707290befea24a75244aaeab03898ec973818de87aa7e1aca737ce355b",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces."
+  },
+  "current-shape-lab-square": {
+    "image": "assets/pan-tilt/current-shape-lab-square.jpg",
+    "caption": "The square begins at U=10, V=−10 mm and returns to that corner.",
+    "sha256": "24cdd2789768b999e6df0a1299022d009ae5e4eec8b3b347be62a008b0ef9c0b",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces."
+  },
+  "current-shape-table": {
+    "image": "assets/pan-tilt/current-shape-table.jpg",
+    "caption": "The sixth interval reaches U=10, V=10 mm with pan 5.7106 and tilt 5.6824 degrees.",
+    "sha256": "b2e6c1724fe5ef17abdf0ba996452b38ae085087f503623621c947c444389cc1",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces."
+  },
+  "current-sim-preview": {
+    "image": "assets/pan-tilt/current-sim-preview.jpg",
+    "caption": "The built two-hinge project is open in browser physics preview and has been stepped once.",
+    "sha256": "8e71bec9b700a765f703f720dcb7ea98f5bced1ae57443a79d6c4ff19f5f6f5a",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-sleeve": {
+    "image": "assets/pan-tilt/current-sleeve.jpg",
+    "caption": "The sleeve extrusion panel shows the new 34 mm distance.",
+    "sha256": "f74ae1f344148ac083ad3c2ffb1f40f484c391557b2c07fdf4c18141c5bb9059",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-slow-edit": {
+    "image": "assets/pan-tilt/current-slow-edit.jpg",
+    "caption": "Change only the assumed tilt response frequency4→0.5Hz.",
+    "sha256": "6ebd27f6db923a34da973ca62314bd72b390371dea67aebac161bbf4d52df423",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-slow-result": {
+    "image": "assets/pan-tilt/current-slow-result.jpg",
+    "caption": "Read the completed two_axis_step criteria and their actual scope.",
+    "sha256": "a2f5d29e3edf42ec014935e781461734288f7d3fe3c010d2008b9d0afd31870f",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-slow-run": {
+    "image": "assets/pan-tilt/current-slow-run.jpg",
+    "caption": "Run the declared two_axis_step experiment through Studio’s sandbox.",
+    "sha256": "4f72a603d5be548da4003acd73e0bd36911ec5f8f8ea38fbf367bc804e9057aa",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-square-run": {
+    "image": "assets/pan-tilt/current-square-run.jpg",
+    "caption": "Run the declared square_trace experiment through Studio’s sandbox.",
+    "sha256": "be7a7698f236abe77aea21a37c568584c2d402a1e52e50f120383ef51fceb6c1",
+    "capture": "actual Studio browser; orange outline marks the control"
+  },
+  "current-square-slow-result": {
+    "image": "assets/pan-tilt/current-square-slow-result.jpg",
+    "caption": "Read the completed square_trace criteria and their actual scope.",
+    "sha256": "106cd3570ecc699bfda1b47efb9a02da7d6860f04e0e74df746b89c9ae8625b9",
     "capture": "actual Studio browser; orange outline marks the control"
   }
 }

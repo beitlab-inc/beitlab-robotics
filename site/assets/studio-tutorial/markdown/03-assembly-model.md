@@ -1,81 +1,85 @@
-# 3. Assemble pan and tilt and build the model
+# 3. Give the pen head its pan and tilt motions
 
-**Goal:** connect three parts with two axes, then verify their separate motions.
-The same exact joint values apply to both manual and AI projects.
+Open the three-body manual project you saved in [lesson 2](02-cad.md). The base stays on the table. The yoke and everything it carries turn together when pan changes. The pen holder can also tilt relative to that yoke. You will connect the bodies at their existing home positions, set two precise hinge frames, then build and move the exported model. You can repeat the same checks in your assisted project.
 
-## Understand the anchors
+## Place the two hinge frames
 
-beitlab CAD stores the hinge point and axis in world coordinates at the home pose.
-Pan passes through world Z 38. Tilt passes through world Z 61, 23 mm above the pan origin. The axes intersect at world (0, 0, 61) because 38+23=61. They
-need not have coincident motor cases. The virtual pen centreline points along
-holder +X. Physical contact mapping later assumes a sliding pen on that line.
+Use these **world coordinates at the CAD home pose**. The tilt hinge lies 23 mm higher than the pan hinge. Positive pan sweeps the pen from +X towards +Y. Positive tilt raises its free end towards +Z. The limits are course settings in degrees. Physical MG90S travel and mounting orientation require calibration.
 
 | Field | Pan | Tilt |
 | --- | --- | --- |
-| Joint name | pan | tilt |
-| Type | Revolute | Revolute |
-| Parent | base | pan_yoke |
-| Child | pan_yoke | pen_holder |
-| World origin at home, mm | (0, 0, 38) | (0, 0, 61) |
-| World axis at home | (0, 0, 1) | (0, −1, 0) |
-| Min/max, degrees | −30 / +30 | −20 / +20 |
+| Joint name | `pan` | `tilt` |
+| Kind | Hinge (revolute) | Hinge (revolute) |
+| Moves | `pan_yoke` | `pen_holder` |
+| Hangs from | Base | `pan_yoke` |
+| Origin X, Y, Z in mm | 0, 0, 38 | 0, 0, 61 |
+| Axis X, Y, Z | 0, 0, 1 | 0, −1, 0 |
+| Lower, Upper in degrees | −30, +30 | −20, +20 |
 
-These are conservative **course ranges**, not measured MG90S hard stops. Positive
-pan points towards +Y. Positive tilt about −Y raises +X towards +Z. Reversing the
-tilt axis changes the sign in the drawing equations.
+## Join the bodies by hand
 
-## Do it yourself
-1. Open the [mechanism checkpoint](downloads/bettercad/mechanism.json). Compare its three bodies with your finished parts. In **Files**, the two `link` and two `joint` records at the end of `document.features` define the assembly. In your course project, copy those four records to the end of the feature list, keeping JSON commas and brackets valid, or replace the file with the complete checkpoint. Save with the note “Add the pan and tilt hinges”. In beitlab CAD, double-click **pan** in the timeline and check **Moves: pan_yoke**, **Hangs from: Base**, Hinge and ±30°.
+1. Click **Fit** in CAD. Open **Assemble → Joint**. In **Moves**, choose the loose body `pan_yoke`. The editor makes it a component. Leave its **Snap** empty so its home pose stays where you built it. In **Hangs from**, choose **Base**, then click an exposed patch of the base plate's top face. Under **How it moves**, select **Hinge (revolute)**. Set **Lower** to **−30** and **Upper** to **30**, pressing Tab to commit each field. The parent snap commonly reads **0, 0, 4 mm**. It gives the hinge an initial point on the base surface. Click **OK**.
 
-   ![The beitlab CAD pan hinge moves the yoke relative to the base.](assets/pan-tilt/bc-joint-pan.jpg)
+   ![The Joint panel makes the yoke a component, keeps the base fixed, and shows the initial top-face snap and ±30-degree hinge.](assets/pan-tilt/current-native-joint-pan.jpg)
 
-2. Close the pan panel, then double-click **tilt**. Check that the holder moves relative to the yoke and its limits are ±20°. In the source, `origin` is [0, 0, 61] and `axis` is [0, −1, 0]. The holder elevates when positive rotation around −Y tips its +X direction upward. Close the panel when finished.
+2. Open **Joint** again. Under **Moves** choose the loose `pen_holder` and leave its Snap empty. Under **Hangs from** choose `pan_yoke`. Click the broad outer face of the ear on the negative-Y side, beside the circular opening. Check the panel names both components and lists a parent snap. Set the hinge to **−20 / 20** and confirm **OK**. Save inside CAD with **Ctrl+S** or **⌘S**.
 
-   ![The tilt hinge connects the holder to the yoke and limits elevation travel.](assets/pan-tilt/bc-joint-tilt.jpg)
+   ![The holder is the moving component and the yoke is its parent, with a provisional snap on the ear.](assets/pan-tilt/current-native-joint-tilt.jpg)
 
-3. Save any editor changes. Choose **Show built CAD** and **Build CAD**. Wait for the report and inspect the part volumes and check results. You should see three designed bodies.
+3. Open **Files → cad/bettercad.json**. Find the first record with `"type": "joint"` and name **Joint 1**. Set its `name` to `"pan"`, `origin` to `[0, 0, 38]`, and `axis` to `[0, 0, 1]`. In **Joint 2**, set `name` to `"tilt"`, `origin` to `[0, 0, 61]`, and `axis` to `[0, -1, 0]`. Keep the existing `id`, `child`, `parent`, limits and link records. The generated identifiers belong to your own project. These edits replace the provisional face points with the specified hinge centres. Enter **Set the pen head's two hinge frames** as the change note and click **Save (commit)**.
 
-   ![Studio shows the CAD check result calculated from the saved beitlab CAD source.](assets/pan-tilt/bc-parts-cad-result.jpg)
+   ![The Files editor shows the numerical hinge records and the change note before saving the corrected world frames.](assets/pan-tilt/current-native-joint-source.jpg)
 
-4. Open Model and choose **Build model**. Read the report, including passive-joint/no-actuator warnings. The CAD tree alone does not install motor drivers.
+4. Return to CAD. Double-click **pan** in the timeline. Check **Moves: pan_yoke**, **Hangs from: Base**, the **0, 0, 38 mm** parent snap and the −30° / +30° limits. Close the panel.
 
-   ![Model records a connected three-link tree and its actual checks.](assets/pan-tilt/bc-parts-model.jpg)
+   ![The reopened pan hinge shows the saved reference point and moving component.](assets/pan-tilt/current-native-final-pan.jpg)
 
-5. Open Options if needed. Leave tilt at 0 and move pan to +10°. The yoke and holder turn together while the base stays fixed.
+5. Double-click **tilt**. Check **Moves: pen_holder**, **Hangs from: pan_yoke**, the **0, 0, 61 mm** parent snap and the −20° / +20° limits. Close the panel. The [manual two-hinge checkpoint](downloads/bettercad/manual-mechanism.json) contains this assembly on the Library/Combine history. The [sketch-and-extrusion assembly](downloads/bettercad/mechanism.json) supplies a second editable reference.
 
-   ![Pan changes the direction of the entire child assembly.](assets/pan-tilt/bc-parts-model-pan.jpg)
+   ![The saved tilt hinge connects the holder to the yoke at the centre of the pen axis.](assets/pan-tilt/current-native-final-tilt.jpg)
 
-6. Keep pan at +10° and move tilt to +10°. Only the holder adds elevation. Check both controls and the actual collision diagnostic.
+## Build the model and test the pen direction
 
-   ![The second axis raises the pen direction in the already-panned frame.](assets/pan-tilt/bc-parts-model-both.jpg)
+1. Choose **Show built CAD**, open **Options** if it is collapsed and select **Build CAD**. Wait for the saved build to finish. Read its checks and inspect the three designed solids. The base is 64 × 54 × 4 mm, giving **13,824 mm³**. Expect approximately **8,321 mm³** for the bored yoke and **6,792 mm³** for the bored holder. The two bore cylinders are tools consumed by the cuts.
 
-7. Return both sliders to 0. Compare the holder centreline and the two world hinge origins with the source.
+   ![Studio’s completed CAD build shows the three-body manual design and its check status.](assets/pan-tilt/current-native-cad-result.jpg)
 
-   ![The zero pose is the reference for export and calibration.](assets/pan-tilt/bc-parts-model-zero.jpg)
+2. Open **Model**, then choose **Build model**. Find two independent joint sliders in **Options** and check the chain **base → pan_yoke → pen_holder**. A passive-joint warning is expected at this stage. The sliders articulate a model before motor drivers or a controller have been added.
 
-8. Keep **Stop at collisions** enabled. It checks nonadjacent displayed meshes; directly connected links are excluded, so inspect the yoke/holder locally as well.
+   ![The built three-link Model exposes the pan and tilt joints.](assets/pan-tilt/current-native-model.jpg)
 
-   ![The browser guard is a kinematic aid, not a physical clearance certificate.](assets/pan-tilt/bc-parts-model-guard.jpg)
+3. Set **pan** to **+10°** and leave **tilt** at **0°**. Look down on the base. Both yoke ears and the sleeve sweep together while the base holds still.
 
-9. Choose **Download URDF ZIP** for a portable articulation. Keep the editable beitlab CAD source separately.
+   ![With pan at +10 degrees, the yoke and holder turn as one assembly.](assets/pan-tilt/current-native-model-pan.jpg)
 
-   ![The URDF ZIP includes the built description and meshes.](assets/pan-tilt/bc-parts-urdf.jpg)
+4. Leave pan at **+10°** and set **tilt** to **+10°**. Look from the side. The tip end of the sleeve rises. The yoke keeps the same elevation.
+
+   ![Both joint sliders are at +10 degrees and the sleeve has elevated relative to the ears.](assets/pan-tilt/current-native-model-both.jpg)
+
+5. Return both sliders to **0°**. The sleeve should be horizontal and its axis should pass centrally between the yoke ears. This is the pose used for the paper-plane calibration in the drawing lesson.
+
+   ![Returning both sliders to zero restores the horizontal home pose.](assets/pan-tilt/current-native-model-zero.jpg)
+
+6. Keep **Stop at collisions** enabled when exploring other poses. Studio checks the displayed meshes of nonadjacent links. The yoke and holder share a hinge, so inspect their clearance visually and later measure it on the physical assembly.
+
+   ![The collision control sits beside the Model pose settings.](assets/pan-tilt/current-native-model-guard.jpg)
+
+7. Choose **Download URDF ZIP**. It includes `robot.urdf` and three link meshes. In this export the CAD world coordinates **(X, Y, Z)** become **(Y, −X, Z)** about the base origin. The mesh for a pen pointing along CAD +X therefore points along exported −Y. The exported tilt axis **−X** still raises this pen. The URDF uses metres and parent-relative origins: pan is **0.038 m** above the base and tilt is another **0.023 m** above pan.
+
+   ![The Model export control downloads the verified CAD-derived URDF and meshes.](assets/pan-tilt/current-native-urdf.jpg)
 
 ## Repeat with Beitlab AI
 
-> Use cad_edit on cad/bettercad.json. Keep the three solids. Make the yoke and holder separate components. The base stays fixed. Add pan, a hinge from base to yoke, at world (0, 0, 38) mm, axis +Z, limits ±30°. Add tilt from yoke to holder at world (0, 0, 61) mm, axis −Y, limits ±20°. Propose the changes and show how you checked the joint tree. After I apply them, help me verify zero, pan only, and combined +10° poses. Keep both hinges passive.
+1. In the assisted project, start with the three solids you approved in lesson 2. Open the assistant and enter the brief below. Request the proposal when you want to spend AI credits. It should keep the existing bodies and their home locations.
 
-Use the same dimensions, sources and checks as the manual route. Read the proposed
-file in the central review, compare the whole file as well as the diff, keep only
-the intended changes, and use **Apply what I kept** yourself. Then perform the
-same saved build or test. A reply alone is not an executed result.
+   > Read cad/bettercad.json and use cad_edit. Leave base fixed. Make pan_yoke and pen_holder separate components. Add pan from Base to pan_yoke at world (0,0,38) mm, axis (0,0,1), limits −30° to +30°. Add tilt from pan_yoke to pen_holder at (0,0,61) mm, axis (0,−1,0), limits −20° to +20°. Both hinges are passive. Check the proposed model tree. Show the diff, component names, origins and axes for my review.
 
-## Diagnose a different result
+   ![The assistant input shows the two required relationships, limits, axes and request to review.](assets/pan-tilt/current-native-ai-joints.jpg)
 
-- A disconnected Model needs the missing parent/child joint, not an arbitrary part translation.
-- A base that moves indicates reversed parent/child ownership.
-- A downward-positive tilt indicates the wrong axis sign or calibration sign.
-- A holder passing through an ear still requires physical fit review even when an adjacent-link guard excludes it.
-- A model slider has no PWM output. Lesson 6's bench and lesson 11's hardware path are separate.
+2. Open the proposed file in **Review**. Read `child` and `parent` together with their corresponding component names. Check that pan's parent is null (Base) and tilt's parent is the yoke's component ID. Keep the intended changes and choose **Apply what I kept**. Rebuild CAD and Model from the saved revision and repeat the same zero, pan-only and combined poses above. The screenshot shows a scripted README proposal using the same diff controls. Here, review your proposed `cad/bettercad.json`.
 
-Next: [add servo references and practise source edits](04-files.md).
+   ![A scripted README diff demonstrates the controls for reviewing the proposed CAD assembly.](assets/pan-tilt/current-review-diff.jpg)
+
+If the base turns, check parent and child selection. If the pen dips at positive tilt, check the sign of the axis in the CAD frame. If Studio reports a disconnected model, check that each moving component contains a body and has exactly one incoming joint. Neither the CAD nor Model build drives an MG90S.
+
+Next: [inspect the purchased servos and revise a file](04-files.md).

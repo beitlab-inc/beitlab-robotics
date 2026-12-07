@@ -1,65 +1,61 @@
-# 1. Start two pan–tilt pen projects
+# 1. Start the MG90S pen project and learn to move the camera
 
-**Goal:** make two private copies of the same brief and find the tools you will
-use. You can finish the complete software course with no AI messages and no
-physical hardware connected.
+Two MG90S servos aim a pen at an upright sheet of paper. The base stays on the table. The first joint turns the yoke left and right (pan). The second tips the pen holder up and down (tilt). A spring-loaded slide lets the pen move along its own axis as the tip follows the paper. Each shape is one continuous stroke. A person lifts the pen between strokes.
 
-## State what we are building
+You can design the mechanism and check its motion in a browser before you have any parts. The course takes two routes through the same dimensions and checks. Use one private project for the manual route and a second if you want to repeat it with Beitlab AI.
 
-Two positional MG90S servos steer a pen towards upright paper. Pan turns around
-a vertical axis; tilt raises/lowers its direction. A passive axial slide keeps
-the tip against the paper. There is no third motor for pen lifting. We draw one
-continuous closed shape at a time and lift the pen manually between strokes.
-The Studio baseline contains three authored parts and two revolute joints.
+## Open your first project
 
-## Do it yourself
-1. Sign in at the Studio address in your invitation. On **My robots**, identify the idea box and **Build manually**. Typing in the idea box does not send an AI request.
+1. Sign in to your Studio invitation and open **My robots**. Choose **Build manually**, below the idea box. This begins a project without sending an AI message.
 
-   ![My robots offers manual authoring without an AI request.](assets/pan-tilt/home.jpg)
+   ![My robots with the Build manually button outlined below the idea box.](assets/pan-tilt/current-home.jpg)
 
-2. Choose **Build manually**. Keep **beitlab CAD** in **Start from**, name the project `Pan–tilt pen — manual`, then choose **Create**.
+2. Enter **Pan–tilt pen — manual** under **Robot name**. Leave **Start from** set to **beitlab CAD** and choose **Create**. Use this project for the parts that you design yourself.
 
-   ![The New robot dialog shows beitlab CAD selected for the manual course project.](assets/pan-tilt/bc-new-project.jpg)
+   ![New robot dialog with the manual pen project name and beitlab CAD selected.](assets/pan-tilt/current-new-manual.jpg)
 
-3. Open **CAD**. Look for **beitlab CAD** above the grid. The Model tools include **Sketch** and **Extrude**; the timeline below the grid records your operations in order.
+3. Find **Sketch** and **Extrude** above the grid and the timeline below it. The surrounding Studio stage is **CAD**. Inside the editor, **Model** is the toolset for making solids. The outer Studio **Model** stage builds the robot description and exposes its joints.
 
-   ![beitlab CAD shows the CAD tools, viewport and feature timeline.](assets/pan-tilt/bc-empty.jpg)
+   ![Empty beitlab CAD workspace with Sketch outlined and both levels of navigation visible.](assets/pan-tilt/current-empty.jpg)
 
-4. Open **Files** through the stage bar or **All tools**. Identify the project tree, editor, Change note and Save action; return to CAD.
+## Start the assisted copy
 
-   ![The Files tab shows the saved beitlab CAD source and its project commit action.](assets/pan-tilt/bc-files.jpg)
+1. Return to **My robots**, choose **Build manually** again and create **Pan–tilt pen — AI** with the same **beitlab CAD** starting point. This gives you two independent project histories and the same empty workspace in each.
 
-5. Return to **My robots** and repeat step 2 with **beitlab CAD** selected. Name this project `Pan–tilt pen — AI`. Open its chat and enter the brief below. Each copy has its own project history.
+   ![The second New robot dialog names the separate AI practice project.](assets/pan-tilt/current-new-assisted.jpg)
 
-   ![The beitlab CAD project brief is ready in chat before sending.](assets/pan-tilt/bc-ai-brief.jpg)
+2. In the AI copy, open **Beitlab AI**. Enter the brief below. Read the project name and the draft before choosing **Send**. Use **Learn** for guided explanations or **Build for me** when you want to inspect a proposed edit. The screenshot shows the unsent draft.
 
-## Repeat with Beitlab AI
+   ![The Beitlab AI panel contains a draft about the fixed base, yoke and holder.](assets/pan-tilt/current-brief.jpg)
 
-In the AI project, paste the brief below into chat. Choose Learn for explanation
-or Build for me for a complete proposed source. Sending is an explicit action.
+> Teach me to build the MG90S pan–tilt pen. Read the saved project. Explain how the fixed base, pan_yoke and pen_holder move on upright paper. Wait for my review before editing.
 
-> Help me build the Studio two-MG90S pan–tilt pen course in beitlab CAD. Read
-> cad/bettercad.json and use cad_edit for timeline changes. Preserve a
-> base → pan_yoke → pen_holder tree. The pen draws on upright
-> paper with a passive axial spring holder and manual pen lift. Do not assume a
-> board, invent physical feedback or claim that the teaching bracket is qualified.
-> Explain one stage at a time. Propose edits for my review before saving them.
+An explanation can help you predict the motion. A change to the saved project requires reviewing the proposal and applying the changes you kept. The course introduction shows the buttons and the resulting project revision. [Review an AI proposal](README.md#review-an-ai-proposal)
 
-Do not apply a large unrelated project replacement. Each later lesson provides
-a narrower brief. The same acceptance checklist applies with and without AI.
+## Try orbit, pan and zoom on a visible model
 
-## If AI usage is exhausted
+Do this exercise with a solid on the screen. You can come back after making the base in chapter 2. To practise immediately with the illustrated assembly, open the separate inspection copy described at the start of chapter 4. Keep your new manual project for chapter 2. [Make the first parts](02-cad.md) · [Open the inspection copy](04-files.md)
 
-Each refused AI-spending attempt opens the credit-options modal again. You may
-open credit options or choose Continue manually. The refused message is retained.
-The local Paddle sandbox uses test purchases; those test credits cannot pay for
-AI usage. A teacher/account owner may need to review an account budget.
+1. In the **beitlab CAD** editor, finish any open sketch, close the outer chat or Options panel if it covers the model, and choose **Fit**. Look for the flanges of the yoke and the circular end of the pen sleeve. Use these landmarks to see what the camera does.
 
-![The AI allowance dialog explains credit options and keeps manual work available](assets/ai-credit-limit.png)
+   ![The complete pan–tilt mechanism is framed on the grid, with the Fit control outlined.](assets/pan-tilt/current-camera-fit.jpg)
 
-## Check your result
+2. Hold **Shift** and drag with the **left mouse button** across the model. Release both. The far face comes into view and the view cube turns. Shift lets you orbit even when you begin on a jointed part. On a touchscreen, drag one finger from an empty patch of grid to orbit.
 
-You have two private, differently named projects and can reopen each from My robots.
-No sketch or servo motion is implied by creating a project.
+   ![The pen mechanism from a rotated viewpoint with the changed orientation cube outlined.](assets/pan-tilt/current-camera-orbit.jpg)
 
-Next: [design the three parts](02-cad.md).
+3. **Right-drag** or **middle-drag** to slide the assembly across the canvas. Its orientation stays the same. On a touchscreen, slide two fingers together in the same direction. With a focused desktop viewport, **Shift + arrow keys** also pans.
+
+   ![The same faces remain visible after the pan shifted the mechanism across the grid.](assets/pan-tilt/current-camera-pan.jpg)
+
+4. Point near the pen holder and **roll the wheel** to bring it closer or farther away. On a touchscreen, spread or pinch two fingers. Choose **Fit** again to recover the whole assembly. While a sketch is open, the editor keeps its plane square to the screen and ordinary orbit drags pan across it.
+
+   ![The wheel zoom brings the pen sleeve closer while preserving the viewing direction.](assets/pan-tilt/current-camera-zoom.jpg)
+
+## When an AI request reaches the allowance
+
+Studio opens the credit-options dialog on each refused attempt to spend AI usage. **Continue manually** returns you to the project with your draft. Opening credit options lets you inspect the account's available packs and environment. If the page says **Sandbox**, purchases there use test payments and test credits. Your two project copies and the manual chapters remain available.
+
+![The AI allowance dialog offers credit options and Continue manually.](assets/pan-tilt/current-credit-dialog.png)
+
+Continue in **Pan–tilt pen — manual** or **Pan–tilt pen — AI**. [Design the three printable parts](02-cad.md)

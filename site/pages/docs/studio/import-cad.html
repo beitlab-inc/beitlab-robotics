@@ -1,98 +1,83 @@
 <!--meta
-title: Import a CAD design into Beitlab Studio · Beitlab Robotics
-description: Bring a robot into Beitlab Studio as a STEP assembly from Onshape or SolidWorks, or as a URDF ZIP from onshape-to-robot or SW2URDF, then confirm its joints and go on with electronics, simulation and control.
+title: Choose a CAD import route · Beitlab Studio
+description: Choose a CAD import route. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
 layout: docs
 section: docs
 -->
-<p class="kicker"><span class="eyebrow">Beitlab Studio · Designers</span></p>
-<h1>Import a CAD design</h1>
-<div class="callout" id="current-tutorials"><span class="title">Current illustrated course</span><p><a href="tutorial/index.html">Build the same robot manually and with Beitlab AI</a>. Follow exact CAD, assembly, model, import, file-editing and controller-experiment steps, with screenshots and downloadable files. The course reflects the December 2026 interface; older illustrations below show an earlier layout.</p></div>
-<p class="lead">Design the robot in Onshape or SolidWorks, export it, and continue in Studio with the model, simulation, electronics and control. Studio checks the file, proposes the joints a STEP file does not carry, and you confirm each one.</p>
-<div class="meta-row"><span class="badge">STEP AP203, AP214, AP242</span><span class="badge">URDF ZIP</span><span class="badge wip">Simulation only</span></div>
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<h1>Choose a CAD import route</h1>
+<h2 id="current-tutorials">Bring the right kind of file</h2><p>Start with what you want to do next. To change the sketch or an extrusion dimension, work in the original beitlab CAD project. To exchange geometry or a robot with another project, use an export. <a href="{{root}}docs/studio/tutorial/05-import.html">Follow all three illustrated import exercises</a>.</p>
+<h2 id="formats">Formats and what survives</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Entry point</th>
+<th>What to expect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A native pen checkpoint</td>
+<td><strong>Files</strong> in a dedicated beitlab CAD practice project, following the file lesson</td>
+<td>Editable features and any component and joint definitions in that checkpoint</td>
+</tr>
+<tr>
+<td>A STEP solid or STL mesh to add to a design</td>
+<td>The native editor's import controls</td>
+<td>The supplied geometry becomes an imported object. Its original sketches and construction history travel separately</td>
+</tr>
+<tr>
+<td>A STEP robot assembly</td>
+<td><strong>My robots → Import a design</strong></td>
+<td>Placed solids and a joint review. STEP geometry alone does not describe how the two servos move</td>
+</tr>
+<tr>
+<td>A URDF ZIP with local meshes</td>
+<td><strong>My robots → Import a design</strong></td>
+<td>Declared links, frames, joint types, axes and limits, with geometry from its meshes</td>
+</tr>
+<tr>
+<td>Separate part files for a new assembly</td>
+<td>The loose-parts choice in the Studio import workflow</td>
+<td>Individual pieces you identify and place before declaring the intended motion</td>
+</tr>
+</tbody></table></div>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-editor-import.jpg" aria-label="Open screenshot: The imported base STL appears as a body and an Import step in beitlab CAD."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-editor-import.jpg" alt="The imported base STL appears as a body and an Import step in beitlab CAD." loading="lazy" decoding="async"></a><figcaption>The imported base STL appears as a body and an Import step in beitlab CAD.</figcaption></figure>
+<h2 id="export">Export from beitlab CAD</h2><p>Save and build the design. Use the CAD result to download a STEP assembly or the teaching parts. Generate the model before downloading its URDF bundle. Keep the original project for future feature edits. <a href="{{root}}assets/studio-tutorial/downloads/pan-tilt.step">STEP reference</a> · <a href="{{root}}assets/studio-tutorial/downloads/pan-tilt-parts.zip">STL parts</a> · <a href="{{root}}assets/studio-tutorial/downloads/pan-tilt-urdf.zip">URDF reference</a>.</p>
+<h2 id="import">Give each import a separate project</h2><p>For a complete robot, open the import dialog on <strong>My robots</strong> and pick the matching format. Inspect the reported contents before creating the project. The course pen has a fixed base and uses Z up. When prompted, select the actual source orientation and confirm the rights for the files you supplied. <a href="{{root}}docs/studio/tutorial/05-import.html">Screenshots and example files</a>.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-import-urdf.jpg" aria-label="Open screenshot: The robot import dialog lists the links, joints and meshes found in the exported URDF package."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-import-urdf.jpg" alt="The robot import dialog lists the links, joints and meshes found in the exported URDF package." loading="lazy" decoding="async"></a><figcaption>The robot import dialog lists the links, joints and meshes found in the exported URDF package.</figcaption></figure>
+<h2 id="checks">Read the report</h2><p>Check units against the 64 mm base width. A missing mesh, missing link, unexpected part count or scale error is worth resolving before assembly work. For a URDF ZIP, the named mesh paths must resolve inside the package. Read any blocking diagnostic and re-export the corrected package.</p>
+<h2 id="joints">Review pan and tilt</h2><p>Identify the stationary base, the yoke that moves with pan, and the holder that moves with tilt. Confirm proposed STEP joints against the native source. Look for nested motion and the intended limits, pan ±30° and tilt ±20°. In URDF, the displayed axis is relative to the joint frame. Check actual motion and frame orientation before changing a sign. <a href="{{root}}docs/studio/tutorial/03-assembly-model.html">Model and motion checks</a>.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-import-model.jpg" aria-label="Open screenshot: The imported robot exposes the pan and tilt controls in Model."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-import-model.jpg" alt="The imported robot exposes the pan and tilt controls in Model." loading="lazy" decoding="async"></a><figcaption>The imported robot exposes the pan and tilt controls in Model.</figcaption></figure>
+<h2 id="mass">Mass and reference frames</h2><p>An inferred density gives an estimated part mass. Note material assumptions, measured masses and servo references separately. Imported solid volume alone cannot tell you the mass of the actual spring, hardware or motor assembly.</p>
+<h2 id="next">Keep an editable master</h2><p>Name the imported project so you can distinguish it from both native course copies. Compare a pose or measurement in the import against its original. Continue manual geometry and assisted CAD edits in a native project with its feature timeline. <a href="{{root}}docs/studio/tutorial/04-files.html">Inspect the two versions</a>.</p>
 
-<h2 id="formats">What you can upload</h2>
-<div class="table-wrap"><table>
-  <thead><tr><th>File</th><th>From</th><th>Joints</th></tr></thead>
-  <tbody>
-    <tr><td>A STEP assembly (<code>.step</code> or <code>.stp</code>, up to 32 MB), or a ZIP with one STEP assembly</td><td>Onshape, SolidWorks, or any CAD tool that writes STEP</td><td>STEP has no mates: Studio proposes them, you confirm them</td></tr>
-    <tr><td>A URDF ZIP with its meshes</td><td>onshape-to-robot, the SW2URDF exporter, or your own URDF</td><td>From the URDF</td></tr>
-  </tbody>
-</table></div>
-
-<h2 id="export">Export from your CAD tool</h2>
-<ul class="ticks">
-  <li><strong>Onshape.</strong> Right-click the assembly's tab, choose <em>Export</em>, format STEP, and keep it one file. Onshape exports Z up.</li>
-  <li><strong>SolidWorks.</strong> Open the assembly, <em>File › Save As</em>, type STEP AP214 or AP242 (<code>*.step</code>). SolidWorks exports Y up by default.</li>
-  <li><strong>With joints.</strong> onshape-to-robot or the SW2URDF exporter write a URDF with its meshes. ZIP the folder they write and upload the ZIP. Their extra files (configuration, launch files, <code>package.xml</code>) are ignored and never stored. <code>package://</code> mesh paths resolve inside the ZIP. xacro is not expanded, so upload the URDF xacro produces.</li>
-  <li><strong>Leave out screws and other fasteners.</strong> They add parts without changing the dynamics much.</li>
-</ul>
-
-<h2 id="import">Import it</h2>
-<ol class="steps">
-  <li><strong>Open the dialog</strong>On My robots, choose <strong>Import a CAD design</strong>, or ask Beitlab AI to import a design.</li>
-  <li><strong>Check the file</strong>Choose the file. Studio reads it safely and fetches nothing from the internet. A STEP assembly takes a few seconds to a minute. The report lists the parts, placed instances and triangles, the unit, the guessed up axis, the proposed links and joints, and every check.</li>
-  <li><strong>Answer three questions</strong>Which way is up in the file (+Z for Onshape and most tools, +Y for SolidWorks' default, −Y or +X). A <strong>fixed base</strong>, bolted down like an arm, or a <strong>floating base</strong> that moves freely, like a wheeled, legged or flying robot. And confirm that you made these files, or that their licence lets you use and change them.</li>
-  <li><strong>Create the robot</strong>Name it and choose <strong>Create robot</strong>. The robot opens on its Model tab and builds once with the proposed joints, so the 3D view and the simulation work right away.</li>
-</ol>
-<figure class="diagram" aria-label="Importing: a STEP assembly or a URDF ZIP is read and checked; you answer three questions and create the robot; a STEP import's joints are proposed and you confirm them; then the model builds and the robot can be simulated.">
-<script type="text/x-diagram">
-step: STEP assembly | From Onshape, SolidWorks or any CAD tool. Holds no joints. | #formats | client
-urdf: URDF ZIP | From onshape-to-robot, SW2URDF or your own URDF. Holds joints. | #formats | client
-read: Studio reads the file | Nothing is fetched; size, part and triangle limits. | #checks | runner
-report: Report and checks | Parts, instances, triangles, unit, up axis, links and joints. | #checks | service
-answer: Your three answers | Up axis, fixed or floating base, and the files' licence. | #import | client
-create: Create robot | Opens on the Model tab. | #import | service
-propose: Joints proposed | From coaxial faces and wheels on the ground. | #joints | service
-confirm: You confirm each joint | Beitlab AI may suggest; only you confirm. | #joints | client
-model: Model builds | Exact volumes, centres of mass and inertias. | #mass | service
-simulate: Simulate | Push it, drive the actuators, try terrains. | #next | stage
-step, urdf -> read -> report -> answer -> create -> model -> simulate
-step -> propose -> confirm -> model
-create -> propose
-</script>
-<pre><code>STEP assembly or URDF ZIP → Studio reads the file → report and checks → your three answers → Create robot
-  → (STEP: joints proposed → you confirm each) → model builds → Simulate</code></pre>
-<figcaption>Select a box to follow its connections.</figcaption>
-</figure>
-
-<h3 id="checks">What the import checks</h3>
-<div class="table-wrap"><table>
-  <thead><tr><th>Check</th><th>Limit</th></tr></thead>
-  <tbody>
-    <tr><td>The STEP header names an accepted schema</td><td>AP203, AP214 or AP242. Unknown schemas and files that reference other files are refused.</td></tr>
-    <tr><td>Entities in the file</td><td>At most 3,000,000</td></tr>
-    <tr><td>Placed instances</td><td>At most 2,000</td></tr>
-    <tr><td>Distinct parts</td><td>At most 200</td></tr>
-    <tr><td>Triangles after tessellation</td><td>At most 1,000,000</td></tr>
-    <tr><td>Joints proposed from the assembly</td><td>A warning until you confirm each one</td></tr>
-    <tr><td>URDF: XML, the link tree, joint types and limits, inertias, masses, meshes, units</td><td>A report per file, link and joint</td></tr>
-  </tbody>
-</table></div>
-<p>The Balance Robot v1 assembly, for example, imports as 67 parts and 110,910 triangles, read in about 15 seconds, with 56 joints proposed.</p>
-
-<h2 id="joints">Confirm the joints</h2>
-<p>A STEP file holds geometry, parts and their placements, but no mates. Studio drafts the joints from the geometry:</p>
-<ul class="ticks">
-  <li><strong>Links</strong> are the top-level parts or subassemblies. The root is a part named <em>base</em>, <em>chassis</em>, <em>body</em> or <em>frame</em>, otherwise the largest one.</li>
-  <li><strong>Joints</strong> come from coaxial cylindrical faces in contact across two links, such as a shaft in a hole or a bearing. They give the joint's axis and anchor.</li>
-  <li><strong>Wheels</strong> are round parts touching the lowest plane, proposed as continuous joints.</li>
-</ul>
-<p>On the Model tab, <strong>Joints from the CAD import</strong> lists each proposed joint: its type, parent and child links, axis and anchor, and why Studio proposed it. <strong>Show</strong> draws its axis in the 3D view, and <strong>Confirm</strong> marks it confirmed. You can change any joint in <code>cad/joints.yaml</code> through the Files editor, and add an anchor for a joint at a flat mate in <code>cad/step.yaml</code>. Then choose <strong>Build model</strong> again.</p>
-<div class="callout">
-  <span class="title">Only you confirm</span>
-  <p>Beitlab AI can review the proposed joints and suggest changes as a normal Keep/Reject proposal. It never confirms a joint, and never changes one you confirmed. The same rule applies to actuator limits.</p>
-</div>
-
-<h2 id="mass">Mass and axes</h2>
-<p>Studio computes each part's exact volume, centre of mass and inertia from the solids. A part's mass is its volume times the density in <code>cad/step.yaml</code>. The default is solid PLA, 1.24 g/cm³, marked <em>inferred (MEASURE)</em>, until you enter a density or a <code>mass_kg</code> for the part. A density stored in a SolidWorks file is read and marked "from the file". Weigh your parts before you design real controller gains. The up axis you chose is also stored in <code>cad/step.yaml</code>, and Studio turns the robot into its own axes: X right, Y forward, Z up.</p>
-
-<h2 id="next">After the import</h2>
-<ul class="ticks">
-  <li><strong>Simulate</strong> the robot, move its actuators with sliders, and push it on different terrains (<a href="stages.html#simulate">Simulate</a>).</li>
-  <li><strong>Electronics</strong>: choose a brain and plan its wiring (<a href="stages.html#electronics">Electronics</a>).</li>
-  <li><strong>Control</strong>: declare and confirm the actuator limits, then design and test a controller in SIL (<a href="stages.html#control">Control</a>).</li>
-</ul>
-<div class="callout warn">
-  <span class="title">Imported robots are for simulation</span>
-  <p>An imported robot keeps its original geometry: its parts stay meshes with fixed values, and its CAD is not parametric. It is for simulation until a gate set exists for its kind of robot. Deploying a robot to real hardware also needs an actuator mapping that the brain supports.</p>
+<nav class="course-nav" aria-label="Documentation"><a href="{{root}}docs/studio/tutorial/index.html">Illustrated pen course</a><a href="{{root}}assets/studio-tutorial/markdown/guides/import-cad.md">Markdown source</a></nav>
 </div>

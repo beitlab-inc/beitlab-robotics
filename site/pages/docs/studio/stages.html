@@ -1,179 +1,79 @@
 <!--meta
-title: The stages of a Studio robot · Beitlab Robotics
-description: What each tab of a Beitlab Studio robot does, from Requirements, Electronics, CAD and Model to Analysis, Simulate, Control, Firmware, Deploy and Lessons, and what Studio checks at each stage.
+title: Studio stage reference · Beitlab Studio
+description: Studio stage reference. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
 layout: docs
 section: docs
 -->
-<p class="kicker"><span class="eyebrow">Beitlab Studio</span></p>
-<h1>The stages</h1>
-<div class="callout" id="current-tutorials"><span class="title">Current illustrated course</span><p><a href="tutorial/index.html">Build the same robot manually and with Beitlab AI</a>. Follow exact CAD, assembly, model, import, file-editing and controller-experiment steps, with screenshots and downloadable files. The course reflects the December 2026 interface; older illustrations below show an earlier layout.</p></div>
-<p class="lead">Each tab along the bottom of a robot's page is one stage of the same project. Its toolbar runs the stage, its Options panel holds the stage's settings and files, and its dot shows whether the stage is up to date with the commit you are on.</p>
+<style>
+.studio-course {min-width:0;
+  overflow-wrap:anywhere}
+.studio-course figure {margin:1.8rem 0}
+.studio-course figure img {display:block;
+  width:100%;
+  height:auto;
+  border:1px solid var(--line,#bcc5d0);
+  border-radius:10px}
+.studio-course figcaption {font-size:.86rem;
+  line-height:1.5;
+  margin-top:.6rem}
+.studio-course pre {max-width:100%;
+  overflow:auto}
+.studio-course .table-wrap {max-width:100%;
+  overflow-x:auto}
+.studio-course .course-nav {display:flex;
+  flex-wrap:wrap;
+  gap:.65rem 1.2rem;
+  padding:1rem 0;
+  border-block:1px solid var(--line,#bcc5d0);
+  margin:1.5rem 0}
+.studio-course blockquote {border-left:3px solid #3986da;
+  padding:.3rem 1rem;
+  margin:1.2rem 0;
+  background:rgba(70,130,210,.07)}
+.studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
+</style>
+<div class="studio-course">
+<h1>Studio stage reference</h1>
+<h2 id="current-tutorials">Find the tool for your next check</h2><p>The pen course uses the same parts, axes and paper for every stage. Open the stage on the project page. <strong>All tools</strong> helps you reach a stage outside the visible tab strip. <a href="{{root}}docs/studio/tutorial/10-feature-reference.html">Illustrated feature reference</a>.</p>
+<h2 id="pipeline">The path through the pen project</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Stage or tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Does the bore pass through both ears?</td>
+<td>Edit or inspect <strong>CAD</strong>, then build the saved design</td>
+</tr>
+<tr>
+<td>Does the pen tilt independently of pan?</td>
+<td>Build <strong>Model</strong>, then move one joint at a time</td>
+</tr>
+<tr>
+<td>Does the servo model follow a given target?</td>
+<td>Run the named test in <strong>Control</strong>, then inspect <strong>Experiments</strong></td>
+</tr>
+<tr>
+<td>What was different last time?</td>
+<td>Compare the saved run inputs, the source in <strong>Files</strong> and the project <strong>History</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="requirements">Requirements</h2><p>Write down the intended drawing size, paper position, zero pose and two servo channels. Leave physical measurements open until you can take them. The pen project uses a 20 mm-wide reference drawing. <a href="{{root}}docs/studio/tutorial/01-start.html">Start the drawing brief</a>.</p>
+<h2 id="electronics">Electronics</h2><p>Use the inventory, brain, pin map and power views to document the hardware you actually have. A purchased MG90S body in CAD is a mechanical reference. It does not assign a physical channel or validate the supply. <a href="{{root}}docs/studio/tutorial/11-hardware.html">Prepare the pen hardware</a>.</p>
+<h2 id="self-test">Board checks</h2><p>A supported carrier uses its inspection. A custom board configuration uses its applicable generated self-test and operator confirmations. A test that reads an ID or sensor does not calibrate the servos. Check the results for the actual board and configuration.</p>
+<h2 id="cad">CAD</h2><p>Use <strong>beitlab CAD</strong> to create bodies, change features, and locate joints. Save the timeline, build CAD and use <strong>Show built CAD</strong> to inspect the resulting parts. To change the design again choose <strong>Open CAD editor</strong>. The native saved file is <code>cad/bettercad.json</code>. <a href="{{root}}docs/studio/tutorial/02-cad.html">Build the pen from an empty editor</a> · <a href="{{root}}docs/studio/tutorial/09-cad-recipes.html">Sketch and feature tools</a>.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-three-solids.jpg" aria-label="Open screenshot: The three authored solids are visible together in the native CAD editor."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-three-solids.jpg" alt="The three authored solids are visible together in the native CAD editor." loading="lazy" decoding="async"></a><figcaption>The three authored solids are visible together in the native CAD editor.</figcaption></figure>
+<h2 id="model">Model</h2><p>Generate the robot model, inspect its parent/child tree and frames, then try a positive pan and a positive tilt separately. Return both to zero. An initial pose that looks right can still hide a reversed axis. <a href="{{root}}docs/studio/tutorial/03-assembly-model.html">Assemble and inspect both joints</a>.</p>
+<h2 id="analysis">Analysis</h2><p>Inspect the quantities the generated model can support. Check units and the reference frame. The pen lesson also calculates the two required angles from a point on a flat sheet. <a href="{{root}}docs/studio/tutorial/08-analysis-simulation.html">Drawing geometry and model comparison</a>.</p>
+<h2 id="simulate">Simulate</h2><p>Open the simulation tools to inspect motion and model setup. The browser preview is a separate activity from the saved control experiments that produce the pen's tracking traces. Record which tool produced an observation. <a href="{{root}}docs/studio/tutorial/08-analysis-simulation.html">Simulation and the shape lab</a>.</p>
+<h2 id="control">Control and Experiments</h2><p>Create the control architecture, declare the two targets and run the named tests. In <strong>Experiments</strong>, compare the baseline against one deliberate change to tilt response. Read the units and criteria on both results. <a href="{{root}}docs/studio/tutorial/06-control.html">Create the control</a> · <a href="{{root}}docs/studio/tutorial/07-experiments.html">Run the comparison</a>.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiment-compare.jpg" aria-label="Open screenshot: The comparison view puts recorded experiment results side by side."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiment-compare.jpg" alt="The comparison view puts recorded experiment results side by side." loading="lazy" decoding="async"></a><figcaption>The comparison view puts recorded experiment results side by side.</figcaption></figure>
+<h2 id="firmware">Firmware</h2><p>Choose firmware for the board you own and check the build diagnostics. The pen course supplies a software control bench and real-world calibration procedure. A board-specific output implementation is a separate deliverable. <a href="{{root}}docs/studio/tutorial/11-hardware.html">Hardware preparation</a>.</p>
+<h2 id="flash">Browser flashing</h2><p>Supported board starters have board-specific build and flash actions. Verify the board choice, target connection and physical setup before following that board's instructions. Flashing firmware can change what happens at power-up.</p>
+<h2 id="deploy">Deploy</h2><p>A real-robot deployment requires a teacher, a checked board, robot mode, a passed evaluation for the current design and stand confirmation. The pen model's passing step test is evidence about its unbound bench. <a href="{{root}}docs/studio/teachers.html#deploy">Deploy checks</a>.</p>
+<h2 id="lessons">Lessons</h2><p>Class lessons record their own criteria and progress. Use the same acceptance checks for manual and assisted pen projects, and identify which observations are CAD, simulation or physical evidence. <a href="{{root}}docs/studio/tutorial/12-teaching.html">Teaching exercise</a>.</p>
+<h2 id="files-history">Files, History and Versions</h2><p><strong>Files</strong> holds editable sources, <strong>History</strong> lists commits and <strong>Versions</strong> marks revisions for comparison. Check the project and path before saving a replacement. <a href="{{root}}docs/studio/tutorial/04-files.html">File editing walkthrough</a>.</p>
 
-<h2 id="pipeline">How the stages connect</h2>
-<p>Each stage declares its inputs, and Studio keys its result by the hash of those inputs. Only stages whose inputs changed run again: a CAD parameter reruns everything downstream, while a comment in a controller reruns only control and firmware. A stage whose upstream changed shows as <strong>stale</strong> until it runs again.</p>
-<figure class="diagram" aria-label="How the stages connect: requirements and CAD feed electronics and the model, the model feeds analysis and the simulation checks, which feed control, then firmware and deploy.">
-<script type="text/x-diagram">
-@cascade
-requirements: Requirements | What the robot must do, from requirements.yaml. | #requirements | stage
-cad: CAD | Builds the parts from cad/params.json and cad/build.py. | #cad | stage
-electronics: Electronics | The brain, pin map, voltage levels and power budget. | #electronics | stage
-model: Model | CAD to URDF to MJCF, with its self-checks. | #model | stage
-analysis: Analysis | Kinematics, dynamics, torque and stability checks. | #analysis | stage
-sim: Sim checks | Fall, drop and terrain checks in MuJoCo. | #simulate | stage
-control: Control | Controllers designed and tested in SIL. | #control | stage
-firmware: Firmware | The board's program, built from a passed controller. | #firmware | stage
-deploy: Deploy | A teacher deploys through the gates. | #deploy | stage
-requirements -> electronics -> model
-cad -> model -> analysis -> control
-model -> sim -> control -> firmware -> deploy
-electronics -> firmware
-</script>
-<pre><code>requirements → electronics ─┐
-cad ───────────────────────→ model → analysis ─┐
-                                     sim checks ┴→ control → firmware → deploy</code></pre>
-<figcaption>Select a stage: the stages after it are the ones that run again when it changes.</figcaption>
-</figure>
-<p>Every stage you build runs on Studio's servers, isolated and without internet access. All results are simulation results: <strong>not verified on hardware</strong>.</p>
-
-<h2 id="requirements">Requirements</h2>
-<p>What the robot must do, from <code>requirements.yaml</code>: its task, size, payload, terrain, runtime and budget. Leave a value empty when it is unknown. Beitlab AI asks you about it and never invents it. Unknown values are listed in the Overview's options.</p>
-
-<h2 id="electronics">Electronics</h2>
-<p><strong>Build electronics</strong> checks the brain, the pin map, the voltage levels and the power budget. It also writes the bill of materials and a wiring diagram. Beitlab AI proposes a brain from what you already have. Your parts are listed in <strong>My hardware</strong>, and a robot can copy them into its electronics. You confirm the brain.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Brain</th><th>Support in Studio</th></tr></thead>
-  <tbody>
-    <tr><td>Milk-V Duo S on the Beitlab Robotics Board rev 0.11</td><td>The reference: carrier inspection, firmware for the C906 real-time core, deploy over Wi-Fi through the gates</td></tr>
-    <tr><td>Milk-V Duo S on its own, with your own sensors and actuators</td><td>Custom wiring planned and checked; a generated self-test replaces the carrier inspection</td></tr>
-    <tr><td>ESP32 DevKit</td><td>Firmware build, flashing from the browser, an informational serial self-test</td></tr>
-    <tr><td>Arduino Uno, Nano; Raspberry Pi Pico</td><td>Board starters, firmware build and flashing from the browser</td></tr>
-  </tbody>
-</table></div>
-<h3 id="self-test">Hardware self-test</h3>
-<p>On a bare Duo S, your own devices replace the Robotics Board's carrier inspection. Studio generates a <strong>read-only</strong> self-test from the robot's device list. It reads each device's ID and values and enables no motor, PWM or GPIO output. Its one declared write wakes an MPU6050 and then puts back the value it found. A device with no ID to read, such as a TB6612 motor driver, is <em>unverified</em>: the robot's owner checks its wiring and confirms it. Generate the self-test, build it, and run it on the robot's board. Studio records the result for this device list.</p>
-
-<h2 id="cad">CAD</h2>
-<p>The robot's mechanical design is code: CadQuery scripts in <code>cad/</code> with their parameters in <code>cad/params.json</code>, in millimetres. <strong>Build CAD</strong> runs them and shows the assembly.</p>
-<ul class="ticks">
-  <li><strong>Parameters</strong> in Options. Saving one commits the change and rebuilds.</li>
-  <li><strong>Exploded</strong> pulls the parts apart; <strong>Section</strong> cuts along X (side), Y (front) or Z (height).</li>
-  <li><strong>Parts</strong> and <strong>Checks and mass</strong> list every part, the interference and clearance checks, and the masses.</li>
-</ul>
-<p>A robot imported from CAD keeps its original geometry, with no parametric CAD. Its CAD tab lists <code>cad/step.yaml</code> and <code>cad/joints.yaml</code>, and its 3D view is on the Model tab.</p>
-
-<h2 id="model">Model</h2>
-<p><strong>Build model</strong> turns the CAD (or an imported design) into a URDF and a MuJoCo MJCF, with inertias, collision shapes, actuators and the leg linkage's mimic joints, then checks them. The toolbar shows <strong>Frames</strong>, <strong>Centres of mass</strong> (each link's and the total) and the reachable <strong>Workspace</strong>. <strong>Zero pose</strong> puts every joint back to zero.</p>
-<ul class="ticks">
-  <li><strong>Actuators and joints</strong>: move each joint with its slider. Mimic joints follow the joint they copy.</li>
-  <li><strong>Links</strong>: select a link to read its frame, or click it in the 3D view.</li>
-  <li><strong>Joints from the CAD import</strong>: the joints Studio proposed for an imported assembly, each to confirm (<a href="import-cad.html#joints">how</a>).</li>
-</ul>
-
-<h2 id="analysis">Analysis</h2>
-<p><strong>Build analysis</strong> studies the dynamics: the equilibrium, the linearized model, whether an LQR can stabilize it at each gain knot (short, middle and tall legs), the torque and delay margins, and a passive fall and a drop test. Its settings come from <code>analysis/checks.yaml</code>, where a missing value takes the archetype's default. Changing a setting runs the analysis again.</p>
-<p>On the Balance Robot, Studio's analysis reproduces the reference design's own numbers: delay margins of 2, 2 and 3 ticks, a stable closed loop at every knot, and the fall time within 10 %.</p>
-
-<h2 id="simulate">Simulate</h2>
-<figure>
-  <img src="{{root}}assets/img/studio-simulate.jpg" width="1600" height="1067" alt="Studio's Simulate tab: the Balance Robot example standing in a live MuJoCo session." loading="lazy">
-  <figcaption>A live MuJoCo session on Studio's servers, streamed to the browser.</figcaption>
-</figure>
-<p><strong>Start simulation</strong> opens a live MuJoCo session on the model of the commit you are on. A session lasts up to 10 minutes.</p>
-<ul class="ticks">
-  <li><strong>Play, Step, Reset</strong>, at speeds from 1× down to 0.05×.</li>
-  <li><strong>Terrain</strong>: flat, slopes of 5°, 10° and 15°, steps of 10, 20 and 30 mm, or bumps of 5, 10 and 20 mm.</li>
-  <li><strong>Push</strong> the robot (or Shift+drag in the view) for 0.1 to 1 s. <strong>Kinematic</strong> mode sets the joints with sliders instead of physics.</li>
-  <li><strong>Controller in the loop</strong>: none, or the LQR from the analysis at a chosen gain knot.</li>
-  <li><strong>Drive</strong> a controller that passed SIL: W/S or ↑/↓ for speed, A/D or ←/→ to turn, Q/E for height, Space to stop. A gamepad's left stick and triggers work too, and B stops.</li>
-  <li><strong>Actuators</strong>: each slider commands one actuator, as a position target, a torque or a speed, within its effective limit.</li>
-  <li><strong>Plots</strong> of the last 10 s of simulated time: joint angles, wheel speeds and torques. Frames, centres of mass and contacts can be shown in the view.</li>
-</ul>
-<p class="small muted">Simulation: this does not move a real robot, and there is no sensor noise or delay in this view.</p>
-
-<h2 id="control">Control</h2>
-<figure>
-  <img src="{{root}}assets/img/studio-control.jpg" width="1600" height="1067" alt="Studio's Control tab: SIL plots of three controllers and a comparison table." loading="lazy">
-  <figcaption>Controllers tested on the same SIL scenario suite, side by side.</figcaption>
-</figure>
-<p>A controller is any method from the control catalog, or your own. In Options, choose <strong>New controller</strong> and pick a method, a name, where it runs and its rate. Studio proposes <code>control/&lt;name&gt;/controller.yaml</code> with start values, and nothing is saved until you keep it. You can also ask Beitlab AI to design one.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Family</th><th>Methods</th></tr></thead>
-  <tbody>
-    <tr><td>Classical</td><td>P, PI, PID (anti-windup, derivative filter), lead-lag, cascaded loops, feedforward</td></tr>
-    <tr><td>State space</td><td>Pole placement, LQR, LQI (integral action), gain scheduling</td></tr>
-    <tr><td>Estimation</td><td>Complementary filter, Luenberger observer, Kalman filter, EKF, LQG</td></tr>
-    <tr><td>Predictive</td><td>Linear MPC with Studio's own embedded solver</td></tr>
-    <tr><td>Nonlinear</td><td>Sliding mode, feedback linearization, backstepping</td></tr>
-    <tr><td>Robust and adaptive</td><td>H∞ loop shaping, model-reference adaptive control (MRAC)</td></tr>
-    <tr><td>Learning</td><td>RL policies (PPO in MuJoCo), residual RL on top of a classical controller</td></tr>
-    <tr><td>Your own</td><td>Your design script and your C controller, under the same contract</td></tr>
-  </tbody>
-</table></div>
-<ul class="ticks">
-  <li><strong>Where it runs.</strong> On the <strong>C906</strong> core, hard real time under FreeRTOS (10–2000 Hz), or on the <strong>A53</strong> core under Linux, for slower loops (1–500 Hz). Cascades put an inner loop on the C906 and an outer loop on the A53.</li>
-  <li><strong>Build control</strong> designs the controller, shows its analysis plots, discretizes it and generates C under one small interface (<code>ctl_init</code>, <code>ctl_reset</code>, <code>ctl_step</code>, <code>ctl_safe</code>). A controller that misses its timing budget is refused with the reason.</li>
-  <li><strong>Run SIL</strong> compiles that C and closes the loop in MuJoCo, inside the same safety wrapper the firmware uses. Every controller runs the same scenarios with the same seeds: standing, pushes, speed steps, a slope and a step, sensor noise, latency, and the body at 80 % and 120 % of its mass. A fault injected while standing must make the wrapper latch the safe state.</li>
-  <li><strong>The comparison</strong> lists every controller's metrics on that suite (tilt, overshoot, settling, tracking, peak torque, energy). Results made for an older design are marked and do not count.</li>
-  <li><strong>Actuator limits</strong> (torque, speed, current) are declared in each design with their source. Only the robot's owner confirms them, on this tab. A limit without a confirmed source is a warning, never a silent default.</li>
-  <li><strong>Learned policies</strong> train from the controller's <code>task.yaml</code>, show live curves, are evaluated and exported to C, and then join the same SIL comparison. Keep a run to use it.</li>
-</ul>
-
-<h2 id="firmware">Firmware</h2>
-<p><strong>Generate firmware</strong> writes <code>firmware/generated/</code> from a controller that passed SIL for this design: its C code, the safety wrapper SIL tested, and the control loop with the actuator limits compiled in. Those files are read-only. <code>main.c</code> and <code>platformio.ini</code> stay yours: Studio proposes what they need, and you keep or reject it. <strong>Build firmware</strong> compiles the saved project in Studio's build service. Errors appear at their file and line, with Ask Beitlab AI.</p>
-<div class="callout warn">
-  <span class="title">Shadow mode</span>
-  <p>Generated firmware runs in shadow mode: the motors stay off. The loop runs the controller on the board's IMU and reports in the board's log the torques it would apply. Driving motors waits for the board-side drive interface. Not verified on hardware.</p>
+<nav class="course-nav" aria-label="Documentation"><a href="{{root}}docs/studio/tutorial/index.html">Illustrated pen course</a><a href="{{root}}assets/studio-tutorial/markdown/guides/stages.md">Markdown source</a></nav>
 </div>
-<h3 id="flash">Flash from this browser</h3>
-<p>The Arduino Uno and Nano, the ESP32 DevKit and the Raspberry Pi Pico flash from <strong>Chrome or Edge on a computer</strong>, over Web Serial or WebUSB, with nothing to install from Studio.</p>
-<ul class="ticks">
-  <li>Studio must be opened over HTTPS. Some boards need the operating system's own USB-serial driver (CH340 or CP210x on older Windows or macOS). On Linux, your user must be in the <code>dialout</code> group.</li>
-  <li>For an Uno or Nano, choose the bootloader: new (115200 baud), or old (57600 baud, common on clones).</li>
-  <li>Studio checks each part's SHA-256 before writing and reads the program back to verify it.</li>
-  <li>If the project lists actuators, you confirm that the robot is on a stand with its wheels off the ground. Your own firmware drives them as soon as the board starts it, without Studio's deploy gates.</li>
-  <li>Each flash is recorded in the project as this browser reported it. It is never a gate fact.</li>
-</ul>
-<p>The <strong>serial monitor</strong> shows the board's output, sends lines to it, and plots any line printed as <code>name=value</code>. An ESP32 can run an informational self-test: Studio reads its <code>selftest …</code> lines over USB serial and checks each device against the build's device list.</p>
-
-<h2 id="deploy">Deploy</h2>
-<p>Deploy sends a firmware build to a real robot's board over Wi-Fi. <strong>Only a teacher can deploy.</strong> Students build the firmware, test controllers in SIL and watch. The teacher picks a version, a build of it and a board, and deploys only when every gate passes:</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Gate</th><th>Robotics Board</th><th>Bare Duo S with your devices</th></tr></thead>
-  <tbody>
-    <tr><td>Role</td><td colspan="2">A teacher</td></tr>
-    <tr><td>Board</td><td colspan="2">Claimed by the robot's owner or the teacher, online, with the right image and link</td></tr>
-    <tr><td>Board check</td><td>Carrier inspection passed: parts found, rails in range, no driver fault</td><td>The generated self-test passed on the board's current boot, at most 15 minutes old, with every unverified device confirmed</td></tr>
-    <tr><td>Robot mode</td><td colspan="2">Robot mode on for this board, set by a teacher (Balance Robot mode on the Robotics Board)</td></tr>
-    <tr><td>Evaluation</td><td colspan="2">The controller passed SIL for <em>this design</em></td></tr>
-    <tr><td>Limits</td><td colspan="2">The firmware safety wrapper with the confirmed actuator limits</td></tr>
-    <tr><td>E-stop</td><td>The carrier's latched E-stop</td><td>Required above 10 W of peak motor power in total; at 10 W or less, a hand on the motor power switch</td></tr>
-    <tr><td>Confirmation</td><td colspan="2">"The robot is on its stand with the wheels off the ground. I checked it myself."</td></tr>
-  </tbody>
-</table></div>
-<p>Studio checks every gate again right before the board gets the program. A queued deploy is cancelled if the board reboots, sends a failing report, is released or revoked, or robot mode goes off. The board downloads the build's ELF, checks its hash and size, and loads it on the C906 while Linux stays up. Its log and the shadow torques come back live. <strong>Stop</strong> and <strong>Recover</strong> are always available.</p>
-
-<h2 id="lessons">Lessons</h2>
-<figure>
-  <img src="{{root}}assets/img/studio-lessons.jpg" width="1440" height="960" alt="Studio's Lessons tab: the lessons LQR balance and P, PI and PID on wheel speed." loading="lazy">
-  <figcaption>Lessons run on your own robot's controllers.</figcaption>
-</figure>
-<p>A lesson works on one of your robot's controllers: read the theory, predict, then do it yourself. In a "do it yourself" step, Beitlab AI gives hints only, and Studio refuses its changes to that step's files. The sliders run the robot's linear model in your browser for instant feedback, but SIL decides: grading reads the SIL results of your saved files, and nothing the browser sends is graded.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Track</th><th>Lesson</th></tr></thead>
-  <tbody>
-    <tr><td>Classical control</td><td>P, PI and PID on wheel speed</td></tr>
-    <tr><td>State space</td><td>LQR balance and the meaning of Q and R</td></tr>
-    <tr><td>Advanced</td><td>MPC, its horizon and a torque limit</td></tr>
-    <tr><td>Advanced</td><td>Sliding mode, the switching gain and the boundary layer</td></tr>
-    <tr><td>Advanced</td><td>Robust control on a heavier and a lighter robot (H∞ loop shaping)</td></tr>
-    <tr><td>Advanced</td><td>Adaptive control for a payload (MRAC)</td></tr>
-  </tbody>
-</table></div>
-<p>Your <strong>learner profile</strong> keeps the concepts you have seen, the lessons you passed and the hints you used, with no free text about you. Your teacher can see it and reset it. In Build for me, a <strong>Why?</strong> link on a step opens the lesson behind it.</p>
-
-<h2 id="files-history">Files, History and Versions</h2>
-<ul class="ticks">
-  <li><strong>Files</strong>: the whole project in one editor. Create, edit and delete files, then <strong>Save (commit)</strong> with a change note.</li>
-  <li><strong>History</strong>: one timeline of edits, Beitlab AI changes, records and versions, newest first. Filter it, and open an entry to see its changes.</li>
-  <li><strong>Versions</strong>: make a version of the whole robot and see the level it reached (<a href="getting-started.html#version">levels</a>).</li>
-</ul>

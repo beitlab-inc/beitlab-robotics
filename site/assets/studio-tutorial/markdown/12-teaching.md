@@ -1,83 +1,63 @@
-# 12. Teach the same project with and without AI
+# 12. Teach and assess the two-MG90S pen project
 
-**Goal:** learners explain how a paper-space shape becomes two coordinated angle
-commands, and separate CAD/model evidence from a real drawing.
+Give each learner the same brief. “Make a two-servo head point a sliding pen at a 20 mm circle and square on upright paper, 100 mm from the axis intersection. Show how you know which direction each joint moves.” The core course ends with a saved model trace. A physical drawing requires the separate setup and measurement in [lesson 11](11-hardware.md).
 
-## Suggested sessions
+## Run two comparable projects
 
-Session 1: start, complete eight beitlab CAD extrusions, assemble two joints and pose both axes.
-Session 2: add purchased servo references, revise a bore/length pair and import an
-export. Session 3: run the two-axis bench and slow-axis comparison. Session 4: derive
-the paper map, run circle/square experiments and assess contact/driver prerequisites.
-No hardware or AI allowance is needed to complete the core Studio exercises.
+In the **manual** project, learners build the parts in beitlab CAD, assemble the mechanism, create the control source and run the tests. In the **AI-assisted** project they give Beitlab AI the same dimensions and targets, review each proposed edit and run the same checks. Use the manual route whenever a paid allowance is unavailable. Label a typed or discussed prompt as practice until it has actually been sent, reviewed and applied.
 
-| Shared checkpoint | Evidence in manual and AI projects |
+| Session | What learners do | What to collect |
+| --- | --- | --- |
+| Design and assemble | Build the base, yoke and holder. Connect pan and tilt. Add the two purchased MG90S references. | Sources and home, pan-only and combined-pose images from each project |
+| Revise and exchange | Change the sleeve and its bore together. Inspect history. Import and verify the project export in a separate copy. | Old and new dimensions, one saved revision and a two-joint import check |
+| Control and experiment | Create the two-channel position function, record a baseline and slow only the tilt response. | Two saved runs per project, settings, units and a one-sentence diagnosis |
+| Draw and interpret | Convert paper samples to angles, run circle and square tests, inspect the saved square overlay and record outstanding physical measurements. | Target CSV, square experiment JSON, labelled overlay and calibration worksheet |
+
+## Check the work in each project
+
+1. Open the assembly in **Model**. From zero, set pan +10° and watch the yoke and holder turn together. Add tilt +10° and watch the holder rise. Return both to zero. Ask the learner which body stays fixed and which direction the pen points. The same geometry and motion can come from different editable feature sequences in beitlab CAD.
+
+   ![The course model shows the combined pan and tilt pose used for the mechanical check.](assets/pan-tilt/bc-model-both.jpg)
+
+2. In **Files** and **History**, ask the learner to identify the revision that extends the sleeve from 30 to 34 mm and the through bore from 38 to 42 mm. Ask what would obstruct the sliding insert if only the sleeve grew. Check that the baseline source or version remains available for the drawing exercise.
+
+   ![The saved project history preserves the CAD revision and lets learners locate its source.](assets/pan-tilt/bc-history.jpg)
+
+3. Open **Control → Experiments** and compare the saved step runs. The learner should identify pan at 4 Hz in both runs, tilt changing from 4 to 0.5 Hz, and tilt RMS rising from about 0.007906 to 0.046958 rad. Ask why the 0.01 rad final-error threshold can still pass.
+
+   ![The actual two-run comparison ties a single changed assumption to a failed tracking criterion.](assets/pan-tilt/current-experiment-compare.jpg)
+
+4. In the **2D shape lab**, ask for the corner (10, 10) mm at D = 100 mm. Check +5.7106° pan, +5.6824° tilt and 0.995 mm extra reach. Have the learner convert one angle to radians and explain how the reference speed limit is applied to both channels.
+
+   ![The upper-right square corner provides the same check for both versions of the project.](assets/pan-tilt/current-shape-table.jpg)
+
+5. Ask the learner to load their own saved **Square on upright paper** result. Have them identify the blue plan, the orange model response and the approach period omitted from the overlay. Request the source and run record used. A paper drawing would require a separate observation.
+
+   ![A recorded model stroke is projected onto the chosen page geometry for comparison.](assets/pan-tilt/current-shape-lab-result.jpg)
+
+6. Open the physical stroke worksheet. Ask why a rigid tip cannot maintain contact across a flat page, where the extra reach comes from, and why the operator must lift before repositioning. If no real stroke was recorded, leave the measurement fields blank and report **not verified on hardware**.
+
+   ![The worksheet provides the measurements to take on a physical square when hardware is available.](assets/pan-tilt/current-paper-stroke.jpg)
+
+## Review the AI-assisted submission
+
+1. In the AI project, use the prompt below after the learner has collected the evidence. Keep the original prompt, the file or diff offered, what was accepted or rejected, the saved commit and the resulting test. Compare the assistant’s explanation with the underlying values. When no model was called, assess the manual project and grade the written AI brief as a separate exercise.
+
+   ![The review prompt requests evidence from the saved project and identifies unresolved physical measurements.](assets/pan-tilt/current-ai-teaching.jpg)
+
+> Review my pan–tilt pen report against my actual project. Locate the three designed bodies, the two joint conventions, the baseline and slow-tilt step results, and the recorded square. List the evidence for each conclusion and one remaining physical measurement. Flag discrepancies for me to investigate without changing files.
+
+**Use this acceptance sheet for both routes.**
+
+| Check | Evidence that meets it |
 | --- | --- |
-| Private source | Two named, separately reopenable projects |
-| CAD | Three designed parts, eight ordered features, exact reference planes/offsets |
-| Assembly | base → pan_yoke → pen_holder; pan +Z; tilt −Y; world origin Z = 61 mm |
-| Purchased references | Two mg90s instances, correct hosts, excluded from printable parts |
-| Revision | Sleeve 30→34 and bore 38→42 together; old source/history remains readable |
-| Import | Source rights, correct units/base; articulation reviewed rather than inferred from appearance |
-| Control | [pan,tilt], position interfaces,50 Hz model rate, bounded speed and assumption provenance |
-| Step test | Actual saved four-criterion baseline, compared with one slow-tilt change |
-| Shape | Same 24-interval targets, bounded ranges and actual model execution |
-| Contact | Required variable reach, passive slide, preload/travel limits and manual pen lift explained |
-| Physical commands | Calibrated neutral/sign/slope, clamped pulses, known board/driver prerequisites |
-| Limits | No invented encoder feedback, ink trace or hardware qualification |
+| Geometry | Three designed solids with the specified dimensions and through bores. Two purchased references belong to the correct moving or fixed bodies. |
+| Articulation | Fixed base → yoke → holder. Pan +Z, ±30°. Tilt −Y, ±20°. Pen points +X at zero in the beitlab CAD world frame. |
+| Files and interchange | A saved revision and a recoverable baseline. Export/import keeps units and the inspected articulation. |
+| Controller | `[pan, tilt]` in radians, 20°/s reference limits, 50 Hz component updates, explicit assumptions and four criteria per experiment. |
+| Drawing | Matching 25 targets per shape, closed path, correct first point and corner, recorded model response displayed with matching paper distance. |
+| Physical evidence | Per-axis calibration, contact-travel allowance and manual pen-lift sequence. Any claimed physical dimensions include the actual measured sheet. |
 
-For AI work collect the prompt, proposed file/diff, what the learner kept/rejected
-and the actual source/test result after apply. Grade the shared numerical and
-mechanical checkpoints, not an assistant's wording. Prompts in these docs are
-instructional text unless the verification record explicitly identifies an
-executed AI turn. Screenshots never stand in for actual physical drawing evidence.
+A concise learner report can read “At D = ___ mm our first square corner required ___ / ___ rad. Slowing tilt changed its RMS from ___ to ___ rad. Our plotted stroke uses ___. We would need ___ before claiming that the pen drew this shape on paper.” Both routes should fill those blanks from independently inspectable evidence.
 
-## Questions to check understanding
-1. Explain why a rigid pen on a pan–tilt head cannot remain on a flat sheet, and which passive movement solves that contact geometry.
-
-   ![Reach changes across a flat page even when two rotation axes intersect.](assets/pan-tilt/shape-lab-angles.jpg)
-
-2. For (U,V)=(10, 10) mm and D 100 mm, explain why the two target angles are approximately 5.7106° and 5.6824°, not equal to the coordinates.
-
-   ![Length coordinates must be converted through the inverse geometry.](assets/pan-tilt/shape-table.jpg)
-
-3. Explain why tilt about−Y gives upward-positive movement in this course, and why servo wiring/horn orientation may still require a separate pulse sign.
-
-   ![Joint geometry and physical PWM calibration are distinct conventions.](assets/pan-tilt/bc-joint-tilt.jpg)
-
-4. Explain how the slow-tilt process can finish and reach its last point while failing the RMS tracking requirement.
-
-   ![Saved metrics describe tracking over time, not just the final pose.](assets/pan-tilt/experiment-compare.jpg)
-
-5. Identify which line is a Cartesian plan, which is a loaded model response, and what extra evidence would be required to call either an observed ink trace.
-
-   ![The lab labels planned and executed model data separately from physical measurements.](assets/pan-tilt/shape-lab-result.jpg)
-
-6. Explain why two servos cannot also supply independent pen-up motion and why the operator must raise the pen before approach or repositioning.
-
-   ![A software path must respect the actual mechanical degrees of freedom and deployment gates.](assets/pan-tilt/hardware-blockers.jpg)
-
-## Glossary
-
-| Term | Meaning here |
-| --- | --- |
-| Pan / tilt | Vertical-axis azimuth / upward-positive elevation |
-| Frame | A declared origin and axis convention |
-| World hinge origin | Point on the rotation axis in beitlab CAD at the home pose |
-| Inverse map | Paper(U,V) → ordered pan/tilt targets |
-| Forward map | Two angles → intersection with the declared paper plane |
-| Passive travel | Unpowered sliding displacement required to keep the pen in contact |
-| Preload | Spring compression before tracing; must not bottom out or vanish |
-| Position servo | A provided internal position loop, requested through its driver |
-| Model state | Simulated response; not a physical encoder reading |
-| PWM pulse width | Driver command duration within each frame, calibrated per servo |
-| Response frequency | Assumed model dynamic parameter; not PWM repetition frequency |
-| Reference rate limit | Bound on how fast requested joint position changes |
-| RMS / final error | Error over samples / error at the final evaluated sample |
-| Commit / version | Saved source change / named complete project checkpoint |
-| Stale | A result's inputs differ from current saved source |
-
-**Lesson submission:** show CAD and Model checks, the two-axis baseline/comparison,
-planned and reconstructed model paths, and a list of remaining physical work.
-Say **not verified on hardware** unless you separately performed and recorded the
-real drawing with the actual board, units, fixture and calibration.
+Return to the [course index and reference downloads](README.md).

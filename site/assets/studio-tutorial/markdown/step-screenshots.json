@@ -1,882 +1,1242 @@
 {
-  "01-start--do-it-yourself--1": {
-    "image": "assets/pan-tilt/home.jpg",
-    "caption": "My robots offers manual authoring without an AI request.",
-    "sha256": "02b3b5ec5203aac0fe451e4df35fa91c0c633b9e6a93aac19965ff48d33f8ff1",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "01-start.md",
-    "section": "Do it yourself",
+  "README--review-an-ai-proposal--1": {
+    "image": "assets/pan-tilt/current-review-proposal.jpg",
+    "caption": "The proposed README.md appears as a selectable file in the project conversation.",
+    "sha256": "ee2ceea54f3652d82b0910c35e4244ed9f038c01d27bcfea340d8473defade2c",
+    "capture": "Local Studio browser with scripted test-provider reply, real project review and save",
+    "chapter": "README.md",
+    "section": "Review an AI proposal",
     "step": 1,
-    "instruction": "Sign in at the Studio address in your invitation. On **My robots**, identify the idea box and **Build manually**. Typing in the idea box does not send an AI request."
+    "instruction": "Open the assisted project's chat. Ask it to add one sentence to `README.md` describing the two MG90S servos, sliding pen holder and upright paper. When the reply lists a proposed file, select **README.md** to see what would change."
   },
-  "01-start--do-it-yourself--2": {
-    "image": "assets/pan-tilt/bc-new-project.jpg",
-    "caption": "The New robot dialog shows beitlab CAD selected for the manual course project.",
-    "sha256": "a128467f7f9f7c668fb4d95e3cf032de866a5a207272087361fa47e52d469a41",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "01-start.md",
-    "section": "Do it yourself",
+  "README--review-an-ai-proposal--2": {
+    "image": "assets/pan-tilt/current-review-diff.jpg",
+    "caption": "Whole file highlights the new sentence about the two servos and shows the Keep and Reject controls.",
+    "sha256": "0944a9a7a02263d2f2a73d06713d4afa823b3614a501037cbf42252bd03c751e",
+    "capture": "Local Studio browser with scripted test-provider reply, real project review and save",
+    "chapter": "README.md",
+    "section": "Review an AI proposal",
     "step": 2,
-    "instruction": "Choose **Build manually**. Keep **beitlab CAD** in **Start from**, name the project `Pan\u2013tilt pen \u2014 manual`, then choose **Create**."
+    "instruction": "Select **Whole file** to read the addition in context. Verify that the new sentence describes your setup and that your existing text is intact. The pictured project already contains a circle requirement. Choose **Keep** for the requested change. If the reply includes something unintended, use **Reject** for that change or **Reject all** to start again."
   },
-  "01-start--do-it-yourself--3": {
-    "image": "assets/pan-tilt/bc-empty.jpg",
-    "caption": "beitlab CAD shows the CAD tools, viewport and feature timeline.",
-    "sha256": "f14e26b5baec699ffd3d3a490a32172ed49180e6cea8e042660aec827f140329",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "01-start.md",
-    "section": "Do it yourself",
+  "README--review-an-ai-proposal--3": {
+    "image": "assets/pan-tilt/current-review-saved.jpg",
+    "caption": "Studio records the accepted change in the pen project's conversation after Apply.",
+    "sha256": "0cc1c968f22e611672d333b04a6367887e4140d9874059f281de591c41728cfc",
+    "capture": "Local Studio browser with scripted test-provider reply, real project review and save",
+    "chapter": "README.md",
+    "section": "Review an AI proposal",
     "step": 3,
-    "instruction": "Open **CAD**. Look for **beitlab CAD** above the grid. The Model tools include **Sketch** and **Extrude**; the timeline below the grid records your operations in order."
+    "instruction": "Select **Apply what I kept**. Look for the saved-change entry in the conversation, then open `README.md` in **Files** to read the saved sentence. For a geometry edit, reopen **CAD** and run the lesson's CAD or Model check as well."
   },
-  "01-start--do-it-yourself--4": {
-    "image": "assets/pan-tilt/bc-files.jpg",
-    "caption": "The Files tab shows the saved beitlab CAD source and its project commit action.",
-    "sha256": "0d7ad2a922cbeb18199e771dabeae7ed21114a871fea8029981f62ec9776b601",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "01-start--open-your-first-project--1": {
+    "image": "assets/pan-tilt/current-home.jpg",
+    "caption": "My robots with the Build manually button outlined below the idea box.",
+    "sha256": "be13337f2b856eb3f8a22c6ba4b722751398a36718d8ecb535b87535a68a5466",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
     "chapter": "01-start.md",
-    "section": "Do it yourself",
-    "step": 4,
-    "instruction": "Open **Files** through the stage bar or **All tools**. Identify the project tree, editor, Change note and Save action; return to CAD."
+    "section": "Open your first project",
+    "step": 1,
+    "instruction": "Sign in to your Studio invitation and open **My robots**. Choose **Build manually**, below the idea box. This begins a project without sending an AI message."
   },
-  "01-start--do-it-yourself--5": {
-    "image": "assets/pan-tilt/bc-ai-brief.jpg",
-    "caption": "The beitlab CAD project brief is ready in chat before sending.",
-    "sha256": "4859a5eb5be55275805f6d849573c71676598aad7ec5cab762d2cfa3de1b76c7",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "01-start--open-your-first-project--2": {
+    "image": "assets/pan-tilt/current-new-manual.jpg",
+    "caption": "New robot dialog with the manual pen project name and beitlab CAD selected.",
+    "sha256": "3265e48f1c4202d0e436ae678df6346dce3d50997dedee2d4599013a6e1b4493",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
     "chapter": "01-start.md",
-    "section": "Do it yourself",
-    "step": 5,
-    "instruction": "Return to **My robots** and repeat step 2 with **beitlab CAD** selected. Name this project `Pan\u2013tilt pen \u2014 AI`. Open its chat and enter the brief below. Each copy has its own project history."
-  },
-  "02-cad--load-the-practice-model--1": {
-    "image": "assets/pan-tilt/bc-file-edit.jpg",
-    "caption": "Files opens the editable beitlab CAD model and records an explicit source revision.",
-    "sha256": "56bdc6a31bc204a6fd5f70c4b548a8ec6bee324acc4ec997fb85c506fa34c6f1",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "02-cad.md",
-    "section": "Load the practice model",
-    "step": 1,
-    "instruction": "Open the [beitlab CAD practice source](downloads/bettercad/practice.json) in your browser and copy the entire JSON document. In your manual project's **Files**, select `cad/bettercad.json`, click in its editor and replace the contents. Enter \u201cStart the MG90S extrusion exercise\u201d in **Change note**, then choose **Save (commit)**."
-  },
-  "02-cad--load-the-practice-model--2": {
-    "image": "assets/pan-tilt/bc-workspace.jpg",
-    "caption": "The timeline starts with the base sketch and its extrusion.",
-    "sha256": "481784d8cd96dbe41d0f87bbd655f8b8db13405e91da5f7bb2c24f54c36af38b",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "02-cad.md",
-    "section": "Load the practice model",
+    "section": "Open your first project",
     "step": 2,
-    "instruction": "Open **CAD** and its editor. The timeline contains eight pairs. Point at a timeline icon to read its name. A sketch defines a closed profile on a plane. Its following extrusion turns the profile into a new body, joins it to an existing body or cuts material away."
+    "instruction": "Enter **Pan\u2013tilt pen \u2014 manual** under **Robot name**. Leave **Start from** set to **beitlab CAD** and choose **Create**. Use this project for the parts that you design yourself."
   },
-  "02-cad--finish-the-parts-by-hand--1": {
-    "image": "assets/pan-tilt/bc-base-sketch.jpg",
-    "caption": "The native base sketch opens in beitlab CAD's Sketch tools.",
-    "sha256": "67a28d5b09f7ca0382d499766e9337c5f7a9c17b8a062b81cffb9f4274c6e686",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "02-cad.md",
-    "section": "Finish the parts by hand",
-    "step": 1,
-    "instruction": "Double-click **base 1** in the timeline to open its sketch. Inspect the four joined rectangle edges in the sketch plane. Their corners are (\u221232, \u221227), (32, \u221227), (32, 27) and (\u221232, 27). Choose **Finish sketch**."
-  },
-  "02-cad--finish-the-parts-by-hand--2": {
-    "image": "assets/pan-tilt/bc-base-1.jpg",
-    "caption": "The base plate is a one-sided 4 mm extrusion.",
-    "sha256": "867e39a95d97692f89f2875c81250d96cdea4915f29d09a93ec398487cf0a971",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "02-cad.md",
-    "section": "Finish the parts by hand",
-    "step": 2,
-    "instruction": "Double-click **Extrude base 1**. Keep **New body**, enter **4** in **Distance**, then press Enter or choose **OK**. The result is the stationary base plate. Use the same edit action for each following extrusion."
-  },
-  "02-cad--finish-the-parts-by-hand--3": {
-    "image": "assets/pan-tilt/bc-pan_yoke-1.jpg",
-    "caption": "The yoke floor has its own body and a 3 mm depth.",
-    "sha256": "a81a18a18f4837ff5e35fd6d5023f7f9399d5702fea474709d0b1c6a22d2a4d2",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "02-cad.md",
-    "section": "Finish the parts by hand",
+  "01-start--open-your-first-project--3": {
+    "image": "assets/pan-tilt/current-empty.jpg",
+    "caption": "Empty beitlab CAD workspace with Sketch outlined and both levels of navigation visible.",
+    "sha256": "6d868e5664ef0e892c9bb9f887176797ad13ee3971a74bb1fcecd3a5c01ed7a1",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "01-start.md",
+    "section": "Open your first project",
     "step": 3,
-    "instruction": "Set **Extrude pan_yoke 1** to **3 mm**. Confirm **New body** so the yoke can later rotate separately from the base. Its floor spans Z 38\u201341."
+    "instruction": "Find **Sketch** and **Extrude** above the grid and the timeline below it. The surrounding Studio stage is **CAD**. Inside the editor, **Model** is the toolset for making solids. The outer Studio **Model** stage builds the robot description and exposes its joints."
   },
-  "02-cad--finish-the-parts-by-hand--4": {
-    "image": "assets/pan-tilt/bc-pan_yoke-2.jpg",
-    "caption": "The first ear joins the floor and reaches Z 71.",
-    "sha256": "cd24bda57ab72fb192a44785104703947c02360fff2ef63214ccf2bd0b6277dc",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "02-cad.md",
-    "section": "Finish the parts by hand",
+  "01-start--start-the-assisted-copy--1": {
+    "image": "assets/pan-tilt/current-new-assisted.jpg",
+    "caption": "The second New robot dialog names the separate AI practice project.",
+    "sha256": "222b8ffb23a3a1505065ed3308aed600454aa577dff00e792e9bbead254ee64a",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "01-start.md",
+    "section": "Start the assisted copy",
+    "step": 1,
+    "instruction": "Return to **My robots**, choose **Build manually** again and create **Pan\u2013tilt pen \u2014 AI** with the same **beitlab CAD** starting point. This gives you two independent project histories and the same empty workspace in each."
+  },
+  "01-start--start-the-assisted-copy--2": {
+    "image": "assets/pan-tilt/current-brief.jpg",
+    "caption": "The Beitlab AI panel contains a draft about the fixed base, yoke and holder.",
+    "sha256": "6bd6bf25c9e236d8240c50c62a09543de865b786c5f5fb6d2abe183ea47b2d4d",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "01-start.md",
+    "section": "Start the assisted copy",
+    "step": 2,
+    "instruction": "In the AI copy, open **Beitlab AI**. Enter the brief below. Read the project name and the draft before choosing **Send**. Use **Learn** for guided explanations or **Build for me** when you want to inspect a proposed edit. The screenshot shows the unsent draft."
+  },
+  "01-start--try-orbit-pan-and-zoom-on-a-visible-model--1": {
+    "image": "assets/pan-tilt/current-camera-fit.jpg",
+    "caption": "The complete pan\u2013tilt mechanism is framed on the grid, with the Fit control outlined.",
+    "sha256": "4fa0575628c77586276afafe2f5f0c00760fa007c37422e9b557a50a1e9bafcf",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "01-start.md",
+    "section": "Try orbit, pan and zoom on a visible model",
+    "step": 1,
+    "instruction": "In the **beitlab CAD** editor, finish any open sketch, close the outer chat or Options panel if it covers the model, and choose **Fit**. Look for the flanges of the yoke and the circular end of the pen sleeve. Use these landmarks to see what the camera does."
+  },
+  "01-start--try-orbit-pan-and-zoom-on-a-visible-model--2": {
+    "image": "assets/pan-tilt/current-camera-orbit.jpg",
+    "caption": "The pen mechanism from a rotated viewpoint with the changed orientation cube outlined.",
+    "sha256": "bf24627e2c450289ae99be137441f2ad557a943efd4ea53d93dc88cc789de3df",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "01-start.md",
+    "section": "Try orbit, pan and zoom on a visible model",
+    "step": 2,
+    "instruction": "Hold **Shift** and drag with the **left mouse button** across the model. Release both. The far face comes into view and the view cube turns. Shift lets you orbit even when you begin on a jointed part. On a touchscreen, drag one finger from an empty patch of grid to orbit."
+  },
+  "01-start--try-orbit-pan-and-zoom-on-a-visible-model--3": {
+    "image": "assets/pan-tilt/current-camera-pan.jpg",
+    "caption": "The same faces remain visible after the pan shifted the mechanism across the grid.",
+    "sha256": "111bcbc4675670e31503d7d27a4aaeb16d11f9c23dd7718218db5955f4f44472",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "01-start.md",
+    "section": "Try orbit, pan and zoom on a visible model",
+    "step": 3,
+    "instruction": "**Right-drag** or **middle-drag** to slide the assembly across the canvas. Its orientation stays the same. On a touchscreen, slide two fingers together in the same direction. With a focused desktop viewport, **Shift + arrow keys** also pans."
+  },
+  "01-start--try-orbit-pan-and-zoom-on-a-visible-model--4": {
+    "image": "assets/pan-tilt/current-camera-zoom.jpg",
+    "caption": "The wheel zoom brings the pen sleeve closer while preserving the viewing direction.",
+    "sha256": "e8b5fb22542064b045f2b01ab8a97cc6a238c83aa3d4b49ad1ca9ed310891ca2",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "01-start.md",
+    "section": "Try orbit, pan and zoom on a visible model",
     "step": 4,
-    "instruction": "Set **Extrude pan_yoke 2** to **30 mm**. Confirm **Join** targets the yoke. The ear starts at the top of the floor, at Y \u221216.5."
+    "instruction": "Point near the pen holder and **roll the wheel** to bring it closer or farther away. On a touchscreen, spread or pinch two fingers. Choose **Fit** again to recover the whole assembly. While a sketch is open, the editor keeps its plane square to the screen and ordinary orbit drags pan across it."
   },
-  "02-cad--finish-the-parts-by-hand--5": {
-    "image": "assets/pan-tilt/bc-pan_yoke-3.jpg",
-    "caption": "The second ear joins the same body on the opposite side.",
-    "sha256": "a3822f96bfcda28a911e1077c3807d8916add1505043eaea2a55bcd9b7aa0457",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "02-cad--build-by-hand-from-an-empty-editor--1": {
+    "image": "assets/pan-tilt/current-native-library.jpg",
+    "caption": "Library shows the Box and Cylinder commands used to construct the pen head.",
+    "sha256": "1a899e2f8f4f31b8bfcdb6aabb42467bab6324b2613968d0001dc8d9e293df6a",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
-    "section": "Finish the parts by hand",
+    "section": "Build by hand from an empty editor",
+    "step": 1,
+    "instruction": "Open **CAD** in the manual project. Open **Library** and choose **Box**. The editor adds one solid and selects it in **Browser**. A new shape can arrive beside an existing shape, so check all three Position fields every time."
+  },
+  "02-cad--build-by-hand-from-an-empty-editor--2": {
+    "image": "assets/pan-tilt/current-native-base.jpg",
+    "caption": "The selected base plate has a width of 64, a depth of 54 and a height of 4 mm.",
+    "sha256": "51bdc2335a089e6fee1bf4876b7b1183ad8d3782bc2daf7a0bad10b14eb66c1b",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "02-cad.md",
+    "section": "Build by hand from an empty editor",
+    "step": 2,
+    "instruction": "Right-click the new body in Browser, choose **Rename**, type `base` and press Enter. With the body selected, set **Size** W **64**, D **54**, H **4**, then **Position** X **0**, Y **0**, Z **0**. Press Tab after each value to commit it. Leave the three **Rotation** fields at 0\u00b0. Click **Fit** to frame the plate. Its bottom corners span X \u00b132 and Y \u00b127."
+  },
+  "02-cad--build-by-hand-from-an-empty-editor--3": {
+    "image": "assets/pan-tilt/current-native-floor.jpg",
+    "caption": "The yoke starts as a separate floor positioned 38 mm above world zero.",
+    "sha256": "2c01643f386cd23f4cc56fe6ff3910b0889886a2f458c392069694e8ac8c8db1",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "02-cad.md",
+    "section": "Build by hand from an empty editor",
+    "step": 3,
+    "instruction": "Choose **Library \u2192 Box** again. Rename the body `pan_yoke`. Set W/D/H to **40 / 36 / 3** and X/Y/Z to **0 / 0 / 38**. Use Fit if the floor is outside the view. The space between the base and the floor is intentional. The pan-axis reference will be at the centre of the floor's underside."
+  },
+  "02-cad--build-by-hand-from-an-empty-editor--4": {
+    "image": "assets/pan-tilt/current-native-ear-near.jpg",
+    "caption": "The first upright ear meets the floor along its negative-Y edge.",
+    "sha256": "e5e672fdd3d69701a71e754a89017aad052966888dd0f15a348497818e67c59c",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "02-cad.md",
+    "section": "Build by hand from an empty editor",
+    "step": 4,
+    "instruction": "Add a box named `ear_near`. Set W/D/H to **26 / 3 / 30** and X/Y/Z to **0 / \u221216.5 / 41**. Its bottom rests on the floor and its outside face is flush with the floor edge at Y \u221218."
+  },
+  "02-cad--build-by-hand-from-an-empty-editor--5": {
+    "image": "assets/pan-tilt/current-native-ear-far.jpg",
+    "caption": "The second upright has the same size, on the opposite edge of the floor.",
+    "sha256": "954fa6bd664e9d19fd2a6d737b3fb4450769576fdeed0681b2aee0e71eedd80a",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "02-cad.md",
+    "section": "Build by hand from an empty editor",
     "step": 5,
-    "instruction": "Set **Extrude pan_yoke 3** to **30 mm**. Its sketch is on the opposite side at Y +16.5. Both ears now stand the same height."
+    "instruction": "Add a second box named `ear_far` with the same **26 / 3 / 30** size. Set X/Y/Z to **0 / 16.5 / 41**. Both ears reach Z 71, with a 30 mm clear gap between their inner faces."
   },
-  "02-cad--finish-the-parts-by-hand--6": {
-    "image": "assets/pan-tilt/bc-pan_yoke-4.jpg",
-    "caption": "The XZ bore cuts both ears along the future tilt axis.",
-    "sha256": "5eb2cdf9fa006e76b7833897d3f8feebfd4852eaa4ded57209ebe3bff687e0e5",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "02-cad--build-by-hand-from-an-empty-editor--6": {
+    "image": "assets/pan-tilt/current-native-join-ears.jpg",
+    "caption": "The Combine preview joins the two ears to the selected yoke floor.",
+    "sha256": "a122480a765e63fec0caef0980ba742e2a4fc16c45a4abeb490058037c1d8f3c",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
-    "section": "Finish the parts by hand",
+    "section": "Build by hand from an empty editor",
     "step": 6,
-    "instruction": "Set **Extrude pan_yoke 4** to **36 mm**. Confirm **Cut** targets the yoke. Starting at Y +18 on XZ and moving \u221236 along Y puts a nominal \u00d812 hole through both ears at world Z 61."
+    "instruction": "In Browser select `pan_yoke` first. Hold Shift while clicking `ear_near` and `ear_far`. Open **Combine**, choose **Join** and clear **Keep tools**. Check that the panel says the two bodies go **into pan_yoke**, then click **Combine** in the panel. The target you select first gives the result its name."
   },
-  "02-cad--finish-the-parts-by-hand--7": {
-    "image": "assets/pan-tilt/bc-pen_holder-1.jpg",
-    "caption": "The holder begins with an independent 8 mm backing plate.",
-    "sha256": "a7fd0a201b943c69d072d2ae9fcf7b8afad18fcd2385323322f304f8f6eeb435",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "02-cad--build-by-hand-from-an-empty-editor--7": {
+    "image": "assets/pan-tilt/current-native-ear-tool.jpg",
+    "caption": "The \u00d812 cutter runs from Y +18 towards Y \u221218 at the tilt-axis height.",
+    "sha256": "c8b1bb727eccc69f21f7dbd6ff3443552d1bb784f7758804c5d9564bbcfa9fb1",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
-    "section": "Finish the parts by hand",
+    "section": "Build by hand from an empty editor",
     "step": 7,
-    "instruction": "Set **Extrude pen_holder 1** to **8 mm**. Its YZ rectangle creates the third body. Positive distance follows +X."
+    "instruction": "Choose **Library \u2192 Cylinder**. Rename it `ear_bore_tool`. Enter W/D/H **12 / 12 / 36**, Rotation X/Y/Z **90 / 0 / 0** and Position X/Y/Z **0 / 18 / 61**. Think of this cylinder as a drill that starts on the outer face of one ear and ends on the outer face of the other."
   },
-  "02-cad--finish-the-parts-by-hand--8": {
-    "image": "assets/pan-tilt/bc-pen_holder-2.jpg",
-    "caption": "The sleeve grows outward from the plate toward positive X.",
-    "sha256": "f67553012176f21c308cd447588ebd5f9ee73a6fcc9ea534e7f38dffad18a2f8",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "02-cad--build-by-hand-from-an-empty-editor--8": {
+    "image": "assets/pan-tilt/current-native-cut-ears.jpg",
+    "caption": "The cut preview uses the yoke as the target and the crosswise cylinder as its tool.",
+    "sha256": "6339a50518a80f4aeee529bb6a4f54a20adb051e5f4639f4997dfeb1e93bb4b3",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
-    "section": "Finish the parts by hand",
+    "section": "Build by hand from an empty editor",
     "step": 8,
-    "instruction": "Set **Extrude pen_holder 2** to **30 mm**. The \u00d818 sleeve joins the backing plate at X 8 and extends to X 38."
+    "instruction": "Select `pan_yoke`, then Shift-click `ear_bore_tool`. Open **Combine \u2192 Cut**. Choose **No gap** and clear **Keep tools**. Check that the cylinder is cut **out of pan_yoke** and confirm **Combine**. Look through the two openings along Y."
   },
-  "02-cad--finish-the-parts-by-hand--9": {
-    "image": "assets/pan-tilt/bc-pen_holder-3.jpg",
-    "caption": "The final cut reaches the sleeve end and leaves a hole for the sliding insert.",
-    "sha256": "4c97580576e67311d3b8fcd253722f97cde7e91218c1a13f8af6053beca21b37",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "02-cad--build-by-hand-from-an-empty-editor--9": {
+    "image": "assets/pan-tilt/current-native-holder.jpg",
+    "caption": "The holder backing sits between the yoke ears and remains a separate body.",
+    "sha256": "7bed242141b4a0118961d464d86d518e7c49cfa1eb32d664ea1e66cd52d69b39",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
-    "section": "Finish the parts by hand",
+    "section": "Build by hand from an empty editor",
     "step": 9,
-    "instruction": "Set **Extrude pen_holder 3** to **38 mm**. The \u00d812 cut starts at X 0, passes through the plate and opens the far end of the sleeve. Confirm the operation, then press **Ctrl+S** (\u2318S on macOS) in beitlab CAD to save the project."
+    "instruction": "Add a box named `pen_holder`. Set W/D/H to **8 / 24 / 18**, X/Y/Z to **4 / 0 / 52**, and leave Rotation at zero. That X position puts the back face at X 0 and the front at X 8. Keep this body separate from the yoke so the pen can tilt."
   },
-  "03-assembly-model--do-it-yourself--1": {
-    "image": "assets/pan-tilt/bc-joint-pan.jpg",
-    "caption": "The beitlab CAD pan hinge moves the yoke relative to the base.",
-    "sha256": "11a14cb85bfce62a71963eba047ba38e5b21ccc7927ec81d8946cf39937400e6",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "03-assembly-model.md",
-    "section": "Do it yourself",
+  "02-cad--build-by-hand-from-an-empty-editor--10": {
+    "image": "assets/pan-tilt/current-native-sleeve.jpg",
+    "caption": "The outer sleeve points along positive X from the holder backing.",
+    "sha256": "a9411cd8a6c2d971d0b98a39e96bb48866e352c310ea2287eb5ab3423612b234",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "02-cad.md",
+    "section": "Build by hand from an empty editor",
+    "step": 10,
+    "instruction": "Add a cylinder named `sleeve`. Enter W/D/H **18 / 18 / 30**, Rotation X/Y/Z **0 / 90 / 0**, Position X/Y/Z **8 / 0 / 61**. This time the cylinder extends along +X, starting on the face of the backing."
+  },
+  "02-cad--build-by-hand-from-an-empty-editor--11": {
+    "image": "assets/pan-tilt/current-native-join-sleeve.jpg",
+    "caption": "Join makes the backing and its outer sleeve one moving body.",
+    "sha256": "366630589794053e1c852b3218e7e71f73f991e9805f2e1d2f0ee1fd0b9e282f",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "02-cad.md",
+    "section": "Build by hand from an empty editor",
+    "step": 11,
+    "instruction": "Select `pen_holder`, Shift-click `sleeve`, and choose **Combine \u2192 Join**. Clear **Keep tools**, check that the sleeve goes **into pen_holder**, and confirm."
+  },
+  "02-cad--build-by-hand-from-an-empty-editor--12": {
+    "image": "assets/pan-tilt/current-native-pen-tool.jpg",
+    "caption": "A \u00d812 cylinder spans the complete depth of both the backing and sleeve.",
+    "sha256": "154c96fda904076918c410c5abca17d2e6e5aaa708c00fb06bebf0a95d85ff35",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "02-cad.md",
+    "section": "Build by hand from an empty editor",
+    "step": 12,
+    "instruction": "Add a cylinder named `pen_bore_tool`. Enter W/D/H **12 / 12 / 38**, Rotation X/Y/Z **0 / 90 / 0**, Position X/Y/Z **0 / 0 / 61**. It begins 8 mm farther back than the sleeve and reaches the same outer end."
+  },
+  "02-cad--build-by-hand-from-an-empty-editor--13": {
+    "image": "assets/pan-tilt/current-native-cut-sleeve.jpg",
+    "caption": "The last Combine operation cuts the pen passage through the holder.",
+    "sha256": "c592a94f7c1fa05ed2ce79c6b96275d073a8bfe7932a84637398fce980326bb2",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "02-cad.md",
+    "section": "Build by hand from an empty editor",
+    "step": 13,
+    "instruction": "Select `pen_holder`, Shift-click `pen_bore_tool`, and choose **Combine \u2192 Cut**. Choose **No gap**, clear **Keep tools** and confirm. The nominal sleeve wall is **3 mm**, half the difference between its 18 mm outside diameter and 12 mm bore."
+  },
+  "02-cad--build-by-hand-from-an-empty-editor--14": {
+    "image": "assets/pan-tilt/current-native-three-solids.jpg",
+    "caption": "The manual project contains the three completed, independently selectable bodies.",
+    "sha256": "fa658b56df1af0d6a4b8c6e1023c9eac9da26ed7668ff6b4445e881a05205e04",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "02-cad.md",
+    "section": "Build by hand from an empty editor",
+    "step": 14,
+    "instruction": "Click **Fit**, orbit around the mechanism, and look into the holder from its free end. Browser should show exactly `base`, `pan_yoke` and `pen_holder` as the resulting bodies. Save with **Ctrl+S** or **\u2318S** inside the editor. Keep this project for [lesson 3](03-assembly-model.md)."
+  },
+  "02-cad--build-the-same-solids-with-beitlab-ai--1": {
+    "image": "assets/pan-tilt/current-native-ai-solids.jpg",
+    "caption": "The assisted project has the pan\u2013tilt design brief staged in its chat input.",
+    "sha256": "e83711122b879b527a413cc1c95e4ad2b310dce4172d2f072f386e5c13a2a7e7",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control. Brief staged in the real input, without sending a paid model request.",
+    "chapter": "02-cad.md",
+    "section": "Build the same solids with Beitlab AI",
     "step": 1,
-    "instruction": "Open the [mechanism checkpoint](downloads/bettercad/mechanism.json). Compare its three bodies with your finished parts. In **Files**, the two `link` and two `joint` records at the end of `document.features` define the assembly. In your course project, copy those four records to the end of the feature list, keeping JSON commas and brackets valid, or replace the file with the complete checkpoint. Save with the note \u201cAdd the pan and tilt hinges\u201d. In beitlab CAD, double-click **pan** in the timeline and check **Moves: pan_yoke**, **Hangs from: Base**, Hinge and \u00b130\u00b0."
+    "instruction": "Open your **separate, empty assisted project**. Open the Studio assistant and enter the brief below together with the eight rows from the dimensions table. The agent's CAD tool can create dimensioned sketches and extrusions. This gives you editable profiles and the same solid geometry as the Library and Combine procedure."
   },
-  "03-assembly-model--do-it-yourself--2": {
-    "image": "assets/pan-tilt/bc-joint-tilt.jpg",
-    "caption": "The tilt hinge connects the holder to the yoke and limits elevation travel.",
-    "sha256": "858d4a48a6ed2afabd873872b002505b299b3a06b96f84d851421186d0fb2ac4",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "03-assembly-model.md",
-    "section": "Do it yourself",
+  "02-cad--build-the-same-solids-with-beitlab-ai--2": {
+    "image": "assets/pan-tilt/current-review-proposal.jpg",
+    "caption": "Studio shows a scripted README proposal in the same panel used to review cad/bettercad.json.",
+    "sha256": "ee2ceea54f3652d82b0910c35e4244ed9f038c01d27bcfea340d8473defade2c",
+    "capture": "Local Studio browser with scripted test-provider reply, real project review and save",
+    "chapter": "02-cad.md",
+    "section": "Build the same solids with Beitlab AI",
     "step": 2,
-    "instruction": "Close the pan panel, then double-click **tilt**. Check that the holder moves relative to the yoke and its limits are \u00b120\u00b0. In the source, `origin` is [0, 0, 61] and `axis` is [0, \u22121, 0]. The holder elevates when positive rotation around \u2212Y tips its +X direction upward. Close the panel when finished."
+    "instruction": "Send the brief when you want to use AI credits. Open its proposed `cad/bettercad.json`, read the summary and inspect the file changes. Check each target, plane, origin and distance against the table. A sketch on XZ at world Y +18 uses plane offset **\u221218**, since the XZ normal points towards \u2212Y. If a cut misses a solid or the pen bore stops short, ask for a correction. Choose **Apply what I kept** once the proposal matches, reopen CAD, and perform the three-body check above. The screenshot shows a scripted README proposal using the same review controls. In this exercise, inspect your proposed `cad/bettercad.json`."
   },
-  "03-assembly-model--do-it-yourself--3": {
-    "image": "assets/pan-tilt/bc-parts-cad-result.jpg",
-    "caption": "Studio shows the CAD check result calculated from the saved beitlab CAD source.",
-    "sha256": "c8afd9405c324783f08ec09f5cbb1ec739f18289f94bf1b98037f72aef4ccb5c",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "03-assembly-model--join-the-bodies-by-hand--1": {
+    "image": "assets/pan-tilt/current-native-joint-pan.jpg",
+    "caption": "The Joint panel makes the yoke a component, keeps the base fixed, and shows the initial top-face snap and \u00b130-degree hinge.",
+    "sha256": "e22072d789472a112993a0e2f691731dcd2b01ef35a136c2f7abf19f565a5877",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
     "chapter": "03-assembly-model.md",
-    "section": "Do it yourself",
+    "section": "Join the bodies by hand",
+    "step": 1,
+    "instruction": "Click **Fit** in CAD. Open **Assemble \u2192 Joint**. In **Moves**, choose the loose body `pan_yoke`. The editor makes it a component. Leave its **Snap** empty so its home pose stays where you built it. In **Hangs from**, choose **Base**, then click an exposed patch of the base plate's top face. Under **How it moves**, select **Hinge (revolute)**. Set **Lower** to **\u221230** and **Upper** to **30**, pressing Tab to commit each field. The parent snap commonly reads **0, 0, 4 mm**. It gives the hinge an initial point on the base surface. Click **OK**."
+  },
+  "03-assembly-model--join-the-bodies-by-hand--2": {
+    "image": "assets/pan-tilt/current-native-joint-tilt.jpg",
+    "caption": "The holder is the moving component and the yoke is its parent, with a provisional snap on the ear.",
+    "sha256": "ced677f8156caf9abdead93a4deb3e4729dd50f1798bb68dcb1935c4c2b51411",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "03-assembly-model.md",
+    "section": "Join the bodies by hand",
+    "step": 2,
+    "instruction": "Open **Joint** again. Under **Moves** choose the loose `pen_holder` and leave its Snap empty. Under **Hangs from** choose `pan_yoke`. Click the broad outer face of the ear on the negative-Y side, beside the circular opening. Check the panel names both components and lists a parent snap. Set the hinge to **\u221220 / 20** and confirm **OK**. Save inside CAD with **Ctrl+S** or **\u2318S**."
+  },
+  "03-assembly-model--join-the-bodies-by-hand--3": {
+    "image": "assets/pan-tilt/current-native-joint-source.jpg",
+    "caption": "The Files editor shows the numerical hinge records and the change note before saving the corrected world frames.",
+    "sha256": "9e2e0415f0a51468ce0094c16c2f87c8ba77079fdc6955e0e435eeb5a5eb8427",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "03-assembly-model.md",
+    "section": "Join the bodies by hand",
     "step": 3,
-    "instruction": "Save any editor changes. Choose **Show built CAD** and **Build CAD**. Wait for the report and inspect the part volumes and check results. You should see three designed bodies."
+    "instruction": "Open **Files \u2192 cad/bettercad.json**. Find the first record with `\"type\": \"joint\"` and name **Joint 1**. Set its `name` to `\"pan\"`, `origin` to `[0, 0, 38]`, and `axis` to `[0, 0, 1]`. In **Joint 2**, set `name` to `\"tilt\"`, `origin` to `[0, 0, 61]`, and `axis` to `[0, -1, 0]`. Keep the existing `id`, `child`, `parent`, limits and link records. The generated identifiers belong to your own project. These edits replace the provisional face points with the specified hinge centres. Enter **Set the pen head's two hinge frames** as the change note and click **Save (commit)**."
   },
-  "03-assembly-model--do-it-yourself--4": {
-    "image": "assets/pan-tilt/bc-parts-model.jpg",
-    "caption": "Model records a connected three-link tree and its actual checks.",
-    "sha256": "a0e69866aa66516320135d1d632b4777ca7191d1f4499c0088c8405b34626978",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "03-assembly-model--join-the-bodies-by-hand--4": {
+    "image": "assets/pan-tilt/current-native-final-pan.jpg",
+    "caption": "The reopened pan hinge shows the saved reference point and moving component.",
+    "sha256": "ba515a3d25a4dea753d26d5299e1bbcf64e769aedd9cfc379c00e1825e983ead",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
     "chapter": "03-assembly-model.md",
-    "section": "Do it yourself",
+    "section": "Join the bodies by hand",
     "step": 4,
-    "instruction": "Open Model and choose **Build model**. Read the report, including passive-joint/no-actuator warnings. The CAD tree alone does not install motor drivers."
+    "instruction": "Return to CAD. Double-click **pan** in the timeline. Check **Moves: pan_yoke**, **Hangs from: Base**, the **0, 0, 38 mm** parent snap and the \u221230\u00b0 / +30\u00b0 limits. Close the panel."
   },
-  "03-assembly-model--do-it-yourself--5": {
-    "image": "assets/pan-tilt/bc-parts-model-pan.jpg",
-    "caption": "Pan changes the direction of the entire child assembly.",
-    "sha256": "bbf7f204a24385b873b2a8180c48a9d89653877b0437a574ee7a64b5b07bffeb",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "03-assembly-model--join-the-bodies-by-hand--5": {
+    "image": "assets/pan-tilt/current-native-final-tilt.jpg",
+    "caption": "The saved tilt hinge connects the holder to the yoke at the centre of the pen axis.",
+    "sha256": "b21871337a46eeb756e50a2a3201cd6a97e945e272dd0959b0df807dfe02bec3",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
     "chapter": "03-assembly-model.md",
-    "section": "Do it yourself",
+    "section": "Join the bodies by hand",
     "step": 5,
-    "instruction": "Open Options if needed. Leave tilt at 0 and move pan to +10\u00b0. The yoke and holder turn together while the base stays fixed."
+    "instruction": "Double-click **tilt**. Check **Moves: pen_holder**, **Hangs from: pan_yoke**, the **0, 0, 61 mm** parent snap and the \u221220\u00b0 / +20\u00b0 limits. Close the panel. The [manual two-hinge checkpoint](downloads/bettercad/manual-mechanism.json) contains this assembly on the Library/Combine history. The [sketch-and-extrusion assembly](downloads/bettercad/mechanism.json) supplies a second editable reference."
   },
-  "03-assembly-model--do-it-yourself--6": {
-    "image": "assets/pan-tilt/bc-parts-model-both.jpg",
-    "caption": "The second axis raises the pen direction in the already-panned frame.",
-    "sha256": "88dac2f0afef817ba81fc798b52da831362647f22401e6319e5892f81c93f390",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "03-assembly-model--build-the-model-and-test-the-pen-direction--1": {
+    "image": "assets/pan-tilt/current-native-cad-result.jpg",
+    "caption": "Studio\u2019s completed CAD build shows the three-body manual design and its check status.",
+    "sha256": "b816a54b73145af25e526d746304e9c6a913a538575a135a53405feb492aba9c",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
     "chapter": "03-assembly-model.md",
-    "section": "Do it yourself",
+    "section": "Build the model and test the pen direction",
+    "step": 1,
+    "instruction": "Choose **Show built CAD**, open **Options** if it is collapsed and select **Build CAD**. Wait for the saved build to finish. Read its checks and inspect the three designed solids. The base is 64 \u00d7 54 \u00d7 4 mm, giving **13,824 mm\u00b3**. Expect approximately **8,321 mm\u00b3** for the bored yoke and **6,792 mm\u00b3** for the bored holder. The two bore cylinders are tools consumed by the cuts."
+  },
+  "03-assembly-model--build-the-model-and-test-the-pen-direction--2": {
+    "image": "assets/pan-tilt/current-native-model.jpg",
+    "caption": "The built three-link Model exposes the pan and tilt joints.",
+    "sha256": "25793cef4a3adf48d86f2e2e0835fe8538a12978f6311c40b823b2218a134d36",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "03-assembly-model.md",
+    "section": "Build the model and test the pen direction",
+    "step": 2,
+    "instruction": "Open **Model**, then choose **Build model**. Find two independent joint sliders in **Options** and check the chain **base \u2192 pan_yoke \u2192 pen_holder**. A passive-joint warning is expected at this stage. The sliders articulate a model before motor drivers or a controller have been added."
+  },
+  "03-assembly-model--build-the-model-and-test-the-pen-direction--3": {
+    "image": "assets/pan-tilt/current-native-model-pan.jpg",
+    "caption": "With pan at +10 degrees, the yoke and holder turn as one assembly.",
+    "sha256": "412fd924a5506e7322dc1fb89658b1c99e1e1c9b55335246a4efda732a177504",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "03-assembly-model.md",
+    "section": "Build the model and test the pen direction",
+    "step": 3,
+    "instruction": "Set **pan** to **+10\u00b0** and leave **tilt** at **0\u00b0**. Look down on the base. Both yoke ears and the sleeve sweep together while the base holds still."
+  },
+  "03-assembly-model--build-the-model-and-test-the-pen-direction--4": {
+    "image": "assets/pan-tilt/current-native-model-both.jpg",
+    "caption": "Both joint sliders are at +10 degrees and the sleeve has elevated relative to the ears.",
+    "sha256": "c0c08a3b3231e51106c0c2739807c1116719ebaf3bb8febd5137f1824b35d4e4",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "03-assembly-model.md",
+    "section": "Build the model and test the pen direction",
+    "step": 4,
+    "instruction": "Leave pan at **+10\u00b0** and set **tilt** to **+10\u00b0**. Look from the side. The tip end of the sleeve rises. The yoke keeps the same elevation."
+  },
+  "03-assembly-model--build-the-model-and-test-the-pen-direction--5": {
+    "image": "assets/pan-tilt/current-native-model-zero.jpg",
+    "caption": "Returning both sliders to zero restores the horizontal home pose.",
+    "sha256": "485f15d63dc501e0fbd0eee820f196bfa25e7eaef3cfde6a5c18fac63ffd2bb7",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "03-assembly-model.md",
+    "section": "Build the model and test the pen direction",
+    "step": 5,
+    "instruction": "Return both sliders to **0\u00b0**. The sleeve should be horizontal and its axis should pass centrally between the yoke ears. This is the pose used for the paper-plane calibration in the drawing lesson."
+  },
+  "03-assembly-model--build-the-model-and-test-the-pen-direction--6": {
+    "image": "assets/pan-tilt/current-native-model-guard.jpg",
+    "caption": "The collision control sits beside the Model pose settings.",
+    "sha256": "6193d4a0a6f2433625e1d1c58f586cf7e5cb0ff79f4336112e43d45120666e4c",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "03-assembly-model.md",
+    "section": "Build the model and test the pen direction",
     "step": 6,
-    "instruction": "Keep pan at +10\u00b0 and move tilt to +10\u00b0. Only the holder adds elevation. Check both controls and the actual collision diagnostic."
+    "instruction": "Keep **Stop at collisions** enabled when exploring other poses. Studio checks the displayed meshes of nonadjacent links. The yoke and holder share a hinge, so inspect their clearance visually and later measure it on the physical assembly."
   },
-  "03-assembly-model--do-it-yourself--7": {
-    "image": "assets/pan-tilt/bc-parts-model-zero.jpg",
-    "caption": "The zero pose is the reference for export and calibration.",
-    "sha256": "0d642ba56c6c1bb6eb7ba50d5ed47b9f064defac7321f6b685fec62390e258e3",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "03-assembly-model--build-the-model-and-test-the-pen-direction--7": {
+    "image": "assets/pan-tilt/current-native-urdf.jpg",
+    "caption": "The Model export control downloads the verified CAD-derived URDF and meshes.",
+    "sha256": "ff4f9516d3da55ce1629dde519d6248ae0ec1ffe6eb0391d4f90bbe03bb2961b",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
     "chapter": "03-assembly-model.md",
-    "section": "Do it yourself",
+    "section": "Build the model and test the pen direction",
     "step": 7,
-    "instruction": "Return both sliders to 0. Compare the holder centreline and the two world hinge origins with the source."
+    "instruction": "Choose **Download URDF ZIP**. It includes `robot.urdf` and three link meshes. In this export the CAD world coordinates **(X, Y, Z)** become **(Y, \u2212X, Z)** about the base origin. The mesh for a pen pointing along CAD +X therefore points along exported \u2212Y. The exported tilt axis **\u2212X** still raises this pen. The URDF uses metres and parent-relative origins: pan is **0.038 m** above the base and tilt is another **0.023 m** above pan."
   },
-  "03-assembly-model--do-it-yourself--8": {
-    "image": "assets/pan-tilt/bc-parts-model-guard.jpg",
-    "caption": "The browser guard is a kinematic aid, not a physical clearance certificate.",
-    "sha256": "68aafca8d77b0eec4909df82ea53460cc60b481fcd7bbf5ed5083703f110df35",
-    "capture": "actual Studio browser; orange outline marks the control",
+  "03-assembly-model--repeat-with-beitlab-ai--1": {
+    "image": "assets/pan-tilt/current-native-ai-joints.jpg",
+    "caption": "The assistant input shows the two required relationships, limits, axes and request to review.",
+    "sha256": "c00307c0d1d744e16d1ff56851d8f5ae7bbc573563920baf5e60d27a88cdf59d",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control. Brief staged in the real input, without sending a paid model request.",
     "chapter": "03-assembly-model.md",
-    "section": "Do it yourself",
+    "section": "Repeat with Beitlab AI",
+    "step": 1,
+    "instruction": "In the assisted project, start with the three solids you approved in lesson 2. Open the assistant and enter the brief below. Request the proposal when you want to spend AI credits. It should keep the existing bodies and their home locations."
+  },
+  "03-assembly-model--repeat-with-beitlab-ai--2": {
+    "image": "assets/pan-tilt/current-review-diff.jpg",
+    "caption": "A scripted README diff demonstrates the controls for reviewing the proposed CAD assembly.",
+    "sha256": "0944a9a7a02263d2f2a73d06713d4afa823b3614a501037cbf42252bd03c751e",
+    "capture": "Local Studio browser with scripted test-provider reply, real project review and save",
+    "chapter": "03-assembly-model.md",
+    "section": "Repeat with Beitlab AI",
+    "step": 2,
+    "instruction": "Open the proposed file in **Review**. Read `child` and `parent` together with their corresponding component names. Check that pan's parent is null (Base) and tilt's parent is the yoke's component ID. Keep the intended changes and choose **Apply what I kept**. Rebuild CAD and Model from the saved revision and repeat the same zero, pan-only and combined poses above. The screenshot shows a scripted README proposal using the same diff controls. Here, review your proposed `cad/bettercad.json`."
+  },
+  "04-files--open-the-reference-and-inspect-the-purchased-parts--1": {
+    "image": "assets/pan-tilt/current-new-viewer.jpg",
+    "caption": "The start form identifies the inspection copy and native beitlab CAD starting point.",
+    "sha256": "56873e7307534e442e645fe73db6f7e5304f346e67a2b0254a44ef0c086d0f20",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Open the reference and inspect the purchased parts",
+    "step": 1,
+    "instruction": "From **My robots \u2192 Build manually**, create **Pan\u2013tilt pen \u2014 inspection copy** with **beitlab CAD** selected. For the assisted repeat, create another copy named **Pan\u2013tilt pen \u2014 AI inspection**. Use these copies for the remainder of this chapter."
+  },
+  "04-files--open-the-reference-and-inspect-the-purchased-parts--2": {
+    "image": "assets/pan-tilt/current-checkpoint.jpg",
+    "caption": "The inspection copy\u2019s Files editor contains the reference with its change note ready to save.",
+    "sha256": "68390a436d2032b71ec8928934926e9dabbb92b38594dd7dd12bf89ef9db92fa",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Open the reference and inspect the purchased parts",
+    "step": 2,
+    "instruction": "Open the downloadable reference below and copy the **entire JSON document**. In the inspection copy, choose **All tools \u2192 Files** if Files is outside the stage row. Open **Options** to see the file tree, select `cad/bettercad.json`, click the text editor, select all its text and paste. Enter **Add purchased pan and tilt MG90S references** in **Change note** and choose **Save (commit)**. Wait for **Saved as commit**. Only this inspection copy's CAD file is replaced. [Download the five-body reference](downloads/bettercad/with-servos.json)"
+  },
+  "04-files--open-the-reference-and-inspect-the-purchased-parts--3": {
+    "image": "assets/pan-tilt/current-servos.jpg",
+    "caption": "The five-body model in beitlab CAD shows both purchased servo cases around the designed parts.",
+    "sha256": "3ddb71fb7a67d4851b048d8905877bc7ccbdb34f09af1b050b6c94282226018a",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Open the reference and inspect the purchased parts",
+    "step": 3,
+    "instruction": "Return to the outer **CAD** stage. In the inner **Browser**, look for `base`, `pan_yoke`, `pen_holder`, `pan_servo` and `tilt_servo`. Expand the component entries as needed. The pan servo case belongs to the fixed base. The tilt servo case travels with the yoke. Click inside the editor and use **Ctrl+S** (or **\u2318S**) to save the native model and the referenced part data."
+  },
+  "04-files--open-the-reference-and-inspect-the-purchased-parts--4": {
+    "image": "assets/pan-tilt/current-bc-library.jpg",
+    "caption": "The MG90S library record shows the manufacturer's part and nominal body envelope.",
+    "sha256": "1f8e104479342abaf96fa1e998003727315afe2cfcc7e696909f97ad9768f3b3",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Open the reference and inspect the purchased parts",
+    "step": 4,
+    "instruction": "Open outer **Options \u2192 Parts library**, search for **MG90S** and select the result. Read the maker, nominal envelope and source notes. Use this record to identify the purchased part. Measure the actual spline, horn, mounting holes and fasteners before cutting or printing hardware."
+  },
+  "04-files--open-the-reference-and-inspect-the-purchased-parts--5": {
+    "image": "assets/pan-tilt/current-built-cad.jpg",
+    "caption": "The built result for the saved inspection model and the CAD check status are visible.",
+    "sha256": "266125e4eda17b23939d37909c06c151580c45dcc4f8d01d5d9d9c45e2c7e128",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Open the reference and inspect the purchased parts",
+    "step": 5,
+    "instruction": "Choose **Show built CAD**, then **Build CAD**. When the run finishes, inspect **Options** for the designed and purchased parts. The complete reference should resolve to **three printable bodies and two purchased servo references**. The CAD check reads the source that you saved."
+  },
+  "04-files--open-the-reference-and-inspect-the-purchased-parts--6": {
+    "image": "assets/pan-tilt/current-ownership.jpg",
+    "caption": "Both joint controls and the five-body assembly at a positive pan and tilt pose.",
+    "sha256": "2ecadeb4fe02ab338d6a2a612ca2ab95b8914a9e2c83106417c2ac45a44407d4",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Open the reference and inspect the purchased parts",
+    "step": 6,
+    "instruction": "Open the outer **Model** stage and choose **Build model**. In **Options**, set **pan** and **tilt** to approximately **+10\u00b0**. The base and its servo case stay still, the yoke carries the other case, and the sleeve changes elevation. Restore both sliders to zero before comparing another build."
+  },
+  "04-files--save-a-file-and-read-its-history--1": {
+    "image": "assets/pan-tilt/current-edit-readme.jpg",
+    "caption": "The note about the two servos has been appended and the change note identifies the edit.",
+    "sha256": "de8f323613b07636e0384ba16ad949d650a2857f778d8e01d706d16ee1a1210e",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Save a file and read its history",
+    "step": 1,
+    "instruction": "Open **Files \u2192 README.md** in the inspection copy. Leave the existing text in place and append a heading **Pen setup** with this sentence: \u201cTwo MG90S servos, upright paper, spring-loaded pen holder, manual pen lift.\u201d Enter **Record the pen setup** as your change note and choose **Save (commit)**. A README records the intended setup without changing the geometry."
+  },
+  "04-files--save-a-file-and-read-its-history--2": {
+    "image": "assets/pan-tilt/current-readme-diff.jpg",
+    "caption": "The expanded project history entry shows the added README heading and pen description.",
+    "sha256": "98e6a67087eacfd7472eac2c571c606c13283ecc2837620b9d40d8eda44e3de2",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Save a file and read its history",
+    "step": 2,
+    "instruction": "Open **History** and choose the **Record the pen setup** entry. Expand it to read the file path and the added lines. The change note tells you why this revision exists. The diff tells you exactly what the file gained or lost."
+  },
+  "04-files--revise-the-sleeve-and-keep-its-bore-open--1": {
+    "image": "assets/pan-tilt/current-sleeve.jpg",
+    "caption": "The sleeve extrusion panel shows the new 34 mm distance.",
+    "sha256": "f74ae1f344148ac083ad3c2ffb1f40f484c391557b2c07fdf4c18141c5bb9059",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Revise the sleeve and keep its bore open",
+    "step": 1,
+    "instruction": "Open the native CAD editor. In the bottom timeline double-click **Extrude pen_holder 2**. The reference sleeve begins at X = 8 mm and extends 30 mm. Set **Distance** to **34 mm** and accept with **OK** or **Enter**. The outer sleeve now reaches X = 42 mm."
+  },
+  "04-files--revise-the-sleeve-and-keep-its-bore-open--2": {
+    "image": "assets/pan-tilt/current-bore.jpg",
+    "caption": "The cut extrusion has been lengthened to 42 mm so the bore reaches the sleeve end.",
+    "sha256": "286e980ca41e20e8cc4e5678ab2fd17ae8a103e2135c58fb1b03e8f2a7fdb5c8",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Revise the sleeve and keep its bore open",
+    "step": 2,
+    "instruction": "Double-click **Extrude pen_holder 3**. This cut starts at X = 0 mm. Set **Distance** from **38 mm** to **42 mm**, accept and save with **Ctrl+S** or **\u2318S**. Look down the opening. Extending only the outside would have left 4 mm of material blocking the newly lengthened end."
+  },
+  "04-files--revise-the-sleeve-and-keep-its-bore-open--3": {
+    "image": "assets/pan-tilt/current-diff.jpg",
+    "caption": "The expanded CAD revision shows the two extrusion distance changes in the saved source.",
+    "sha256": "ad9e8a29bc2f39dd5f7b51b7f037f5b88f5bc0f4ac80638b49c419777e71d885",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Revise the sleeve and keep its bore open",
+    "step": 3,
+    "instruction": "In **History**, select the latest **CAD: edit the beitlab CAD model** entry. Read the changed distances in `cad/bettercad.json`. Open older entries if you saved after each extrusion. The CAD timeline records how the geometry is constructed. History records what you saved and when."
+  },
+  "04-files--revise-the-sleeve-and-keep-its-bore-open--4": {
+    "image": "assets/pan-tilt/current-saved-version.jpg",
+    "caption": "The named Five-body pen baseline appears in the project\u2019s Versions list.",
+    "sha256": "d721c7fa6607b8287a12a67d30e2eb559aff01eb06437d7d49d173540c4f9daf",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Revise the sleeve and keep its bore open",
+    "step": 4,
+    "instruction": "Return the two distances to **30 mm** and **38 mm** in the editor, save, then rebuild **CAD** and **Model**. Open **Versions \u2192 Options**, name the checkpoint **Five-body pen baseline**, enter a short note and choose **Make version**. The new entry identifies a revision you can cite alongside a later experiment."
+  },
+  "04-files--repeat-the-same-edits-with-beitlab-ai--1": {
+    "image": "assets/pan-tilt/current-review-diff.jpg",
+    "caption": "Studio's review shows the README addition before the reader decides what to keep.",
+    "sha256": "0944a9a7a02263d2f2a73d06713d4afa823b3614a501037cbf42252bd03c751e",
+    "capture": "Local Studio browser with scripted test-provider reply, real project review and save",
+    "chapter": "04-files.md",
+    "section": "Repeat the same edits with Beitlab AI",
+    "step": 1,
+    "instruction": "In **Pan\u2013tilt pen \u2014 AI inspection**, load the same five-body reference and save it as above. Reproduce the README edit by asking the agent to append the exact **Pen setup** sentence without changing other files. Inspect and apply the proposed README change, then find the same added lines in **History**. The illustrated review is a scripted-provider example using the real review and save controls. [Walk through Keep and Apply](README.md#review-an-ai-proposal)"
+  },
+  "04-files--repeat-the-same-edits-with-beitlab-ai--2": {
+    "image": "assets/pan-tilt/current-revision-brief.jpg",
+    "caption": "The two-distance modification is ready for review as a draft in Beitlab AI.",
+    "sha256": "065f5a4f9444d9fc0ee6bd58081c7617c513364d056cc85bb167d6c7c4a80bff",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "04-files.md",
+    "section": "Repeat the same edits with Beitlab AI",
+    "step": 2,
+    "instruction": "Enter the brief below in project chat. When you send it, inspect each proposed change, the CAD check and the two distances. Keep the intended changes, choose **Apply what I kept**, then reopen the two extrusions in CAD. Perform the same restore, rebuild and named-version check as in the manual copy. The screenshot shows the prompt before sending."
+  },
+  "05-import--export-the-three-representations--1": {
+    "image": "assets/pan-tilt/current-export-step.jpg",
+    "caption": "The Download STEP action is available on the completed CAD build.",
+    "sha256": "c6e17f7c28319d2d486ef99442015803b58886cd7729c0b3bf2b322f13038ef2",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Export the three representations",
+    "step": 1,
+    "instruction": "In the outer **CAD** stage choose **Show built CAD \u2192 Build CAD**. After the checks finish, open **Options** and choose **Download STEP**. Keep the original native project for future dimension changes. [Course STEP assembly](downloads/pan-tilt.step)"
+  },
+  "05-import--export-the-three-representations--2": {
+    "image": "assets/pan-tilt/current-export-parts.jpg",
+    "caption": "Download printable parts (ZIP) is outlined beside the designed-part results.",
+    "sha256": "d85c0b15c041b3bb109fd7d238bdea04603b496736e74c8784ce61951f174e8c",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Export the three representations",
+    "step": 2,
+    "instruction": "From the same result choose **Download printable parts (ZIP)**. Open the ZIP in your system's file viewer. You will find `base.stl`, `pan_yoke.stl`, `pen_holder.stl` and a README. The purchased servo cases belong in the complete STEP assembly. [Course printable parts](downloads/pan-tilt-parts.zip)"
+  },
+  "05-import--export-the-three-representations--3": {
+    "image": "assets/pan-tilt/current-export-urdf.jpg",
+    "caption": "Download URDF ZIP is available in Model after the build.",
+    "sha256": "ab637fd321395337b61f2a71759be6473746dfaf5247b9d616febfe490726d32",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Export the three representations",
+    "step": 3,
+    "instruction": "In the outer **Model** stage, build the model and choose **Download URDF ZIP**. Keep this ZIP intact for Studio import. Inside it, `robot.urdf` refers to meshes under `meshes/`. The README identifies the source build and its check status. [Course URDF and meshes](downloads/pan-tilt-urdf.zip)"
+  },
+  "05-import--import-the-articulated-robot--1": {
+    "image": "assets/pan-tilt/current-import-urdf.jpg",
+    "caption": "The URDF import report shows the mesh count, joint count and the two limit warnings.",
+    "sha256": "42448124d2732f41395a090bc330049385f6041ecb7cbbc936894ccc65ad4fe8",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Import the articulated robot",
+    "step": 1,
+    "instruction": "Go to **My robots \u2192 Import a design**, select **A CAD assembly** and choose the URDF ZIP. Wait for the file check. For this download, expect **3 links, 2 joints, 3 meshes** and two warnings about missing effort or velocity limits. Those warnings describe unbounded values in simulation. The stated travel limits still exist."
+  },
+  "05-import--import-the-articulated-robot--2": {
+    "image": "assets/pan-tilt/current-import-create.jpg",
+    "caption": "URDF creation form showing the independent name, fixed base and source-rights declaration.",
+    "sha256": "b25936039a17d298afd1f71a992f30095c2cb6d6c01c61f88d5cc2d0ab0accac",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Import the articulated robot",
+    "step": 2,
+    "instruction": "Name it **Pan\u2013tilt pen \u2014 URDF copy**. Choose **Fixed base** because the mechanism is attached to a table. Read the rights statement and confirm only when you are entitled to use and change the files. Choose **Create robot**."
+  },
+  "05-import--import-the-articulated-robot--3": {
+    "image": "assets/pan-tilt/current-import-model.jpg",
+    "caption": "The reimported robot exposes both joint sliders and a nonzero test pose.",
+    "sha256": "a5aaaebfe0bfb059391480554f0c38760d284eaf6a3bda72832472f50b2a3098",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Import the articulated robot",
+    "step": 3,
+    "instruction": "In the new **Model** project open **Options**. Move pan alone, return it to zero, then move tilt and try both together. The yoke carries the holder while panning. Tilt rotates only the holder relative to the yoke. Compare the model with the measurements below."
+  },
+  "05-import--import-the-step-assembly--1": {
+    "image": "assets/pan-tilt/current-import-step.jpg",
+    "caption": "The STEP import panel reports what Studio could infer from the supplied solids.",
+    "sha256": "6e072c67ae83467093d23c24e65caea3165172c5fc8fae5099c067a56a37cedc",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Import the STEP assembly",
+    "step": 1,
+    "instruction": "From **My robots \u2192 Import a design**, stay on **A CAD assembly** and choose the course STEP. Read the geometry and inference report. For this file select **+Z** as up, choose **Fixed base**, name the separate copy and complete the rights declaration. Choose **Create robot**."
+  },
+  "05-import--import-the-step-assembly--2": {
+    "image": "assets/pan-tilt/current-import-step-review.jpg",
+    "caption": "The STEP copy's joint source shows the inferred arrangement that requires review.",
+    "sha256": "0e8d3da472ef9f7dc54931cddba727eb9a96ee4797ae92d1f149c02993a22e83",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Import the STEP assembly",
+    "step": 2,
+    "instruction": "Open **Files \u2192 cad/joints.yaml** on the STEP copy. Compare each parent, child, axis, origin and travel limit against the two-row table above. STEP describes geometry. A relationship that Studio inferred from the shapes needs human review. Leave unresolved joints unconfirmed and use the URDF copy when you need the original articulation."
+  },
+  "05-import--work-with-individual-parts--1": {
+    "image": "assets/pan-tilt/current-editor-import.jpg",
+    "caption": "The actual course base STL appears as a body and an Import feature in the editor.",
+    "sha256": "9a5f8afc49e630a773c72563bedf1fb3d667063a6fd2f5cd3098973b63801188",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Work with individual parts",
+    "step": 1,
+    "instruction": "To study one mesh **inside beitlab CAD**, create a spare empty CAD project. Extract **base.stl** from the printable ZIP. Drag it onto the inner editor canvas and choose **Fit**. The Browser gains a body and the timeline gains an **Import** feature. The source mesh gives you triangles, while the native reference in chapter 4 gives you the dimensioned features."
+  },
+  "05-import--work-with-individual-parts--2": {
+    "image": "assets/pan-tilt/current-import-loose.jpg",
+    "caption": "The loose-parts import report lists the three course parts and their import assumptions.",
+    "sha256": "8e58489b802c30a5954235fec6fec1fb8bbb86488063928162d7047684264456",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Work with individual parts",
+    "step": 2,
+    "instruction": "To assemble all three files as a **Studio loose-parts project**, start again at **My robots \u2192 Import a design**, select **Loose parts** and choose the whole printable ZIP. The importer accepts STEP, STL or OBJ parts. For these STLs check **mm** and read the density used for the mass estimate. Choose **Fixed base**, give the copy a separate name, complete the rights declaration and choose **Create robot**."
+  },
+  "05-import--work-with-individual-parts--3": {
+    "image": "assets/pan-tilt/current-assemble-tree.jpg",
+    "caption": "The loose-parts project has a placement tree for the three imported STLs.",
+    "sha256": "5c26b60f53a061998a0711d56d1a447569ab3d0cbe6df2c846d9529b00f8fd37",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Work with individual parts",
+    "step": 3,
+    "instruction": "In the new project's **CAD** stage inspect the **Assemble** tree in **Options**. Keep the base in the root link. For an articulated rebuild the yoke and the holder would each need their own link and one parent. The imported parts begin with their staging arrangement."
+  },
+  "05-import--work-with-individual-parts--4": {
+    "image": "assets/pan-tilt/current-assemble-part.jpg",
+    "caption": "The selected imported pen holder exposes its features and residual placement controls.",
+    "sha256": "6dd48ffa732353a1c116672ee5d644741268ea459d4d119ab0d1a48d1f317460",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Work with individual parts",
+    "step": 4,
+    "instruction": "Select **pen_holder**. Inspect its available features and residual move before creating any mate. A concentric mate aligns two real axes and may still allow sliding or turning. A residual move acts after the mates. For this study, stop at inspection. Use the known native or URDF joint origins for the course movement tests."
+  },
+  "05-import--repeat-the-import-review-with-beitlab-ai--1": {
+    "image": "assets/pan-tilt/current-import-brief.jpg",
+    "caption": "A draft asks the agent to audit the URDF copy's saved joints and mark inferred values.",
+    "sha256": "525a5b79c67a242a909ab66460c67366bf52ad67b3b9c2d4025aee277ade560d",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "chapter": "05-import.md",
+    "section": "Repeat the import review with Beitlab AI",
+    "step": 1,
+    "instruction": "Repeat the same file import in a separately named project and open **Beitlab AI** in the imported copy. Use the prompt below. Compare the reply with the actual report, source and sliders. If the agent proposes a correction, inspect the diff, keep only verified changes, apply and rebuild **Model**. As the file owner, make the source-rights declaration and joint-confirmation decisions yourself. [Review an AI proposal](README.md#review-an-ai-proposal)"
+  },
+  "06-control--build-the-function-manually--1": {
+    "image": "assets/pan-tilt/current-control-source.jpg",
+    "caption": "The source editor shows the Move the pen subsystem, followed by its rotary resources.",
+    "sha256": "1615d50b61aa6684d7518aa38ad9f08e8c057bfe3ae6189bed08bb11214c5ff6",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "06-control.md",
+    "section": "Build the function manually",
+    "step": 1,
+    "instruction": "Open the complete course YAML in another browser tab. Find `title: Move the pen`. Its subsystem groups a target, a trajectory generator and two drives. Copy the whole file, including the three experiments at the end. [Open the baseline control file.](downloads/architecture.yaml)"
+  },
+  "06-control--build-the-function-manually--2": {
+    "image": "assets/pan-tilt/current-control-new-file.jpg",
+    "caption": "The New file dialog shows control/architecture.yaml in the project containing the pen CAD.",
+    "sha256": "a1b4349e95c6d6ab3b10ee69d62cef6fd6333922455c9dc148bee8b4653e72ff",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "06-control.md",
+    "section": "Build the function manually",
+    "step": 2,
+    "instruction": "Open **Files \u2192 New file** in your manual project. Enter `control/architecture.yaml` and choose **Create**. If the file already exists in your tutorial copy, open it and inspect its contents first. Wait for that exact path to appear above the editor, then paste the YAML."
+  },
+  "06-control--build-the-function-manually--3": {
+    "image": "assets/pan-tilt/current-control-target.jpg",
+    "caption": "The two-axis target component defines the position reference used by the path generator.",
+    "sha256": "748ab910bbee520134390bbd27c4b2ff2e54f6f52731e75dd253200fe41c6fe8",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "06-control.md",
+    "section": "Build the function manually",
+    "step": 3,
+    "instruction": "Find the component `id: target` and its output port. Both channels are in radians in `joint_space`. Channel 0 is pan and channel 1 is tilt. Find `velocity_limits` under `path`. Each value is approximately 0.349066 rad/s, which is 20\u00b0/s. At a 50 Hz update rate, each command can move by up to 0.4\u00b0 per update."
+  },
+  "06-control--build-the-function-manually--4": {
+    "image": "assets/pan-tilt/current-control-resources.jpg",
+    "caption": "The pan and tilt resources list radian limits and the unbound model assumption.",
+    "sha256": "b12a6ce7b41bd7c136ffd3d71bce9ec4ee925964325f17187c2f1f7077826be8",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "06-control.md",
+    "section": "Build the function manually",
+    "step": 4,
+    "instruction": "Find `pan_axis` and `tilt_axis` under `resources`. Both accept `position`. Convert the ranges to degrees and compare them with Model. Pan runs from \u221230\u00b0 to +30\u00b0, tilt from \u221220\u00b0 to +20\u00b0. The blank joint bindings keep this experiment independent of the project's passive CAD hinges."
+  },
+  "06-control--build-the-function-manually--5": {
+    "image": "assets/pan-tilt/current-control-model.jpg",
+    "caption": "The drive\u2019s simulation block records the assumed response frequency and damping.",
+    "sha256": "248d1799d4ee340000ed7085225538c9ea0eeda31e88ecadc3414892fa8e4fb9",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "06-control.md",
+    "section": "Build the function manually",
+    "step": 5,
+    "instruction": "Find the `simulation` block inside each drive. Both use `frequency_hz: 4.0` and `damping_ratio: 1.0`. These are teaching assumptions about response to motion. Enter a change note such as \u201cAdd the two-axis pen position bench\u201d and choose **Save (commit)**. Wait for the saved-commit message."
+  },
+  "06-control--build-the-function-manually--6": {
+    "image": "assets/pan-tilt/current-control-graph.jpg",
+    "caption": "Move the pen shows how the target, trajectory generator and position drives connect.",
+    "sha256": "de0b20e20775da1ef2211b45ead6e2fd2ee8ab34f8dcbb847d02a5460f34418d",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "06-control.md",
+    "section": "Build the function manually",
+    "step": 6,
+    "instruction": "Open **Control \u2192 Robot functions \u2192 Move the pen \u2192 Engineering details**. Follow `target.target` to `path.target`. The two channels of `path.reference` feed the two drives. Each drive returns its modeled `position` to the matching channel of `path.measured`. You should be able to trace five connections in total."
+  },
+  "06-control--build-the-function-manually--7": {
+    "image": "assets/pan-tilt/current-control-run.jpg",
+    "caption": "The selected two-axis step test is ready to run on the saved architecture.",
+    "sha256": "12b2a11ae06505a02f7d96ab8a7140c66420112f8f8970e0c30390101f9e594b",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "06-control.md",
+    "section": "Build the function manually",
+    "step": 7,
+    "instruction": "Open **Tests**, select **Pan 15 and tilt 10 degrees** and choose **Run test**. For the first 0.5 s both targets are zero. The test then requests `[0.261799, 0.174533]` rad. Expect the requested target to jump, the limited reference to ramp, and the modeled position to follow."
+  },
+  "06-control--build-the-function-manually--8": {
+    "image": "assets/pan-tilt/current-control-result.jpg",
+    "caption": "The completed step test reports separate tracking and final-position criteria for pan and tilt.",
+    "sha256": "5a05291529a70cabfff0c78f1b15fb1bc2c751d48731a419814d3cff4926bae9",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "06-control.md",
+    "section": "Build the function manually",
     "step": 8,
-    "instruction": "Keep **Stop at collisions** enabled. It checks nonadjacent displayed meshes; directly connected links are excluded, so inspect the yoke/holder locally as well."
+    "instruction": "Wait for **Test result**. For each axis, find both criteria. RMS error over the run compares position with the speed-limited reference, with a maximum of 0.03 rad. Final absolute error compares the last position with the requested target, with a maximum of 0.01 rad. Record all four values and the saved run."
   },
-  "03-assembly-model--do-it-yourself--9": {
-    "image": "assets/pan-tilt/bc-parts-urdf.jpg",
-    "caption": "The URDF ZIP includes the built description and meshes.",
-    "sha256": "cffaa2f15c3ceb8c76c729c03f146427a58a4a34dafb7d36831bb244a666f496",
+  "06-control--repeat-with-beitlab-ai--1": {
+    "image": "assets/pan-tilt/current-ai-control.jpg",
+    "caption": "The control brief is typed in the Studio project chat. Sending it uses the account\u2019s AI allowance.",
+    "sha256": "daf909204b5529bf7f1930d1ec322ae95101815b7f7af4ed1f02a43cb6546780",
     "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "03-assembly-model.md",
-    "section": "Do it yourself",
-    "step": 9,
-    "instruction": "Choose **Download URDF ZIP** for a portable articulation. Keep the editable beitlab CAD source separately."
+    "chapter": "06-control.md",
+    "section": "Repeat with Beitlab AI",
+    "step": 1,
+    "instruction": "Open your second pen project. Use **Files \u2192 New file** to save the same downloaded YAML as `docs/pen-control-reference.yaml`. This gives the agent the complete source inside your project. Enter the prompt below in project chat. When it proposes changes, open the proposed file, compare the full version with the reference, keep the intended change and select **Apply what I kept**. Open **Move the pen \u2192 Tests** and perform the same step test."
   },
-  "04-files--add-the-purchased-references--1": {
+  "07-experiments--read-the-baseline--1": {
+    "image": "assets/pan-tilt/current-experiments-list.jpg",
+    "caption": "Experiments opens the saved two-axis step result for the pen project.",
+    "sha256": "c1aa7cdeaceb930a240f4be7b40bbe3b1dac08b8af880e3bf16b16ac51aaad4e",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "07-experiments.md",
+    "section": "Read the baseline",
+    "step": 1,
+    "instruction": "Open **Control \u2192 Experiments** in your manual project. Choose **Pan 15 and tilt 10 degrees**, then open its latest result. Check that the run belongs to your four-second step experiment. Write down the run identifier or time so you can pick this same baseline again."
+  },
+  "07-experiments--read-the-baseline--2": {
+    "image": "assets/pan-tilt/current-experiments-plot.jpg",
+    "caption": "The saved plot and signal selector let you inspect the command and modeled response over time.",
+    "sha256": "e23569e3af89b71b4a4a6322d8e57152db305ad60c95eddf0417cbbeeee23fc1",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "07-experiments.md",
+    "section": "Read the baseline",
+    "step": 2,
+    "instruction": "In the plot, use **Recorded signal** to inspect `path.reference` and then `pan_drive.position` and `tilt_drive.position`. Time runs horizontally in seconds. Find the change at 0.5 s, the rising reference, and the flat region after the move. Compare each drive with its own channel."
+  },
+  "07-experiments--read-the-baseline--3": {
+    "image": "assets/pan-tilt/current-experiments-spec.jpg",
+    "caption": "The specifications identify the tested function, reference signal and acceptance limits.",
+    "sha256": "a4a8b3b712010513c97f17d8589b40cf7c4ef2ac5432d1739596639971fb6ac8",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "07-experiments.md",
+    "section": "Read the baseline",
+    "step": 3,
+    "instruction": "Open **Specifications**. Read the limits beside their units. The 0.03 rad RMS limit applies across the run. The 0.01 rad final-error limit applies at the end. A larger error during a turn can affect the first measure even if the pen eventually points in the right direction."
+  },
+  "07-experiments--read-the-baseline--4": {
+    "image": "assets/pan-tilt/current-experiments-parameters.jpg",
+    "caption": "Saved parameters show which drive settings produced the baseline result.",
+    "sha256": "2b6c6aa31dd0121fc6b2221f3afbca85ade984d7c3aecbe23c8ce0341fea2879",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "07-experiments.md",
+    "section": "Read the baseline",
+    "step": 4,
+    "instruction": "Open **Logs**, then **More details \u2192 Saved parameters**. Find `pan_drive` and `tilt_drive`. Both response frequencies should read 4 Hz. These settings belong to this execution and stay available when you edit the current file."
+  },
+  "07-experiments--change-one-assumption--1": {
+    "image": "assets/pan-tilt/current-slow-edit.jpg",
+    "caption": "The slower architecture changes the tilt drive in the existing controller source.",
+    "sha256": "6ebd27f6db923a34da973ca62314bd72b390371dea67aebac161bbf4d52df423",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "07-experiments.md",
+    "section": "Change one assumption",
+    "step": 1,
+    "instruction": "In **Files**, open `control/architecture.yaml`. Inside the `tilt_drive` component, change its `simulation.params.frequency_hz` from `4.0` to `0.5`. Keep the pan drive at 4 Hz, both damping ratios at 1, and all other entries intact. Save it with the change note \u201cSlow the tilt response for comparison\u201d. [Compare with the complete one-change file.](downloads/architecture-slow.yaml)"
+  },
+  "07-experiments--change-one-assumption--2": {
+    "image": "assets/pan-tilt/current-slow-run.jpg",
+    "caption": "Rerun the same four-second step test against the revised source.",
+    "sha256": "4f72a603d5be548da4003acd73e0bd36911ec5f8f8ea38fbf367bc804e9057aa",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "07-experiments.md",
+    "section": "Change one assumption",
+    "step": 2,
+    "instruction": "Return to **Control \u2192 Robot functions \u2192 Move the pen \u2192 Tests**. Select **Pan 15 and tilt 10 degrees** and run it again. Reusing the same test is what lets you attribute a change in performance to the tilt response."
+  },
+  "07-experiments--change-one-assumption--3": {
+    "image": "assets/pan-tilt/current-slow-result.jpg",
+    "caption": "The slow tilt drive exceeds its RMS limit while the final-error criterion still passes.",
+    "sha256": "a2f5d29e3edf42ec014935e781461734288f7d3fe3c010d2008b9d0afd31870f",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "07-experiments.md",
+    "section": "Change one assumption",
+    "step": 3,
+    "instruction": "Read **Test result**. Check which criterion failed, its measured value and its limit. Tilt RMS should be about 0.046958 rad, while its final error is about 0.000120 rad. Pan should still pass. Explain which part of the motion the final sample misses."
+  },
+  "07-experiments--change-one-assumption--4": {
+    "image": "assets/pan-tilt/current-experiment-compare.jpg",
+    "caption": "The comparison pairs the change in saved tilt frequency with its measured consequences.",
+    "sha256": "5d877e21c9c522aed3797b1e0d5f0d4311a0d04e8c22c7f3507ccd0396e41616",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "07-experiments.md",
+    "section": "Change one assumption",
+    "step": 4,
+    "instruction": "In **Experiments**, open the step test, expand **Saved runs**, check the baseline and slow runs and choose **Compare selected runs**. Match the frequency change to the two RMS values. Save the comparison for your report. In **Files**, restore the tilt entry to `4.0` and commit before lesson 8. The saved runs remain available."
+  },
+  "07-experiments--repeat-with-beitlab-ai--1": {
+    "image": "assets/pan-tilt/current-ai-experiments.jpg",
+    "caption": "The experiment brief asks for one parameter change in the project\u2019s existing controller.",
+    "sha256": "47100a88383c3d8b69610ac1a55e4dc664ec80b9ba9d6b5db6088836e0e73f22",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "07-experiments.md",
+    "section": "Repeat with Beitlab AI",
+    "step": 1,
+    "instruction": "In the AI project, run and save its baseline first. Ask for the single change below. In the review, keep only the tilt frequency change, apply it, and rerun the step test yourself. Ask the assistant to interpret the two saved runs once both exist. Finally restore the baseline, checking the reverse change before applying."
+  },
+  "08-analysis-simulation--plan-the-two-strokes--1": {
+    "image": "assets/pan-tilt/current-shape-lab-circle.jpg",
+    "caption": "The browser lab shows the circular paper target, its starting point and the selected dimensions.",
+    "sha256": "77d3e5e8cfc0cbd8d801b451b4f6dba469cda276b153311e6a51ce7065acf03a",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces.",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Plan the two strokes",
+    "step": 1,
+    "instruction": "In the **2D shape lab**, select **Circle**. Set **Paper distance D** to **100 mm**, **Radius / square half-size** to **10 mm**, **Reference speed limit** to **20 degrees/s** and **Seconds between samples** to **0.4**. Press **Play ideal path** to follow the target around the blue line, then **Reset preview** to inspect the start."
+  },
+  "08-analysis-simulation--plan-the-two-strokes--2": {
+    "image": "assets/pan-tilt/current-shape-lab-angles.jpg",
+    "caption": "The first point gives its paper coordinates, two joint angles and extra axial reach.",
+    "sha256": "59f2a1a6b870939f1d5f0fab5d44126a4db4151de979164dd7b79ab7d3aa1031",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces.",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Plan the two strokes",
+    "step": 2,
+    "instruction": "Read **Current target** at the starting point, (10, 0) mm. The angle pair should be about **[0.099669, 0] rad**, or **[5.7106\u00b0, 0\u00b0]**. Check the range message. All targets fit within \u00b130\u00b0 pan and \u00b120\u00b0 tilt. The tip must extend about 0.499 mm beyond its centre reach along the circle."
+  },
+  "08-analysis-simulation--plan-the-two-strokes--3": {
+    "image": "assets/pan-tilt/current-shape-lab-square.jpg",
+    "caption": "The square is sampled along each straight side before calculating the pan and tilt angles.",
+    "sha256": "24cdd2789768b999e6df0a1299022d009ae5e4eec8b3b347be62a008b0ef9c0b",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces.",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Plan the two strokes",
+    "step": 3,
+    "instruction": "Switch to **Square**. With a half-size of 10 mm, each side is 20 mm long. The first point is (10, \u221210) mm. Six intervals carry the pen straight up the first side to (10, 10). The other three sides use the same spacing. The last point equals the first."
+  },
+  "08-analysis-simulation--plan-the-two-strokes--4": {
+    "image": "assets/pan-tilt/current-shape-table.jpg",
+    "caption": "Point 6 is the first upper corner, showing the two different angles required for equal U and V.",
+    "sha256": "b2e6c1724fe5ef17abdf0ba996452b38ae085087f503623621c947c444389cc1",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces.",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Plan the two strokes",
+    "step": 4,
+    "instruction": "Find **point 6** in the table. For (10, 10) mm you should read **5.7106\u00b0 pan**, **5.6824\u00b0 tilt** and **0.995 mm** extra reach. Download the target CSV. It gives joint angles in radians. Download the control YAML to see the same commands scheduled in the selected shape test. The separate course CSV includes both shapes and additional degree columns. [Download the combined reference table.](downloads/shape-targets.csv)"
+  },
+  "08-analysis-simulation--run-the-controller-and-inspect-its-path--1": {
+    "image": "assets/pan-tilt/current-circle-run.jpg",
+    "caption": "The circle test in Studio uses the project\u2019s committed sequence of two-angle targets.",
+    "sha256": "29fe380dbe4e29cad97d3fef5dcef8cfa284d6608b0b8b3f6a7a1fa07ef57bf1",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Run the controller and inspect its path",
+    "step": 1,
+    "instruction": "In your manual project, restore the baseline `control/architecture.yaml` from lesson 7. Open **Control \u2192 Robot functions \u2192 Move the pen \u2192 Tests**. Choose **Circle on upright paper** and **Run test**. If you used custom lab dimensions, save the corresponding exported YAML first and record your D, size, interval and speed limit. [Get the default controller.](downloads/architecture.yaml)"
+  },
+  "08-analysis-simulation--run-the-controller-and-inspect-its-path--2": {
+    "image": "assets/pan-tilt/current-circle-result.jpg",
+    "caption": "The circle result reports modeled tracking for the pan and tilt drives.",
+    "sha256": "35096c8e7ba486861bde546211c5d726b0281aafe8762bab8bb9205e86bbca41",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Run the controller and inspect its path",
+    "step": 2,
+    "instruction": "Read **Test result**. In the default run, pan and tilt RMS errors are about 0.005099 and 0.004089 rad. Both final errors are below 0.01 rad. The criteria measure errors in joint angles. A tolerance in millimetres on the sheet would need a separate paper-space measurement."
+  },
+  "08-analysis-simulation--run-the-controller-and-inspect-its-path--3": {
+    "image": "assets/pan-tilt/current-square-run.jpg",
+    "caption": "The square test preserves the controller and changes the requested sequence of paper points.",
+    "sha256": "be7a7698f236abe77aea21a37c568584c2d402a1e52e50f120383ef51fceb6c1",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Run the controller and inspect its path",
+    "step": 3,
+    "instruction": "Choose **Square on upright paper** and run it under the same assumptions. The default results are about 0.005735 rad pan RMS and 0.005713 rad tilt RMS. Record whether all four criteria pass in your execution."
+  },
+  "08-analysis-simulation--run-the-controller-and-inspect-its-path--4": {
+    "image": "assets/pan-tilt/current-shape-artifacts.jpg",
+    "caption": "Download experiment record saves the numerical trace and the context for the selected execution.",
+    "sha256": "7f4752e3eb374b5a4a4ea08fcb28c5016c1460b4818eb43f40b25ebcc31440f5",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Run the controller and inspect its path",
+    "step": 4,
+    "instruction": "In **Control \u2192 Experiments**, open the latest square result. Expand **More details** and choose **Download experiment record**. Keep this JSON together with its test name and source revision. For an independent example, the course provides the recorded model results for both shapes. [Circle result](downloads/circle-model-run.json) \u00b7 [Square result](downloads/square-model-run.json)"
+  },
+  "08-analysis-simulation--run-the-controller-and-inspect-its-path--5": {
+    "image": "assets/pan-tilt/current-shape-lab-result.jpg",
+    "caption": "The orange path was reconstructed from the saved square run and can be compared with the blue plan.",
+    "sha256": "2c3fdb707290befea24a75244aaeab03898ec973818de87aa7e1aca737ce355b",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces.",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Run the controller and inspect its path",
+    "step": 5,
+    "instruction": "Back in the lab, keep **Square**, D = 100 mm and the 10 mm half-size. Under **Overlay a saved model run**, select your square JSON. Verify the loaded-sample message, then inspect the blue target and orange model response in the plot. The lab projects recorded `pan_drive.position` and `tilt_drive.position` from 2 s onward. The first approach is excluded."
+  },
+  "08-analysis-simulation--run-the-controller-and-inspect-its-path--6": {
+    "image": "assets/pan-tilt/current-square-slow-result.jpg",
+    "caption": "With the slower tilt response, the square's tilt tracking criterion fails.",
+    "sha256": "106cd3570ecc699bfda1b47efb9a02da7d6860f04e0e74df746b89c9ae8625b9",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Run the controller and inspect its path",
+    "step": 6,
+    "instruction": "Repeat the square test with the single 0.5 Hz tilt edit from lesson 7. In the reference run, tilt RMS rises to about **0.031313 rad**, over the 0.03 rad limit, and the last position still settles. Download and load this record with the same lab settings. Restore the 4 Hz tilt entry and commit the restoration. [Check the one-change controller.](downloads/architecture-slow.yaml)"
+  },
+  "08-analysis-simulation--inspect-the-robot-behind-those-commands--1": {
+    "image": "assets/pan-tilt/current-analysis.jpg",
+    "caption": "The actual fixed-base pen analysis identifies the inapplicable checks and why they were skipped.",
+    "sha256": "c758daf35537d07747710016d5738cb2c951b52fb132adb92068ecf935d820be",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Inspect the robot behind those commands",
+    "step": 1,
+    "instruction": "From the built **Model**, open **Analysis \u2192 Build analysis**. Read the individual checks. The fixed-base reference with two purchased servo envelopes produced seven **N/A** checks. For example, it has no declared actuator torque limit for the recovery check. A displayed **PASS** for the analysis job cannot supply a missing torque measurement."
+  },
+  "08-analysis-simulation--inspect-the-robot-behind-those-commands--2": {
+    "image": "assets/pan-tilt/current-sim-preview.jpg",
+    "caption": "After one browser physics step the pen simulation is paused, with no controller connected.",
+    "sha256": "8e71bec9b700a765f703f720dcb7ea98f5bced1ae57443a79d6c4ff19f5f6f5a",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Inspect the robot behind those commands",
+    "step": 2,
+    "instruction": "Open **Simulate \u2192 Preview in browser**, wait for the controls to activate and choose **Step**. Read the time and controller indicator, then choose **End simulation**. This MuJoCo preview steps the two passive hinges in the CAD-derived model. The shape experiment drives the assumed position models in **Control**. The physical page, sliding nib, spring force and ink are outside both models."
+  },
+  "08-analysis-simulation--repeat-with-beitlab-ai--1": {
+    "image": "assets/pan-tilt/current-ai-shapes.jpg",
+    "caption": "The drawing brief is typed into the pen project and specifies the expected two-axis convention.",
+    "sha256": "96d92ecc109799c616ed0f27660ec1e7d9409e0867abdf0179ab5445cd5a41c3",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "08-analysis-simulation.md",
+    "section": "Repeat with Beitlab AI",
+    "step": 1,
+    "instruction": "In your AI project, give the assistant the same dimensions and convention below. Compare its predicted first point and square corner with the lab before accepting any control-source edit. Run the same two named tests in Studio and load your own square JSON. If you changed the paper distance, use that same distance in the lab when projecting the result."
+  },
+  "09-cad-recipes--draw-and-constrain-the-outline--1": {
+    "image": "assets/pan-tilt/current-native-sketch-plane.jpg",
+    "caption": "The XY plane\u2019s context menu offers Sketch on the XY plane.",
+    "sha256": "1e77d3e3a4500235f5233ae1f62c33bb9790e509d50cf1947d7af0f2c36e9948",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "09-cad-recipes.md",
+    "section": "Draw and constrain the outline",
+    "step": 1,
+    "instruction": "Open **Browser**, expand **Origin**, right-click **XY plane** and choose **Sketch on the XY plane**. The camera faces the sketch. Find the intersection of the two world axes. You will use this visible origin as a repeatable first corner."
+  },
+  "09-cad-recipes--draw-and-constrain-the-outline--2": {
+    "image": "assets/pan-tilt/current-native-sketch-size.jpg",
+    "caption": "After placing the first corner at the origin, the two fields set the width and height in millimetres.",
+    "sha256": "d4642530745d1dbae579732883f1c4d31d5ffcb4081ed2d331559ea0cdc7db7d",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "09-cad-recipes.md",
+    "section": "Draw and constrain the outline",
+    "step": 2,
+    "instruction": "Select **Rectangle** or press **R**. Snap the first click to the origin. Move the pointer diagonally towards **positive X and positive Y**. Enter **64** in **Width**, press Tab, enter **54** in **Height**, then press Enter. Moving into the positive quadrant before typing determines which way the rectangle extends."
+  },
+  "09-cad-recipes--draw-and-constrain-the-outline--3": {
+    "image": "assets/pan-tilt/current-native-sketch-dimensions.jpg",
+    "caption": "The accepted rectangle shows both driving dimensions and the corner on the axes.",
+    "sha256": "207d72e3fa096ba5246911f57467e3277bb5e5fad04a69171e87707dca5d47be",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "09-cad-recipes.md",
+    "section": "Draw and constrain the outline",
+    "step": 3,
+    "instruction": "Read the **64 mm** and **54 mm** labels. The closed profile has corners (0, 0), (64, 0), (64, 54) and (0, 54). The origin snap fixes one corner, the horizontal and vertical constraints align the sides, and the two dimensions set the size. If you placed the first corner away from the origin, Undo and repeat before extruding."
+  },
+  "09-cad-recipes--draw-and-constrain-the-outline--4": {
+    "image": "assets/pan-tilt/current-native-sketch-finished.jpg",
+    "caption": "The finished XY profile is recorded as Sketch 1 in the timeline.",
+    "sha256": "97a18182713614321082344b8a0bfa49ad7a4aae311612964597617977809583",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "09-cad-recipes.md",
+    "section": "Draw and constrain the outline",
+    "step": 4,
+    "instruction": "Press **Esc** to put down Rectangle, then click **Finish sketch** or press Enter. **Sketch 1** appears in the timeline. A double-click on that feature reopens the outline for editing."
+  },
+  "09-cad-recipes--give-it-thickness-and-centre-it--1": {
+    "image": "assets/pan-tilt/current-native-sketch-extrude.jpg",
+    "caption": "The rectangle is selected for a 4 mm one-sided extrusion into a new body.",
+    "sha256": "ffeac45a09eb16d4a9cb50c8048310099031e4786098f94ac3bb3d99706e054e",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "09-cad-recipes.md",
+    "section": "Give it thickness and centre it",
+    "step": 1,
+    "instruction": "Choose **Extrude** or press **E** and click inside the closed rectangle. Choose **New body**, keep a one-sided extrusion, enter **4 mm** in **Distance**, and confirm. Positive extrusion on this XY plane grows along +Z."
+  },
+  "09-cad-recipes--give-it-thickness-and-centre-it--2": {
+    "image": "assets/pan-tilt/current-native-sketch-centred.jpg",
+    "caption": "The selected base is centred by its X and Y offsets after the 4 mm extrusion.",
+    "sha256": "b4fede193f573a7c63d6c8d07a33df0c670a13ecfa225d39cee7519d06bef7b9",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "chapter": "09-cad-recipes.md",
+    "section": "Give it thickness and centre it",
+    "step": 2,
+    "instruction": "Select **Body 1** in Browser. In **Position**, enter **X \u221232**, **Y \u221227**, **Z 0**, pressing Tab after each changed value. This moves the *body* by half its width and depth so its bottom face is centred at world zero. Right-click Body 1, choose **Rename**, enter `base`, and press Enter. Choose **Fit** and save with **Ctrl+S** or **\u2318S**. You now have one 64 \u00d7 54 \u00d7 4 mm solid of volume **13,824 mm\u00b3**, matching the base in the hand-built pen head."
+  },
+  "09-cad-recipes--repeat-with-beitlab-ai--1": {
+    "image": "assets/pan-tilt/current-native-ai-plate.jpg",
+    "caption": "The assistant input contains the dimensions and expected result for the separate plate exercise.",
+    "sha256": "41538af4517460726279be3b6e6078bd4533f535a35554dc6a91eaa75c5ccf44",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control. Brief staged in the real input, without sending a paid model request.",
+    "chapter": "09-cad-recipes.md",
+    "section": "Repeat with Beitlab AI",
+    "step": 1,
+    "instruction": "Open a second empty practice project. Enter this brief in the assistant. It asks for an equivalent centred sketch directly on XY. It produces the same bounds as the rectangle-and-move method above."
+  },
+  "09-cad-recipes--repeat-with-beitlab-ai--2": {
+    "image": "assets/pan-tilt/current-review-saved.jpg",
+    "caption": "The saved state of a scripted README proposal demonstrates the review control used for the CAD edit.",
+    "sha256": "0cc1c968f22e611672d333b04a6367887e4140d9874059f281de591c41728cfc",
+    "capture": "Local Studio browser with scripted test-provider reply, real project review and save",
+    "chapter": "09-cad-recipes.md",
+    "section": "Repeat with Beitlab AI",
+    "step": 2,
+    "instruction": "Send the brief when ready to use AI credits. In **Review**, inspect the sketch plane, rectangle, extrusion distance and **New body** operation in the proposed CAD source. After **Apply what I kept**, reopen CAD, inspect the dimensions and build the saved project. Compare the plate's bounds and volume with the manual result. The screenshot shows a scripted README proposal after it was applied. In this exercise, check the saved `cad/bettercad.json`."
+  },
+  "11-hardware--document-the-physical-setup-in-studio--1": {
+    "image": "assets/pan-tilt/current-hardware-requirements.jpg",
+    "caption": "The saved task describes the two-servo pen and identifies measurements still needed.",
+    "sha256": "170187629fb4d8645d9ff94067260ae676f42e944de471c18980b72429e0144a",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "11-hardware.md",
+    "section": "Document the physical setup in Studio",
+    "step": 1,
+    "instruction": "Open **Requirements**. Under **The job \u2192 Task**, enter \u201cDraw one 20 mm circle or square on upright paper with two MG90S servos, a guided sliding pen and manual pen lift\u201d. Choose **Save**. Leave unmeasured values such as payload or runtime unknown. Add your actual servo labels and fixture dimensions to the project notes when you have them."
+  },
+  "11-hardware--document-the-physical-setup-in-studio--2": {
+    "image": "assets/pan-tilt/current-hardware-electronics.jpg",
+    "caption": "The course electronics build identifies the missing controller declaration and links to its source.",
+    "sha256": "c0f53318d221f5b787a870a234fa7954c3516514272c59ffc656f20857a93264",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "11-hardware.md",
+    "section": "Document the physical setup in Studio",
+    "step": 2,
+    "instruction": "Open **Electronics \u2192 Build electronics**. Read the first actionable check and its source path. In a fresh beitlab CAD project with only the course files, the build reports that `electronics/brain.yaml` lacks a required controller node. A real board profile and two supported channels must be selected for the physical build. The two MG90S bodies in CAD describe their position and size."
+  },
+  "11-hardware--document-the-physical-setup-in-studio--3": {
     "image": "assets/pan-tilt/bc-library.jpg",
-    "caption": "The Studio library records the MG90S and its source.",
+    "caption": "The MG90S library entry provides a reference envelope and component information for comparison.",
     "sha256": "0488a08565d529fe64067ef46f02d9da03dcc7fa9871b2448cca99acac87636a",
     "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "04-files.md",
-    "section": "Add the purchased references",
-    "step": 1,
-    "instruction": "In Studio's CAD **Options**, open **Parts library**, search for `mg90s`, and inspect the maker, nominal dimensions and source notes. The simplified model locates an envelope. Measure the actual horn, spline, screw holes and output axis before making the mount."
-  },
-  "04-files--add-the-purchased-references--2": {
-    "image": "assets/pan-tilt/bc-file-edit.jpg",
-    "caption": "The beitlab CAD project source can be reviewed and replaced in Files.",
-    "sha256": "56bdc6a31bc204a6fd5f70c4b548a8ec6bee324acc4ec997fb85c506fa34c6f1",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "04-files.md",
-    "section": "Add the purchased references",
-    "step": 2,
-    "instruction": "Open the [beitlab CAD checkpoint with both servos](downloads/bettercad/with-servos.json) in your browser. Copy the entire JSON. In your **own tutorial project**, replace the contents of **Files \u2192 cad/bettercad.json**, write \u201cAdd purchased pan and tilt MG90S references\u201d in **Change note**, then choose **Save (commit)**. The file includes the reference geometry so the exercise works without finding or downloading a third-party model."
-  },
-  "04-files--add-the-purchased-references--3": {
-    "image": "assets/pan-tilt/bc-servos.jpg",
-    "caption": "Two MG90S references sit alongside the three editable designed bodies.",
-    "sha256": "4fbb5c86c9e194a8b0e76421902db101b5aed55fcbdaa566b32ecb9d925eb349",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "04-files.md",
-    "section": "Add the purchased references",
+    "chapter": "11-hardware.md",
+    "section": "Document the physical setup in Studio",
     "step": 3,
-    "instruction": "Return to beitlab CAD. Open **Browser** and expand the bodies and components. Find `pan_servo` on the base and `tilt_servo` on `pan_yoke`. Both are reference bodies. Save in beitlab CAD with **Ctrl+S** (\u2318S on macOS) before continuing, so Studio stores the two imported reference files with the project."
+    "instruction": "Check the library\u2019s MG90S entry against the labels and data for your own units. TowerPro lists a 4.8 V operating entry and an external adapter. Verify the supply, connector polarity, logic level, available current for two moving servos and signal timing against the actual controller and servo documentation. Write down the source for each value. [TowerPro MG90S specifications](https://towerpro.com.tw/product/mg90s-3/)"
   },
-  "04-files--add-the-purchased-references--4": {
-    "image": "assets/pan-tilt/bc-cad-result.jpg",
-    "caption": "The saved beitlab CAD assembly builds with separate printable and purchased parts.",
-    "sha256": "2dcab50a727ceccbb648427f29a14cc960c94c92b1390d089d12158a8efe8d66",
+  "11-hardware--document-the-physical-setup-in-studio--4": {
+    "image": "assets/pan-tilt/current-hardware-firmware.jpg",
+    "caption": "The pen project\u2019s Firmware tab explains the missing SIL-qualified controller.",
+    "sha256": "2dd20d6d39ed714ae1fc18775e61bad184f1e14e6698edc2a7bc09ee9776c996",
     "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "04-files.md",
-    "section": "Add the purchased references",
+    "chapter": "11-hardware.md",
+    "section": "Document the physical setup in Studio",
     "step": 4,
-    "instruction": "Choose **Show built CAD** and **Build CAD**. In CAD Options inspect the designed and purchased lists. Expect **three printable bodies** and **two purchased references**. The latter stay out of the printable-parts ZIP."
+    "instruction": "Open **Firmware** and read **Firmware from a controller**. The course pen has no controller that passed software-in-the-loop (SIL) evaluation for this design. The completed component experiments do not produce physical PWM or the board\u2019s firmware. Record the actual qualification that your selected platform requires."
   },
-  "04-files--add-the-purchased-references--5": {
+  "11-hardware--document-the-physical-setup-in-studio--5": {
+    "image": "assets/pan-tilt/current-hardware-blockers.jpg",
+    "caption": "The deployment panel shows the project\u2019s unmet hardware and operator checks.",
+    "sha256": "861c5f531eb501f4b8e500b7cccf6c55d647258ce2f6aee747edb3e7b234bed9",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "11-hardware.md",
+    "section": "Document the physical setup in Studio",
+    "step": 5,
+    "instruction": "Open **Deploy** to examine the requirements for a real run. Check the role, claimed and online board, inspection or generated self-test, robot mode, evaluation for the selected design, allowed build profile, actuator limits and stand confirmation. A student can inspect these gates. The qualified teacher or operator controls hardware deployment. Keep your report at **not verified on hardware** while those inputs are missing."
+  },
+  "11-hardware--calibrate-the-command-and-the-paper--1": {
+    "image": "assets/pan-tilt/current-hardware-calibration.jpg",
+    "caption": "The worksheet gives the independent per-servo angle-to-pulse fit and labels its numerical example.",
+    "sha256": "f5a0a8b71d3dbc0d202d2c3814be4e14eef3ecf990c9e257355b1973046fd8c9",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces.",
+    "chapter": "11-hardware.md",
+    "section": "Calibrate the command and the paper",
+    "step": 1,
+    "instruction": "Open the **2D shape lab \u2192 Prepare a physical calibration sheet**. For **each** MG90S, record a measured neutral pulse, increasing-angle direction, pulse change per degree, usable pulse endpoints and safe joint range. With the pen clear and the mechanism supported, use the driver\u2019s qualified procedure to align the horn at zero and measure small motions in both directions. In the CAD convention, increasing pan goes toward +U and increasing tilt toward +V. Set the pulse sign separately for each servo. [Open the worksheet.](shape-lab.html)"
+  },
+  "11-hardware--calibrate-the-command-and-the-paper--2": {
+    "image": "assets/pan-tilt/current-paper-fixture.jpg",
+    "caption": "The physical worksheet compares centre and corner reach with space for actual fixture measurements.",
+    "sha256": "0613a7195fa4335f337dfbbbc4bd2cbce5ed1fc8f4264caeb1177d303d1a7d9e",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces.",
+    "chapter": "11-hardware.md",
+    "section": "Calibrate the command and the paper",
+    "step": 2,
+    "instruction": "At **Check the paper and passive slide**, align the sheet perpendicular to the zero-position holder. Mark the centre and the positive U and V directions. Measure D from the axis intersection, not from the bracket face. Check centre and all four corners for continuous, light contact with travel left before the insert bottoms out. Record free reach and usable travel. A measured offset between the real axes or a tilted page requires a measured geometry correction before enlarging the stroke."
+  },
+  "11-hardware--calibrate-the-command-and-the-paper--3": {
+    "image": "assets/pan-tilt/current-paper-stroke.jpg",
+    "caption": "The stroke worksheet distinguishes the ideal 20 mm square from measurements taken on paper.",
+    "sha256": "e0f41cb37f00da04a62dd2dfc1f1e46783991803fb9c259c43d192cd0f47f571",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces.",
+    "chapter": "11-hardware.md",
+    "section": "Calibrate the command and the paper",
+    "step": 3,
+    "instruction": "At **Record the first continuous stroke**, use the first square point (10, \u221210) mm from lesson 8. After the setup qualifies, position with the pen lifted, wait for settling, then lower the pen manually and wait for the operator\u2019s explicit start. Trace the scheduled targets, hold the final point, then lift the pen before repositioning. Measure the width, height, corner offsets and closure gap on the actual sheet. Photograph it with a ruler and labelled page axes."
+  },
+  "11-hardware--review-the-same-setup-with-beitlab-ai--1": {
+    "image": "assets/pan-tilt/current-ai-hardware.jpg",
+    "caption": "The preparation brief requests a review of known and missing inputs without initiating motion.",
+    "sha256": "f2c8b974d08f02db9544c9a48d6bcb611042e13180ab71e724f13c030ce37287",
+    "capture": "actual Studio browser; orange outline marks the control",
+    "chapter": "11-hardware.md",
+    "section": "Review the same setup with Beitlab AI",
+    "step": 1,
+    "instruction": "In the AI project, provide the actual controller/driver documentation and the calibration measurements you have collected. Mark any unmeasured entry \u201cunknown\u201d. Ask the assistant to review the sign and unit conversion below. Check its arithmetic against the worksheet and reject invented pin assignments, limits or observations. Record the same hardware blockers as in the manual project."
+  },
+  "12-teaching--check-the-work-in-each-project--1": {
     "image": "assets/pan-tilt/bc-model-both.jpg",
-    "caption": "The model poses the two hinges and their component-owned geometry.",
+    "caption": "The course model shows the combined pan and tilt pose used for the mechanical check.",
     "sha256": "97805eacae299c7eecab6be73f453142510a27e50128c1494e8977a78cd267de",
     "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "04-files.md",
-    "section": "Add the purchased references",
-    "step": 5,
-    "instruction": "Build **Model**, set pan to +10\u00b0 and tilt to +10\u00b0. The yoke carries the tilt servo case as it pans; the holder changes elevation relative to that case. The base carries the pan servo case."
-  },
-  "04-files--change-the-sleeve-and-bore-together--1": {
-    "image": "assets/pan-tilt/bc-revise-2.jpg",
-    "caption": "The revised sleeve extends 34 mm from the backing plate.",
-    "sha256": "978cca2bb2b7525ab32b959a2833f3350fe8f44089f7ba62a8e360e03fc2a01d",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "04-files.md",
-    "section": "Change the sleeve and bore together",
+    "chapter": "12-teaching.md",
+    "section": "Check the work in each project",
     "step": 1,
-    "instruction": "In beitlab CAD double-click **Extrude pen_holder 2** in the timeline. Set **Distance** to **34 mm** and choose **OK**. The unchanged start at X 8 puts the new sleeve end at X 42."
+    "instruction": "Open the assembly in **Model**. From zero, set pan +10\u00b0 and watch the yoke and holder turn together. Add tilt +10\u00b0 and watch the holder rise. Return both to zero. Ask the learner which body stays fixed and which direction the pen points. The same geometry and motion can come from different editable feature sequences in beitlab CAD."
   },
-  "04-files--change-the-sleeve-and-bore-together--2": {
-    "image": "assets/pan-tilt/bc-revise-3.jpg",
-    "caption": "The matching 42 mm cut opens the revised sleeve all the way through.",
-    "sha256": "1aaf6e7d87af7f1f3475392f68f5ed243c240e898b11e3826baeb3e351fb55c1",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "04-files.md",
-    "section": "Change the sleeve and bore together",
-    "step": 2,
-    "instruction": "Edit **Extrude pen_holder 3**, set **Distance** to **42 mm**, choose **OK** and save in beitlab CAD. The bore starts at X 0 and must reach the new end. Inspect the opening before rebuilding."
-  },
-  "04-files--change-the-sleeve-and-bore-together--3": {
+  "12-teaching--check-the-work-in-each-project--2": {
     "image": "assets/pan-tilt/bc-history.jpg",
-    "caption": "The project history includes the beitlab CAD model revision.",
+    "caption": "The saved project history preserves the CAD revision and lets learners locate its source.",
     "sha256": "9b8ff1475f070aa70ce37ed7ebc5e39a483ad42fc47193951772dcf49a0c038c",
     "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "04-files.md",
-    "section": "Change the sleeve and bore together",
-    "step": 3,
-    "instruction": "Open **History**. Compare the beitlab CAD save with the reference you committed in Files. Locate the two depth changes. Undo inside a sketch and a saved project revision address different points in the editing process."
+    "chapter": "12-teaching.md",
+    "section": "Check the work in each project",
+    "step": 2,
+    "instruction": "In **Files** and **History**, ask the learner to identify the revision that extends the sleeve from 30 to 34 mm and the through bore from 38 to 42 mm. Ask what would obstruct the sliding insert if only the sleeve grew. Check that the baseline source or version remains available for the drawing exercise."
   },
-  "04-files--change-the-sleeve-and-bore-together--4": {
-    "image": "assets/pan-tilt/bc-version.jpg",
-    "caption": "A version can record the complete project checkpoint.",
-    "sha256": "b8082cad29db0aff2d7a7940161f8700439d865c3dcad59b0d7e46c9fabecb0b",
+  "12-teaching--check-the-work-in-each-project--3": {
+    "image": "assets/pan-tilt/current-experiment-compare.jpg",
+    "caption": "The actual two-run comparison ties a single changed assumption to a failed tracking criterion.",
+    "sha256": "5d877e21c9c522aed3797b1e0d5f0d4311a0d04e8c22c7f3507ccd0396e41616",
     "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "04-files.md",
-    "section": "Change the sleeve and bore together",
+    "chapter": "12-teaching.md",
+    "section": "Check the work in each project",
+    "step": 3,
+    "instruction": "Open **Control \u2192 Experiments** and compare the saved step runs. The learner should identify pan at 4 Hz in both runs, tilt changing from 4 to 0.5 Hz, and tilt RMS rising from about 0.007906 to 0.046958 rad. Ask why the 0.01 rad final-error threshold can still pass."
+  },
+  "12-teaching--check-the-work-in-each-project--4": {
+    "image": "assets/pan-tilt/current-shape-table.jpg",
+    "caption": "The upper-right square corner provides the same check for both versions of the project.",
+    "sha256": "b2e6c1724fe5ef17abdf0ba996452b38ae085087f503623621c947c444389cc1",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces.",
+    "chapter": "12-teaching.md",
+    "section": "Check the work in each project",
     "step": 4,
-    "instruction": "For the rest of the course, return those two distances to **30 mm** and **38 mm**, then save and rebuild. Open **Versions** and name a checkpoint after reading the build results."
+    "instruction": "In the **2D shape lab**, ask for the corner (10, 10) mm at D = 100 mm. Check +5.7106\u00b0 pan, +5.6824\u00b0 tilt and 0.995 mm extra reach. Have the learner convert one angle to radians and explain how the reference speed limit is applied to both channels."
   },
-  "05-import--do-it-yourself-portable-urdf--1": {
-    "image": "assets/pan-tilt/bc-urdf.jpg",
-    "caption": "The built pan\u2013tilt URDF carries both revolute joints.",
-    "sha256": "6e0b9df660cb911d948528eb60e269b1fb0d57b359e3f3165215293bbbe46609",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "05-import.md",
-    "section": "Do it yourself: portable URDF",
-    "step": 1,
-    "instruction": "From the successful current Model, choose **Download URDF ZIP**. Keep its meshes inside the ZIP."
-  },
-  "05-import--do-it-yourself-portable-urdf--2": {
-    "image": "assets/pan-tilt/import-urdf.jpg",
-    "caption": "The actual portable-description import report is the checkpoint.",
-    "sha256": "736038010809b71fef858aec169cd54a77a7a7ab4a6736cad2b1fdc19ad14cf2",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "05-import.md",
-    "section": "Do it yourself: portable URDF",
-    "step": 2,
-    "instruction": "On My robots choose **Import a design**, upload pan-tilt-urdf.zip and wait for the report. Read every warning and inferred value."
-  },
-  "05-import--do-it-yourself-portable-urdf--3": {
-    "image": "assets/pan-tilt/import-create.jpg",
-    "caption": "Source declaration and base selection are explicit operator decisions.",
-    "sha256": "b00e9e7e7b2459bbcad4c39a72c9b906d6fe10280d792bd2679fc4904a157cbd",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "05-import.md",
-    "section": "Do it yourself: portable URDF",
-    "step": 3,
-    "instruction": "Name the copy, choose **Fixed base**, and truthfully confirm source rights before Create robot."
-  },
-  "05-import--do-it-yourself-portable-urdf--4": {
-    "image": "assets/pan-tilt/import-model.jpg",
-    "caption": "The imported articulation must match the native two-axis tree.",
-    "sha256": "802ffc2890c37461e0ecfe18ce8bf823c61d5320508b337cd34630b5c1e67353",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "05-import.md",
-    "section": "Do it yourself: portable URDF",
-    "step": 4,
-    "instruction": "Read the built Model and pose pan and tilt. Check names, \u2212Y tilt sign, ranges, link ownership and the same zero pose. Imported simulation drives, if present, are not physical MG90S drivers."
-  },
-  "05-import--do-it-yourself-step-geometry--1": {
-    "image": "assets/pan-tilt/bc-step.jpg",
-    "caption": "Exact STEP solids and printable designed parts have different scopes.",
-    "sha256": "21298712b08ebd38da5acebcdff408bbe92d6690d511ab6d04e7a2e1f434e2ac",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "05-import.md",
-    "section": "Do it yourself: STEP geometry",
-    "step": 1,
-    "instruction": "From the completed CAD result, download STEP. It includes the purchased reference solids; use the printable ZIP when you want only designed parts."
-  },
-  "05-import--do-it-yourself-step-geometry--2": {
-    "image": "assets/pan-tilt/import-step.jpg",
-    "caption": "A STEP report establishes geometry and any inferred articulation separately.",
-    "sha256": "6030ca201ccafb9e61c69d9cf2cdddb64686a89a92573ad7860e4fdad702b0eb",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "05-import.md",
-    "section": "Do it yourself: STEP geometry",
-    "step": 2,
-    "instruction": "Import pan-tilt.step in a new named fixed-base copy. Inspect its units, orientation and actual geometry report."
-  },
-  "05-import--do-it-yourself-step-geometry--3": {
-    "image": "assets/pan-tilt/import-step-review.jpg",
-    "caption": "Do not confirm a guessed STEP articulation merely because its solids look correct.",
-    "sha256": "f1c789b47c403c3bb25fef29b4af07dd7317b60310de4c385a04c7cc7f80f924",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "05-import.md",
-    "section": "Do it yourself: STEP geometry",
-    "step": 3,
-    "instruction": "Read the proposed joint description in Model or Files. STEP contains no native feature history or authoritative robot joint tree: compare each proposal with the known pan/tilt table before confirming."
-  },
-  "05-import--do-it-yourself-loose-designed-parts--1": {
-    "image": "assets/pan-tilt/import-loose.jpg",
-    "caption": "Loose mesh units and estimated mass are explicit import inputs.",
-    "sha256": "44df66ec5d001396de067f9c1f91fcdf67edcc7d3bbd21ff65ba213b773bb2ed",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "05-import.md",
-    "section": "Do it yourself: loose designed parts",
-    "step": 1,
-    "instruction": "Choose **Loose parts**, upload pan-tilt-parts.zip, wait for checks and confirm mm for these course STLs. Read the density assumption."
-  },
-  "05-import--do-it-yourself-loose-designed-parts--2": {
-    "image": "assets/pan-tilt/assemble-tree.jpg",
-    "caption": "A loose-part tree begins without an accepted articulated placement.",
-    "sha256": "4f55a8579fd65a18df7ba124c317ea7f08934eb53bec932c6d78c54faecc2e84",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "05-import.md",
-    "section": "Do it yourself: loose designed parts",
-    "step": 2,
-    "instruction": "Create a fixed-base copy and read CAD Assemble. Keep base in the root link; the yoke and holder need different links for independent motion."
-  },
-  "05-import--do-it-yourself-loose-designed-parts--3": {
-    "image": "assets/pan-tilt/assemble-part.jpg",
-    "caption": "Residual moves apply after mates and can offset an otherwise solved part.",
-    "sha256": "d32cc060972172e1483524dc9ec7adb4bf73e3b91b0f6b9801f637af67dd8c30",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "05-import.md",
-    "section": "Do it yourself: loose designed parts",
-    "step": 3,
-    "instruction": "Inspect a selected part\u2019s feature list and residual move. Clear an import staging move before mating. Use actual bores/faces or source coordinates, not feature IDs copied from a different mesh."
-  },
-  "06-control--do-it-yourself--1": {
-    "image": "assets/pan-tilt/control-source.jpg",
-    "caption": "The complete file includes both channels and all experiment definitions.",
-    "sha256": "597eaaf31b6f445c0b2fdeb524c843c2f79bb904b82c1b1ea8a18e0d4f8a3643",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "06-control.md",
-    "section": "Do it yourself",
-    "step": 1,
-    "instruction": "Open the complete architecture.yaml download as text. Read the four components, two resources, five connections, activation mode and three experiments before copying it."
-  },
-  "06-control--do-it-yourself--2": {
-    "image": "assets/pan-tilt/control-new-file.jpg",
-    "caption": "The control architecture has an exact supported project path.",
-    "sha256": "949538064adf1d6e19dea7c20189a2b2cf596fd3a1e2d43991b5161d6e29cc12",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "06-control.md",
-    "section": "Do it yourself",
-    "step": 2,
-    "instruction": "In **Files**, choose **New file**, enter `control/architecture.yaml` and create it. If it exists, compare it before replacing it; use only your tutorial project."
-  },
-  "06-control--do-it-yourself--3": {
-    "image": "assets/pan-tilt/control-target.jpg",
-    "caption": "Channel 0 is pan and channel 1 is tilt.",
-    "sha256": "cc7c6097e664266160f090e75a4dbd9a4d54fee324634b9000da75d44944d3fa",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "06-control.md",
-    "section": "Do it yourself",
-    "step": 3,
-    "instruction": "Wait until the new blank file has finished loading, then paste the whole source. Find the target port: its order is [pan,tilt], and both channels use radians in joint_space."
-  },
-  "06-control--do-it-yourself--4": {
-    "image": "assets/pan-tilt/control-resources.jpg",
-    "caption": "Declared resource names do not create a hardware or MuJoCo connection.",
-    "sha256": "f5dec42363f85fc4c3bc221e28ba3233521b1ec0a073813c5e083d7cf5da4920",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "06-control.md",
-    "section": "Do it yourself",
-    "step": 4,
-    "instruction": "Read the two position resources and their ranges. They deliberately have no `joint` binding; their provenance says unbound model bench."
-  },
-  "06-control--do-it-yourself--5": {
-    "image": "assets/pan-tilt/control-model.jpg",
-    "caption": "The response model is explicitly an assumption rather than identified MG90S dynamics.",
-    "sha256": "99bf9bdd5df2d3855a6542c4f85507d14a9f8e27e34de1fec6ba5bddbbae5146",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "06-control.md",
-    "section": "Do it yourself",
+  "12-teaching--check-the-work-in-each-project--5": {
+    "image": "assets/pan-tilt/current-shape-lab-result.jpg",
+    "caption": "A recorded model stroke is projected onto the chosen page geometry for comparison.",
+    "sha256": "2c3fdb707290befea24a75244aaeab03898ec973818de87aa7e1aca737ce355b",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces.",
+    "chapter": "12-teaching.md",
+    "section": "Check the work in each project",
     "step": 5,
-    "instruction": "Read each drive\u2019s simulation block: frequency_hz 4.0, damping_ratio 1.0, and assumption provenance. Add a meaningful Change note and Save (commit)."
+    "instruction": "Ask the learner to load their own saved **Square on upright paper** result. Have them identify the blue plan, the orange model response and the approach period omitted from the overlay. Request the source and run record used. A paper drawing would require a separate observation."
   },
-  "06-control--do-it-yourself--6": {
-    "image": "assets/pan-tilt/control-graph.jpg",
-    "caption": "The function is discovered from the declared components and typed connections.",
-    "sha256": "f62c9ad9bab287a3dee03cac0a98062b984181eb49ed6c907390f650854d602a",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "06-control.md",
-    "section": "Do it yourself",
+  "12-teaching--check-the-work-in-each-project--6": {
+    "image": "assets/pan-tilt/current-paper-stroke.jpg",
+    "caption": "The worksheet provides the measurements to take on a physical square when hardware is available.",
+    "sha256": "e0f41cb37f00da04a62dd2dfc1f1e46783991803fb9c259c43d192cd0f47f571",
+    "capture": "Actual browser shape lab; blue is planned and orange uses saved two-axis Studio model traces.",
+    "chapter": "12-teaching.md",
+    "section": "Check the work in each project",
     "step": 6,
-    "instruction": "Open **Control \u2192 Robot functions \u2192 Move the pen**. Open Engineering details and follow target \u2192 path \u2192 pan_drive/tilt_drive, with model-state feedback to path."
+    "instruction": "Open the physical stroke worksheet. Ask why a rigid tip cannot maintain contact across a flat page, where the extra reach comes from, and why the operator must lift before repositioning. If no real stroke was recorded, leave the measurement fields blank and report **not verified on hardware**."
   },
-  "06-control--do-it-yourself--7": {
-    "image": "assets/pan-tilt/control-run.jpg",
-    "caption": "The same named test is used in both manual and AI projects.",
-    "sha256": "df86d6a8768bbcce5f9fe0b15a92b18c36d2150f9d92855c09e0ec003b26cb95",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "06-control.md",
-    "section": "Do it yourself",
-    "step": 7,
-    "instruction": "Open Tests, select **Pan 15 and tilt 10 degrees** and choose Run test. Read process output rather than treating a queued job as completed."
-  },
-  "06-control--do-it-yourself--8": {
-    "image": "assets/pan-tilt/control-result.jpg",
-    "caption": "A completed model experiment can pass or fail performance criteria independently of process success.",
-    "sha256": "4cfb8bf8c437da9b5efacf026193d5c28caefbec1444229828cbc4de17305147",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "06-control.md",
-    "section": "Do it yourself",
-    "step": 8,
-    "instruction": "After completion, read all four criteria. Both axes must follow the limited command and reach their final target. Keep the scope label: control model only."
-  },
-  "07-experiments--do-it-yourself-read-the-baseline--1": {
-    "image": "assets/pan-tilt/experiments-list.jpg",
-    "caption": "Experiments opens the saved execution rather than an unsaved current configuration.",
-    "sha256": "c712a545b890bb9f20caf77102f14a6a0685bfbed1d59032f8d18f5a646e9f61",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "07-experiments.md",
-    "section": "Do it yourself: read the baseline",
-    "step": 1,
-    "instruction": "Open **Control \u2192 Experiments** and choose the latest result for **Pan 15 and tilt 10 degrees**."
-  },
-  "07-experiments--do-it-yourself-read-the-baseline--2": {
-    "image": "assets/pan-tilt/experiments-plot.jpg",
-    "caption": "The saved response plot uses actual experiment samples.",
-    "sha256": "e79c72c480034f97d16fc1132568a1bcf9d147443581466767b893dec66aff16",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "07-experiments.md",
-    "section": "Do it yourself: read the baseline",
-    "step": 2,
-    "instruction": "Select the recorded pan and tilt position signals and compare them with the limited command. Check rad versus degrees and the time axis."
-  },
-  "07-experiments--do-it-yourself-read-the-baseline--3": {
-    "image": "assets/pan-tilt/experiments-spec.jpg",
-    "caption": "A declared numerical criterion says precisely what was evaluated.",
-    "sha256": "f110b12f5f37393ca8ff16c49373bb589049a21670af0c3213cac1ba8db14b22",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "07-experiments.md",
-    "section": "Do it yourself: read the baseline",
-    "step": 3,
-    "instruction": "Open Specifications and read the scope, RMS 0.03 rad and final-error 0.01 rad criteria. These are axis-error tests, not ink-path criteria in millimetres."
-  },
-  "07-experiments--do-it-yourself-read-the-baseline--4": {
-    "image": "assets/pan-tilt/experiments-parameters.jpg",
-    "caption": "A historical run retains its input settings even after the project changes.",
-    "sha256": "2d8e5913314a2ea49aa779174c6865720c60863e310bea21f77e39d4e1c4a17e",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "07-experiments.md",
-    "section": "Do it yourself: read the baseline",
-    "step": 4,
-    "instruction": "Open Logs and then More details \u2192 Saved parameters. Check the process output and both saved frequency values of 4.0."
-  },
-  "07-experiments--do-it-yourself-slow-only-tilt--1": {
-    "image": "assets/pan-tilt/slow-edit.jpg",
-    "caption": "One assumed tilt response parameter changes; this is not an MG90S PWM frequency.",
-    "sha256": "2714c170f76676f6a929fac1b71c9a16728856d64888933c40d0145568553b5e",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "07-experiments.md",
-    "section": "Do it yourself: slow only tilt",
-    "step": 1,
-    "instruction": "In Files, locate the simulation block for `tilt_drive`. Change only frequency_hz 4.0 to 0.5. Keep pan, damping, target, duration, rate and criteria unchanged."
-  },
-  "07-experiments--do-it-yourself-slow-only-tilt--2": {
-    "image": "assets/pan-tilt/slow-run.jpg",
-    "caption": "A new saved run uses the new source revision.",
-    "sha256": "eef4067b862f0763f77c411251c6e44bceeb416e8dc9f256af93e32ad392260e",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "07-experiments.md",
-    "section": "Do it yourself: slow only tilt",
-    "step": 2,
-    "instruction": "Save with an explanatory note, return to Move the pen \u2192 Tests and rerun the same step test."
-  },
-  "07-experiments--do-it-yourself-slow-only-tilt--3": {
-    "image": "assets/pan-tilt/slow-result.jpg",
-    "caption": "The process completed but the tilt tracking criterion failed.",
-    "sha256": "66d6cca4b8f9b98d5e8af9e08723ab53a99f460447d17f4aa677d4f55631b2bb",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "07-experiments.md",
-    "section": "Do it yourself: slow only tilt",
-    "step": 3,
-    "instruction": "Read the completed result. The slow tilt has approximately 0.046958 rad limited-command RMS, above the 0.03 threshold, although it nearly reaches the final position."
-  },
-  "07-experiments--do-it-yourself-slow-only-tilt--4": {
-    "image": "assets/pan-tilt/experiment-compare.jpg",
-    "caption": "Saved comparison preserves both results and identifies the actual changed parameter.",
-    "sha256": "b33cf6f1aaef1108810cb84230da886ee162e2c70322ca6dbb29c1fc8ed81c57",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "07-experiments.md",
-    "section": "Do it yourself: slow only tilt",
-    "step": 4,
-    "instruction": "Open **Saved runs**, select this run and the earlier baseline, and **Compare selected runs**. Verify the changed tilt frequency alongside the measured values."
-  },
-  "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--1": {
-    "image": "assets/pan-tilt/shape-lab-circle.jpg",
-    "caption": "The browser lab previews ideal geometry and assumed response; it is not a physical drawing.",
-    "sha256": "044f73e173fbff5c4f712f72ff390dad98a78e7bc4824e7f3af3cf12930f2517",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled.",
-    "chapter": "08-analysis-simulation.md",
-    "section": "Do it yourself: plan and test the paths",
-    "step": 1,
-    "instruction": "Open the **2D shape lab** link below. Keep paper distance 100 mm and half-size/radius 10 mm; choose Circle. Read the scope label and channel order."
-  },
-  "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--2": {
-    "image": "assets/pan-tilt/shape-lab-angles.jpg",
-    "caption": "The lab shows inverse kinematics, joint ranges and extra pen reach in one place.",
-    "sha256": "be4e336315a13daddbbf4916fe43ff626916bbdad4d8c4d7a864c39a82d9aeeb",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled.",
-    "chapter": "08-analysis-simulation.md",
-    "section": "Do it yourself: plan and test the paths",
-    "step": 2,
-    "instruction": "Inspect the first point and its angle pair. Check that all target angles lie within pan \u00b130\u00b0 and tilt \u00b120\u00b0 and note the required axial travel."
-  },
-  "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--3": {
-    "image": "assets/pan-tilt/shape-lab-square.jpg",
-    "caption": "Square sides use Cartesian samples before conversion to joint targets.",
-    "sha256": "c0d7b194a953f9c8c1fce8943311731d6f2ab456485fe123329470d4a1611d6a",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled.",
-    "chapter": "08-analysis-simulation.md",
-    "section": "Do it yourself: plan and test the paths",
-    "step": 3,
-    "instruction": "Choose Square and inspect the corners. The exported path samples each straight side, rather than just jumping between four joint-angle corners."
-  },
-  "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--4": {
-    "image": "assets/pan-tilt/shape-table.jpg",
-    "caption": "The shared target table makes both manual and AI outputs numerically comparable.",
-    "sha256": "c361f9a8d2d7736dee4a6004b8d98f3ad591a40ac4f9dd2cf27f96f96544d951",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled.",
-    "chapter": "08-analysis-simulation.md",
-    "section": "Do it yourself: plan and test the paths",
-    "step": 4,
-    "instruction": "Download shape-targets.csv and the complete architecture.yaml. Compare columnsU/V in mm, pan/tilt in radians and degrees, plus extra_reach_mm."
-  },
-  "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--5": {
-    "image": "assets/pan-tilt/circle-run.jpg",
-    "caption": "The declared circle is a real bounded Studio model experiment.",
-    "sha256": "bc83b6f86dd6d7a7cbadeee0e1efb3bdd6aa308faebc97c5bb91b29ddc057c22",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "08-analysis-simulation.md",
-    "section": "Do it yourself: plan and test the paths",
-    "step": 5,
-    "instruction": "In your tutorial project, restore the baseline control architecture. In Move the pen \u2192 Tests select **Circle on upright paper** and run it."
-  },
-  "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--6": {
-    "image": "assets/pan-tilt/circle-result.jpg",
-    "caption": "Angle tracking criteria use the actual saved model samples.",
-    "sha256": "ce1fe5b35549537c4ae540cc05fe1456c75f87b80f359e7a6a81e7041f4761dd",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "08-analysis-simulation.md",
-    "section": "Do it yourself: plan and test the paths",
-    "step": 6,
-    "instruction": "Read the recorded two-axis position response and all criteria. The course circle is a closed 24-segment polygonal approximation, not an analytically continuous circle."
-  },
-  "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--7": {
-    "image": "assets/pan-tilt/square-run.jpg",
-    "caption": "The same mapping commands both channels for every point on the square.",
-    "sha256": "d013d7b6905e463e0ea50970b4e6fc08928c58db020ef80c960ab1241011563a",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "08-analysis-simulation.md",
-    "section": "Do it yourself: plan and test the paths",
-    "step": 7,
-    "instruction": "Run **Square on upright paper** with the same baseline. It uses six Cartesian intervals per edge,24 in total, closing at its first corner."
-  },
-  "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--8": {
-    "image": "assets/pan-tilt/shape-artifacts.jpg",
-    "caption": "Saved structured output can be inspected separately from an assistant explanation.",
-    "sha256": "dca46840564b33028406d04600faf9debd71c1baa7c2b6c33637c46f87c5c30b",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "08-analysis-simulation.md",
-    "section": "Do it yourself: plan and test the paths",
-    "step": 8,
-    "instruction": "Open its saved result, then More details \u2192 **Download experiment record**. Download the structured experiment result. Keep the source revision and parameters with it."
-  },
-  "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--9": {
-    "image": "assets/pan-tilt/shape-lab-result.jpg",
-    "caption": "The reconstructed line comes from loaded model traces; it is not invented physical feedback.",
-    "sha256": "c1a6338fd3a6978a2aa954605b53a8eef78590cce8a87f5f38d354f5c11719cf",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled.",
-    "chapter": "08-analysis-simulation.md",
-    "section": "Do it yourself: plan and test the paths",
-    "step": 9,
-    "instruction": "In the shape lab, load that saved experiment JSON. Inspect the reconstructed model-response(U,V) path alongside the requested shape and read the label distinguishing it from measured ink."
-  },
-  "08-analysis-simulation--do-it-yourself-plan-and-test-the-paths--10": {
-    "image": "assets/pan-tilt/square-slow.jpg",
-    "caption": "A slow axis can round or lag a path even when the last point eventually settles.",
-    "sha256": "f26a3d33316f42b8b93a9b0083e010b8e30e81de20d6d2f981a180faefc1bda9",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "08-analysis-simulation.md",
-    "section": "Do it yourself: plan and test the paths",
-    "step": 10,
-    "instruction": "Compare the slow-tilt square using the single frequency 0.5 change from lesson 7. Read its failed tilt RMS, then restore the baseline."
-  },
-  "09-cad-recipes--create-the-plate--1": {
-    "image": "assets/pan-tilt/bc-plane.jpg",
-    "caption": "The XY plane\u2019s context menu starts a sketch in a known coordinate frame.",
-    "sha256": "a58873b35adaec5cd717d620238f112a5405f6fed60c11f95bf82ab32b13c307",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "09-cad-recipes.md",
-    "section": "Create the plate",
-    "step": 1,
-    "instruction": "Open **Browser** in the editor. Expand **Origin**, right-click **XY plane**, and choose **Sketch on the XY plane**. The view turns to face XY and the sketch tools appear."
-  },
-  "09-cad-recipes--create-the-plate--2": {
-    "image": "assets/pan-tilt/bc-rectangle.jpg",
-    "caption": "Two numeric fields set the rectangle's exact size after its starting point is placed.",
-    "sha256": "1e768feaec33531494e794fead8537f8c5d61779256febdba1280dbe01fff172",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "09-cad-recipes.md",
-    "section": "Create the plate",
-    "step": 2,
-    "instruction": "Choose **Rectangle** (R). Click once for the first corner, then move diagonally towards the opposite corner. Enter **64** for Width, press Tab, enter **54** for Height and press Enter. The unit for both fields is millimetres."
-  },
-  "09-cad-recipes--create-the-plate--3": {
-    "image": "assets/pan-tilt/bc-dimension.jpg",
-    "caption": "The sketch displays its accepted dimensions and constraints.",
-    "sha256": "4736785584782363f7168b82b9575e8f17e1135fe4547cdff0c42c56ffcc6934",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "09-cad-recipes.md",
-    "section": "Create the plate",
-    "step": 3,
-    "instruction": "Inspect the **64 mm** and **54 mm** dimension labels. Width and height fix size; an unconstrained corner can still move the whole rectangle. Horizontal and vertical constraints keep the edges aligned with the sketch axes."
-  },
-  "09-cad-recipes--create-the-plate--4": {
-    "image": "assets/pan-tilt/bc-sketch-finished.jpg",
-    "caption": "The completed XY profile becomes a feature in the timeline.",
-    "sha256": "7e8963e11d108beabd52beb23246dfd1e5ef07bb7dd2967775d10de1c6363d86",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "09-cad-recipes.md",
-    "section": "Create the plate",
-    "step": 4,
-    "instruction": "Press Esc to leave Rectangle, then choose **Finish sketch**. The closed profile becomes **Sketch 1** in the timeline. To revise it later, double-click its timeline icon."
-  },
-  "09-cad-recipes--create-the-plate--5": {
-    "image": "assets/pan-tilt/bc-new-extrude.jpg",
-    "caption": "Extrude uses the closed rectangle as a profile and 4 mm as the distance.",
-    "sha256": "eaaf62981c1e69e95c40daf3fe3981956c64c63536078ebf660b6454c739955d",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "09-cad-recipes.md",
-    "section": "Create the plate",
-    "step": 5,
-    "instruction": "Choose **Extrude** (E), click inside the rectangle and keep **New body**. Set **Distance** to **4 mm** and press Enter. If the tool asks for a profile, click in the closed interior."
-  },
-  "09-cad-recipes--create-the-plate--6": {
-    "image": "assets/pan-tilt/bc-new-body.jpg",
-    "caption": "The new extrusion is an editable timeline feature and produces a solid.",
-    "sha256": "0f924b4a5e8f441e78e36ec7fd1fbeaa31227a941b6e0abbbfa244d9c75e6ef4",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "09-cad-recipes.md",
-    "section": "Create the plate",
-    "step": 6,
-    "instruction": "Inspect **Extrude 1** and the new body in **Browser**. Orbit to see its thickness; use **Fit** to reframe it. Save to your project with Ctrl+S or \u2318S. A solid of these dimensions occupies 13,824 mm\u00b3."
-  },
-  "11-hardware--review-the-prerequisites-in-studio--1": {
-    "image": "assets/pan-tilt/hardware-requirements.jpg",
-    "caption": "Requirements states the physical task and unresolved measurements.",
-    "sha256": "d854770690d6d87431094cd636e1009dd8622d4b63bb16e5fc4baf2e266468a6",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "11-hardware.md",
-    "section": "Review the prerequisites in Studio",
-    "step": 1,
-    "instruction": "Open Requirements. Record two MG90S servos, upright paper, a 20 mm drawing window, passive axial contact travel and manual pen lift. Record actual remaining dimensions and loads as unknowns."
-  },
-  "11-hardware--review-the-prerequisites-in-studio--2": {
-    "image": "assets/pan-tilt/hardware-electronics.jpg",
-    "caption": "A device declaration and a supported physical pin/driver binding are separate requirements.",
-    "sha256": "70f3eca7ac47f091b29771a8c5f005f4440940f76b7a85c94a8921b417929715",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "11-hardware.md",
-    "section": "Review the prerequisites in Studio",
-    "step": 2,
-    "instruction": "Open Electronics and inspect the actual brain and two servo declarations. Select a real supported controller; if it is not configured, keep the missing-input diagnostic visible."
-  },
-  "11-hardware--review-the-prerequisites-in-studio--3": {
-    "image": "assets/pan-tilt/bc-library.jpg",
-    "caption": "The purchased servo entry gives scoped source notes, not universal calibration.",
-    "sha256": "0488a08565d529fe64067ef46f02d9da03dcc7fa9871b2448cca99acac87636a",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "11-hardware.md",
-    "section": "Review the prerequisites in Studio",
-    "step": 3,
-    "instruction": "Inspect the MG90S device/library provenance. Confirm what is a maker value, a board allowance or an assumption; do not turn an estimate into an identified measurement."
-  },
-  "11-hardware--review-the-prerequisites-in-studio--4": {
-    "image": "assets/pan-tilt/hardware-calibration.jpg",
-    "caption": "The worksheet is an explanation of calibration, not a command to connected hardware.",
-    "sha256": "b24cbe3b835cf8d20c97820cba9d80e64651c9ba3e2ee334e7dc6b2d32cfe6fe",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled.",
-    "chapter": "11-hardware.md",
-    "section": "Review the prerequisites in Studio",
-    "step": 4,
-    "instruction": "Use the shape lab calibration worksheet to understand neutral/sign/slope and clamped pulse conversion. Replace illustrative values only with measurements from your own qualified setup."
-  },
-  "11-hardware--review-the-prerequisites-in-studio--5": {
-    "image": "assets/pan-tilt/hardware-firmware.jpg",
-    "caption": "A blocked firmware path must be resolved rather than treated as ready.",
-    "sha256": "bda7677489e11bcd69d637d578817a1c09a4008cffa7674c5a39c985aee6be44",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "11-hardware.md",
-    "section": "Review the prerequisites in Studio",
-    "step": 5,
-    "instruction": "Open Firmware and read its actual missing prerequisites. Generate/build only when the board, driver, source ownership and supported execution profile are valid."
-  },
-  "11-hardware--review-the-prerequisites-in-studio--6": {
-    "image": "assets/pan-tilt/hardware-blockers.jpg",
-    "caption": "The software-only tutorial does not satisfy physical deployment gates.",
-    "sha256": "1c84b792f06ef55a158f2214ab334545d2e32c7bdd9658821742e71fcb169740",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "11-hardware.md",
-    "section": "Review the prerequisites in Studio",
-    "step": 6,
-    "instruction": "Open Deploy and read the current blockers: role, board check/self-test, robot mode, evaluation for this design, stand/operator confirmation and current faults."
-  },
-  "12-teaching--questions-to-check-understanding--1": {
-    "image": "assets/pan-tilt/shape-lab-angles.jpg",
-    "caption": "Reach changes across a flat page even when two rotation axes intersect.",
-    "sha256": "be4e336315a13daddbbf4916fe43ff626916bbdad4d8c4d7a864c39a82d9aeeb",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled.",
-    "chapter": "12-teaching.md",
-    "section": "Questions to check understanding",
-    "step": 1,
-    "instruction": "Explain why a rigid pen on a pan\u2013tilt head cannot remain on a flat sheet, and which passive movement solves that contact geometry."
-  },
-  "12-teaching--questions-to-check-understanding--2": {
-    "image": "assets/pan-tilt/shape-table.jpg",
-    "caption": "Length coordinates must be converted through the inverse geometry.",
-    "sha256": "c361f9a8d2d7736dee4a6004b8d98f3ad591a40ac4f9dd2cf27f96f96544d951",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled.",
-    "chapter": "12-teaching.md",
-    "section": "Questions to check understanding",
-    "step": 2,
-    "instruction": "For (U,V)=(10, 10) mm and D 100 mm, explain why the two target angles are approximately 5.7106\u00b0 and 5.6824\u00b0, not equal to the coordinates."
-  },
-  "12-teaching--questions-to-check-understanding--3": {
-    "image": "assets/pan-tilt/bc-joint-tilt.jpg",
-    "caption": "Joint geometry and physical PWM calibration are distinct conventions.",
-    "sha256": "858d4a48a6ed2afabd873872b002505b299b3a06b96f84d851421186d0fb2ac4",
+  "12-teaching--review-the-ai-assisted-submission--1": {
+    "image": "assets/pan-tilt/current-ai-teaching.jpg",
+    "caption": "The review prompt requests evidence from the saved project and identifies unresolved physical measurements.",
+    "sha256": "aed6d5066c1f01f6bd50b099675957d79f95a44025635786fe5c652214308bca",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "12-teaching.md",
-    "section": "Questions to check understanding",
-    "step": 3,
-    "instruction": "Explain why tilt about\u2212Y gives upward-positive movement in this course, and why servo wiring/horn orientation may still require a separate pulse sign."
-  },
-  "12-teaching--questions-to-check-understanding--4": {
-    "image": "assets/pan-tilt/experiment-compare.jpg",
-    "caption": "Saved metrics describe tracking over time, not just the final pose.",
-    "sha256": "b33cf6f1aaef1108810cb84230da886ee162e2c70322ca6dbb29c1fc8ed81c57",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "12-teaching.md",
-    "section": "Questions to check understanding",
-    "step": 4,
-    "instruction": "Explain how the slow-tilt process can finish and reach its last point while failing the RMS tracking requirement."
-  },
-  "12-teaching--questions-to-check-understanding--5": {
-    "image": "assets/pan-tilt/shape-lab-result.jpg",
-    "caption": "The lab labels planned and executed model data separately from physical measurements.",
-    "sha256": "c1a6338fd3a6978a2aa954605b53a8eef78590cce8a87f5f38d354f5c11719cf",
-    "capture": "Actual browser teaching-lab page; ideal geometry and loaded Studio model response are explicitly labelled.",
-    "chapter": "12-teaching.md",
-    "section": "Questions to check understanding",
-    "step": 5,
-    "instruction": "Identify which line is a Cartesian plan, which is a loaded model response, and what extra evidence would be required to call either an observed ink trace."
-  },
-  "12-teaching--questions-to-check-understanding--6": {
-    "image": "assets/pan-tilt/hardware-blockers.jpg",
-    "caption": "A software path must respect the actual mechanical degrees of freedom and deployment gates.",
-    "sha256": "1c84b792f06ef55a158f2214ab334545d2e32c7bdd9658821742e71fcb169740",
-    "capture": "actual Studio browser; orange outline marks the control",
-    "chapter": "12-teaching.md",
-    "section": "Questions to check understanding",
-    "step": 6,
-    "instruction": "Explain why two servos cannot also supply independent pen-up motion and why the operator must raise the pen before approach or repositioning."
+    "section": "Review the AI-assisted submission",
+    "step": 1,
+    "instruction": "In the AI project, use the prompt below after the learner has collected the evidence. Keep the original prompt, the file or diff offered, what was accepted or rejected, the saved commit and the resulting test. Compare the assistant\u2019s explanation with the underlying values. When no model was called, assess the manual project and grade the written AI brief as a separate exercise."
   }
 }

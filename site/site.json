@@ -26,55 +26,55 @@
       "items": [
         {
           "page": "docs/studio/tutorial/index.html",
-          "label": "Learn Studio: a two-MG90S pan–tilt pen"
+          "label": "Learn beitlab CAD with a two-servo drawing pen"
         },
         {
           "page": "docs/studio/tutorial/01-start.html",
-          "label": "1. Start two pan–tilt pen projects"
+          "label": "1. Start the MG90S pen project and learn to move the camera"
         },
         {
           "page": "docs/studio/tutorial/02-cad.html",
-          "label": "2. Design the base, yoke and pen holder in beitlab CAD"
+          "label": "2. Build the three parts of a pan–tilt pen head"
         },
         {
           "page": "docs/studio/tutorial/03-assembly-model.html",
-          "label": "3. Assemble pan and tilt and build the model"
+          "label": "3. Give the pen head its pan and tilt motions"
         },
         {
           "page": "docs/studio/tutorial/04-files.html",
-          "label": "4. Add the MG90S references and revise the pen sleeve"
+          "label": "4. Edit a project file, add the MG90S references and compare revisions"
         },
         {
           "page": "docs/studio/tutorial/05-import.html",
-          "label": "5. Export and import the pan–tilt project"
+          "label": "5. Export the pen, import it again and check what travelled"
         },
         {
           "page": "docs/studio/tutorial/06-control.html",
-          "label": "6. Command two position servos"
+          "label": "6. Build a position controller for the pan–tilt pen"
         },
         {
           "page": "docs/studio/tutorial/07-experiments.html",
-          "label": "7. Read and compare the actual experiments"
+          "label": "7. Find out why a slower tilt axis misses its target"
         },
         {
           "page": "docs/studio/tutorial/08-analysis-simulation.html",
-          "label": "8. Draw a circle and a square on upright paper"
+          "label": "8. Make the pen follow a circle and a square"
         },
         {
           "page": "docs/studio/tutorial/09-cad-recipes.html",
-          "label": "9. Sketch and extrude a mounting plate from scratch"
+          "label": "9. Make the same base with a sketch and an extrusion"
         },
         {
           "page": "docs/studio/tutorial/10-feature-reference.html",
-          "label": "10. Studio feature reference for the pan–tilt course"
+          "label": "10. Find the right Studio tool"
         },
         {
           "page": "docs/studio/tutorial/11-hardware.html",
-          "label": "11. Prepare the two MG90S servos and real pen"
+          "label": "11. Prepare the real pen and measure a drawing"
         },
         {
           "page": "docs/studio/tutorial/12-teaching.html",
-          "label": "12. Teach the same project with and without AI"
+          "label": "12. Teach and assess the two-MG90S pen project"
         }
       ]
     },

@@ -1,0 +1,517 @@
+{
+  "schema": 3,
+  "app": "bettercad",
+  "version": "0.1.0",
+  "id": "mmxdh748r8",
+  "created": "2026-12-07T16:11:43.273Z",
+  "modified": "2026-12-07T16:22:09.323Z",
+  "name": "MG90S drawing head · manual tutorial",
+  "document": {
+    "features": [
+      {
+        "id": "fmxdh74n316",
+        "name": "Box 1",
+        "part": {
+          "id": "pmxdh74n315",
+          "kind": "box",
+          "name": "Box 1",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 20,
+            "y": 20,
+            "z": 20
+          }
+        },
+        "type": "add"
+      },
+      {
+        "id": "fmxdh74xq1l",
+        "name": "Resize 1",
+        "parts": [
+          "pmxdh74n315"
+        ],
+        "size": {
+          "x": 64,
+          "y": 54,
+          "z": 4
+        },
+        "type": "resize"
+      },
+      {
+        "id": "fmxdh75s122",
+        "name": "Box 2",
+        "part": {
+          "id": "pmxdh75s121",
+          "kind": "box",
+          "name": "Box 2",
+          "position": {
+            "x": 25,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 20,
+            "y": 20,
+            "z": 20
+          }
+        },
+        "type": "add"
+      },
+      {
+        "id": "fmxdh76q72g",
+        "name": "Resize 2",
+        "parts": [
+          "pmxdh75s121"
+        ],
+        "size": {
+          "x": 40,
+          "y": 36,
+          "z": 3
+        },
+        "type": "resize"
+      },
+      {
+        "id": "fmxdh76un2t",
+        "name": "Move 1",
+        "parts": [
+          "pmxdh75s121"
+        ],
+        "position": {
+          "x": 0,
+          "z": 38
+        },
+        "type": "move"
+      },
+      {
+        "id": "fmxdh77ia36",
+        "name": "Box 3",
+        "part": {
+          "id": "pmxdh77ia35",
+          "kind": "box",
+          "name": "Box 3",
+          "position": {
+            "x": 50,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 20,
+            "y": 20,
+            "z": 20
+          }
+        },
+        "type": "add"
+      },
+      {
+        "id": "fmxdh77px3i",
+        "name": "Resize 3",
+        "parts": [
+          "pmxdh77ia35"
+        ],
+        "size": {
+          "x": 26,
+          "y": 3,
+          "z": 30
+        },
+        "type": "resize"
+      },
+      {
+        "id": "fmxdh77tw3v",
+        "name": "Move 2",
+        "parts": [
+          "pmxdh77ia35"
+        ],
+        "position": {
+          "x": 0,
+          "y": -16.5,
+          "z": 41
+        },
+        "type": "move"
+      },
+      {
+        "id": "fmxdh78i24b",
+        "name": "Box 4",
+        "part": {
+          "id": "pmxdh78i24a",
+          "kind": "box",
+          "name": "Box 4",
+          "position": {
+            "x": 75,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 20,
+            "y": 20,
+            "z": 20
+          }
+        },
+        "type": "add"
+      },
+      {
+        "id": "fmxdh78t04n",
+        "name": "Resize 4",
+        "parts": [
+          "pmxdh78i24a"
+        ],
+        "size": {
+          "x": 26,
+          "y": 3,
+          "z": 30
+        },
+        "type": "resize"
+      },
+      {
+        "id": "fmxdh78wf50",
+        "name": "Move 3",
+        "parts": [
+          "pmxdh78i24a"
+        ],
+        "position": {
+          "x": 0,
+          "y": 16.5,
+          "z": 41
+        },
+        "type": "move"
+      },
+      {
+        "id": "fmxdh79ye5r",
+        "keepTools": false,
+        "mode": "combine",
+        "name": "Combine 1",
+        "target": "pmxdh75s121",
+        "tools": [
+          {
+            "id": "pmxdh77ia35",
+            "op": "join"
+          },
+          {
+            "id": "pmxdh78i24a",
+            "op": "join"
+          }
+        ],
+        "type": "combine"
+      },
+      {
+        "id": "fmxdh7aaj60",
+        "name": "Cylinder 1",
+        "part": {
+          "id": "pmxdh7aai5z",
+          "kind": "cylinder",
+          "name": "Cylinder 1",
+          "position": {
+            "x": 50,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 20,
+            "y": 20,
+            "z": 30
+          }
+        },
+        "type": "add"
+      },
+      {
+        "id": "fmxdh7ahf6c",
+        "name": "Resize 5",
+        "parts": [
+          "pmxdh7aai5z"
+        ],
+        "size": {
+          "x": 12,
+          "y": 12,
+          "z": 36
+        },
+        "type": "resize"
+      },
+      {
+        "id": "fmxdh7alh6q",
+        "name": "Move 4",
+        "parts": [
+          "pmxdh7aai5z"
+        ],
+        "position": {
+          "x": 0,
+          "y": 18,
+          "z": 61
+        },
+        "rotation": {
+          "x": 90
+        },
+        "type": "move"
+      },
+      {
+        "id": "fmxdh7bjs7h",
+        "keepTools": false,
+        "mode": "combine",
+        "name": "Combine 2",
+        "target": "pmxdh75s121",
+        "tools": [
+          {
+            "id": "pmxdh7aai5z",
+            "op": "cut"
+          }
+        ],
+        "type": "combine"
+      },
+      {
+        "id": "fmxdh7bxh7q",
+        "name": "Box 5",
+        "part": {
+          "id": "pmxdh7bxh7p",
+          "kind": "box",
+          "name": "Box 5",
+          "position": {
+            "x": 50,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 20,
+            "y": 20,
+            "z": 20
+          }
+        },
+        "type": "add"
+      },
+      {
+        "id": "fmxdh7c4p82",
+        "name": "Resize 6",
+        "parts": [
+          "pmxdh7bxh7p"
+        ],
+        "size": {
+          "x": 8,
+          "y": 24,
+          "z": 18
+        },
+        "type": "resize"
+      },
+      {
+        "id": "fmxdh7c8w8f",
+        "name": "Move 5",
+        "parts": [
+          "pmxdh7bxh7p"
+        ],
+        "position": {
+          "x": 4,
+          "z": 52
+        },
+        "type": "move"
+      },
+      {
+        "id": "fmxdh7cvq8r",
+        "name": "Cylinder 2",
+        "part": {
+          "id": "pmxdh7cvq8q",
+          "kind": "cylinder",
+          "name": "Cylinder 2",
+          "position": {
+            "x": 75,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 20,
+            "y": 20,
+            "z": 30
+          }
+        },
+        "type": "add"
+      },
+      {
+        "id": "fmxdh7d2c93",
+        "name": "Resize 7",
+        "parts": [
+          "pmxdh7cvq8q"
+        ],
+        "size": {
+          "x": 18,
+          "y": 18
+        },
+        "type": "resize"
+      },
+      {
+        "id": "fmxdh7d4i9e",
+        "name": "Move 6",
+        "parts": [
+          "pmxdh7cvq8q"
+        ],
+        "position": {
+          "x": 8,
+          "z": 61
+        },
+        "rotation": {
+          "y": 90
+        },
+        "type": "move"
+      },
+      {
+        "id": "fmxdh7e1ma2",
+        "keepTools": false,
+        "mode": "combine",
+        "name": "Combine 3",
+        "target": "pmxdh7bxh7p",
+        "tools": [
+          {
+            "id": "pmxdh7cvq8q",
+            "op": "join"
+          }
+        ],
+        "type": "combine"
+      },
+      {
+        "id": "fmxdh7ed7ab",
+        "name": "Cylinder 3",
+        "part": {
+          "id": "pmxdh7ed7aa",
+          "kind": "cylinder",
+          "name": "Cylinder 3",
+          "position": {
+            "x": 75,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 20,
+            "y": 20,
+            "z": 30
+          }
+        },
+        "type": "add"
+      },
+      {
+        "id": "fmxdh7eizan",
+        "name": "Resize 8",
+        "parts": [
+          "pmxdh7ed7aa"
+        ],
+        "size": {
+          "x": 12,
+          "y": 12,
+          "z": 38
+        },
+        "type": "resize"
+      },
+      {
+        "id": "fmxdh7el9ay",
+        "name": "Move 7",
+        "parts": [
+          "pmxdh7ed7aa"
+        ],
+        "position": {
+          "x": 0,
+          "z": 61
+        },
+        "rotation": {
+          "y": 90
+        },
+        "type": "move"
+      },
+      {
+        "id": "fmxdh7fokbm",
+        "keepTools": false,
+        "mode": "combine",
+        "name": "Combine 4",
+        "target": "pmxdh7bxh7p",
+        "tools": [
+          {
+            "id": "pmxdh7ed7aa",
+            "op": "cut"
+          }
+        ],
+        "type": "combine"
+      },
+      {
+        "id": "fmxdhaf9vs",
+        "name": "pan_yoke",
+        "parts": [
+          "pmxdh75s121"
+        ],
+        "type": "link"
+      },
+      {
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "child": "fmxdhaf9vs",
+        "id": "fmxdhafi8y",
+        "kind": "revolute",
+        "lower": -30,
+        "name": "pan",
+        "origin": [
+          0,
+          0,
+          38
+        ],
+        "parent": null,
+        "type": "joint",
+        "upper": 30
+      },
+      {
+        "id": "fmxdhag2t1b",
+        "name": "pen_holder",
+        "parts": [
+          "pmxdh7bxh7p"
+        ],
+        "type": "link"
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "child": "fmxdhag2t1b",
+        "id": "fmxdhag8s1g",
+        "kind": "revolute",
+        "lower": -20,
+        "name": "tilt",
+        "origin": [
+          0,
+          0,
+          61
+        ],
+        "parent": "fmxdhaf9vs",
+        "type": "joint",
+        "upper": 20
+      }
+    ],
+    "format": "bettercad",
+    "looks": {
+      "pmxdh74n315": {
+        "name": "base"
+      },
+      "pmxdh75s121": {
+        "name": "pan_yoke"
+      },
+      "pmxdh77ia35": {
+        "name": "ear_near"
+      },
+      "pmxdh78i24a": {
+        "name": "ear_far"
+      },
+      "pmxdh7aai5z": {
+        "name": "ear_bore_tool"
+      },
+      "pmxdh7bxh7p": {
+        "name": "pen_holder"
+      },
+      "pmxdh7cvq8q": {
+        "name": "sleeve"
+      },
+      "pmxdh7ed7aa": {
+        "name": "pen_bore_tool"
+      }
+    },
+    "name": "MG90S drawing head · manual tutorial",
+    "version": 2
+  }
+}

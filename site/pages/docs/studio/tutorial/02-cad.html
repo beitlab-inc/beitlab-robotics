@@ -1,6 +1,6 @@
 <!--meta
-title: 2. Design the base, yoke and pen holder in beitlab CAD · Beitlab Studio
-description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+title: 2. Build the three parts of a pan–tilt pen head · Beitlab Studio
+description: 2. Build the three parts of a pan–tilt pen head. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -33,115 +33,136 @@ section: docs
 .studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
 </style>
 <div class="studio-course">
-<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="01-start.html">← Previous</a><a href="index.html">Course contents</a><a href="03-assembly-model.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/02-cad.md">Markdown source</a></nav><h1>2. Design the base, yoke and pen holder in beitlab CAD</h1>
-<p>Build three bodies with eight sketch and extrusion pairs. The practice file supplies their sketch planes, profiles and target bodies. You set the final dimensions in beitlab CAD and verify that the cuts pass through the intended bodies. Use a fresh course project for this exercise.</p>
-<h2 id="load-the-practice-model">Load the practice model</h2>
-<ol>
-<li><p>Open the <a href="{{root}}assets/studio-tutorial/downloads/bettercad/practice.json">beitlab CAD practice source</a> in your browser and copy the entire JSON document. In your manual project's <strong>Files</strong>, select <code>cad/bettercad.json</code>, click in its editor and replace the contents. Enter “Start the MG90S extrusion exercise” in <strong>Change note</strong>, then choose <strong>Save (commit)</strong>.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-file-edit.jpg" aria-label="Open screenshot: Files opens the editable beitlab CAD model and records an explicit source revision."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-file-edit.jpg" alt="Files opens the editable beitlab CAD model and records an explicit source revision." loading="lazy" decoding="async"></a><figcaption>Files opens the editable beitlab CAD model and records an explicit source revision.</figcaption></figure>
-</li>
-<li><p>Open <strong>CAD</strong> and its editor. The timeline contains eight pairs. Point at a timeline icon to read its name. A sketch defines a closed profile on a plane. Its following extrusion turns the profile into a new body, joins it to an existing body or cuts material away.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-workspace.jpg" aria-label="Open screenshot: The timeline starts with the base sketch and its extrusion."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-workspace.jpg" alt="The timeline starts with the base sketch and its extrusion." loading="lazy" decoding="async"></a><figcaption>The timeline starts with the base sketch and its extrusion.</figcaption></figure>
-</li>
-</ol>
+<h1>2. Build the three parts of a pan–tilt pen head</h1>
+<p>Start with the empty manual project from <a href="{{root}}docs/studio/tutorial/01-start.html">lesson 1</a>. You will make a stationary base, a turning yoke with two ears, and a tilting holder for a sliding pen. Each moving part needs its own solid. At the home pose the pen points along +X, the ears sit on either side of it along Y, and Z points up. Save the assisted project for the second pass.</p>
 <h2 id="read-the-planes-first">Read the planes first</h2>
-<p>Every row below uses world coordinates in millimetres. The centre is the centre of the sketch. For XY, width runs along X, height along Y and a positive extrusion goes toward +Z. For XZ the normal is −Y. For YZ, width runs along Y, height along Z and a positive extrusion goes toward +X. The parts start in their assembled positions.</p>
+<p>All lengths are in millimetres. A Library box starts with its bottom face centred on its local origin. A cylinder starts with its bottom circular face centred there and grows along local +Z. Enter <strong>Size</strong> in the shape's own axes, rotate the shape about its origin, then use <strong>Position</strong> to place that origin in the world. A cylinder's W and D are both its diameter. These are the eight shapes you will add.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Timeline sketch</th>
-<th>Plane and centre (X, Y, Z)</th>
-<th>Profile</th>
-<th>Extrusion</th>
+<th>Shape</th>
+<th>Size W × D × H</th>
+<th>World position X, Y, Z</th>
+<th>Rotation</th>
+<th>Result</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>base 1</td>
-<td>XY (0, 0, 0)</td>
-<td>Rectangle 64 × 54</td>
-<td>New body, 4</td>
+<td>Box, <code>base</code></td>
+<td>64 × 54 × 4</td>
+<td>0, 0, 0</td>
+<td>0°</td>
+<td>Base, Z 0–4</td>
 </tr>
 <tr>
-<td>pan_yoke 1</td>
-<td>XY (0, 0, 38)</td>
-<td>Rectangle 40 × 36</td>
-<td>New body, 3</td>
+<td>Box, <code>pan_yoke</code></td>
+<td>40 × 36 × 3</td>
+<td>0, 0, 38</td>
+<td>0°</td>
+<td>Yoke floor, Z 38–41</td>
 </tr>
 <tr>
-<td>pan_yoke 2</td>
-<td>XY (0, −16.5, 41)</td>
-<td>Rectangle 26 × 3</td>
-<td>Join yoke, 30</td>
+<td>Box, <code>ear_near</code></td>
+<td>26 × 3 × 30</td>
+<td>0, −16.5, 41</td>
+<td>0°</td>
+<td>Ear, Y −18 to −15</td>
 </tr>
 <tr>
-<td>pan_yoke 3</td>
-<td>XY (0, +16.5, 41)</td>
-<td>Rectangle 26 × 3</td>
-<td>Join yoke, 30</td>
+<td>Box, <code>ear_far</code></td>
+<td>26 × 3 × 30</td>
+<td>0, +16.5, 41</td>
+<td>0°</td>
+<td>Ear, Y 15–18</td>
 </tr>
 <tr>
-<td>pan_yoke 4</td>
-<td>XZ (0, 18, 61)</td>
-<td>Circle Ø12</td>
-<td>Cut yoke, 36</td>
+<td>Cylinder, <code>ear_bore_tool</code></td>
+<td>12 × 12 × 36</td>
+<td>0, 18, 61</td>
+<td>X +90°</td>
+<td>Ø12 across both ears, towards −Y</td>
 </tr>
 <tr>
-<td>pen_holder 1</td>
-<td>YZ (0, 0, 61)</td>
-<td>Rectangle 24 × 18</td>
-<td>New body, 8</td>
+<td>Box, <code>pen_holder</code></td>
+<td>8 × 24 × 18</td>
+<td>4, 0, 52</td>
+<td>0°</td>
+<td>Holder backing, X 0–8</td>
 </tr>
 <tr>
-<td>pen_holder 2</td>
-<td>YZ (8, 0, 61)</td>
-<td>Circle Ø18</td>
-<td>Join holder, 30</td>
+<td>Cylinder, <code>sleeve</code></td>
+<td>18 × 18 × 30</td>
+<td>8, 0, 61</td>
+<td>Y +90°</td>
+<td>Sleeve, X 8–38</td>
 </tr>
 <tr>
-<td>pen_holder 3</td>
-<td>YZ (0, 0, 61)</td>
-<td>Circle Ø12</td>
-<td>Cut holder, 38</td>
+<td>Cylinder, <code>pen_bore_tool</code></td>
+<td>12 × 12 × 38</td>
+<td>0, 0, 61</td>
+<td>Y +90°</td>
+<td>Ø12 along +X through backing and sleeve</td>
 </tr>
 </tbody></table></div>
-<h2 id="finish-the-parts-by-hand">Finish the parts by hand</h2>
+<h2 id="build-by-hand-from-an-empty-editor">Build by hand from an empty editor</h2>
 <ol>
-<li><p>Double-click <strong>base 1</strong> in the timeline to open its sketch. Inspect the four joined rectangle edges in the sketch plane. Their corners are (−32, −27), (32, −27), (32, 27) and (−32, 27). Choose <strong>Finish sketch</strong>.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-base-sketch.jpg" aria-label="Open screenshot: The native base sketch opens in beitlab CAD's Sketch tools."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-base-sketch.jpg" alt="The native base sketch opens in beitlab CAD's Sketch tools." loading="lazy" decoding="async"></a><figcaption>The native base sketch opens in beitlab CAD's Sketch tools.</figcaption></figure>
+<li><p>Open <strong>CAD</strong> in the manual project. Open <strong>Library</strong> and choose <strong>Box</strong>. The editor adds one solid and selects it in <strong>Browser</strong>. A new shape can arrive beside an existing shape, so check all three Position fields every time.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-library.jpg" aria-label="Open screenshot: Library shows the Box and Cylinder commands used to construct the pen head."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-library.jpg" alt="Library shows the Box and Cylinder commands used to construct the pen head." loading="lazy" decoding="async"></a><figcaption>Library shows the Box and Cylinder commands used to construct the pen head.</figcaption></figure>
 </li>
-<li><p>Double-click <strong>Extrude base 1</strong>. Keep <strong>New body</strong>, enter <strong>4</strong> in <strong>Distance</strong>, then press Enter or choose <strong>OK</strong>. The result is the stationary base plate. Use the same edit action for each following extrusion.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-base-1.jpg" aria-label="Open screenshot: The base plate is a one-sided 4 mm extrusion."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-base-1.jpg" alt="The base plate is a one-sided 4 mm extrusion." loading="lazy" decoding="async"></a><figcaption>The base plate is a one-sided 4 mm extrusion.</figcaption></figure>
+<li><p>Right-click the new body in Browser, choose <strong>Rename</strong>, type <code>base</code> and press Enter. With the body selected, set <strong>Size</strong> W <strong>64</strong>, D <strong>54</strong>, H <strong>4</strong>, then <strong>Position</strong> X <strong>0</strong>, Y <strong>0</strong>, Z <strong>0</strong>. Press Tab after each value to commit it. Leave the three <strong>Rotation</strong> fields at 0°. Click <strong>Fit</strong> to frame the plate. Its bottom corners span X ±32 and Y ±27.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-base.jpg" aria-label="Open screenshot: The selected base plate has a width of 64, a depth of 54 and a height of 4 mm."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-base.jpg" alt="The selected base plate has a width of 64, a depth of 54 and a height of 4 mm." loading="lazy" decoding="async"></a><figcaption>The selected base plate has a width of 64, a depth of 54 and a height of 4 mm.</figcaption></figure>
 </li>
-<li><p>Set <strong>Extrude pan_yoke 1</strong> to <strong>3 mm</strong>. Confirm <strong>New body</strong> so the yoke can later rotate separately from the base. Its floor spans Z 38–41.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pan_yoke-1.jpg" aria-label="Open screenshot: The yoke floor has its own body and a 3 mm depth."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pan_yoke-1.jpg" alt="The yoke floor has its own body and a 3 mm depth." loading="lazy" decoding="async"></a><figcaption>The yoke floor has its own body and a 3 mm depth.</figcaption></figure>
+<li><p>Choose <strong>Library → Box</strong> again. Rename the body <code>pan_yoke</code>. Set W/D/H to <strong>40 / 36 / 3</strong> and X/Y/Z to <strong>0 / 0 / 38</strong>. Use Fit if the floor is outside the view. The space between the base and the floor is intentional. The pan-axis reference will be at the centre of the floor's underside.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-floor.jpg" aria-label="Open screenshot: The yoke starts as a separate floor positioned 38 mm above world zero."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-floor.jpg" alt="The yoke starts as a separate floor positioned 38 mm above world zero." loading="lazy" decoding="async"></a><figcaption>The yoke starts as a separate floor positioned 38 mm above world zero.</figcaption></figure>
 </li>
-<li><p>Set <strong>Extrude pan_yoke 2</strong> to <strong>30 mm</strong>. Confirm <strong>Join</strong> targets the yoke. The ear starts at the top of the floor, at Y −16.5.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pan_yoke-2.jpg" aria-label="Open screenshot: The first ear joins the floor and reaches Z 71."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pan_yoke-2.jpg" alt="The first ear joins the floor and reaches Z 71." loading="lazy" decoding="async"></a><figcaption>The first ear joins the floor and reaches Z 71.</figcaption></figure>
+<li><p>Add a box named <code>ear_near</code>. Set W/D/H to <strong>26 / 3 / 30</strong> and X/Y/Z to <strong>0 / −16.5 / 41</strong>. Its bottom rests on the floor and its outside face is flush with the floor edge at Y −18.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-ear-near.jpg" aria-label="Open screenshot: The first upright ear meets the floor along its negative-Y edge."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-ear-near.jpg" alt="The first upright ear meets the floor along its negative-Y edge." loading="lazy" decoding="async"></a><figcaption>The first upright ear meets the floor along its negative-Y edge.</figcaption></figure>
 </li>
-<li><p>Set <strong>Extrude pan_yoke 3</strong> to <strong>30 mm</strong>. Its sketch is on the opposite side at Y +16.5. Both ears now stand the same height.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pan_yoke-3.jpg" aria-label="Open screenshot: The second ear joins the same body on the opposite side."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pan_yoke-3.jpg" alt="The second ear joins the same body on the opposite side." loading="lazy" decoding="async"></a><figcaption>The second ear joins the same body on the opposite side.</figcaption></figure>
+<li><p>Add a second box named <code>ear_far</code> with the same <strong>26 / 3 / 30</strong> size. Set X/Y/Z to <strong>0 / 16.5 / 41</strong>. Both ears reach Z 71, with a 30 mm clear gap between their inner faces.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-ear-far.jpg" aria-label="Open screenshot: The second upright has the same size, on the opposite edge of the floor."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-ear-far.jpg" alt="The second upright has the same size, on the opposite edge of the floor." loading="lazy" decoding="async"></a><figcaption>The second upright has the same size, on the opposite edge of the floor.</figcaption></figure>
 </li>
-<li><p>Set <strong>Extrude pan_yoke 4</strong> to <strong>36 mm</strong>. Confirm <strong>Cut</strong> targets the yoke. Starting at Y +18 on XZ and moving −36 along Y puts a nominal Ø12 hole through both ears at world Z 61.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pan_yoke-4.jpg" aria-label="Open screenshot: The XZ bore cuts both ears along the future tilt axis."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pan_yoke-4.jpg" alt="The XZ bore cuts both ears along the future tilt axis." loading="lazy" decoding="async"></a><figcaption>The XZ bore cuts both ears along the future tilt axis.</figcaption></figure>
+<li><p>In Browser select <code>pan_yoke</code> first. Hold Shift while clicking <code>ear_near</code> and <code>ear_far</code>. Open <strong>Combine</strong>, choose <strong>Join</strong> and clear <strong>Keep tools</strong>. Check that the panel says the two bodies go <strong>into pan_yoke</strong>, then click <strong>Combine</strong> in the panel. The target you select first gives the result its name.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-join-ears.jpg" aria-label="Open screenshot: The Combine preview joins the two ears to the selected yoke floor."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-join-ears.jpg" alt="The Combine preview joins the two ears to the selected yoke floor." loading="lazy" decoding="async"></a><figcaption>The Combine preview joins the two ears to the selected yoke floor.</figcaption></figure>
 </li>
-<li><p>Set <strong>Extrude pen_holder 1</strong> to <strong>8 mm</strong>. Its YZ rectangle creates the third body. Positive distance follows +X.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pen_holder-1.jpg" aria-label="Open screenshot: The holder begins with an independent 8 mm backing plate."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pen_holder-1.jpg" alt="The holder begins with an independent 8 mm backing plate." loading="lazy" decoding="async"></a><figcaption>The holder begins with an independent 8 mm backing plate.</figcaption></figure>
+<li><p>Choose <strong>Library → Cylinder</strong>. Rename it <code>ear_bore_tool</code>. Enter W/D/H <strong>12 / 12 / 36</strong>, Rotation X/Y/Z <strong>90 / 0 / 0</strong> and Position X/Y/Z <strong>0 / 18 / 61</strong>. Think of this cylinder as a drill that starts on the outer face of one ear and ends on the outer face of the other.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-ear-tool.jpg" aria-label="Open screenshot: The Ø12 cutter runs from Y +18 towards Y −18 at the tilt-axis height."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-ear-tool.jpg" alt="The Ø12 cutter runs from Y +18 towards Y −18 at the tilt-axis height." loading="lazy" decoding="async"></a><figcaption>The Ø12 cutter runs from Y +18 towards Y −18 at the tilt-axis height.</figcaption></figure>
 </li>
-<li><p>Set <strong>Extrude pen_holder 2</strong> to <strong>30 mm</strong>. The Ø18 sleeve joins the backing plate at X 8 and extends to X 38.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pen_holder-2.jpg" aria-label="Open screenshot: The sleeve grows outward from the plate toward positive X."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pen_holder-2.jpg" alt="The sleeve grows outward from the plate toward positive X." loading="lazy" decoding="async"></a><figcaption>The sleeve grows outward from the plate toward positive X.</figcaption></figure>
+<li><p>Select <code>pan_yoke</code>, then Shift-click <code>ear_bore_tool</code>. Open <strong>Combine → Cut</strong>. Choose <strong>No gap</strong> and clear <strong>Keep tools</strong>. Check that the cylinder is cut <strong>out of pan_yoke</strong> and confirm <strong>Combine</strong>. Look through the two openings along Y.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-cut-ears.jpg" aria-label="Open screenshot: The cut preview uses the yoke as the target and the crosswise cylinder as its tool."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-cut-ears.jpg" alt="The cut preview uses the yoke as the target and the crosswise cylinder as its tool." loading="lazy" decoding="async"></a><figcaption>The cut preview uses the yoke as the target and the crosswise cylinder as its tool.</figcaption></figure>
 </li>
-<li><p>Set <strong>Extrude pen_holder 3</strong> to <strong>38 mm</strong>. The Ø12 cut starts at X 0, passes through the plate and opens the far end of the sleeve. Confirm the operation, then press <strong>Ctrl+S</strong> (⌘S on macOS) in beitlab CAD to save the project.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pen_holder-3.jpg" aria-label="Open screenshot: The final cut reaches the sleeve end and leaves a hole for the sliding insert."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-pen_holder-3.jpg" alt="The final cut reaches the sleeve end and leaves a hole for the sliding insert." loading="lazy" decoding="async"></a><figcaption>The final cut reaches the sleeve end and leaves a hole for the sliding insert.</figcaption></figure>
+<li><p>Add a box named <code>pen_holder</code>. Set W/D/H to <strong>8 / 24 / 18</strong>, X/Y/Z to <strong>4 / 0 / 52</strong>, and leave Rotation at zero. That X position puts the back face at X 0 and the front at X 8. Keep this body separate from the yoke so the pen can tilt.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-holder.jpg" aria-label="Open screenshot: The holder backing sits between the yoke ears and remains a separate body."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-holder.jpg" alt="The holder backing sits between the yoke ears and remains a separate body." loading="lazy" decoding="async"></a><figcaption>The holder backing sits between the yoke ears and remains a separate body.</figcaption></figure>
+</li>
+<li><p>Add a cylinder named <code>sleeve</code>. Enter W/D/H <strong>18 / 18 / 30</strong>, Rotation X/Y/Z <strong>0 / 90 / 0</strong>, Position X/Y/Z <strong>8 / 0 / 61</strong>. This time the cylinder extends along +X, starting on the face of the backing.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sleeve.jpg" aria-label="Open screenshot: The outer sleeve points along positive X from the holder backing."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sleeve.jpg" alt="The outer sleeve points along positive X from the holder backing." loading="lazy" decoding="async"></a><figcaption>The outer sleeve points along positive X from the holder backing.</figcaption></figure>
+</li>
+<li><p>Select <code>pen_holder</code>, Shift-click <code>sleeve</code>, and choose <strong>Combine → Join</strong>. Clear <strong>Keep tools</strong>, check that the sleeve goes <strong>into pen_holder</strong>, and confirm.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-join-sleeve.jpg" aria-label="Open screenshot: Join makes the backing and its outer sleeve one moving body."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-join-sleeve.jpg" alt="Join makes the backing and its outer sleeve one moving body." loading="lazy" decoding="async"></a><figcaption>Join makes the backing and its outer sleeve one moving body.</figcaption></figure>
+</li>
+<li><p>Add a cylinder named <code>pen_bore_tool</code>. Enter W/D/H <strong>12 / 12 / 38</strong>, Rotation X/Y/Z <strong>0 / 90 / 0</strong>, Position X/Y/Z <strong>0 / 0 / 61</strong>. It begins 8 mm farther back than the sleeve and reaches the same outer end.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-pen-tool.jpg" aria-label="Open screenshot: A Ø12 cylinder spans the complete depth of both the backing and sleeve."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-pen-tool.jpg" alt="A Ø12 cylinder spans the complete depth of both the backing and sleeve." loading="lazy" decoding="async"></a><figcaption>A Ø12 cylinder spans the complete depth of both the backing and sleeve.</figcaption></figure>
+</li>
+<li><p>Select <code>pen_holder</code>, Shift-click <code>pen_bore_tool</code>, and choose <strong>Combine → Cut</strong>. Choose <strong>No gap</strong>, clear <strong>Keep tools</strong> and confirm. The nominal sleeve wall is <strong>3 mm</strong>, half the difference between its 18 mm outside diameter and 12 mm bore.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-cut-sleeve.jpg" aria-label="Open screenshot: The last Combine operation cuts the pen passage through the holder."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-cut-sleeve.jpg" alt="The last Combine operation cuts the pen passage through the holder." loading="lazy" decoding="async"></a><figcaption>The last Combine operation cuts the pen passage through the holder.</figcaption></figure>
+</li>
+<li><p>Click <strong>Fit</strong>, orbit around the mechanism, and look into the holder from its free end. Browser should show exactly <code>base</code>, <code>pan_yoke</code> and <code>pen_holder</code> as the resulting bodies. Save with <strong>Ctrl+S</strong> or <strong>⌘S</strong> inside the editor. Keep this project for <a href="{{root}}docs/studio/tutorial/03-assembly-model.html">lesson 3</a>.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-three-solids.jpg" aria-label="Open screenshot: The manual project contains the three completed, independently selectable bodies."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-three-solids.jpg" alt="The manual project contains the three completed, independently selectable bodies." loading="lazy" decoding="async"></a><figcaption>The manual project contains the three completed, independently selectable bodies.</figcaption></figure>
 </li>
 </ol>
-<p>The finished parts should match the <a href="{{root}}assets/studio-tutorial/downloads/bettercad/parts.json">solids checkpoint</a>. Compare feature names, operation, target body and distance. The yoke and holder each remain a single connected solid. The geometry locates a separate sliding pen insert. It still needs a measured spring, guide and retention.</p>
-<h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
-<p>Load the same practice source in your AI project. Then send this brief.</p>
+<h2 id="build-the-same-solids-with-beitlab-ai">Build the same solids with Beitlab AI</h2>
+<ol>
+<li><p>Open your <strong>separate, empty assisted project</strong>. Open the Studio assistant and enter the brief below together with the eight rows from the dimensions table. The agent's CAD tool can create dimensioned sketches and extrusions. This gives you editable profiles and the same solid geometry as the Library and Combine procedure.</p>
 <blockquote>
-<p>Read cad/bettercad.json and use cad_edit on this beitlab CAD timeline. Set the eight extrusion distances, in order, to 4, 3, 30, 30, 36, 8, 30 and 38 mm. Keep each sketch, body, join/cut target, plane and axis. Explain which cuts form the yoke bore and the through bore in the holder. Show the proposed CAD edit for my review.</p>
+<p>Read my empty cad/bettercad.json. Use cad_edit to construct the three bodies from the dimension table I am including. Use XY for the base, floor and two ears. Use an XZ circle at world (0,18,61) extruded 36 mm towards −Y to cut the ears. Use YZ profiles for the holder: its backing starts at world X 0 and grows 8 mm, its outer sleeve starts at X 8 and grows 30 mm, and its through bore starts at X 0 and grows 38 mm. Name the resulting bodies base, pan_yoke and pen_holder. Keep the base and moving bodies separate. Report body count, volumes and bore directions and leave the proposed edit for my review.</p>
 </blockquote>
-<p>Inspect the proposal and apply the changes you intend to keep. Reopen the timeline and compare the same eight distances. The downloadable checkpoint is also available for students completing the course without AI.</p>
-<p>Next: <a href="03-assembly-model.html">assemble pan and tilt</a>.</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="01-start.html">← Previous</a><a href="index.html">Course contents</a><a href="03-assembly-model.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/02-cad.md">Markdown source</a></nav>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-ai-solids.jpg" aria-label="Open screenshot: The assisted project has the pan–tilt design brief staged in its chat input."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-ai-solids.jpg" alt="The assisted project has the pan–tilt design brief staged in its chat input." loading="lazy" decoding="async"></a><figcaption>The assisted project has the pan–tilt design brief staged in its chat input.</figcaption></figure>
+</li>
+<li><p>Send the brief when you want to use AI credits. Open its proposed <code>cad/bettercad.json</code>, read the summary and inspect the file changes. Check each target, plane, origin and distance against the table. A sketch on XZ at world Y +18 uses plane offset <strong>−18</strong>, since the XZ normal points towards −Y. If a cut misses a solid or the pen bore stops short, ask for a correction. Choose <strong>Apply what I kept</strong> once the proposal matches, reopen CAD, and perform the three-body check above. The screenshot shows a scripted README proposal using the same review controls. In this exercise, inspect your proposed <code>cad/bettercad.json</code>.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-review-proposal.jpg" aria-label="Open screenshot: Studio shows a scripted README proposal in the same panel used to review cad/bettercad.json."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-review-proposal.jpg" alt="Studio shows a scripted README proposal in the same panel used to review cad/bettercad.json." loading="lazy" decoding="async"></a><figcaption>Studio shows a scripted README proposal in the same panel used to review cad/bettercad.json.</figcaption></figure>
+</li>
+</ol>
+<p>Download the <a href="{{root}}assets/studio-tutorial/downloads/bettercad/manual-parts.json">three bodies as built by hand</a> to inspect or resume the Library and Combine procedure in a fresh project. For an independent check, open the <a href="{{root}}assets/studio-tutorial/downloads/bettercad/parts.json">equivalent sketch-and-extrusion reference</a> in a separate inspection project. Its eight sketch and extrusion pairs describe the same geometry. Compare the parts by dimensions and axes. The manual tree records the boxes, cylinders and Combine operations used to make them. The dimensions locate a sliding pen insert. The actual pen, guides, spring, retention and servo mounting hardware need measured clearances before fabrication.</p>
+<p>Next: <a href="{{root}}docs/studio/tutorial/03-assembly-model.html">assemble pan and tilt</a>.</p>
+
+<nav class="course-nav" aria-label="Documentation"><a href="{{root}}docs/studio/tutorial/01-start.html">← Previous</a><a href="{{root}}docs/studio/tutorial/index.html">Course contents</a><a href="{{root}}docs/studio/tutorial/03-assembly-model.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/02-cad.md">Markdown source</a></nav>
 </div>

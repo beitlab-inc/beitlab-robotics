@@ -1,6 +1,6 @@
 <!--meta
-title: 6. Command two position servos · Beitlab Studio
-description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+title: 6. Build a position controller for the pan–tilt pen · Beitlab Studio
+description: 6. Build a position controller for the pan–tilt pen. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -33,104 +33,47 @@ section: docs
 .studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
 </style>
 <div class="studio-course">
-<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="05-import.html">← Previous</a><a href="index.html">Course contents</a><a href="07-experiments.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/06-control.md">Markdown source</a></nav><h1>6. Command two position servos</h1>
-<p><strong>Goal:</strong> make a named function with ordered pan/tilt targets, bounded motion and
-reproducible results. Use the native tutorial project and its baseline geometry.</p>
-<h2 id="what-an-mg90s-command-means">What an MG90S command means</h2>
-<p>An MG90S is a positional hobby servo with an internal position loop. Your outer
-application requests an angle, converted by a calibrated driver to a PWM pulse.
-It does not normally receive actual shaft position over the three-wire connector.
-Do not add an external velocity PI loop and pretend this servo exposes a velocity
-command or encoder feedback. Internal potentiometer feedback is inside the servo.</p>
-<p>The Studio bench below <strong>models</strong> two provided internal position loops. Its position
-signals are simulated states, not readings from the physical MG90S. The assumed
-frequency 4 Hz and damping 1 are teaching values, not measured servo identification.
-The graph is intentionally unbound: resource names are not MuJoCo or PWM bindings.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Component</th>
-<th>Job</th>
-<th>Units</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>target</td>
-<td>Desired [pan,tilt]</td>
-<td>[rad,rad]</td>
-</tr>
-<tr>
-<td>path</td>
-<td>Limit reference speed to 20°/s independently on each axis</td>
-<td>[rad,rad]</td>
-</tr>
-<tr>
-<td>pan_drive</td>
-<td>Assumed internal pan position response</td>
-<td>rad</td>
-</tr>
-<tr>
-<td>tilt_drive</td>
-<td>Assumed internal tilt position response</td>
-<td>rad</td>
-</tr>
-</tbody></table></div>
-<p>The provided-drive model is not the servo's firmware implementation. Studio does
-not regenerate a proprietary internal loop. Its feedback to path belongs to the
-mathematical experiment only. Each axis resource accepts position, with assumed
-maximum velocity 30°/s. The components run at 50 Hz; this model rate does not prove
-that a physical board generated correctly timed 50 Hz PWM.</p>
-<h2 id="do-it-yourself">Do it yourself</h2>
+<h1>6. Build a position controller for the pan–tilt pen</h1>
+<p>Start with your assembled <strong>beitlab CAD</strong> pen project. In Model, the <code>pan</code> hinge turns the yoke and holder together around +Z. The <code>tilt</code> hinge raises the holder around −Y. In this lesson you will ask for +15° pan and +10° tilt and measure how a model of each servo follows. The same controller will later receive a sequence of positions for a drawing.</p>
+<p>An MG90S accepts a position request through its driver. The servo closes a position loop internally. The ordinary three-wire connection carries power, ground and an input signal. Studio gets no shaft-angle measurement through that connector. Here the two feedback signals come from mathematical models running in the experiment.</p>
+<h2 id="build-the-function-manually">Build the function manually</h2>
 <ol>
-<li><p>Open the complete architecture.yaml download as text. Read the four components, two resources, five connections, activation mode and three experiments before copying it.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-source.jpg" aria-label="Open screenshot: The complete file includes both channels and all experiment definitions."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-source.jpg" alt="The complete file includes both channels and all experiment definitions." loading="lazy" decoding="async"></a><figcaption>The complete file includes both channels and all experiment definitions.</figcaption></figure>
+<li><p>Open the complete course YAML in another browser tab. Find <code>title: Move the pen</code>. Its subsystem groups a target, a trajectory generator and two drives. Copy the whole file, including the three experiments at the end. <a href="{{root}}assets/studio-tutorial/downloads/architecture.yaml">Open the baseline control file.</a></p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-source.jpg" aria-label="Open screenshot: The source editor shows the Move the pen subsystem, followed by its rotary resources."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-source.jpg" alt="The source editor shows the Move the pen subsystem, followed by its rotary resources." loading="lazy" decoding="async"></a><figcaption>The source editor shows the Move the pen subsystem, followed by its rotary resources.</figcaption></figure>
 </li>
-<li><p>In <strong>Files</strong>, choose <strong>New file</strong>, enter <code>control/architecture.yaml</code> and create it. If it exists, compare it before replacing it; use only your tutorial project.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-new-file.jpg" aria-label="Open screenshot: The control architecture has an exact supported project path."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-new-file.jpg" alt="The control architecture has an exact supported project path." loading="lazy" decoding="async"></a><figcaption>The control architecture has an exact supported project path.</figcaption></figure>
+<li><p>Open <strong>Files → New file</strong> in your manual project. Enter <code>control/architecture.yaml</code> and choose <strong>Create</strong>. If the file already exists in your tutorial copy, open it and inspect its contents first. Wait for that exact path to appear above the editor, then paste the YAML.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-new-file.jpg" aria-label="Open screenshot: The New file dialog shows control/architecture.yaml in the project containing the pen CAD."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-new-file.jpg" alt="The New file dialog shows control/architecture.yaml in the project containing the pen CAD." loading="lazy" decoding="async"></a><figcaption>The New file dialog shows control/architecture.yaml in the project containing the pen CAD.</figcaption></figure>
 </li>
-<li><p>Wait until the new blank file has finished loading, then paste the whole source. Find the target port: its order is [pan,tilt], and both channels use radians in joint_space.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-target.jpg" aria-label="Open screenshot: Channel 0 is pan and channel 1 is tilt."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-target.jpg" alt="Channel 0 is pan and channel 1 is tilt." loading="lazy" decoding="async"></a><figcaption>Channel 0 is pan and channel 1 is tilt.</figcaption></figure>
+<li><p>Find the component <code>id: target</code> and its output port. Both channels are in radians in <code>joint_space</code>. Channel 0 is pan and channel 1 is tilt. Find <code>velocity_limits</code> under <code>path</code>. Each value is approximately 0.349066 rad/s, which is 20°/s. At a 50 Hz update rate, each command can move by up to 0.4° per update.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-target.jpg" aria-label="Open screenshot: The two-axis target component defines the position reference used by the path generator."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-target.jpg" alt="The two-axis target component defines the position reference used by the path generator." loading="lazy" decoding="async"></a><figcaption>The two-axis target component defines the position reference used by the path generator.</figcaption></figure>
 </li>
-<li><p>Read the two position resources and their ranges. They deliberately have no <code>joint</code> binding; their provenance says unbound model bench.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-resources.jpg" aria-label="Open screenshot: Declared resource names do not create a hardware or MuJoCo connection."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-resources.jpg" alt="Declared resource names do not create a hardware or MuJoCo connection." loading="lazy" decoding="async"></a><figcaption>Declared resource names do not create a hardware or MuJoCo connection.</figcaption></figure>
+<li><p>Find <code>pan_axis</code> and <code>tilt_axis</code> under <code>resources</code>. Both accept <code>position</code>. Convert the ranges to degrees and compare them with Model. Pan runs from −30° to +30°, tilt from −20° to +20°. The blank joint bindings keep this experiment independent of the project's passive CAD hinges.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-resources.jpg" aria-label="Open screenshot: The pan and tilt resources list radian limits and the unbound model assumption."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-resources.jpg" alt="The pan and tilt resources list radian limits and the unbound model assumption." loading="lazy" decoding="async"></a><figcaption>The pan and tilt resources list radian limits and the unbound model assumption.</figcaption></figure>
 </li>
-<li><p>Read each drive’s simulation block: frequency_hz 4.0, damping_ratio 1.0, and assumption provenance. Add a meaningful Change note and Save (commit).</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-model.jpg" aria-label="Open screenshot: The response model is explicitly an assumption rather than identified MG90S dynamics."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-model.jpg" alt="The response model is explicitly an assumption rather than identified MG90S dynamics." loading="lazy" decoding="async"></a><figcaption>The response model is explicitly an assumption rather than identified MG90S dynamics.</figcaption></figure>
+<li><p>Find the <code>simulation</code> block inside each drive. Both use <code>frequency_hz: 4.0</code> and <code>damping_ratio: 1.0</code>. These are teaching assumptions about response to motion. Enter a change note such as “Add the two-axis pen position bench” and choose <strong>Save (commit)</strong>. Wait for the saved-commit message.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-model.jpg" aria-label="Open screenshot: The drive’s simulation block records the assumed response frequency and damping."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-model.jpg" alt="The drive’s simulation block records the assumed response frequency and damping." loading="lazy" decoding="async"></a><figcaption>The drive’s simulation block records the assumed response frequency and damping.</figcaption></figure>
 </li>
-<li><p>Open <strong>Control → Robot functions → Move the pen</strong>. Open Engineering details and follow target → path → pan_drive/tilt_drive, with model-state feedback to path.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-graph.jpg" aria-label="Open screenshot: The function is discovered from the declared components and typed connections."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-graph.jpg" alt="The function is discovered from the declared components and typed connections." loading="lazy" decoding="async"></a><figcaption>The function is discovered from the declared components and typed connections.</figcaption></figure>
+<li><p>Open <strong>Control → Robot functions → Move the pen → Engineering details</strong>. Follow <code>target.target</code> to <code>path.target</code>. The two channels of <code>path.reference</code> feed the two drives. Each drive returns its modeled <code>position</code> to the matching channel of <code>path.measured</code>. You should be able to trace five connections in total.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-graph.jpg" aria-label="Open screenshot: Move the pen shows how the target, trajectory generator and position drives connect."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-graph.jpg" alt="Move the pen shows how the target, trajectory generator and position drives connect." loading="lazy" decoding="async"></a><figcaption>Move the pen shows how the target, trajectory generator and position drives connect.</figcaption></figure>
 </li>
-<li><p>Open Tests, select <strong>Pan 15 and tilt 10 degrees</strong> and choose Run test. Read process output rather than treating a queued job as completed.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-run.jpg" aria-label="Open screenshot: The same named test is used in both manual and AI projects."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-run.jpg" alt="The same named test is used in both manual and AI projects." loading="lazy" decoding="async"></a><figcaption>The same named test is used in both manual and AI projects.</figcaption></figure>
+<li><p>Open <strong>Tests</strong>, select <strong>Pan 15 and tilt 10 degrees</strong> and choose <strong>Run test</strong>. For the first 0.5 s both targets are zero. The test then requests <code>[0.261799, 0.174533]</code> rad. Expect the requested target to jump, the limited reference to ramp, and the modeled position to follow.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-run.jpg" aria-label="Open screenshot: The selected two-axis step test is ready to run on the saved architecture."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-run.jpg" alt="The selected two-axis step test is ready to run on the saved architecture." loading="lazy" decoding="async"></a><figcaption>The selected two-axis step test is ready to run on the saved architecture.</figcaption></figure>
 </li>
-<li><p>After completion, read all four criteria. Both axes must follow the limited command and reach their final target. Keep the scope label: control model only.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/control-result.jpg" aria-label="Open screenshot: A completed model experiment can pass or fail performance criteria independently of process success."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/control-result.jpg" alt="A completed model experiment can pass or fail performance criteria independently of process success." loading="lazy" decoding="async"></a><figcaption>A completed model experiment can pass or fail performance criteria independently of process success.</figcaption></figure>
+<li><p>Wait for <strong>Test result</strong>. For each axis, find both criteria. RMS error over the run compares position with the speed-limited reference, with a maximum of 0.03 rad. Final absolute error compares the last position with the requested target, with a maximum of 0.01 rad. Record all four values and the saved run.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-result.jpg" aria-label="Open screenshot: The completed step test reports separate tracking and final-position criteria for pan and tilt."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-result.jpg" alt="The completed step test reports separate tracking and final-position criteria for pan and tilt." loading="lazy" decoding="async"></a><figcaption>The completed step test reports separate tracking and final-position criteria for pan and tilt.</figcaption></figure>
 </li>
 </ol>
-<p>The first test requests (15°, 10°) after 0.5 s. In radians that is approximately
-(0.261799, 0.174533). Its command-rate limit ramps the targets rather than stepping
-physical servos instantly. With the reference assumptions, pan/tilt limited-command
-RMS errors are about 0.009875/0.007906 rad; both final errors are below 0.01 rad.
-Read your own saved values and their units. Numerical output is model evidence.</p>
 <h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
+<ol>
+<li><p>Open your second pen project. Use <strong>Files → New file</strong> to save the same downloaded YAML as <code>docs/pen-control-reference.yaml</code>. This gives the agent the complete source inside your project. Enter the prompt below in project chat. When it proposes changes, open the proposed file, compare the full version with the reference, keep the intended change and select <strong>Apply what I kept</strong>. Open <strong>Move the pen → Tests</strong> and perform the same step test.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-control.jpg" aria-label="Open screenshot: The control brief is typed in the Studio project chat. Sending it uses the account’s AI allowance."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-control.jpg" alt="The control brief is typed in the Studio project chat. Sending it uses the account’s AI allowance." loading="lazy" decoding="async"></a><figcaption>The control brief is typed in the Studio project chat. Sending it uses the account’s AI allowance.</figcaption></figure>
+</li>
+</ol>
 <blockquote>
-<p>Create control/architecture.yaml from the supplied two-MG90S course reference.
-Use position interfaces and assumed manufacturer internal position models, not
-an external velocity command for a hobby servo. Preserve [pan,tilt] channel order,
-radian units,50 Hz model rates,20-degree/s path limits, course joint ranges,
-frequency 4 Hz/damping 1 assumptions and all three tests. Keep the bench unbound.
-Propose the file; after my apply, run the declared test through supported APIs
-and explain its actual saved criteria. Do not infer real shaft feedback or PWM.</p>
+<p>Read docs/pen-control-reference.yaml and propose its complete contents as control/architecture.yaml. Preserve the ordered pan and tilt channels, radian units, ranges, velocity limits, assumed 4 Hz drive responses and all three tests. Leave cad/bettercad.json alone. Identify where the two position signals come from so I can review the proposal.</p>
 </blockquote>
-<p>Use the same dimensions, sources and checks as the manual route. Read the proposed
-file in the central review, compare the whole file as well as the diff, keep only
-the intended changes, and use <strong>Apply what I kept</strong> yourself. Then perform the
-same saved build or test. A reply alone is not an executed result.</p>
-<h2 id="check-your-result">Check your result</h2>
-<p>You can name both target channels, locate the speed limit and explain which signal
-is a reference, model response or future physical command. Neither a function name
-nor a passing component test means that the simulated CAD moved or a pen drew.</p>
-<p>Next: <a href="07-experiments.html">compare baseline and slow-tilt experiments</a>.</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="05-import.html">← Previous</a><a href="index.html">Course contents</a><a href="07-experiments.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/06-control.md">Markdown source</a></nav>
+<p><strong>Compare the two projects.</strong> Each should show the same four components, three tests and five connections. In the saved baseline, pan RMS is about 0.009875 rad and tilt RMS about 0.007906 rad. Both axes reach their final targets within 0.01 rad. These values describe an assumed servo response. The CAD model, the physical servo and the paper have not moved during this experiment.</p>
+<p>Continue to <a href="{{root}}docs/studio/tutorial/07-experiments.html">lesson 7 to compare a slower tilt axis</a>.</p>
+
+<nav class="course-nav" aria-label="Documentation"><a href="{{root}}docs/studio/tutorial/05-import.html">← Previous</a><a href="{{root}}docs/studio/tutorial/index.html">Course contents</a><a href="{{root}}docs/studio/tutorial/07-experiments.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/06-control.md">Markdown source</a></nav>
 </div>

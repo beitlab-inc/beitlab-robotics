@@ -1,6 +1,6 @@
 <!--meta
-title: 9. Sketch and extrude a mounting plate from scratch · Beitlab Studio
-description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+title: 9. Make the same base with a sketch and an extrusion · Beitlab Studio
+description: 9. Make the same base with a sketch and an extrusion. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -33,39 +33,91 @@ section: docs
 .studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
 </style>
 <div class="studio-course">
-<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="08-analysis-simulation.html">← Previous</a><a href="index.html">Course contents</a><a href="10-feature-reference.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/09-cad-recipes.md">Markdown source</a></nav><h1>9. Sketch and extrude a mounting plate from scratch</h1>
-<p>Open a separate empty <strong>beitlab CAD</strong> project for this exercise. You will draw an XY rectangle and create the same 64 × 54 × 4 mm plate used as the course base. Here you can place the first corner anywhere convenient on XY. In the mechanism the first corner is at (−32, −27) so the plate is centred on the pan origin. Use the positioned sketch in lesson 2 for that assembly.</p>
-<h2 id="create-the-plate">Create the plate</h2>
+<h1>9. Make the same base with a sketch and an extrusion</h1>
+<p>Open a separate, empty beitlab CAD practice project. In <a href="{{root}}docs/studio/tutorial/02-cad.html">lesson 2</a> you sized a Library box. Here you will draw and constrain the outline yourself, extrude it and centre the result at the same home position. The finished plate spans <strong>X −32 to +32</strong>, <strong>Y −27 to +27</strong> and <strong>Z 0 to 4 mm</strong>.</p>
+<h2 id="draw-and-constrain-the-outline">Draw and constrain the outline</h2>
 <ol>
-<li><p>Open <strong>Browser</strong> in the editor. Expand <strong>Origin</strong>, right-click <strong>XY plane</strong>, and choose <strong>Sketch on the XY plane</strong>. The view turns to face XY and the sketch tools appear.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-plane.jpg" aria-label="Open screenshot: The XY plane’s context menu starts a sketch in a known coordinate frame."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-plane.jpg" alt="The XY plane’s context menu starts a sketch in a known coordinate frame." loading="lazy" decoding="async"></a><figcaption>The XY plane’s context menu starts a sketch in a known coordinate frame.</figcaption></figure>
+<li><p>Open <strong>Browser</strong>, expand <strong>Origin</strong>, right-click <strong>XY plane</strong> and choose <strong>Sketch on the XY plane</strong>. The camera faces the sketch. Find the intersection of the two world axes. You will use this visible origin as a repeatable first corner.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-plane.jpg" aria-label="Open screenshot: The XY plane’s context menu offers Sketch on the XY plane."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-plane.jpg" alt="The XY plane’s context menu offers Sketch on the XY plane." loading="lazy" decoding="async"></a><figcaption>The XY plane’s context menu offers Sketch on the XY plane.</figcaption></figure>
 </li>
-<li><p>Choose <strong>Rectangle</strong> (R). Click once for the first corner, then move diagonally towards the opposite corner. Enter <strong>64</strong> for Width, press Tab, enter <strong>54</strong> for Height and press Enter. The unit for both fields is millimetres.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-rectangle.jpg" aria-label="Open screenshot: Two numeric fields set the rectangle's exact size after its starting point is placed."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-rectangle.jpg" alt="Two numeric fields set the rectangle's exact size after its starting point is placed." loading="lazy" decoding="async"></a><figcaption>Two numeric fields set the rectangle's exact size after its starting point is placed.</figcaption></figure>
+<li><p>Select <strong>Rectangle</strong> or press <strong>R</strong>. Snap the first click to the origin. Move the pointer diagonally towards <strong>positive X and positive Y</strong>. Enter <strong>64</strong> in <strong>Width</strong>, press Tab, enter <strong>54</strong> in <strong>Height</strong>, then press Enter. Moving into the positive quadrant before typing determines which way the rectangle extends.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-size.jpg" aria-label="Open screenshot: After placing the first corner at the origin, the two fields set the width and height in millimetres."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-size.jpg" alt="After placing the first corner at the origin, the two fields set the width and height in millimetres." loading="lazy" decoding="async"></a><figcaption>After placing the first corner at the origin, the two fields set the width and height in millimetres.</figcaption></figure>
 </li>
-<li><p>Inspect the <strong>64 mm</strong> and <strong>54 mm</strong> dimension labels. Width and height fix size; an unconstrained corner can still move the whole rectangle. Horizontal and vertical constraints keep the edges aligned with the sketch axes.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-dimension.jpg" aria-label="Open screenshot: The sketch displays its accepted dimensions and constraints."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-dimension.jpg" alt="The sketch displays its accepted dimensions and constraints." loading="lazy" decoding="async"></a><figcaption>The sketch displays its accepted dimensions and constraints.</figcaption></figure>
+<li><p>Read the <strong>64 mm</strong> and <strong>54 mm</strong> labels. The closed profile has corners (0, 0), (64, 0), (64, 54) and (0, 54). The origin snap fixes one corner, the horizontal and vertical constraints align the sides, and the two dimensions set the size. If you placed the first corner away from the origin, Undo and repeat before extruding.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-dimensions.jpg" aria-label="Open screenshot: The accepted rectangle shows both driving dimensions and the corner on the axes."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-dimensions.jpg" alt="The accepted rectangle shows both driving dimensions and the corner on the axes." loading="lazy" decoding="async"></a><figcaption>The accepted rectangle shows both driving dimensions and the corner on the axes.</figcaption></figure>
 </li>
-<li><p>Press Esc to leave Rectangle, then choose <strong>Finish sketch</strong>. The closed profile becomes <strong>Sketch 1</strong> in the timeline. To revise it later, double-click its timeline icon.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-sketch-finished.jpg" aria-label="Open screenshot: The completed XY profile becomes a feature in the timeline."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-sketch-finished.jpg" alt="The completed XY profile becomes a feature in the timeline." loading="lazy" decoding="async"></a><figcaption>The completed XY profile becomes a feature in the timeline.</figcaption></figure>
-</li>
-<li><p>Choose <strong>Extrude</strong> (E), click inside the rectangle and keep <strong>New body</strong>. Set <strong>Distance</strong> to <strong>4 mm</strong> and press Enter. If the tool asks for a profile, click in the closed interior.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-new-extrude.jpg" aria-label="Open screenshot: Extrude uses the closed rectangle as a profile and 4 mm as the distance."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-new-extrude.jpg" alt="Extrude uses the closed rectangle as a profile and 4 mm as the distance." loading="lazy" decoding="async"></a><figcaption>Extrude uses the closed rectangle as a profile and 4 mm as the distance.</figcaption></figure>
-</li>
-<li><p>Inspect <strong>Extrude 1</strong> and the new body in <strong>Browser</strong>. Orbit to see its thickness; use <strong>Fit</strong> to reframe it. Save to your project with Ctrl+S or ⌘S. A solid of these dimensions occupies 13,824 mm³.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-new-body.jpg" aria-label="Open screenshot: The new extrusion is an editable timeline feature and produces a solid."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-new-body.jpg" alt="The new extrusion is an editable timeline feature and produces a solid." loading="lazy" decoding="async"></a><figcaption>The new extrusion is an editable timeline feature and produces a solid.</figcaption></figure>
+<li><p>Press <strong>Esc</strong> to put down Rectangle, then click <strong>Finish sketch</strong> or press Enter. <strong>Sketch 1</strong> appears in the timeline. A double-click on that feature reopens the outline for editing.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-finished.jpg" aria-label="Open screenshot: The finished XY profile is recorded as Sketch 1 in the timeline."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-finished.jpg" alt="The finished XY profile is recorded as Sketch 1 in the timeline." loading="lazy" decoding="async"></a><figcaption>The finished XY profile is recorded as Sketch 1 in the timeline.</figcaption></figure>
 </li>
 </ol>
-<h2 id="use-the-same-skills-on-the-pen-assembly">Use the same skills on the pen assembly</h2>
-<p>The yoke starts as a second body. Its two <strong>Join</strong> operations add material to the yoke; <strong>Cut</strong> removes material for the bore. <strong>New body</strong> leaves solids separate so joints can move them independently. Compare all eight operations against <a href="02-cad.html#read-the-planes-first">lesson 2's dimension table</a>.</p>
-<p>To practise a mounting hole on this separate plate, start a sketch on its top face, choose Circle, mark its centre, enter a diameter of 3 mm, and finish the sketch. Extrude the circular region as a Cut through the plate. The real MG90S fastener diameter, clearance and hole positions require measurements.</p>
-<p>A <strong>Pattern</strong> repeats selected geometry; set its direction, count and spacing and inspect the copies. A <strong>Mirror</strong> reflects it across a selected plane. Use <strong>Fillet</strong> or <strong>Chamfer</strong> with a small value on selected edges and inspect the resulting solid. A <strong>Revolve</strong> needs a closed section and an axis. Use <strong>Undo</strong> if a new operation removes a thin wall or breaks the next timeline step.</p>
+<h2 id="give-it-thickness-and-centre-it">Give it thickness and centre it</h2>
+<ol>
+<li><p>Choose <strong>Extrude</strong> or press <strong>E</strong> and click inside the closed rectangle. Choose <strong>New body</strong>, keep a one-sided extrusion, enter <strong>4 mm</strong> in <strong>Distance</strong>, and confirm. Positive extrusion on this XY plane grows along +Z.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-extrude.jpg" aria-label="Open screenshot: The rectangle is selected for a 4 mm one-sided extrusion into a new body."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-extrude.jpg" alt="The rectangle is selected for a 4 mm one-sided extrusion into a new body." loading="lazy" decoding="async"></a><figcaption>The rectangle is selected for a 4 mm one-sided extrusion into a new body.</figcaption></figure>
+</li>
+<li><p>Select <strong>Body 1</strong> in Browser. In <strong>Position</strong>, enter <strong>X −32</strong>, <strong>Y −27</strong>, <strong>Z 0</strong>, pressing Tab after each changed value. This moves the <em>body</em> by half its width and depth so its bottom face is centred at world zero. Right-click Body 1, choose <strong>Rename</strong>, enter <code>base</code>, and press Enter. Choose <strong>Fit</strong> and save with <strong>Ctrl+S</strong> or <strong>⌘S</strong>. You now have one 64 × 54 × 4 mm solid of volume <strong>13,824 mm³</strong>, matching the base in the hand-built pen head.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-centred.jpg" aria-label="Open screenshot: The selected base is centred by its X and Y offsets after the 4 mm extrusion."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-sketch-centred.jpg" alt="The selected base is centred by its X and Y offsets after the 4 mm extrusion." loading="lazy" decoding="async"></a><figcaption>The selected base is centred by its X and Y offsets after the 4 mm extrusion.</figcaption></figure>
+</li>
+</ol>
 <h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
+<ol>
+<li><p>Open a second empty practice project. Enter this brief in the assistant. It asks for an equivalent centred sketch directly on XY. It produces the same bounds as the rectangle-and-move method above.</p>
 <blockquote>
-<p>In my independent beitlab CAD practice project, use cad_edit to add a closed 64 × 54 mm XY rectangle centred at zero. Extrude it 4 mm in +Z as one new body. Explain its bounds and verify its volume. Leave the edit for review. Keep my main pan–tilt project separate.</p>
+<p>Use cad_edit to draw a closed 64 × 54 mm XY rectangle centred at world (0,0). The opposite corners are (−32,−27) and (32,27). Extrude it 4 mm along +Z as one new body named base. State the body's bounding coordinates and volume, and leave the edit for review.</p>
 </blockquote>
-<p>Compare the accepted dimensions, extrusion operation, body count and volume for both routes before adding holes.</p>
-<p>Next: <a href="10-feature-reference.html">feature reference</a>.</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="08-analysis-simulation.html">← Previous</a><a href="index.html">Course contents</a><a href="10-feature-reference.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/09-cad-recipes.md">Markdown source</a></nav>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-ai-plate.jpg" aria-label="Open screenshot: The assistant input contains the dimensions and expected result for the separate plate exercise."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-ai-plate.jpg" alt="The assistant input contains the dimensions and expected result for the separate plate exercise." loading="lazy" decoding="async"></a><figcaption>The assistant input contains the dimensions and expected result for the separate plate exercise.</figcaption></figure>
+</li>
+<li><p>Send the brief when ready to use AI credits. In <strong>Review</strong>, inspect the sketch plane, rectangle, extrusion distance and <strong>New body</strong> operation in the proposed CAD source. After <strong>Apply what I kept</strong>, reopen CAD, inspect the dimensions and build the saved project. Compare the plate's bounds and volume with the manual result. The screenshot shows a scripted README proposal after it was applied. In this exercise, check the saved <code>cad/bettercad.json</code>.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-review-saved.jpg" aria-label="Open screenshot: The saved state of a scripted README proposal demonstrates the review control used for the CAD edit."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-review-saved.jpg" alt="The saved state of a scripted README proposal demonstrates the review control used for the CAD edit." loading="lazy" decoding="async"></a><figcaption>The saved state of a scripted README proposal demonstrates the review control used for the CAD edit.</figcaption></figure>
+</li>
+</ol>
+<h2 id="transfer-the-sketch-method-to-the-pen-head">Transfer the sketch method to the pen head</h2>
+<p>The <a href="{{root}}assets/studio-tutorial/downloads/bettercad/parts.json">sketch-and-extrusion parts reference</a> contains eight profile/extrusion pairs. Open it in a separate inspection project if you want to inspect the pen head this way. Double-click a timeline sketch to examine its plane and dimensions. Double-click the following extrusion to inspect its direction, operation and target.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Plane and offset along its normal</th>
+<th>What the extrusion does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Base, 64 × 54 rectangle centred at (0, 0)</td>
+<td>XY, 0 mm</td>
+<td>New body, 4 mm toward +Z</td>
+</tr>
+<tr>
+<td>Yoke floor, 40 × 36 rectangle centred at (0, 0)</td>
+<td>XY, +38 mm</td>
+<td>New body, 3 mm toward +Z</td>
+</tr>
+<tr>
+<td>Ears, 26 × 3 rectangles centred at (0, −16.5) and (0, +16.5)</td>
+<td>XY, +41 mm</td>
+<td>Join each ear to the yoke, 30 mm toward +Z</td>
+</tr>
+<tr>
+<td>Ear bore, Ø12 circle centred at (X 0, Z 61)</td>
+<td>XZ, <strong>−18 mm</strong>, placing it at world Y +18</td>
+<td>Cut the yoke, 36 mm toward −Y</td>
+</tr>
+<tr>
+<td>Backing, 24 × 18 rectangle centred at (Y 0, Z 61)</td>
+<td>YZ, 0 mm</td>
+<td>New body, 8 mm toward +X</td>
+</tr>
+<tr>
+<td>Sleeve, Ø18 circle centred at (Y 0, Z 61)</td>
+<td>YZ, +8 mm</td>
+<td>Join to the holder, 30 mm toward +X</td>
+</tr>
+<tr>
+<td>Pen passage, Ø12 circle centred at (Y 0, Z 61)</td>
+<td>YZ, 0 mm</td>
+<td>Cut the holder, 38 mm toward +X</td>
+</tr>
+</tbody></table></div>
+<p>Next: <a href="{{root}}docs/studio/tutorial/10-feature-reference.html">Studio feature reference</a>.</p>
+
+<nav class="course-nav" aria-label="Documentation"><a href="{{root}}docs/studio/tutorial/08-analysis-simulation.html">← Previous</a><a href="{{root}}docs/studio/tutorial/index.html">Course contents</a><a href="{{root}}docs/studio/tutorial/10-feature-reference.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/09-cad-recipes.md">Markdown source</a></nav>
 </div>

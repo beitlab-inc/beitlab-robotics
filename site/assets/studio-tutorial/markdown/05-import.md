@@ -1,95 +1,87 @@
-# 5. Export and import the pan–tilt project
+# 5. Export the pen, import it again and check what travelled
 
-**Goal:** preserve geometry and review articulation while learning three input
-routes. Use only the course exports or files whose source rights you actually own.
-Keep the editable native project: STEP/STL do not preserve its feature history.
+The same pen can travel as editable construction history, exact solid geometry, printable mesh triangles or a robot description with joint relationships. Pick the file by what the recipient needs.
 
-## Do it yourself: portable URDF
-1. From the successful current Model, choose **Download URDF ZIP**. Keep its meshes inside the ZIP.
+| Recipient needs to… | Give them… | What they can recover |
+| --- | --- | --- |
+| Change the original sketch or extrusion | The native project and its referenced files | Editable timeline, dimensions, components and joints |
+| Machine or inspect the solid assembly | STEP | Solid geometry and placements, including the servo envelopes |
+| Print the three designed parts | Printable parts ZIP | Individual STL meshes in millimetres |
+| Pose the mechanism in another robot project | URDF ZIP | Three links, two joints, limits, mesh paths and a README identifying the build |
 
-   ![The built pan–tilt URDF carries both revolute joints.](assets/pan-tilt/bc-urdf.jpg)
+Follow the round trip with the **inspection copy** from chapter 4 at the 30/38 mm baseline. Each import starts a **new** robot project. The course downloads are available alongside the export steps.
 
-2. On My robots choose **Import a design**, upload pan-tilt-urdf.zip and wait for the report. Read every warning and inferred value.
+## Export the three representations
 
-   ![The actual portable-description import report is the checkpoint.](assets/pan-tilt/import-urdf.jpg)
+1. In the outer **CAD** stage choose **Show built CAD → Build CAD**. After the checks finish, open **Options** and choose **Download STEP**. Keep the original native project for future dimension changes. [Course STEP assembly](downloads/pan-tilt.step)
 
-3. Name the copy, choose **Fixed base**, and truthfully confirm source rights before Create robot.
+   ![The Download STEP action is available on the completed CAD build.](assets/pan-tilt/current-export-step.jpg)
 
-   ![Source declaration and base selection are explicit operator decisions.](assets/pan-tilt/import-create.jpg)
+2. From the same result choose **Download printable parts (ZIP)**. Open the ZIP in your system's file viewer. You will find `base.stl`, `pan_yoke.stl`, `pen_holder.stl` and a README. The purchased servo cases belong in the complete STEP assembly. [Course printable parts](downloads/pan-tilt-parts.zip)
 
-4. Read the built Model and pose pan and tilt. Check names, −Y tilt sign, ranges, link ownership and the same zero pose. Imported simulation drives, if present, are not physical MG90S drivers.
+   ![Download printable parts (ZIP) is outlined beside the designed-part results.](assets/pan-tilt/current-export-parts.jpg)
 
-   ![The imported articulation must match the native two-axis tree.](assets/pan-tilt/import-model.jpg)
+3. In the outer **Model** stage, build the model and choose **Download URDF ZIP**. Keep this ZIP intact for Studio import. Inside it, `robot.urdf` refers to meshes under `meshes/`. The README identifies the source build and its check status. [Course URDF and meshes](downloads/pan-tilt-urdf.zip)
 
-URDF lengths are metres and joint angles are radians. Pan parent Z 38 mm becomes
-0.038 m; the tilt origin 23 mm becomes 0.023 m. ±30° is ±0.523599 rad; ±20° is
-±0.349066 rad. Read the export's frames rather than assuming mesh units.
+   ![Download URDF ZIP is available in Model after the build.](assets/pan-tilt/current-export-urdf.jpg)
 
-## CAD and portable-model axes are different coordinate frames
+## Import the articulated robot
 
-beitlab CAD defines both joint origins in world coordinates (Z 38 and Z 61 mm). URDF expresses the second origin relative to the first, giving 23 mm. The Studio export also uses the SDK's CAD-to-URDF rotation:
-`(X_urdf,Y_urdf,Z_urdf) = (Y_cad,−X_cad,Z_cad−Z_root)/1000`.
-For this course Z_root=0. Thus the CAD tilt axis (0, −1, 0) is exported as
-**(−1, 0, 0) in URDF**, while pan remains(0, 0, 1). The holder's zero pointing
-axis+X in CAD becomes−Y in URDF. This is an intentional frame conversion,
-not a lost tilt axis. Do not overwrite the exported vector to make its text
-match the CAD vector. Test the same physical motion after transforming frames.
+1. Go to **My robots → Import a design**, select **A CAD assembly** and choose the URDF ZIP. Wait for the file check. For this download, expect **3 links, 2 joints, 3 meshes** and two warnings about missing effort or velocity limits. Those warnings describe unbounded values in simulation. The stated travel limits still exist.
 
-The CAD drawing plane X = 100 mm becomes URDF Y = −0.100 m. A CAD paper point
-(100,U,61+V) mm becomes(U,−100, 61+V)/1000 m. Keep lesson 8's drawing equations
-in its explicitly declared CAD/paper frame, or transform the whole geometry
-consistently before using a portable model.
+   ![The URDF import report shows the mesh count, joint count and the two limit warnings.](assets/pan-tilt/current-import-urdf.jpg)
 
-## Do it yourself: STEP geometry
-1. From the completed CAD result, download STEP. It includes the purchased reference solids; use the printable ZIP when you want only designed parts.
+2. Name it **Pan–tilt pen — URDF copy**. Choose **Fixed base** because the mechanism is attached to a table. Read the rights statement and confirm only when you are entitled to use and change the files. Choose **Create robot**.
 
-   ![Exact STEP solids and printable designed parts have different scopes.](assets/pan-tilt/bc-step.jpg)
+   ![URDF creation form showing the independent name, fixed base and source-rights declaration.](assets/pan-tilt/current-import-create.jpg)
 
-2. Import pan-tilt.step in a new named fixed-base copy. Inspect its units, orientation and actual geometry report.
+3. In the new **Model** project open **Options**. Move pan alone, return it to zero, then move tilt and try both together. The yoke carries the holder while panning. Tilt rotates only the holder relative to the yoke. Compare the model with the measurements below.
 
-   ![A STEP report establishes geometry and any inferred articulation separately.](assets/pan-tilt/import-step.jpg)
+   ![The reimported robot exposes both joint sliders and a nonzero test pose.](assets/pan-tilt/current-import-model.jpg)
 
-3. Read the proposed joint description in Model or Files. STEP contains no native feature history or authoritative robot joint tree: compare each proposal with the known pan/tilt table before confirming.
+| Joint | Parent → child | CAD axis and world height | URDF joint axis and origin in the parent | Limits |
+| --- | --- | --- | --- | --- |
+| pan | base → pan_yoke | +Z, 38 mm | (0, 0, 1) at (0, 0, 0.038) m | ±30° or ±0.523599 rad |
+| tilt | pan_yoke → pen_holder | −Y, 61 mm | (−1, 0, 0) at (0, 0, 0.023) m | ±20° or ±0.349066 rad |
 
-   ![Do not confirm a guessed STEP articulation merely because its solids look correct.](assets/pan-tilt/import-step-review.jpg)
+The second origin is **23 mm above its parent**, giving 38 + 23 = 61 mm in the assembled home pose. The export maps CAD coordinates into URDF coordinates as (Y, −X, Z − root height), then converts millimetres to metres. Consequently the CAD tilt axis −Y appears as URDF −X. The CAD paper plane at X = 100 mm becomes Y = −0.100 m in the portable frame.
 
-A STEP import that has no valid two-axis articulation is still a useful geometry
-copy. Correct or author the supported joint source before claiming equivalence;
-use the portable URDF route when your goal is the known articulation.
+## Import the STEP assembly
 
-## Do it yourself: loose designed parts
-1. Choose **Loose parts**, upload pan-tilt-parts.zip, wait for checks and confirm mm for these course STLs. Read the density assumption.
+1. From **My robots → Import a design**, stay on **A CAD assembly** and choose the course STEP. Read the geometry and inference report. For this file select **+Z** as up, choose **Fixed base**, name the separate copy and complete the rights declaration. Choose **Create robot**.
 
-   ![Loose mesh units and estimated mass are explicit import inputs.](assets/pan-tilt/import-loose.jpg)
+   ![The STEP import panel reports what Studio could infer from the supplied solids.](assets/pan-tilt/current-import-step.jpg)
 
-2. Create a fixed-base copy and read CAD Assemble. Keep base in the root link; the yoke and holder need different links for independent motion.
+2. Open **Files → cad/joints.yaml** on the STEP copy. Compare each parent, child, axis, origin and travel limit against the two-row table above. STEP describes geometry. A relationship that Studio inferred from the shapes needs human review. Leave unresolved joints unconfirmed and use the URDF copy when you need the original articulation.
 
-   ![A loose-part tree begins without an accepted articulated placement.](assets/pan-tilt/assemble-tree.jpg)
+   ![The STEP copy's joint source shows the inferred arrangement that requires review.](assets/pan-tilt/current-import-step-review.jpg)
 
-3. Inspect a selected part’s feature list and residual move. Clear an import staging move before mating. Use actual bores/faces or source coordinates, not feature IDs copied from a different mesh.
+## Work with individual parts
 
-   ![Residual moves apply after mates and can offset an otherwise solved part.](assets/pan-tilt/assemble-part.jpg)
+1. To study one mesh **inside beitlab CAD**, create a spare empty CAD project. Extract **base.stl** from the printable ZIP. Drag it onto the inner editor canvas and choose **Fit**. The Browser gains a body and the timeline gains an **Import** feature. The source mesh gives you triangles, while the native reference in chapter 4 gives you the dimensioned features.
 
-This optional mesh exercise deliberately stops at placement review. The yoke's
-small bores and the holder's guided insert are not a complete pair of concentric
-shaft interfaces: do not invent a mate to an absent bearing. Use the native
-feature source or the portable URDF for the exact course tree. If you complete a
-new assembly, its actual placements, connected links and reviewed joints need
-explicit save, joint confirmation and Model checks. An uploaded mesh alone cannot
-supply that evidence.
+   ![The actual course base STL appears as a body and an Import feature in the editor.](assets/pan-tilt/current-editor-import.jpg)
 
-## Repeat with Beitlab AI
+2. To assemble all three files as a **Studio loose-parts project**, start again at **My robots → Import a design**, select **Loose parts** and choose the whole printable ZIP. The importer accepts STEP, STL or OBJ parts. For these STLs check **mm** and read the density used for the mass estimate. Choose **Fixed base**, give the copy a separate name, complete the rights declaration and choose **Create robot**.
 
-> Review this pan-tilt import against the course's native three-part/two-joint
-> source. State the actual units, source rights, purchased-vs-printable geometry,
-> base type, inferred joints and missing information. Preserve imported originals.
-> Check the CAD pan +Z / ±30°, tilt −Y / ±20° and the corresponding transformed URDF axes and the 0.038/0.023 metre origins. Leave joint
-> confirmation to me. Do not claim that STEP recovers sketch history or that an
-> imported simulation actuator can command MG90S PWM.
+   ![The loose-parts import report lists the three course parts and their import assumptions.](assets/pan-tilt/current-import-loose.jpg)
 
-Use the same dimensions, sources and checks as the manual route. Read the proposed
-file in the central review, compare the whole file as well as the diff, keep only
-the intended changes, and use **Apply what I kept** yourself. Then perform the
-same saved build or test. A reply alone is not an executed result.
+3. In the new project's **CAD** stage inspect the **Assemble** tree in **Options**. Keep the base in the root link. For an articulated rebuild the yoke and the holder would each need their own link and one parent. The imported parts begin with their staging arrangement.
 
-Next: [make the two-servo control bench](06-control.md).
+   ![The loose-parts project has a placement tree for the three imported STLs.](assets/pan-tilt/current-assemble-tree.jpg)
+
+4. Select **pen_holder**. Inspect its available features and residual move before creating any mate. A concentric mate aligns two real axes and may still allow sliding or turning. A residual move acts after the mates. For this study, stop at inspection. Use the known native or URDF joint origins for the course movement tests.
+
+   ![The selected imported pen holder exposes its features and residual placement controls.](assets/pan-tilt/current-assemble-part.jpg)
+
+## Repeat the import review with Beitlab AI
+
+1. Repeat the same file import in a separately named project and open **Beitlab AI** in the imported copy. Use the prompt below. Compare the reply with the actual report, source and sliders. If the agent proposes a correction, inspect the diff, keep only verified changes, apply and rebuild **Model**. As the file owner, make the source-rights declaration and joint-confirmation decisions yourself. [Review an AI proposal](README.md#review-an-ai-proposal)
+
+   ![A draft asks the agent to audit the URDF copy's saved joints and mark inferred values.](assets/pan-tilt/current-import-brief.jpg)
+
+> Read the import report and the saved model. List each link, joint, parent, child, axis and limits. Compare pan and tilt with the course URDF. Flag any inferred value. Leave source rights, fixed base and joint confirmation for me.
+
+Import succeeds when the checks finish and you can explain the dimensions or joint behavior the chosen format preserved. A simulation pose exercises a mathematical model. Servo commands, pen pressure and the physical drawing still need hardware qualification.
+
+[Make the two-servo control bench](06-control.md)

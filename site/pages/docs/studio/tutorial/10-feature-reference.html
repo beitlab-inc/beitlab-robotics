@@ -1,6 +1,6 @@
 <!--meta
-title: 10. Studio feature reference for the pan–tilt course · Beitlab Studio
-description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+title: 10. Find the right Studio tool · Beitlab Studio
+description: 10. Find the right Studio tool. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -33,616 +33,320 @@ section: docs
 .studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
 </style>
 <div class="studio-course">
-<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="09-cad-recipes.html">← Previous</a><a href="index.html">Course contents</a><a href="11-hardware.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/10-feature-reference.md">Markdown source</a></nav><h1>10. Studio feature reference for the pan–tilt course</h1>
-<p>Use this as an index while following the two-MG90S pan–tilt pen course. The tutorial project exercises
-CAD, Model, Files and scoped control-model experiments. Other capabilities depend
-on the chosen robot, account role, model bindings and available compute. A hidden,
-disabled or unsupported action is not made available merely by asking AI.</p>
-<h2 id="home-and-navigation">Home and navigation</h2>
+<h1>10. Find the right Studio tool</h1>
+<p>Begin with the result you want. To make the pen sleeve longer, edit a feature <strong>inside beitlab CAD</strong>. To check the robot built from that saved feature, run <strong>Build CAD</strong> or <strong>Build model</strong> <strong>in Studio</strong>. To see whether the new model follows a square, open its <strong>Control</strong> experiment. Each works on a different part of the same private project.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Feature / where</th>
-<th>How to use it; what to expect</th>
+<th>I want to…</th>
+<th>Start here</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>My robots</td>
-<td>Resume an owned project; check its name before editing</td>
+<td>Make a solid, add a hole or turn a part into a moving component</td>
+<td><a href="{{root}}docs/studio/tutorial/02-cad.html">CAD design</a> · <a href="{{root}}docs/studio/tutorial/03-assembly-model.html">Assembly</a></td>
 </tr>
 <tr>
-<td>Idea box</td>
-<td>Describe task, dimensions and known parts; submitting starts AI work</td>
+<td>Draw a measured profile, make an extrusion or practise camera controls</td>
+<td><a href="{{root}}docs/studio/tutorial/09-cad-recipes.html">CAD practice</a> · <a href="{{root}}docs/studio/tutorial/01-start.html">Camera exercise</a></td>
 </tr>
 <tr>
-<td>Build manually</td>
-<td>Create a private beitlab CAD project and begin without an AI message</td>
+<td>Edit a file, compare two revisions or add purchased servos</td>
+<td><a href="{{root}}docs/studio/tutorial/04-files.html">Files, dimensions and history</a></td>
 </tr>
 <tr>
-<td>More ways to start</td>
-<td>Reveal the remaining supported start choices</td>
+<td>Bring in an existing part or an articulated robot, or send someone the printable files</td>
+<td><a href="{{root}}docs/studio/tutorial/05-import.html">Import and export</a></td>
 </tr>
 <tr>
-<td>Example preview</td>
-<td>Orbit, zoom, fit and inspect before Create; preview alone makes no project</td>
+<td>Turn paper coordinates into servo angles or compare saved runs</td>
+<td><a href="{{root}}docs/studio/tutorial/06-control.html">Create the controller</a> · <a href="{{root}}docs/studio/tutorial/07-experiments.html">Run experiments</a> · <a href="{{root}}docs/studio/tutorial/08-analysis-simulation.html">Analyse shapes</a></td>
 </tr>
 <tr>
-<td>Example copy</td>
-<td>Explicitly create a private copy; later changes belong to its own history</td>
-</tr>
-<tr>
-<td>Balance representation</td>
-<td>Choose the available simulation baseline or mechanical-detail example deliberately</td>
-</tr>
-<tr>
-<td>Advanced examples</td>
-<td>Inspect arm, hand, humanoid and mobile mechanisms; their mechanical drafts retain open qualification</td>
-</tr>
-<tr>
-<td>Simulator references</td>
-<td>Import pinned SO-101 or TurtleBot3 models; read license and read-only source restrictions</td>
-</tr>
-<tr>
-<td>Import a design</td>
-<td>Review a STEP, URDF ZIP or loose-parts report before creating a copy</td>
-</tr>
-<tr>
-<td>Continue</td>
-<td>Return to the last project/next useful action when offered</td>
-</tr>
-<tr>
-<td>Getting started / tour</td>
-<td>Read, skip, resume or replay navigation guidance; progress is browser/account scoped</td>
-</tr>
-<tr>
-<td>Command search</td>
-<td>Find navigation/actions from the top bar; F1 is shown where supported</td>
-</tr>
-<tr>
-<td>All tools</td>
-<td>Reveal stages outside the short stage row</td>
-</tr>
-<tr>
-<td>Options</td>
-<td>Show the active stage's parameters, files, view settings and checks</td>
-</tr>
-<tr>
-<td>Account menu</td>
-<td>My robots, My boards, documentation, account functions and sign out</td>
-</tr>
-<tr>
-<td>Theme</td>
-<td>Choose available system/light/dark appearance; does not change geometry</td>
-</tr>
-<tr>
-<td>Phone drawers</td>
-<td>Open/close chat and Options to recover canvas space</td>
+<td>Qualify hardware or structure a class exercise</td>
+<td><a href="{{root}}docs/studio/tutorial/11-hardware.html">Hardware</a> · <a href="{{root}}docs/studio/tutorial/12-teaching.html">Teaching</a></td>
 </tr>
 </tbody></table></div>
-<h2 id="project-stages-and-source">Project stages and source</h2>
+<h2 id="the-native-cad-editor">The native CAD editor</h2>
+<p>The inner <strong>Model</strong>, <strong>Assemble</strong>, <strong>Inspect</strong>, <strong>Drawing</strong>, <strong>Render</strong> and <strong>Electronics</strong> tabs belong to the CAD editor. The Browser lists the document's bodies, sketches, components, joints and poses. The timeline records the ordered construction steps. A computer screen can show the ribbon; a narrower view groups tools in menus.</p>
+<h3 id="build-and-modify-solids">Build and modify solids</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Feature / where</th>
-<th>How to use it; what to expect</th>
+<th>Tool</th>
+<th>What to select or enter</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Overview</td>
-<td>Read project summary and the next useful action</td>
+<td>Library</td>
+<td>Insert a Box or Cylinder, then set its dimensions. The manual pen uses these primitive solids as stock and cutting tools.</td>
 </tr>
 <tr>
-<td>Design loop</td>
-<td>Inspect change impact and stale stages before rerunning checks</td>
+<td>Select, Move, Turn</td>
+<td>Pick a body. Use the axes and numeric fields to place it relative to the model origin. Check both the direction and the unit before accepting.</td>
 </tr>
 <tr>
-<td>Requirements</td>
-<td>Record task, dimensions and constraints; leave unknown measurements explicit</td>
+<td>Sketch (K), origin plane or planar face</td>
+<td>Choose the plane on which to draw. The positive normal is +Z for XY, −Y for XZ and +X for YZ. An offset is measured along that normal.</td>
 </tr>
 <tr>
-<td>Electronics</td>
-<td>Declare the actual compute brain, sensors, actuators and power assumptions</td>
+<td>Line, rectangle, circle, arc, ellipse, slot, polygon, spline</td>
+<td>Build a profile from sketch entities. Close the perimeter if you want a solid extrusion. Use construction lines to locate geometry.</td>
 </tr>
 <tr>
-<td>Device library</td>
-<td>Read typed capabilities and cited mechanical/electrical facts</td>
+<td>Sketch dimensions, constraints and snap</td>
+<td>Dimension a line, radius or separation. Horizontal, vertical, coincident and other available relationships restrict motion. Read the degrees of freedom while editing.</td>
 </tr>
 <tr>
-<td>Custom device</td>
-<td>Declare missing hardware and inspect its generated self-test requirements</td>
+<td>Sketch palette</td>
+<td>Toggle grid, snap, points, dimensions, constraints and projected geometry. <strong>Find open ends</strong> helps you locate gaps in a profile.</td>
 </tr>
 <tr>
-<td>CAD</td>
-<td>Author parts, assembly and purchased-hardware placement</td>
+<td>Finish sketch, Extrude (E)</td>
+<td>Finish the sketch, pick a closed region, set direction and distance, then choose the solid operation. A cut needs existing material along its path.</td>
 </tr>
 <tr>
-<td>Model</td>
-<td>Build the joint tree and URDF/MJCF; inspect frames, mass and motion</td>
+<td>Revolve, Loft, Sweep</td>
+<td>Revolve a section about an axis, connect profiles on different planes or move a profile along a path. Selection order matters for Loft.</td>
 </tr>
 <tr>
-<td>Analysis</td>
-<td>Run supported dynamics/checks; read per-check scope and unsupported cases</td>
+<td>Push/pull, Offset face, Shell</td>
+<td>Select the target face. Move it, offset it along its normal or pick a face to leave open in a hollow body.</td>
 </tr>
 <tr>
-<td>Simulate</td>
-<td>Explicitly start the available physics session or supported task mode</td>
+<td>Combine, Split body</td>
+<td>For Combine choose the target, tool bodies and Join, Cut or Intersect. For Split choose the cutting face or plane.</td>
 </tr>
 <tr>
-<td>Control</td>
-<td>Define functions and components, inspect model support, run scoped tests</td>
+<td>Hole, Fillet, Chamfer</td>
+<td>Place a hole on a flat face. Select edges for a radius or a bevel. Check the result at the size you entered.</td>
 </tr>
 <tr>
-<td>Build guide</td>
-<td>Read parts, assembly/bring-up tasks and open work for the real build</td>
+<td>Construct, Plane, Pattern, Mirror</td>
+<td>Create a plane, axis or point for later features. Repeat a body with a count and spacing or mirror it across a plane.</td>
 </tr>
 <tr>
-<td>Firmware</td>
-<td>Generate supported source from qualified inputs, then compile</td>
+<td>Canvas, Decal, Gear, Mount</td>
+<td>Put an image on a plane for tracing or on a face as a decal. The gear and mount tools provide their own size and placement inputs.</td>
 </tr>
 <tr>
-<td>Deploy</td>
-<td>Read readiness and physical deployment gates</td>
-</tr>
-<tr>
-<td>Lessons</td>
-<td>Follow available guided exercises; teacher locks may limit which answers AI can provide</td>
-</tr>
-<tr>
-<td>Files</td>
-<td>Browse the single project tree and edit supported source</td>
-</tr>
-<tr>
-<td>Logs</td>
-<td>Search/filter recorded activity and open its associated result</td>
-</tr>
-<tr>
-<td>History</td>
-<td>Read saved edits, runs and versions with their original inputs</td>
-</tr>
-<tr>
-<td>Versions</td>
-<td>Name a checkpoint and read its actual readiness/blockers</td>
-</tr>
-</tbody></table></div>
-<h2 id="cad-sketch-and-feature-tools">CAD sketch and feature tools</h2>
-<p>beitlab CAD stores the editable timeline in <code>cad/bettercad.json</code>. Use <strong>Browser</strong> to find bodies, sketches, components and joints. Hover over a timeline icon for its name and operation; double-click to edit it.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Feature</th>
-<th>How to use it</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Sketch</td>
-<td>Choose a flat face or origin plane. In Browser, right-click a plane and use its Sketch command</td>
-</tr>
-<tr>
-<td>XY / XZ / YZ</td>
-<td>Use the named principal plane or an offset plane. Their positive normals are +Z, −Y and +X</td>
-</tr>
-<tr>
-<td>Rectangle / circle / line / slot / polygon</td>
-<td>Sketch the profile, enter its dimensions and close the outline before extruding</td>
-</tr>
-<tr>
-<td>Dimensions and constraints</td>
-<td>Set exact lengths, diameters and supported geometric relationships; inspect the remaining degrees of freedom</td>
-</tr>
-<tr>
-<td>Finish sketch</td>
-<td>Accept the profile and return to the solid tools</td>
-</tr>
-<tr>
-<td>Extrude</td>
-<td>Pick a closed region, enter Distance and choose New body, Join, Cut or Intersect</td>
-</tr>
-<tr>
-<td>Profile / direction / extent</td>
-<td>Check the selected region, side and termination in the extrusion panel</td>
-</tr>
-<tr>
-<td>Revolve</td>
-<td>Spin a planar section about a selected axis</td>
-</tr>
-<tr>
-<td>Loft / sweep</td>
-<td>Connect sections or move one profile along a path</td>
-</tr>
-<tr>
-<td>Fillet / chamfer</td>
-<td>Select intended edges and inspect the preview before accepting the size</td>
-</tr>
-<tr>
-<td>Plane / Construct</td>
-<td>Make a reference for sketches away from the origin</td>
-</tr>
-<tr>
-<td>Pattern / Mirror</td>
-<td>Repeat geometry with declared spacing, count or symmetry plane</td>
-</tr>
-<tr>
-<td>Undo / redo</td>
-<td>Revisit the last model edit</td>
-</tr>
-<tr>
-<td>Timeline rollback</td>
-<td>Step back to inspect the result at an earlier feature. Return to the end before checking the final assembly</td>
-</tr>
-<tr>
-<td>Parameters</td>
-<td>Name a dimension, use it in an expression and inspect dependent features after a change</td>
+<td>Parameters, timeline, Undo and Redo</td>
+<td>Use named sizes and expressions where the field accepts them. Double-click a feature to edit it. Moving along the timeline shows intermediate geometry. Return to the end to inspect the final solid.</td>
 </tr>
 <tr>
 <td>Save</td>
-<td>Commit the current beitlab CAD model to the Studio project</td>
-</tr>
-<tr>
-<td>Show built CAD / Build CAD</td>
-<td>Inspect the last server result or rebuild the saved source</td>
-</tr>
-<tr>
-<td>Files</td>
-<td>Read the saved beitlab CAD source, add a change note and compare history</td>
+<td>Focus the inner editor and use <strong>Ctrl+S</strong> or <strong>⌘S</strong>. Studio commits <code>cad/bettercad.json</code> and any referenced assets together. <strong>History</strong> identifies the saved revision.</td>
 </tr>
 </tbody></table></div>
-<h2 id="assembly-and-3d-inspection">Assembly and 3D inspection</h2>
+<h3 id="assemble-and-inspect-in-the-editor">Assemble and inspect in the editor</h3>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-reference-assemble.jpg" aria-label="Open screenshot: The native Assemble ribbon shows Component, Joint, Rigid group, Save pose, Drive link, Clashes and Sweep."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-reference-assemble.jpg" alt="The native Assemble ribbon shows Component, Joint, Rigid group, Save pose, Drive link, Clashes and Sweep." loading="lazy" decoding="async"></a><figcaption>The native Assemble ribbon shows Component, Joint, Rigid group, Save pose, Drive link, Clashes and Sweep.</figcaption></figure>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Feature</th>
+<th>Tool</th>
+<th>Try it on the pen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Component</td>
+<td>Group bodies that move together. The tilt servo case belongs to the yoke component. Unassigned bodies form the base link in this course.</td>
+</tr>
+<tr>
+<td>Joint</td>
+<td>Pick a parent and moving child. Set the axis, origin and limits. The pen uses two <strong>Hinge</strong> joints. A slider gives linear travel, a wheel continuous rotation and a fixed joint a rigid connection.</td>
+</tr>
+<tr>
+<td>Rigid group, Drive link</td>
+<td>Group parts with a fixed relationship or couple available joint motion. Independent pan and tilt each retain their own joint.</td>
+</tr>
+<tr>
+<td>Save pose, Sweep, Clashes</td>
+<td>Store a named configuration, move through available travel and inspect possible intersections. Restore <strong>Home</strong> before comparing geometry at rest.</td>
+</tr>
+<tr>
+<td>View cube, Fit, named views</td>
+<td>Click a face of the cube for a principal view, use <strong>Fit</strong> to frame the bodies and save a repeatable camera angle. Shift + left-drag orbits, right/middle-drag pans and the wheel zooms.</td>
+</tr>
+<tr>
+<td>Measure, Section</td>
+<td>Pick geometry to measure a length, gap or angle. Move a section through the sleeve to see the bore.</td>
+</tr>
+<tr>
+<td>Overhangs, Thin walls</td>
+<td>Inspect the model using the editor's print checks and selected settings. Verify a real print independently.</td>
+</tr>
+</tbody></table></div>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-reference-inspect.jpg" aria-label="Open screenshot: Native Inspect opens measurement, section, overhang, thin-wall and clash controls."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-reference-inspect.jpg" alt="Native Inspect opens measurement, section, overhang, thin-wall and clash controls." loading="lazy" decoding="async"></a><figcaption>Native Inspect opens measurement, section, overhang, thin-wall and clash controls.</figcaption></figure>
+<h3 id="drawings-renders-and-exchanged-files">Drawings, renders and exchanged files</h3>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-reference-drawing.jpg" aria-label="Open screenshot: Drawing offers a new sheet, a sheet for every part or a drawing from sketches."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-reference-drawing.jpg" alt="Drawing offers a new sheet, a sheet for every part or a drawing from sketches." loading="lazy" decoding="async"></a><figcaption>Drawing offers a new sheet, a sheet for every part or a drawing from sketches.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Workspace or command</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Drawing</td>
+<td>Start a sheet with <strong>New drawing</strong>, <strong>Every part</strong> or <strong>From sketches</strong>. Place and dimension the required views. A drawing sheet documents the part.</td>
+</tr>
+<tr>
+<td>Render</td>
+<td>Compose a visual representation of the model. Keep engineering dimensions and joint verification with the features and model reports.</td>
+</tr>
+<tr>
+<td>Electronics in the editor</td>
+<td>Opens the editor's electronics design workspace. Use the outer Studio <strong>Electronics</strong> stage for the robot's declared board, sensors, actuators and resources.</td>
+</tr>
+<tr>
+<td>Import STL, STEP or 3MF</td>
+<td>Drag a supported geometry file onto the editor or use its import command. Look for the resulting <strong>Import</strong> step and body in the Browser.</td>
+</tr>
+<tr>
+<td>Import as a reference</td>
+<td>Add geometry for positioning or checking another part. Inspect the owning component and the result of a Studio CAD build when classifying course hardware.</td>
+</tr>
+<tr>
+<td>Editor Export</td>
+<td>Choose the bodies, format and available resolution. The dialog offers STL, 3MF, STEP, GLB/glTF and URDF according to the selection. Use the course's <strong>Studio Model → Download URDF ZIP</strong> for the tested robot-tree round trip.</td>
+</tr>
+</tbody></table></div>
+<h2 id="studio-home-project-stages-and-results">Studio home, project stages and results</h2>
+<p>The outer Studio stage bar changes the project task. <strong>Options</strong> changes with the selected stage. <strong>All tools</strong> exposes stages outside the short bar. Use <strong>Search commands…</strong> or <strong>F1</strong> to look for an action, and close chat or Options to reclaim canvas space on a phone.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Where</th>
 <th>How to use it</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>New component</td>
-<td>Group the bodies that must move together. Ungrouped bodies belong to the fixed base in the course</td>
+<td>My robots, Build manually</td>
+<td>Name a private project with <strong>beitlab CAD</strong> and resume it from this page. An idea typed into the home input goes to AI when you send it.</td>
 </tr>
 <tr>
-<td>Joint</td>
-<td>Select the component that moves, its parent, joint kind, axis, origin and limits</td>
+<td>Example preview, Create</td>
+<td>Inspect a reference example, then create your own editable copy. Read the description and source licence for the chosen balance, arm, humanoid, vehicle or simulator example.</td>
 </tr>
 <tr>
-<td>World hinge origin</td>
-<td>Define the axis in world coordinates at the home pose. The pen example uses Z 38 and Z 61 mm</td>
+<td>Import a design</td>
+<td>Start a new robot from a STEP assembly, a URDF ZIP or loose parts. Review units, warnings, orientation, base type and source rights at the importer.</td>
 </tr>
 <tr>
-<td>Fixed joint</td>
-<td>Connect bodies rigidly</td>
+<td>Getting started, account menu</td>
+<td>Replay the Studio tour, find the documentation, return to projects or boards and manage account preferences.</td>
 </tr>
 <tr>
-<td>Revolute joint</td>
-<td>Rotate around an axis with angular travel</td>
+<td>Overview, design loop</td>
+<td>Read project status, inspect affected stages and find the next saved input or check.</td>
 </tr>
 <tr>
-<td>Prismatic joint</td>
-<td>Translate along an axis with linear travel</td>
+<td>Requirements, Electronics</td>
+<td>Record the task and limits, then choose an actual brain, sensors, actuators and resources. The device library provides evidence. A custom device needs its own identification and checks.</td>
 </tr>
 <tr>
-<td>Link/root tree</td>
-<td>Keep one connected root and one parent per child for Model</td>
+<td>CAD, Show built CAD, Build CAD</td>
+<td>Switch from the live editor to server-built results. Rebuild the saved source and read the terminal check status and run output.</td>
 </tr>
 <tr>
-<td>Assemble mode</td>
-<td>Edit imported loose-part placements in <code>cad/assembly.yaml</code></td>
+<td>Built CAD Options</td>
+<td>Inspect designed and purchased parts. Explode the view, select an X/Y/Z section, toggle standard parts or change available detail settings.</td>
 </tr>
 <tr>
-<td>Concentric mate</td>
-<td>Align axes; alone can leave slide/turn freedom</td>
+<td>Built CAD exports</td>
+<td><strong>Download STEP</strong> exports the full solids. <strong>Download printable parts (ZIP)</strong> packages designed parts. Use individual STL downloads where shown.</td>
 </tr>
 <tr>
-<td>Coincident/offset mate</td>
-<td>Align faces or establish a controlled separation</td>
+<td>Imported loose-parts Assemble</td>
+<td>Work with detected faces, axes, links and residual placement. Concentric mates align axes, coincident/offset mates position faces and angular mates set orientation. Save the placement and review joint intent.</td>
 </tr>
 <tr>
-<td>Angle mate</td>
-<td>Resolve remaining placement turn; not the moving joint's range</td>
+<td>Model, Build model</td>
+<td>Build the connected tree and inspect its root, joints, transforms and mass data. Use the pose sliders, frames, zero pose or sweep. <strong>Stop at collisions</strong> is a browser pose guard with exclusions for adjacent or rigid parts.</td>
 </tr>
 <tr>
-<td>Move/rotate gizmo</td>
-<td>Adjust residual placement after mates; inspect local frame</td>
+<td>Model export</td>
+<td><strong>Download URDF ZIP</strong> includes the robot description and meshes relative to it. Read the warnings and units before using it elsewhere.</td>
 </tr>
 <tr>
-<td>Joint confirmation</td>
-<td>A human checks imported joint intent; AI leaves proposed joints unconfirmed</td>
+<td>Files, Save (commit)</td>
+<td>Open an editable relative path or choose <strong>New file</strong>. Add a change note and save. Generated results and imported originals can be inspected at their permitted locations. Keep edits across a conflict by copying your draft, reopening the latest source and reconciling it.</td>
 </tr>
 <tr>
-<td>Orbit / zoom / fit</td>
-<td>Inspect the view; these do not edit CAD source</td>
+<td>History, Versions</td>
+<td>Expand a History entry for the exact diff. In <strong>Versions → Options</strong>, enter a name and notes and choose <strong>Make version</strong> to identify a complete project checkpoint.</td>
 </tr>
 <tr>
-<td>Exploded view</td>
-<td>Separate display positions for understanding assembly</td>
+<td>Project ZIP, Git bundle</td>
+<td>Download the current project snapshot or its Git history when those export choices are offered. These are project backups. The model importer expects its own STEP, URDF or loose-parts input.</td>
 </tr>
 <tr>
-<td>Section X/Y/Z</td>
-<td>Reveal interior geometry without cutting the saved solids</td>
+<td>Analysis, Simulate</td>
+<td>Inspect available model checks, frames and numerical evidence. Start a supported simulation mode and distinguish a browser preview from a recorded run.</td>
 </tr>
 <tr>
-<td>Show standard parts</td>
-<td>Toggle display of purchased geometry; classification and BOM remain</td>
+<td>Control, Engineering details</td>
+<td>Define a robot function or describe existing control. Inspect components, ports, units, resources and missing model bindings. Changes are reviewed before they become project source.</td>
 </tr>
 <tr>
-<td>Auto / Full detail</td>
-<td>Choose display fidelity; exports and checks use original geometry</td>
+<td>Tests, Run test</td>
+<td>Select a named supported test, verify the inputs and run it against the saved architecture. The course's circle and square experiments exercise a servo response model.</td>
 </tr>
 <tr>
-<td>Spinner / activity label</td>
-<td>Indicates a pending job; read terminal status for its outcome</td>
+<td>Experiments, Plots, Logs, Specifications</td>
+<td>Open a saved run, inspect target and response, read process output and identify its exact settings. Use optional metrics and parameter columns to compare recorded runs.</td>
 </tr>
 <tr>
-<td>Model sliders</td>
-<td>Explore kinematics within recorded joint limits</td>
+<td>Controller lab, training, evaluation</td>
+<td>Where supported, design controllers, run software-in-the-loop, configure policies and inspect training/evaluation records. They have separate configuration, compute and evidence requirements.</td>
 </tr>
 <tr>
-<td>Stop at collisions</td>
-<td>Browser pose guard, with adjacent/rigid exclusions and bounded coverage; not hardware protection</td>
+<td>Build guide, Firmware, Deploy, My boards</td>
+<td>Review physical assumptions, compile supported firmware and inspect board or deployment gates. The course hardware chapter covers what must be measured before physical motion.</td>
 </tr>
 <tr>
-<td>Zero pose / sweep</td>
-<td>Use the available pose actions and inspect guard feedback</td>
-</tr>
-<tr>
-<td>Frames / centres of mass</td>
-<td>Inspect coordinate conventions and model properties where offered</td>
+<td>Lessons and teaching</td>
+<td>Work through guided steps, replay checks and inspect permitted progress. Roles and lesson settings control who can review or supply answers.</td>
 </tr>
 </tbody></table></div>
-<h2 id="exports-and-file-changes">Exports and file changes</h2>
+<h2 id="beitlab-ai-in-a-private-project">Beitlab AI in a private project</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Feature</th>
-<th>Procedure / distinction</th>
+<th>Action</th>
+<th>What you do</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Download STEP</td>
-<td>Export the exact built CAD assembly; no native feature history</td>
+<td>Choose Learn, Build for me or Expert</td>
+<td>Ask for one hint, a complete reviewable proposal or a narrow technical question. Attach the relevant project stage or saved file context.</td>
 </tr>
 <tr>
-<td>Printable parts ZIP</td>
-<td>Export designed printable parts; purchased motors/fasteners stay excluded</td>
+<td>Add reference images</td>
+<td>Paste or attach supported PNG/JPEG references. Inspect the thumbnails, remove unintended images and state the dimensions in your message.</td>
 </tr>
 <tr>
-<td>Individual STL</td>
-<td>Download a part mesh; verify mm for these CAD exports</td>
+<td>Sessions and summary</td>
+<td>Switch conversations within the project. Review and update a compacted summary when a long exchange needs corrected context.</td>
 </tr>
 <tr>
-<td>Download URDF ZIP</td>
-<td>Export successful model with portable mesh paths and provenance</td>
+<td>Watch tool activity</td>
+<td>Read the actual try/check outcome and the resulting proposed files. A CAD try uses typed edits and the kernel before the reviewed candidate reaches your saved source.</td>
 </tr>
 <tr>
-<td>Project ZIP</td>
-<td>Keep a snapshot of the project's current files</td>
+<td>Review, Keep/Reject, Apply what I kept</td>
+<td>Read each file and its diff. Keep or reject individual changes or the whole file. Apply the set you chose and run the same checks as on the manual route.</td>
 </tr>
 <tr>
-<td>Git bundle</td>
-<td>Keep project history for external use; not required for the browser lesson</td>
+<td>Ask Beitlab AI on a diagnostic</td>
+<td>Open the failed run, read its output and use the help action to attach the relevant context. Read suggested messages before sending them.</td>
 </tr>
 <tr>
-<td>New file</td>
-<td>Give a supported relative path, then save its content</td>
-</tr>
-<tr>
-<td>Save (commit)</td>
-<td>Persist source with a change note and new revision</td>
-</tr>
-<tr>
-<td>Discard unsaved file changes</td>
-<td>Reopen a file and confirm the discard prompt; not a rollback of a saved commit</td>
-</tr>
-<tr>
-<td>Requirements Revert</td>
-<td>Drop unsaved form changes using the Requirements form control</td>
-</tr>
-<tr>
-<td>Read-only file</td>
-<td>Follow the generating source instead of editing outputs/import originals</td>
-</tr>
-<tr>
-<td>Stale badge</td>
-<td>Result inputs differ from current saved inputs; rerun affected work</td>
-</tr>
-<tr>
-<td>Conflict/reload</td>
-<td>Review the latest saved version before reapplying your draft</td>
+<td>Usage, credits and billing</td>
+<td>Inspect your allowance and account environment. Each refused AI spending attempt brings back the credit-options dialog. <strong>Continue manually</strong> keeps the project available. A sandbox checkout uses test payments.</td>
 </tr>
 </tbody></table></div>
-<h2 id="beitlab-ai">Beitlab AI</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Feature</th>
-<th>Procedure / distinction</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Learn</td>
-<td>Ask for concepts, predictions and hints; some lesson steps remain yours</td>
-</tr>
-<tr>
-<td>Build for me</td>
-<td>Request complete proposals, then inspect their concrete changes</td>
-</tr>
-<tr>
-<td>Expert</td>
-<td>Ask focused questions and narrow edits</td>
-</tr>
-<tr>
-<td>Session list</td>
-<td>Keep separate conversations within one robot</td>
-</tr>
-<tr>
-<td>Session summary</td>
-<td>Read/edit the summary used when a long conversation is compacted</td>
-</tr>
-<tr>
-<td>File context</td>
-<td>Save your work and open the relevant file before asking about it</td>
-</tr>
-<tr>
-<td>Image attachment / clipboard paste</td>
-<td>Add supported PNG/JPEG references; inspect thumbnails and remove mistakes</td>
-</tr>
-<tr>
-<td>Image limits</td>
-<td>Up to two images, 3 MiB each; a picture does not supply exact CAD dimensions</td>
-</tr>
-<tr>
-<td>Thinking/tool steps</td>
-<td>Inspect ongoing tool work and errors; activity is not completion</td>
-</tr>
-<tr>
-<td>Temporary try</td>
-<td>Agent may test proposed inputs without committing them</td>
-</tr>
-<tr>
-<td>Proposed-file list</td>
-<td>Open each file in the central review</td>
-</tr>
-<tr>
-<td>Keep/Reject change</td>
-<td>Select individual intended changes</td>
-</tr>
-<tr>
-<td>Keep/Reject file</td>
-<td>Decide a whole proposed file after reading it</td>
-</tr>
-<tr>
-<td>Previous/next review file</td>
-<td>Walk through a multi-file proposal before applying</td>
-</tr>
-<tr>
-<td>Apply</td>
-<td>Commit only kept changes and run selected follow-up stages</td>
-</tr>
-<tr>
-<td>Reject all</td>
-<td>Leave the saved project unchanged by that proposal</td>
-</tr>
-<tr>
-<td>Ask Beitlab AI on an error</td>
-<td>Attach that run's diagnostic context to a help request</td>
-</tr>
-<tr>
-<td>Suggested messages</td>
-<td>Often prepare a draft; read it before explicitly sending</td>
-</tr>
-<tr>
-<td>Usage / allowance</td>
-<td>Read account usage and limits; a chat mode does not bypass them</td>
-</tr>
-</tbody></table></div>
-<h2 id="control-experiments-and-account-tools">Control, experiments and account tools</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Feature</th>
-<th>Procedure / distinction</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Define a function</td>
-<td>Name what the robot should do before choosing implementation</td>
-</tr>
-<tr>
-<td>Describe existing control</td>
-<td>Declare provided loops/feedback without pretending their parameters are known</td>
-</tr>
-<tr>
-<td>Engineering details</td>
-<td>Inspect typed component graph, ports, resources and assumptions</td>
-</tr>
-<tr>
-<td>Component review</td>
-<td>Review explicit source changes before Keep changes</td>
-</tr>
-<tr>
-<td>Model support assessment</td>
-<td>Read missing adapters/parameters instead of inferring readiness</td>
-</tr>
-<tr>
-<td>Tests / Run test</td>
-<td>Execute one supported declared test on saved inputs</td>
-</tr>
-<tr>
-<td>Experiments</td>
-<td>Browse named tests and their latest stored result</td>
-</tr>
-<tr>
-<td>Plots</td>
-<td>Inspect target/response and choose a recorded signal with units</td>
-</tr>
-<tr>
-<td>Logs</td>
-<td>Read saved process output or open Run output</td>
-</tr>
-<tr>
-<td>Specifications</td>
-<td>Read the exact saved source/settings for the selected run</td>
-</tr>
-<tr>
-<td>More details</td>
-<td>Open metrics, parameters and stored output files</td>
-</tr>
-<tr>
-<td>Saved runs</td>
-<td>Browse readable dates/results and open an older execution</td>
-</tr>
-<tr>
-<td>Optional tracking columns</td>
-<td>Add parameter/metric columns when useful</td>
-</tr>
-<tr>
-<td>Compare</td>
-<td>Select recorded runs and inspect differences in inputs and evidence</td>
-</tr>
-<tr>
-<td>Controller lab / SIL</td>
-<td>Where supported, design controllers and run real model/scenario SIL; distinct from component bench evidence</td>
-</tr>
-<tr>
-<td>Training / policies</td>
-<td>Read setup, training and evaluation separately; no real GPU training is implied by a configuration</td>
-</tr>
-<tr>
-<td>My boards</td>
-<td>Claim/view supported boards and their current state</td>
-</tr>
-<tr>
-<td>Browser flashing</td>
-<td>Supported boards and browser protocols only; does not qualify wiring/motion</td>
-</tr>
-<tr>
-<td>Human terminal</td>
-<td>Owner-authorized human-only channel; not an agent shell</td>
-</tr>
-<tr>
-<td>Credits / billing</td>
-<td>Inspect the environment label and actual credit/payment capability</td>
-</tr>
-<tr>
-<td>Exhausted AI allowance</td>
-<td>Each refused AI-spending attempt opens the credit-options dialog again; dismiss it to keep working manually</td>
-</tr>
-<tr>
-<td>Sandbox purchase</td>
-<td>Test credits/test-card behavior is not live payment or funded production AI</td>
-</tr>
-<tr>
-<td>Teacher views</td>
-<td>Inspect permitted student work and lesson progress; not ownership of another student's design</td>
-</tr>
-<tr>
-<td>Example licenses</td>
-<td>Read actual source and redistribution terms before sharing copied assets</td>
-</tr>
-</tbody></table></div>
-<p>For a tool's engineering scope, trust its current diagnostic and saved result.
-ROS 2 Studio bridging, automatic parametric rebuilding of arbitrary imported meshes,
-general-purpose CAD constraints, public signup/wallet enforcement and unrestricted
-robot deployment must not be inferred from these reference entries. The
-<a href="11-hardware.html">hardware lesson</a> explains the boundary after simulation.</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="09-cad-recipes.html">← Previous</a><a href="index.html">Course contents</a><a href="11-hardware.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/10-feature-reference.md">Markdown source</a></nav>
+<p>The illustrated review covers proposed files, individual changes, applying and finding the saved commit. <a href="{{root}}docs/studio/tutorial/index.html#review-an-ai-proposal">Review an AI proposal</a></p>
+
+<nav class="course-nav" aria-label="Documentation"><a href="{{root}}docs/studio/tutorial/09-cad-recipes.html">← Previous</a><a href="{{root}}docs/studio/tutorial/index.html">Course contents</a><a href="{{root}}docs/studio/tutorial/11-hardware.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/10-feature-reference.md">Markdown source</a></nav>
 </div>

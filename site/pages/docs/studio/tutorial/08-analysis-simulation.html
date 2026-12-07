@@ -1,6 +1,6 @@
 <!--meta
-title: 8. Draw a circle and a square on upright paper · Beitlab Studio
-description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+title: 8. Make the pen follow a circle and a square · Beitlab Studio
+description: 8. Make the pen follow a circle and a square. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -33,143 +33,76 @@ section: docs
 .studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
 </style>
 <div class="studio-course">
-<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="07-experiments.html">← Previous</a><a href="index.html">Course contents</a><a href="09-cad-recipes.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/08-analysis-simulation.md">Markdown source</a></nav><h1>8. Draw a circle and a square on upright paper</h1>
-<p><strong>Goal:</strong> understand the complete movement chain and reproduce it in the supported
-Studio control experiment. Then use the same mapping when a physical driver and
-the mechanical pen fixture have been qualified. The actual ink drawing remains
-<strong>not verified on hardware</strong>.</p>
-<h2 id="set-up-the-geometry-before-writing-a-controller">Set up the geometry before writing a controller</h2>
-<p>Put the paper upright in a rigid holder,100 mm in front of the pan/tilt axis
-intersection O. At joint zero, the sliding pen centreline points along +X to the
-paper centre. Let U run along +Y and V along +Z on the page. Thus a point (U,V)
-is world (100,U,61+V) mm in the reference CAD.</p>
-<p>The picture is an ideal intersecting-axis model. Real horn offsets, a pen that
-is not coaxial with the holder, paper tilt and backlash need calibration. If the
-axes do not intersect on the pen centreline, use measured forward kinematics;
-do not treat a single centre-angle adjustment as a complete offset correction.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/pen-plane.svg" aria-label="Open screenshot: Side-view geometry of the sliding pen against upright paper"><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/pen-plane.svg" alt="Side-view geometry of the sliding pen against upright paper" loading="lazy" decoding="async"></a><figcaption>Side-view geometry of the sliding pen against upright paper</figcaption></figure>
-<p>For pan p and upward-positive tilt t, the pen's unit direction is:</p>
-<pre><code class="language-text">d = (cos(p) cos(t), sin(p) cos(t), sin(t))
-</code></pre>
-<p>Intersecting that ray with paper X=D gives the forward map. The inverse map tells
-us which two angles to command for a point on the paper:</p>
-<pre><code class="language-text">pan_rad  = atan2(U, D)
-tilt_rad = atan2(V, sqrt(D*D + U*U))
+<h1>8. Make the pen follow a circle and a square</h1>
+<p>Take a sheet of upright paper and mark a point 10 mm to the right of its centre. Your controller accepts two angles. What pair makes the pen point at that mark? You will calculate it, use the same calculation around a whole shape, run the controller in Studio, and inspect where its simulated response points. <a href="{{root}}docs/studio/tutorial/shape-lab.html">Open the 2D shape lab in a second tab.</a></p>
+<h2 id="locate-the-page-relative-to-the-pen">Locate the page relative to the pen</h2>
+<p>In the home pose of the beitlab CAD model, the pen sleeve points along +X. Its tilt axis crosses the vertical pan axis at <strong>O = (0, 0, 61) mm</strong>. Measure the paper distance <strong>D from O</strong> along +X. At D = 100 mm, the paper centre is at world (100, 0, 61) mm. On the sheet, U runs toward world +Y and V runs upward toward +Z. Mark the positive directions as seen from the mechanism to avoid mirroring the drawing when viewing the back of the sheet.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/pen-plane.svg" aria-label="Open screenshot: Side view of the guided sliding pen, the intersecting axes and the upright paper plane."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/pen-plane.svg" alt="Side view of the guided sliding pen, the intersecting axes and the upright paper plane." loading="lazy" decoding="async"></a><figcaption>Side view of the guided sliding pen, the intersecting axes and the upright paper plane.</figcaption></figure>
+<p>Looking down on the head gives the pan angle. Once the head has turned, the horizontal distance to the mark is the diagonal from O to (D,U), so use that distance for tilt.</p>
+<pre><code class="language-text">pan  = atan2(U, D)
+tilt = atan2(V, sqrt(D² + U²))
 
-U = D * tan(pan_rad)
-V = D * tan(tilt_rad) / cos(pan_rad)
+U = D × tan(pan)
+V = D × tan(tilt) / cos(pan)
 </code></pre>
-<p>Keep D,U,V in the same length unit and the trigonometric inputs in radians. This
-explains why directly assigning U to pan and V to tilt deforms larger drawings.
-For (U,V)=(10, 10) and D 100, pan is about 5.7106° and tilt about 5.6824°, not 10° each.</p>
-<h2 id="keep-a-real-pen-in-contact">Keep a real pen in contact</h2>
-<p>Required tip reach is <code>L=sqrt(D*D+U*U+V*V)</code>. A 10 mm radius circle needs L = 100.499 mm;
-a square corner (10, 10) needs L = 100.995 mm. A fixed 100 mm pen cannot reach both.</p>
-<p>An illustrative setup uses at least 3 mm of guided axial travel and a free tip
-reach of 102 mm. Centre compression is 2 mm; square-corner compression is about
-1.005 mm. Those numbers show geometric feasibility, <strong>not a specified spring
-force</strong>. Choose and measure a light spring, guide friction, retention, actual
-travel and nib behavior. It must neither lose contact nor reach its end stop.
-Never add axial preload by stalling a servo against the page.</p>
-<p>Two servos leave no independent pen-up axis. Raise/release the pen manually for
-approach/repositioning; lower it only when the first drawing point is stationary.
-For physical operation, wait for a separate operator start before tracing. The
-model's initial settling interval is not a safe replacement for that handshake.</p>
-<h2 id="do-it-yourself-plan-and-test-the-paths">Do it yourself: plan and test the paths</h2>
+<p>Use the same unit for D, U and V. The first pair of equations sends a paper point to two angles in radians. The second pair projects two angles back onto the page. The ideal geometry assumes intersecting axes, a centred pen and a perpendicular sheet. Measure any offsets on a physical build.</p>
+<h2 id="plan-the-two-strokes">Plan the two strokes</h2>
 <ol>
-<li><p>Open the <strong>2D shape lab</strong> link below. Keep paper distance 100 mm and half-size/radius 10 mm; choose Circle. Read the scope label and channel order.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-circle.jpg" aria-label="Open screenshot: The browser lab previews ideal geometry and assumed response; it is not a physical drawing."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-circle.jpg" alt="The browser lab previews ideal geometry and assumed response; it is not a physical drawing." loading="lazy" decoding="async"></a><figcaption>The browser lab previews ideal geometry and assumed response; it is not a physical drawing.</figcaption></figure>
+<li><p>In the <strong>2D shape lab</strong>, select <strong>Circle</strong>. Set <strong>Paper distance D</strong> to <strong>100 mm</strong>, <strong>Radius / square half-size</strong> to <strong>10 mm</strong>, <strong>Reference speed limit</strong> to <strong>20 degrees/s</strong> and <strong>Seconds between samples</strong> to <strong>0.4</strong>. Press <strong>Play ideal path</strong> to follow the target around the blue line, then <strong>Reset preview</strong> to inspect the start.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-lab-circle.jpg" aria-label="Open screenshot: The browser lab shows the circular paper target, its starting point and the selected dimensions."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-lab-circle.jpg" alt="The browser lab shows the circular paper target, its starting point and the selected dimensions." loading="lazy" decoding="async"></a><figcaption>The browser lab shows the circular paper target, its starting point and the selected dimensions.</figcaption></figure>
 </li>
-<li><p>Inspect the first point and its angle pair. Check that all target angles lie within pan ±30° and tilt ±20° and note the required axial travel.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-angles.jpg" aria-label="Open screenshot: The lab shows inverse kinematics, joint ranges and extra pen reach in one place."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-angles.jpg" alt="The lab shows inverse kinematics, joint ranges and extra pen reach in one place." loading="lazy" decoding="async"></a><figcaption>The lab shows inverse kinematics, joint ranges and extra pen reach in one place.</figcaption></figure>
+<li><p>Read <strong>Current target</strong> at the starting point, (10, 0) mm. The angle pair should be about <strong>[0.099669, 0] rad</strong>, or <strong>[5.7106°, 0°]</strong>. Check the range message. All targets fit within ±30° pan and ±20° tilt. The tip must extend about 0.499 mm beyond its centre reach along the circle.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-lab-angles.jpg" aria-label="Open screenshot: The first point gives its paper coordinates, two joint angles and extra axial reach."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-lab-angles.jpg" alt="The first point gives its paper coordinates, two joint angles and extra axial reach." loading="lazy" decoding="async"></a><figcaption>The first point gives its paper coordinates, two joint angles and extra axial reach.</figcaption></figure>
 </li>
-<li><p>Choose Square and inspect the corners. The exported path samples each straight side, rather than just jumping between four joint-angle corners.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-square.jpg" aria-label="Open screenshot: Square sides use Cartesian samples before conversion to joint targets."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-square.jpg" alt="Square sides use Cartesian samples before conversion to joint targets." loading="lazy" decoding="async"></a><figcaption>Square sides use Cartesian samples before conversion to joint targets.</figcaption></figure>
+<li><p>Switch to <strong>Square</strong>. With a half-size of 10 mm, each side is 20 mm long. The first point is (10, −10) mm. Six intervals carry the pen straight up the first side to (10, 10). The other three sides use the same spacing. The last point equals the first.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-lab-square.jpg" aria-label="Open screenshot: The square is sampled along each straight side before calculating the pan and tilt angles."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-lab-square.jpg" alt="The square is sampled along each straight side before calculating the pan and tilt angles." loading="lazy" decoding="async"></a><figcaption>The square is sampled along each straight side before calculating the pan and tilt angles.</figcaption></figure>
 </li>
-<li><p>Download shape-targets.csv and the complete architecture.yaml. Compare columnsU/V in mm, pan/tilt in radians and degrees, plus extra_reach_mm.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-table.jpg" aria-label="Open screenshot: The shared target table makes both manual and AI outputs numerically comparable."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-table.jpg" alt="The shared target table makes both manual and AI outputs numerically comparable." loading="lazy" decoding="async"></a><figcaption>The shared target table makes both manual and AI outputs numerically comparable.</figcaption></figure>
-</li>
-<li><p>In your tutorial project, restore the baseline control architecture. In Move the pen → Tests select <strong>Circle on upright paper</strong> and run it.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/circle-run.jpg" aria-label="Open screenshot: The declared circle is a real bounded Studio model experiment."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/circle-run.jpg" alt="The declared circle is a real bounded Studio model experiment." loading="lazy" decoding="async"></a><figcaption>The declared circle is a real bounded Studio model experiment.</figcaption></figure>
-</li>
-<li><p>Read the recorded two-axis position response and all criteria. The course circle is a closed 24-segment polygonal approximation, not an analytically continuous circle.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/circle-result.jpg" aria-label="Open screenshot: Angle tracking criteria use the actual saved model samples."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/circle-result.jpg" alt="Angle tracking criteria use the actual saved model samples." loading="lazy" decoding="async"></a><figcaption>Angle tracking criteria use the actual saved model samples.</figcaption></figure>
-</li>
-<li><p>Run <strong>Square on upright paper</strong> with the same baseline. It uses six Cartesian intervals per edge,24 in total, closing at its first corner.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/square-run.jpg" aria-label="Open screenshot: The same mapping commands both channels for every point on the square."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/square-run.jpg" alt="The same mapping commands both channels for every point on the square." loading="lazy" decoding="async"></a><figcaption>The same mapping commands both channels for every point on the square.</figcaption></figure>
-</li>
-<li><p>Open its saved result, then More details → <strong>Download experiment record</strong>. Download the structured experiment result. Keep the source revision and parameters with it.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-artifacts.jpg" aria-label="Open screenshot: Saved structured output can be inspected separately from an assistant explanation."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-artifacts.jpg" alt="Saved structured output can be inspected separately from an assistant explanation." loading="lazy" decoding="async"></a><figcaption>Saved structured output can be inspected separately from an assistant explanation.</figcaption></figure>
-</li>
-<li><p>In the shape lab, load that saved experiment JSON. Inspect the reconstructed model-response(U,V) path alongside the requested shape and read the label distinguishing it from measured ink.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-result.jpg" aria-label="Open screenshot: The reconstructed line comes from loaded model traces; it is not invented physical feedback."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-result.jpg" alt="The reconstructed line comes from loaded model traces; it is not invented physical feedback." loading="lazy" decoding="async"></a><figcaption>The reconstructed line comes from loaded model traces; it is not invented physical feedback.</figcaption></figure>
-</li>
-<li><p>Compare the slow-tilt square using the single frequency 0.5 change from lesson 7. Read its failed tilt RMS, then restore the baseline.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/square-slow.jpg" aria-label="Open screenshot: A slow axis can round or lag a path even when the last point eventually settles."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/square-slow.jpg" alt="A slow axis can round or lag a path even when the last point eventually settles." loading="lazy" decoding="async"></a><figcaption>A slow axis can round or lag a path even when the last point eventually settles.</figcaption></figure>
+<li><p>Find <strong>point 6</strong> in the table. For (10, 10) mm you should read <strong>5.7106° pan</strong>, <strong>5.6824° tilt</strong> and <strong>0.995 mm</strong> extra reach. Download the target CSV. It gives joint angles in radians. Download the control YAML to see the same commands scheduled in the selected shape test. The separate course CSV includes both shapes and additional degree columns. <a href="{{root}}assets/studio-tutorial/downloads/shape-targets.csv">Download the combined reference table.</a></p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-table.jpg" aria-label="Open screenshot: Point 6 is the first upper corner, showing the two different angles required for equal U and V."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-table.jpg" alt="Point 6 is the first upper corner, showing the two different angles required for equal U and V." loading="lazy" decoding="async"></a><figcaption>Point 6 is the first upper corner, showing the two different angles required for equal U and V.</figcaption></figure>
 </li>
 </ol>
-<p><a href="shape-lab.html">Open the interactive 2D shape lab</a>. It runs in your browser and
-uses no AI request, checkout or hardware connection. A generated path is a plan.
-A loaded Studio run is model execution evidence. Neither claims ink on paper.</p>
-<p>The reference shape tests start with the first target at time 0 and hold it before
-the subsequent 24 point changes. Each change is 0.4 s apart; the total test is 14 s,
-with a settling interval at the end. The architecture permits at most 32 stimuli
-per test, so do not paste hundreds of points and expect them to execute. Use the
-lab's bounded sample count or a separately supported trajectory implementation.</p>
-<p><strong>Why sample the sides?</strong> Equal interpolation of two joint angles generally draws
-a curved line on the paper. Sampling the desired Cartesian edge first reduces
-that geometric approximation. Independent axis speed limiting and real servo lag
-can still alter the stroke; check the reconstructed response and measured drawing.
-The lab omits the initial approach from its orange stroke overlay; that display choice does not establish actual pen contact. The current criteria are angle criteria. Passing them is not a paper-space error
-bound or a force/contact test.</p>
-<h2 id="apply-the-movement-to-two-physical-servo-channels">Apply the movement to two physical servo channels</h2>
-<p>A hardware driver needs the same ordered angle targets and an independently
-calibrated conversion for each servo:</p>
-<pre><code class="language-text">pulse_us[i] = neutral_us[i] + direction[i] * us_per_degree[i] * angle_deg[i]
-</code></pre>
-<p>Determine neutral, direction, usable slope, safe pulse limits and mechanical range
-from your own assembled units. Do not copy a universal 1000–2000 or 500–2500 μs range
-as if TowerPro had qualified it for every MG90S. The maker page does not provide
-those endpoint values. A protocol reference and your calibration must agree.</p>
-<p>The physical sequence is an <strong>implementation recipe</strong>, not an existing generic
-Studio button that commands an arbitrary board:</p>
-<pre><code class="language-text">keep pen raised; inhibit outputs until the qualified operator enables them
-move to the first point with angle and speed clamps
-wait for the mechanism to settle; operator lowers the compliant pen
-wait for an explicit operator start
-for each scheduled Cartesian sample:
-    compute [pan, tilt] in radians
-    reject unreachable points; apply both-axis speed/range limits
-    convert each angle to its calibrated, bounded servo pulse
-    update both channels through the board's supported PWM driver
-hold the final point; operator raises the pen before repositioning
-</code></pre>
-<p>Use a monotonic schedule rather than accumulating variable processing delays.
-This simple pair of servos does not report true position; an angle command is
-not proof of arrival. A camera or added sensor would be a separate measured
-feedback system, with its own calibration and controller.</p>
-<h2 id="where-model-analysis-and-simulate-fit">Where Model, Analysis and Simulate fit</h2>
-<p>Model sliders check the two-axis geometry. Analysis can report generic N/A checks
-rather than balance-robot LQR feasibility. A live MuJoCo session requires a current
-model and supported actuators; the native course model has passive joints. Its
-component-model architecture is not automatically attached to those joints, and
-no spring/pen/paper contact model or ink renderer has been supplied. Keep those
-limits visible rather than claiming the path test simulated contact drawing.</p>
+<p>Both shapes contain 25 targets including the repeated closing point. The circle is a 24-sided approximation. The square samples in paper coordinates before angle conversion, since interpolating only four pairs of joint angles can curve its sides. In the supplied file, target 0 is set at 0 s, point 1 arrives at 2.4 s, and point 24 arrives at 11.6 s. The test ends at 14 s to allow settling. The lab’s green dot plays the ideal stroke without the approach and final hold.</p>
+<h2 id="run-the-controller-and-inspect-its-path">Run the controller and inspect its path</h2>
+<ol>
+<li><p>In your manual project, restore the baseline <code>control/architecture.yaml</code> from lesson 7. Open <strong>Control → Robot functions → Move the pen → Tests</strong>. Choose <strong>Circle on upright paper</strong> and <strong>Run test</strong>. If you used custom lab dimensions, save the corresponding exported YAML first and record your D, size, interval and speed limit. <a href="{{root}}assets/studio-tutorial/downloads/architecture.yaml">Get the default controller.</a></p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-circle-run.jpg" aria-label="Open screenshot: The circle test in Studio uses the project’s committed sequence of two-angle targets."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-circle-run.jpg" alt="The circle test in Studio uses the project’s committed sequence of two-angle targets." loading="lazy" decoding="async"></a><figcaption>The circle test in Studio uses the project’s committed sequence of two-angle targets.</figcaption></figure>
+</li>
+<li><p>Read <strong>Test result</strong>. In the default run, pan and tilt RMS errors are about 0.005099 and 0.004089 rad. Both final errors are below 0.01 rad. The criteria measure errors in joint angles. A tolerance in millimetres on the sheet would need a separate paper-space measurement.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-circle-result.jpg" aria-label="Open screenshot: The circle result reports modeled tracking for the pan and tilt drives."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-circle-result.jpg" alt="The circle result reports modeled tracking for the pan and tilt drives." loading="lazy" decoding="async"></a><figcaption>The circle result reports modeled tracking for the pan and tilt drives.</figcaption></figure>
+</li>
+<li><p>Choose <strong>Square on upright paper</strong> and run it under the same assumptions. The default results are about 0.005735 rad pan RMS and 0.005713 rad tilt RMS. Record whether all four criteria pass in your execution.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-square-run.jpg" aria-label="Open screenshot: The square test preserves the controller and changes the requested sequence of paper points."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-square-run.jpg" alt="The square test preserves the controller and changes the requested sequence of paper points." loading="lazy" decoding="async"></a><figcaption>The square test preserves the controller and changes the requested sequence of paper points.</figcaption></figure>
+</li>
+<li><p>In <strong>Control → Experiments</strong>, open the latest square result. Expand <strong>More details</strong> and choose <strong>Download experiment record</strong>. Keep this JSON together with its test name and source revision. For an independent example, the course provides the recorded model results for both shapes. <a href="{{root}}assets/studio-tutorial/downloads/circle-model-run.json">Circle result</a> · <a href="{{root}}assets/studio-tutorial/downloads/square-model-run.json">Square result</a></p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-artifacts.jpg" aria-label="Open screenshot: Download experiment record saves the numerical trace and the context for the selected execution."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-artifacts.jpg" alt="Download experiment record saves the numerical trace and the context for the selected execution." loading="lazy" decoding="async"></a><figcaption>Download experiment record saves the numerical trace and the context for the selected execution.</figcaption></figure>
+</li>
+<li><p>Back in the lab, keep <strong>Square</strong>, D = 100 mm and the 10 mm half-size. Under <strong>Overlay a saved model run</strong>, select your square JSON. Verify the loaded-sample message, then inspect the blue target and orange model response in the plot. The lab projects recorded <code>pan_drive.position</code> and <code>tilt_drive.position</code> from 2 s onward. The first approach is excluded.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-lab-result.jpg" aria-label="Open screenshot: The orange path was reconstructed from the saved square run and can be compared with the blue plan."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-lab-result.jpg" alt="The orange path was reconstructed from the saved square run and can be compared with the blue plan." loading="lazy" decoding="async"></a><figcaption>The orange path was reconstructed from the saved square run and can be compared with the blue plan.</figcaption></figure>
+</li>
+<li><p>Repeat the square test with the single 0.5 Hz tilt edit from lesson 7. In the reference run, tilt RMS rises to about <strong>0.031313 rad</strong>, over the 0.03 rad limit, and the last position still settles. Download and load this record with the same lab settings. Restore the 4 Hz tilt entry and commit the restoration. <a href="{{root}}assets/studio-tutorial/downloads/architecture-slow.yaml">Check the one-change controller.</a></p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-square-slow-result.jpg" aria-label="Open screenshot: With the slower tilt response, the square's tilt tracking criterion fails."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-square-slow-result.jpg" alt="With the slower tilt response, the square's tilt tracking criterion fails." loading="lazy" decoding="async"></a><figcaption>With the slower tilt response, the square's tilt tracking criterion fails.</figcaption></figure>
+</li>
+</ol>
+<h2 id="inspect-the-robot-behind-those-commands">Inspect the robot behind those commands</h2>
+<ol>
+<li><p>From the built <strong>Model</strong>, open <strong>Analysis → Build analysis</strong>. Read the individual checks. The fixed-base reference with two purchased servo envelopes produced seven <strong>N/A</strong> checks. For example, it has no declared actuator torque limit for the recovery check. A displayed <strong>PASS</strong> for the analysis job cannot supply a missing torque measurement.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-analysis.jpg" aria-label="Open screenshot: The actual fixed-base pen analysis identifies the inapplicable checks and why they were skipped."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-analysis.jpg" alt="The actual fixed-base pen analysis identifies the inapplicable checks and why they were skipped." loading="lazy" decoding="async"></a><figcaption>The actual fixed-base pen analysis identifies the inapplicable checks and why they were skipped.</figcaption></figure>
+</li>
+<li><p>Open <strong>Simulate → Preview in browser</strong>, wait for the controls to activate and choose <strong>Step</strong>. Read the time and controller indicator, then choose <strong>End simulation</strong>. This MuJoCo preview steps the two passive hinges in the CAD-derived model. The shape experiment drives the assumed position models in <strong>Control</strong>. The physical page, sliding nib, spring force and ink are outside both models.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-sim-preview.jpg" aria-label="Open screenshot: After one browser physics step the pen simulation is paused, with no controller connected."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-sim-preview.jpg" alt="After one browser physics step the pen simulation is paused, with no controller connected." loading="lazy" decoding="async"></a><figcaption>After one browser physics step the pen simulation is paused, with no controller connected.</figcaption></figure>
+</li>
+</ol>
 <h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
+<ol>
+<li><p>In your AI project, give the assistant the same dimensions and convention below. Compare its predicted first point and square corner with the lab before accepting any control-source edit. Run the same two named tests in Studio and load your own square JSON. If you changed the paper distance, use that same distance in the lab when projecting the result.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-shapes.jpg" aria-label="Open screenshot: The drawing brief is typed into the pen project and specifies the expected two-axis convention."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-shapes.jpg" alt="The drawing brief is typed into the pen project and specifies the expected two-axis convention." loading="lazy" decoding="async"></a><figcaption>The drawing brief is typed into the pen project and specifies the expected two-axis convention.</figcaption></figure>
+</li>
+</ol>
 <blockquote>
-<p>Use the exact pan-tilt pen coordinate conventions: paper X=D 100 relative to the
-intersecting axes, U=+Y, V=+Z, positive tilt about−Y. Explain and verify the inverse
-and forward maps. Generate the same radius 10 circle and ±10 square,24 intervals,
-in [pan,tilt] radians, within the course ranges and bounded stimulus count. Preserve
-the passive axial holder and manual pen-up requirement. Propose only supported
-control-source edits. Read saved model traces; do not fabricate ink, servo feedback,
-PWM calibration, a board driver or a qualified pen-contact simulation.</p>
+<p>Use my existing MG90S pen controller. Derive the angle pair for paper points (10, 0) and (10, 10) mm at D = 100 mm, with U along +Y and V along +Z. Check the existing 24-interval circle and square, their limits and their closing point. I will run them and review the saved traces. Explain what the plotted angles can establish about a physical pen.</p>
 </blockquote>
-<p>Use the same dimensions, sources and checks as the manual route. Read the proposed
-file in the central review, compare the whole file as well as the diff, keep only
-the intended changes, and use <strong>Apply what I kept</strong> yourself. Then perform the
-same saved build or test. A reply alone is not an executed result.</p>
-<p>Next: <a href="09-cad-recipes.html">practise CAD tools</a> or <a href="11-hardware.html">prepare the physical setup</a>.</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="07-experiments.html">← Previous</a><a href="index.html">Course contents</a><a href="09-cad-recipes.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/08-analysis-simulation.md">Markdown source</a></nav>
+<p><strong>Compare the two projects.</strong> Match the first and last coordinates, angle signs, number of samples and four criteria for each shape. Keep the model overlay labelled with its source. If the square is mirrored, check U and the pan sign. If the overlay has the wrong scale, compare the projection distance with the one used to generate the targets. If the orange line is missing, use the full experiment JSON with both recorded position signals.</p>
+<p>For actual ink, the tip needs to stay against a flat sheet while its distance from O varies. At a default square corner the required length is <code>sqrt(100² + 10² + 10²) = 100.995 mm</code>. With a free tip reach of 102 mm there would be about 1.005 mm of compression there and 2 mm at the centre. The sleeve is a guide envelope. <a href="{{root}}docs/studio/tutorial/11-hardware.html">Lesson 11 covers the spring, calibration and first physical stroke</a>. To continue practicing CAD first, open <a href="{{root}}docs/studio/tutorial/09-cad-recipes.html">lesson 9</a>.</p>
+
+<nav class="course-nav" aria-label="Documentation"><a href="{{root}}docs/studio/tutorial/07-experiments.html">← Previous</a><a href="{{root}}docs/studio/tutorial/index.html">Course contents</a><a href="{{root}}docs/studio/tutorial/09-cad-recipes.html">Next lesson →</a><a href="{{root}}assets/studio-tutorial/markdown/08-analysis-simulation.md">Markdown source</a></nav>
 </div>

@@ -1,6 +1,6 @@
 <!--meta
-title: 12. Teach the same project with and without AI · Beitlab Studio
-description: Step-by-step Studio course: manual and AI-assisted CAD, assembly, model generation, import, files, control and experiments.
+title: 12. Teach and assess the two-MG90S pen project · Beitlab Studio
+description: 12. Teach and assess the two-MG90S pen project. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -33,170 +33,104 @@ section: docs
 .studio-course h2,.studio-course h3 {scroll-margin-top:6rem}
 </style>
 <div class="studio-course">
-<p class="kicker">BEITLAB STUDIO · LEARN BY DOING</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="11-hardware.html">← Previous</a><a href="index.html">Course contents</a><a href="{{root}}assets/studio-tutorial/markdown/12-teaching.md">Markdown source</a></nav><h1>12. Teach the same project with and without AI</h1>
-<p><strong>Goal:</strong> learners explain how a paper-space shape becomes two coordinated angle
-commands, and separate CAD/model evidence from a real drawing.</p>
-<h2 id="suggested-sessions">Suggested sessions</h2>
-<p>Session 1: start, complete eight beitlab CAD extrusions, assemble two joints and pose both axes.
-Session 2: add purchased servo references, revise a bore/length pair and import an
-export. Session 3: run the two-axis bench and slow-axis comparison. Session 4: derive
-the paper map, run circle/square experiments and assess contact/driver prerequisites.
-No hardware or AI allowance is needed to complete the core Studio exercises.</p>
+<h1>12. Teach and assess the two-MG90S pen project</h1>
+<p>Give each learner the same brief. “Make a two-servo head point a sliding pen at a 20 mm circle and square on upright paper, 100 mm from the axis intersection. Show how you know which direction each joint moves.” The core course ends with a saved model trace. A physical drawing requires the separate setup and measurement in <a href="{{root}}docs/studio/tutorial/11-hardware.html">lesson 11</a>.</p>
+<h2 id="run-two-comparable-projects">Run two comparable projects</h2>
+<p>In the <strong>manual</strong> project, learners build the parts in beitlab CAD, assemble the mechanism, create the control source and run the tests. In the <strong>AI-assisted</strong> project they give Beitlab AI the same dimensions and targets, review each proposed edit and run the same checks. Use the manual route whenever a paid allowance is unavailable. Label a typed or discussed prompt as practice until it has actually been sent, reviewed and applied.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Shared checkpoint</th>
-<th>Evidence in manual and AI projects</th>
+<th>Session</th>
+<th>What learners do</th>
+<th>What to collect</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Private source</td>
-<td>Two named, separately reopenable projects</td>
+<td>Design and assemble</td>
+<td>Build the base, yoke and holder. Connect pan and tilt. Add the two purchased MG90S references.</td>
+<td>Sources and home, pan-only and combined-pose images from each project</td>
 </tr>
 <tr>
-<td>CAD</td>
-<td>Three designed parts, eight ordered features, exact reference planes/offsets</td>
+<td>Revise and exchange</td>
+<td>Change the sleeve and its bore together. Inspect history. Import and verify the project export in a separate copy.</td>
+<td>Old and new dimensions, one saved revision and a two-joint import check</td>
 </tr>
 <tr>
-<td>Assembly</td>
-<td>base → pan_yoke → pen_holder; pan +Z; tilt −Y; world origin Z = 61 mm</td>
+<td>Control and experiment</td>
+<td>Create the two-channel position function, record a baseline and slow only the tilt response.</td>
+<td>Two saved runs per project, settings, units and a one-sentence diagnosis</td>
 </tr>
 <tr>
-<td>Purchased references</td>
-<td>Two mg90s instances, correct hosts, excluded from printable parts</td>
-</tr>
-<tr>
-<td>Revision</td>
-<td>Sleeve 30→34 and bore 38→42 together; old source/history remains readable</td>
-</tr>
-<tr>
-<td>Import</td>
-<td>Source rights, correct units/base; articulation reviewed rather than inferred from appearance</td>
-</tr>
-<tr>
-<td>Control</td>
-<td>[pan,tilt], position interfaces,50 Hz model rate, bounded speed and assumption provenance</td>
-</tr>
-<tr>
-<td>Step test</td>
-<td>Actual saved four-criterion baseline, compared with one slow-tilt change</td>
-</tr>
-<tr>
-<td>Shape</td>
-<td>Same 24-interval targets, bounded ranges and actual model execution</td>
-</tr>
-<tr>
-<td>Contact</td>
-<td>Required variable reach, passive slide, preload/travel limits and manual pen lift explained</td>
-</tr>
-<tr>
-<td>Physical commands</td>
-<td>Calibrated neutral/sign/slope, clamped pulses, known board/driver prerequisites</td>
-</tr>
-<tr>
-<td>Limits</td>
-<td>No invented encoder feedback, ink trace or hardware qualification</td>
+<td>Draw and interpret</td>
+<td>Convert paper samples to angles, run circle and square tests, inspect the saved square overlay and record outstanding physical measurements.</td>
+<td>Target CSV, square experiment JSON, labelled overlay and calibration worksheet</td>
 </tr>
 </tbody></table></div>
-<p>For AI work collect the prompt, proposed file/diff, what the learner kept/rejected
-and the actual source/test result after apply. Grade the shared numerical and
-mechanical checkpoints, not an assistant's wording. Prompts in these docs are
-instructional text unless the verification record explicitly identifies an
-executed AI turn. Screenshots never stand in for actual physical drawing evidence.</p>
-<h2 id="questions-to-check-understanding">Questions to check understanding</h2>
+<h2 id="check-the-work-in-each-project">Check the work in each project</h2>
 <ol>
-<li><p>Explain why a rigid pen on a pan–tilt head cannot remain on a flat sheet, and which passive movement solves that contact geometry.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-angles.jpg" aria-label="Open screenshot: Reach changes across a flat page even when two rotation axes intersect."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-angles.jpg" alt="Reach changes across a flat page even when two rotation axes intersect." loading="lazy" decoding="async"></a><figcaption>Reach changes across a flat page even when two rotation axes intersect.</figcaption></figure>
+<li><p>Open the assembly in <strong>Model</strong>. From zero, set pan +10° and watch the yoke and holder turn together. Add tilt +10° and watch the holder rise. Return both to zero. Ask the learner which body stays fixed and which direction the pen points. The same geometry and motion can come from different editable feature sequences in beitlab CAD.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-model-both.jpg" aria-label="Open screenshot: The course model shows the combined pan and tilt pose used for the mechanical check."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-model-both.jpg" alt="The course model shows the combined pan and tilt pose used for the mechanical check." loading="lazy" decoding="async"></a><figcaption>The course model shows the combined pan and tilt pose used for the mechanical check.</figcaption></figure>
 </li>
-<li><p>For (U,V)=(10, 10) mm and D 100 mm, explain why the two target angles are approximately 5.7106° and 5.6824°, not equal to the coordinates.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-table.jpg" aria-label="Open screenshot: Length coordinates must be converted through the inverse geometry."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-table.jpg" alt="Length coordinates must be converted through the inverse geometry." loading="lazy" decoding="async"></a><figcaption>Length coordinates must be converted through the inverse geometry.</figcaption></figure>
+<li><p>In <strong>Files</strong> and <strong>History</strong>, ask the learner to identify the revision that extends the sleeve from 30 to 34 mm and the through bore from 38 to 42 mm. Ask what would obstruct the sliding insert if only the sleeve grew. Check that the baseline source or version remains available for the drawing exercise.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-history.jpg" aria-label="Open screenshot: The saved project history preserves the CAD revision and lets learners locate its source."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-history.jpg" alt="The saved project history preserves the CAD revision and lets learners locate its source." loading="lazy" decoding="async"></a><figcaption>The saved project history preserves the CAD revision and lets learners locate its source.</figcaption></figure>
 </li>
-<li><p>Explain why tilt about−Y gives upward-positive movement in this course, and why servo wiring/horn orientation may still require a separate pulse sign.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-joint-tilt.jpg" aria-label="Open screenshot: Joint geometry and physical PWM calibration are distinct conventions."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/bc-joint-tilt.jpg" alt="Joint geometry and physical PWM calibration are distinct conventions." loading="lazy" decoding="async"></a><figcaption>Joint geometry and physical PWM calibration are distinct conventions.</figcaption></figure>
+<li><p>Open <strong>Control → Experiments</strong> and compare the saved step runs. The learner should identify pan at 4 Hz in both runs, tilt changing from 4 to 0.5 Hz, and tilt RMS rising from about 0.007906 to 0.046958 rad. Ask why the 0.01 rad final-error threshold can still pass.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiment-compare.jpg" aria-label="Open screenshot: The actual two-run comparison ties a single changed assumption to a failed tracking criterion."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiment-compare.jpg" alt="The actual two-run comparison ties a single changed assumption to a failed tracking criterion." loading="lazy" decoding="async"></a><figcaption>The actual two-run comparison ties a single changed assumption to a failed tracking criterion.</figcaption></figure>
 </li>
-<li><p>Explain how the slow-tilt process can finish and reach its last point while failing the RMS tracking requirement.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/experiment-compare.jpg" aria-label="Open screenshot: Saved metrics describe tracking over time, not just the final pose."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/experiment-compare.jpg" alt="Saved metrics describe tracking over time, not just the final pose." loading="lazy" decoding="async"></a><figcaption>Saved metrics describe tracking over time, not just the final pose.</figcaption></figure>
+<li><p>In the <strong>2D shape lab</strong>, ask for the corner (10, 10) mm at D = 100 mm. Check +5.7106° pan, +5.6824° tilt and 0.995 mm extra reach. Have the learner convert one angle to radians and explain how the reference speed limit is applied to both channels.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-table.jpg" aria-label="Open screenshot: The upper-right square corner provides the same check for both versions of the project."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-table.jpg" alt="The upper-right square corner provides the same check for both versions of the project." loading="lazy" decoding="async"></a><figcaption>The upper-right square corner provides the same check for both versions of the project.</figcaption></figure>
 </li>
-<li><p>Identify which line is a Cartesian plan, which is a loaded model response, and what extra evidence would be required to call either an observed ink trace.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-result.jpg" aria-label="Open screenshot: The lab labels planned and executed model data separately from physical measurements."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/shape-lab-result.jpg" alt="The lab labels planned and executed model data separately from physical measurements." loading="lazy" decoding="async"></a><figcaption>The lab labels planned and executed model data separately from physical measurements.</figcaption></figure>
+<li><p>Ask the learner to load their own saved <strong>Square on upright paper</strong> result. Have them identify the blue plan, the orange model response and the approach period omitted from the overlay. Request the source and run record used. A paper drawing would require a separate observation.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-lab-result.jpg" aria-label="Open screenshot: A recorded model stroke is projected onto the chosen page geometry for comparison."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-shape-lab-result.jpg" alt="A recorded model stroke is projected onto the chosen page geometry for comparison." loading="lazy" decoding="async"></a><figcaption>A recorded model stroke is projected onto the chosen page geometry for comparison.</figcaption></figure>
 </li>
-<li><p>Explain why two servos cannot also supply independent pen-up motion and why the operator must raise the pen before approach or repositioning.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-blockers.jpg" aria-label="Open screenshot: A software path must respect the actual mechanical degrees of freedom and deployment gates."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/hardware-blockers.jpg" alt="A software path must respect the actual mechanical degrees of freedom and deployment gates." loading="lazy" decoding="async"></a><figcaption>A software path must respect the actual mechanical degrees of freedom and deployment gates.</figcaption></figure>
+<li><p>Open the physical stroke worksheet. Ask why a rigid tip cannot maintain contact across a flat page, where the extra reach comes from, and why the operator must lift before repositioning. If no real stroke was recorded, leave the measurement fields blank and report <strong>not verified on hardware</strong>.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-paper-stroke.jpg" aria-label="Open screenshot: The worksheet provides the measurements to take on a physical square when hardware is available."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-paper-stroke.jpg" alt="The worksheet provides the measurements to take on a physical square when hardware is available." loading="lazy" decoding="async"></a><figcaption>The worksheet provides the measurements to take on a physical square when hardware is available.</figcaption></figure>
 </li>
 </ol>
-<h2 id="glossary">Glossary</h2>
+<h2 id="review-the-ai-assisted-submission">Review the AI-assisted submission</h2>
+<ol>
+<li><p>In the AI project, use the prompt below after the learner has collected the evidence. Keep the original prompt, the file or diff offered, what was accepted or rejected, the saved commit and the resulting test. Compare the assistant’s explanation with the underlying values. When no model was called, assess the manual project and grade the written AI brief as a separate exercise.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-teaching.jpg" aria-label="Open screenshot: The review prompt requests evidence from the saved project and identifies unresolved physical measurements."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-teaching.jpg" alt="The review prompt requests evidence from the saved project and identifies unresolved physical measurements." loading="lazy" decoding="async"></a><figcaption>The review prompt requests evidence from the saved project and identifies unresolved physical measurements.</figcaption></figure>
+</li>
+</ol>
+<blockquote>
+<p>Review my pan–tilt pen report against my actual project. Locate the three designed bodies, the two joint conventions, the baseline and slow-tilt step results, and the recorded square. List the evidence for each conclusion and one remaining physical measurement. Flag discrepancies for me to investigate without changing files.</p>
+</blockquote>
+<p><strong>Use this acceptance sheet for both routes.</strong></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Term</th>
-<th>Meaning here</th>
+<th>Check</th>
+<th>Evidence that meets it</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Pan / tilt</td>
-<td>Vertical-axis azimuth / upward-positive elevation</td>
+<td>Geometry</td>
+<td>Three designed solids with the specified dimensions and through bores. Two purchased references belong to the correct moving or fixed bodies.</td>
 </tr>
 <tr>
-<td>Frame</td>
-<td>A declared origin and axis convention</td>
+<td>Articulation</td>
+<td>Fixed base → yoke → holder. Pan +Z, ±30°. Tilt −Y, ±20°. Pen points +X at zero in the beitlab CAD world frame.</td>
 </tr>
 <tr>
-<td>World hinge origin</td>
-<td>Point on the rotation axis in beitlab CAD at the home pose</td>
+<td>Files and interchange</td>
+<td>A saved revision and a recoverable baseline. Export/import keeps units and the inspected articulation.</td>
 </tr>
 <tr>
-<td>Inverse map</td>
-<td>Paper(U,V) → ordered pan/tilt targets</td>
+<td>Controller</td>
+<td><code>[pan, tilt]</code> in radians, 20°/s reference limits, 50 Hz component updates, explicit assumptions and four criteria per experiment.</td>
 </tr>
 <tr>
-<td>Forward map</td>
-<td>Two angles → intersection with the declared paper plane</td>
+<td>Drawing</td>
+<td>Matching 25 targets per shape, closed path, correct first point and corner, recorded model response displayed with matching paper distance.</td>
 </tr>
 <tr>
-<td>Passive travel</td>
-<td>Unpowered sliding displacement required to keep the pen in contact</td>
-</tr>
-<tr>
-<td>Preload</td>
-<td>Spring compression before tracing; must not bottom out or vanish</td>
-</tr>
-<tr>
-<td>Position servo</td>
-<td>A provided internal position loop, requested through its driver</td>
-</tr>
-<tr>
-<td>Model state</td>
-<td>Simulated response; not a physical encoder reading</td>
-</tr>
-<tr>
-<td>PWM pulse width</td>
-<td>Driver command duration within each frame, calibrated per servo</td>
-</tr>
-<tr>
-<td>Response frequency</td>
-<td>Assumed model dynamic parameter; not PWM repetition frequency</td>
-</tr>
-<tr>
-<td>Reference rate limit</td>
-<td>Bound on how fast requested joint position changes</td>
-</tr>
-<tr>
-<td>RMS / final error</td>
-<td>Error over samples / error at the final evaluated sample</td>
-</tr>
-<tr>
-<td>Commit / version</td>
-<td>Saved source change / named complete project checkpoint</td>
-</tr>
-<tr>
-<td>Stale</td>
-<td>A result's inputs differ from current saved source</td>
+<td>Physical evidence</td>
+<td>Per-axis calibration, contact-travel allowance and manual pen-lift sequence. Any claimed physical dimensions include the actual measured sheet.</td>
 </tr>
 </tbody></table></div>
-<p><strong>Lesson submission:</strong> show CAD and Model checks, the two-axis baseline/comparison,
-planned and reconstructed model paths, and a list of remaining physical work.
-Say <strong>not verified on hardware</strong> unless you separately performed and recorded the
-real drawing with the actual board, units, fixture and calibration.</p>
-<nav class="course-nav" aria-label="Course lessons"><a href="11-hardware.html">← Previous</a><a href="index.html">Course contents</a><a href="{{root}}assets/studio-tutorial/markdown/12-teaching.md">Markdown source</a></nav>
+<p>A concise learner report can read “At D = ___ mm our first square corner required ___ / ___ rad. Slowing tilt changed its RMS from ___ to ___ rad. Our plotted stroke uses ___. We would need ___ before claiming that the pen drew this shape on paper.” Both routes should fill those blanks from independently inspectable evidence.</p>
+<p>Return to the <a href="{{root}}docs/studio/tutorial/index.html">course index and reference downloads</a>.</p>
+
+<nav class="course-nav" aria-label="Documentation"><a href="{{root}}docs/studio/tutorial/11-hardware.html">← Previous</a><a href="{{root}}docs/studio/tutorial/index.html">Course contents</a><a href="{{root}}assets/studio-tutorial/markdown/12-teaching.md">Markdown source</a></nav>
 </div>
