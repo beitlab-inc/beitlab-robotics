@@ -131,7 +131,7 @@
         "type": "extrude",
         "name": "Extrude base 1",
         "direction": "one",
-        "distance": 4
+        "distance": 2
       },
       {
         "type": "sketch",
@@ -378,7 +378,7 @@
         "type": "extrude",
         "name": "Extrude pan_yoke 2",
         "direction": "one",
-        "distance": 30
+        "distance": 25
       },
       {
         "type": "sketch",
@@ -502,7 +502,7 @@
         "type": "extrude",
         "name": "Extrude pan_yoke 3",
         "direction": "one",
-        "distance": 30
+        "distance": 25
       },
       {
         "type": "sketch",
@@ -569,7 +569,7 @@
         "type": "extrude",
         "name": "Extrude pan_yoke 4",
         "direction": "one",
-        "distance": 36
+        "distance": 34
       },
       {
         "type": "sketch",
@@ -759,7 +759,7 @@
         "type": "extrude",
         "name": "Extrude pen_holder 2",
         "direction": "one",
-        "distance": 30
+        "distance": 26
       },
       {
         "type": "sketch",
@@ -826,7 +826,7 @@
         "type": "extrude",
         "name": "Extrude pen_holder 3",
         "direction": "one",
-        "distance": 38
+        "distance": 34
       }
     ],
     "looks": {
@@ -844,7 +844,7 @@
       }
     },
     "studioMigration": {
-      "schema": "beitlab.bettercad-migration/1",
+      "schema": "beitlab.cad-migration/1",
       "source_schema": "beitlab.feature-cad/2",
       "source_sha256": "615d01a48b9dc5852c56fbc05a317fc9635f5fd548e8f8b12e91a6ba026dccca",
       "root": "base",

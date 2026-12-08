@@ -33,3 +33,7 @@ A manual save and an accepted AI proposal both update the project. For assisted 
 <h2 id="principles">What the result establishes</h2>
 
 A successful model run tells you how the assumptions in that run behaved. The drawing lesson saves the requested path and simulated servo positions. The physical build needs calibration and a pen that can slide into contact with the paper. [Physical setup](../11-hardware.md).
+
+<h2 id="credits">Credits</h2>
+
+beitlab CAD, the editor in Studio's CAD stage, is based on [BetterCad](https://github.com/kevinmcaleer/BetterCad) by Kevin McAleer, an open-source CAD tool that runs in the browser. BetterCad is released under the MIT License. Beitlab modified it for Studio and renamed it beitlab CAD, as the MIT License allows. The original copyright and licence notice ships with the editor.

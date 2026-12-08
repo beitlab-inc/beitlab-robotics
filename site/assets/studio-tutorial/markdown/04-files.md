@@ -8,7 +8,7 @@ The assembly you made in chapters 2–3 and the supplied sketch-based reference 
 
    ![The start form identifies the inspection copy and native beitlab CAD starting point.](assets/pan-tilt/current-new-viewer.jpg)
 
-2. Open the downloadable reference below and copy the **entire JSON document**. In the inspection copy, choose **All tools → Files** if Files is outside the stage row. Open **Options** to see the file tree, select `cad/bettercad.json`, click the text editor, select all its text and paste. Enter **Add purchased pan and tilt MG90S references** in **Change note** and choose **Save (commit)**. Wait for **Saved as commit**. Only this inspection copy's CAD file is replaced. [Download the five-body reference](downloads/bettercad/with-servos.json)
+2. Open the downloadable reference below and copy the **entire JSON document**. In the inspection copy, choose **All tools → Files** if Files is outside the stage row. Open **Options** to see the file tree, select `cad/beitlab-cad.json`, click the text editor, select all its text and paste. Enter **Add purchased pan and tilt MG90S references** in **Change note** and choose **Save (commit)**. Wait for **Saved as commit**. Only this inspection copy's CAD file is replaced. [Download the five-body reference](downloads/beitlab-cad/with-servos.json)
 
    ![The inspection copy’s Files editor contains the reference with its change note ready to save.](assets/pan-tilt/current-checkpoint.jpg)
 
@@ -48,7 +48,7 @@ The assembly you made in chapters 2–3 and the supplied sketch-based reference 
 
    ![The cut extrusion has been lengthened to 42 mm so the bore reaches the sleeve end.](assets/pan-tilt/current-bore.jpg)
 
-3. In **History**, select the latest **CAD: edit the beitlab CAD model** entry. Read the changed distances in `cad/bettercad.json`. Open older entries if you saved after each extrusion. The CAD timeline records how the geometry is constructed. History records what you saved and when.
+3. In **History**, select the latest **CAD: edit the beitlab CAD model** entry. Read the changed distances in `cad/beitlab-cad.json`. Open older entries if you saved after each extrusion. The CAD timeline records how the geometry is constructed. History records what you saved and when.
 
    ![The expanded CAD revision shows the two extrusion distance changes in the saved source.](assets/pan-tilt/current-diff.jpg)
 
@@ -66,7 +66,7 @@ The assembly you made in chapters 2–3 and the supplied sketch-based reference 
 
    ![The two-distance modification is ready for review as a draft in Beitlab AI.](assets/pan-tilt/current-revision-brief.jpg)
 
-> Read cad/bettercad.json. Change the pen_holder sleeve extrusion from 30 to 34 mm and its through-bore cut from 38 to 42 mm. Preserve both MG90S references and both joints. Show the two feature IDs, old and new distances and the CAD check before I apply.
+> Read cad/beitlab-cad.json. Change the pen_holder sleeve extrusion from 30 to 34 mm and its through-bore cut from 38 to 42 mm. Preserve both MG90S references and both joints. Show the two feature IDs, old and new distances and the CAD check before I apply.
 
 Both routes finish at the original 30/38 mm baseline with three designed parts, two purchased references and two joints. The servo cases in CAD describe their envelope. Fit, pen contact and movement on a real mechanism are **not verified on hardware**.
 

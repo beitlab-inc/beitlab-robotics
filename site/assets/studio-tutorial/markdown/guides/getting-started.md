@@ -34,7 +34,7 @@ Opening a project or typing a draft lets you prepare a request. When a spending 
 
 <h2 id="edit">Save an edit</h2>
 
-**Files** shows the text Studio saved. The native model is stored at `cad/bettercad.json`. In the editor it is called **beitlab CAD**. Use the CAD tools for geometry and **Files** when the lesson calls for a text edit. Write a change note you can recognise in **History**. [Edit and recover a file](../04-files.md).
+**Files** shows the text Studio saved. The native model is stored at `cad/beitlab-cad.json`. In the editor it is called **beitlab CAD**. Use the CAD tools for geometry and **Files** when the lesson calls for a text edit. Write a change note you can recognise in **History**. [Edit and recover a file](../04-files.md).
 
 ![History makes the saved pen edit available for inspection.](../assets/pan-tilt/current-readme-diff.jpg)
 

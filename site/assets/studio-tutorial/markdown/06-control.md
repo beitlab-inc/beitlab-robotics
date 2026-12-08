@@ -44,7 +44,7 @@ An MG90S accepts a position request through its driver. The servo closes a posit
 
    ![The control brief is typed in the Studio project chat. Sending it uses the account’s AI allowance.](assets/pan-tilt/current-ai-control.jpg)
 
-> Read docs/pen-control-reference.yaml and propose its complete contents as control/architecture.yaml. Preserve the ordered pan and tilt channels, radian units, ranges, velocity limits, assumed 4 Hz drive responses and all three tests. Leave cad/bettercad.json alone. Identify where the two position signals come from so I can review the proposal.
+> Read docs/pen-control-reference.yaml and propose its complete contents as control/architecture.yaml. Preserve the ordered pan and tilt channels, radian units, ranges, velocity limits, assumed 4 Hz drive responses and all three tests. Leave cad/beitlab-cad.json alone. Identify where the two position signals come from so I can review the proposal.
 
 **Compare the two projects.** Each should show the same four components, three tests and five connections. In the saved baseline, pan RMS is about 0.009875 rad and tilt RMS about 0.007906 rad. Both axes reach their final targets within 0.01 rad. These values describe an assumed servo response. The CAD model, the physical servo and the paper have not moved during this experiment.
 

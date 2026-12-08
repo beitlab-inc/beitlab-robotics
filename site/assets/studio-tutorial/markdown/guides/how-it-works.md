@@ -18,7 +18,7 @@ Suppose you enlarge the bore in a pen holder. The editable CAD changes first. Bu
 
 <h2 id="projects">Where the project files live</h2>
 
-The Studio browser stores a save in your private project. For native CAD the source is `cad/bettercad.json`. For the two-axis control bench the source is `control/architecture.yaml`. Imported robots use the files and model definitions created by their import route. Open **Files** on the project you mean to change. [Project files](../04-files.md) · [Import formats](import-cad.md).
+The Studio browser stores a save in your private project. For native CAD the source is `cad/beitlab-cad.json`. For the two-axis control bench the source is `control/architecture.yaml`. Imported robots use the files and model definitions created by their import route. Open **Files** on the project you mean to change. [Project files](../04-files.md) · [Import formats](import-cad.md).
 
 <h2 id="pipeline">What a build proves</h2>
 

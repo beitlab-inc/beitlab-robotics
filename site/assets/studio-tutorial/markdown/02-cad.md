@@ -77,16 +77,27 @@ All lengths are in millimetres. A Library box starts with its bottom face centre
 
 ## Build the same solids with Beitlab AI
 
-1. Open your **separate, empty assisted project**. Open the Studio assistant and enter the brief below together with the eight rows from the dimensions table. The agent's CAD tool can create dimensioned sketches and extrusions. This gives you editable profiles and the same solid geometry as the Library and Combine procedure.
+1. Open your **separate, empty assisted project**. Open the Studio assistant and paste the whole brief below, list included. The list repeats the eight rows of the dimensions table as sketch-and-extrude steps, so Beitlab AI has every size and position it needs. The agent's CAD tool can create dimensioned sketches and extrusions. This gives you editable profiles and the same solid geometry as the Library and Combine procedure.
 
-   > Read my empty cad/bettercad.json. Use cad_edit to construct the three bodies from the dimension table I am including. Use XY for the base, floor and two ears. Use an XZ circle at world (0,18,61) extruded 36 mm towards −Y to cut the ears. Use YZ profiles for the holder: its backing starts at world X 0 and grows 8 mm, its outer sleeve starts at X 8 and grows 30 mm, and its through bore starts at X 0 and grows 38 mm. Name the resulting bodies base, pan_yoke and pen_holder. Keep the base and moving bodies separate. Report body count, volumes and bore directions and leave the proposed edit for my review.
+   > Read my empty cad/beitlab-cad.json and use cad_edit to build the pan–tilt pen head from these eight steps. All lengths are in mm and all points are world X, Y, Z.
+   >
+   > - base: XY rectangle 64 × 54 centred at (0, 0, 0), extruded 4 along +Z (Z 0 to 4). New body base.
+   > - Yoke floor: XY rectangle 40 × 36 centred at (0, 0, 38), extruded 3 along +Z (Z 38 to 41). New body pan_yoke.
+   > - Near ear: XY rectangle 26 along X × 3 along Y centred at (0, −16.5, 41), extruded 30 along +Z (Y −18 to −15, Z 41 to 71). Join into pan_yoke.
+   > - Far ear: XY rectangle 26 × 3 centred at (0, 16.5, 41), extruded 30 along +Z (Y 15 to 18). Join into pan_yoke.
+   > - Ear bore: XZ circle Ø12 centred at (0, 18, 61), extruded 36 towards −Y (Y 18 to −18). Cut from pan_yoke.
+   > - Holder backing: YZ rectangle 24 along Y × 18 along Z centred at (0, 0, 61), extruded 8 along +X (X 0 to 8). New body pen_holder.
+   > - Sleeve: YZ circle Ø18 centred at (8, 0, 61), extruded 30 along +X (X 8 to 38). Join into pen_holder.
+   > - Pen bore: YZ circle Ø12 centred at (0, 0, 61), extruded 38 along +X (X 0 to 38). Cut from pen_holder.
+   >
+   > Keep base, pan_yoke and pen_holder as three separate bodies. Report the body count, each body's volume and both bore directions, and leave the proposed edit for my review.
 
-   ![The assisted project has the pan–tilt design brief staged in its chat input.](assets/pan-tilt/current-native-ai-solids.jpg)
+   ![The assisted project has the complete pan–tilt brief, with all eight dimensioned steps, staged in its chat input.](assets/pan-tilt/current-native-ai-solids.jpg)
 
-2. Send the brief when you want to use AI credits. Open its proposed `cad/bettercad.json`, read the summary and inspect the file changes. Check each target, plane, origin and distance against the table. A sketch on XZ at world Y +18 uses plane offset **−18**, since the XZ normal points towards −Y. If a cut misses a solid or the pen bore stops short, ask for a correction. Choose **Apply what I kept** once the proposal matches, reopen CAD, and perform the three-body check above. The screenshot shows a scripted README proposal using the same review controls. In this exercise, inspect your proposed `cad/bettercad.json`.
+2. Send the brief when you want to use AI credits. Open its proposed `cad/beitlab-cad.json`, read the summary and inspect the file changes. Check each target, plane, origin and distance against the table. A sketch on XZ at world Y +18 uses plane offset **−18**, since the XZ normal points towards −Y. If a cut misses a solid or the pen bore stops short, ask for a correction. Choose **Apply what I kept** once the proposal matches, reopen CAD, and perform the three-body check above. The screenshot shows a scripted README proposal using the same review controls. In this exercise, inspect your proposed `cad/beitlab-cad.json`.
 
-   ![Studio shows a scripted README proposal in the same panel used to review cad/bettercad.json.](assets/pan-tilt/current-review-proposal.jpg)
+   ![Studio shows a scripted README proposal in the same panel used to review cad/beitlab-cad.json.](assets/pan-tilt/current-review-proposal.jpg)
 
-Download the [three bodies as built by hand](downloads/bettercad/manual-parts.json) to inspect or resume the Library and Combine procedure in a fresh project. For an independent check, open the [equivalent sketch-and-extrusion reference](downloads/bettercad/parts.json) in a separate inspection project. Its eight sketch and extrusion pairs describe the same geometry. Compare the parts by dimensions and axes. The manual tree records the boxes, cylinders and Combine operations used to make them. The dimensions locate a sliding pen insert. The actual pen, guides, spring, retention and servo mounting hardware need measured clearances before fabrication.
+Download the [three bodies as built by hand](downloads/beitlab-cad/manual-parts.json) to inspect or resume the Library and Combine procedure in a fresh project. For an independent check, open the [equivalent sketch-and-extrusion reference](downloads/beitlab-cad/parts.json) in a separate inspection project. Its eight sketch and extrusion pairs describe the same geometry. Compare the parts by dimensions and axes. The manual tree records the boxes, cylinders and Combine operations used to make them. The dimensions locate a sliding pen insert. The actual pen, guides, spring, retention and servo mounting hardware need measured clearances before fabrication.
 
 Next: [assemble pan and tilt](03-assembly-model.md).

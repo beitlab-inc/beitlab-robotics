@@ -67,9 +67,9 @@ To keep the course together, download the workbook and open `README.md` after ex
 
 | What you need | Download |
 | --- | --- |
-| The manual design you build from an empty editor | [Three parts](downloads/bettercad/manual-parts.json) · [Parts with both hinges](downloads/bettercad/manual-mechanism.json) |
-| An editable sketch-based reference for comparing dimensions | [Practice timeline](downloads/bettercad/practice.json) · [Finished parts](downloads/bettercad/parts.json) |
-| Reference poses or purchased servo envelopes | [Assembled two-hinge model](downloads/bettercad/mechanism.json) · [Assembly with two MG90S references](downloads/bettercad/with-servos.json) |
+| The manual design you build from an empty editor | [Three parts](downloads/beitlab-cad/manual-parts.json) · [Parts with both hinges](downloads/beitlab-cad/manual-mechanism.json) |
+| An editable sketch-based reference for comparing dimensions | [Practice timeline](downloads/beitlab-cad/practice.json) · [Finished parts](downloads/beitlab-cad/parts.json) |
+| Reference poses or purchased servo envelopes | [Assembled two-hinge model](downloads/beitlab-cad/mechanism.json) · [Assembly with two MG90S references](downloads/beitlab-cad/with-servos.json) |
 | Import exercises | [STEP assembly](downloads/pan-tilt.step) · [Teaching parts as STL ZIP](downloads/pan-tilt-parts.zip) · [Portable URDF and meshes](downloads/pan-tilt-urdf.zip) |
 | The same experiment in both projects | [Baseline controller](downloads/architecture.yaml) · [Slow-tilt comparison](downloads/architecture-slow.yaml) |
 | Shape calculations and saved Studio results | [Target points and angles](downloads/shape-targets.csv) · [Circle model run](downloads/circle-model-run.json) · [Square model run](downloads/square-model-run.json) · [Open the interactive shape lab](shape-lab.html) |
@@ -79,3 +79,7 @@ The downloadable model and control results are reproducible software exercises. 
 ## Studio guides
 
 [Studio overview](guides/index.md) · [Getting started](guides/getting-started.md) · [Stage reference](guides/stages.md) · [CAD import guide](guides/import-cad.md) · [How Studio works](guides/how-it-works.md) · [Teaching with Studio](guides/teachers.md)
+
+## Credits
+
+beitlab CAD, the editor in Studio's CAD stage, is based on [BetterCad](https://github.com/kevinmcaleer/BetterCad) by Kevin McAleer, an open-source CAD tool that runs in the browser. BetterCad is released under the MIT License. Beitlab modified it for Studio and renamed it beitlab CAD, as the MIT License allows. The original copyright and licence notice ships with the editor.

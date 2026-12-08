@@ -33,7 +33,7 @@ The inner **Model**, **Assemble**, **Inspect**, **Drawing**, **Render** and **El
 | Construct, Plane, Pattern, Mirror | Create a plane, axis or point for later features. Repeat a body with a count and spacing or mirror it across a plane. |
 | Canvas, Decal, Gear, Mount | Put an image on a plane for tracing or on a face as a decal. The gear and mount tools provide their own size and placement inputs. |
 | Parameters, timeline, Undo and Redo | Use named sizes and expressions where the field accepts them. Double-click a feature to edit it. Moving along the timeline shows intermediate geometry. Return to the end to inspect the final solid. |
-| Save | Focus the inner editor and use **Ctrl+S** or **⌘S**. Studio commits `cad/bettercad.json` and any referenced assets together. **History** identifies the saved revision. |
+| Save | Focus the inner editor and use **Ctrl+S** or **⌘S**. Studio commits `cad/beitlab-cad.json` and any referenced assets together. **History** identifies the saved revision. |
 
 ### Assemble and inspect in the editor
 

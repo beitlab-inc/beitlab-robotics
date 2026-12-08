@@ -987,7 +987,7 @@
       }
     },
     "studioMigration": {
-      "schema": "beitlab.bettercad-migration/1",
+      "schema": "beitlab.cad-migration/1",
       "source_schema": "beitlab.feature-cad/2",
       "source_sha256": "0ec11b9a41afeaa35fd0322c3ba38daf1312d75772fabb47093c3890209fe96c",
       "root": "base",

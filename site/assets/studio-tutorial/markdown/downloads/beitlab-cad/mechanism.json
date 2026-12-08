@@ -131,7 +131,7 @@
         "type": "extrude",
         "name": "Extrude base 1",
         "direction": "one",
-        "distance": 2
+        "distance": 4
       },
       {
         "type": "sketch",
@@ -378,7 +378,7 @@
         "type": "extrude",
         "name": "Extrude pan_yoke 2",
         "direction": "one",
-        "distance": 25
+        "distance": 30
       },
       {
         "type": "sketch",
@@ -502,7 +502,7 @@
         "type": "extrude",
         "name": "Extrude pan_yoke 3",
         "direction": "one",
-        "distance": 25
+        "distance": 30
       },
       {
         "type": "sketch",
@@ -569,7 +569,7 @@
         "type": "extrude",
         "name": "Extrude pan_yoke 4",
         "direction": "one",
-        "distance": 34
+        "distance": 36
       },
       {
         "type": "sketch",
@@ -759,7 +759,7 @@
         "type": "extrude",
         "name": "Extrude pen_holder 2",
         "direction": "one",
-        "distance": 26
+        "distance": 30
       },
       {
         "type": "sketch",
@@ -826,7 +826,63 @@
         "type": "extrude",
         "name": "Extrude pen_holder 3",
         "direction": "one",
-        "distance": 34
+        "distance": 38
+      },
+      {
+        "type": "link",
+        "id": "l1",
+        "name": "pan_yoke",
+        "parts": [
+          "p1"
+        ]
+      },
+      {
+        "type": "link",
+        "id": "l2",
+        "name": "pen_holder",
+        "parts": [
+          "p2"
+        ]
+      },
+      {
+        "type": "joint",
+        "id": "j0",
+        "name": "pan",
+        "kind": "revolute",
+        "parent": null,
+        "child": "l1",
+        "origin": [
+          0.0,
+          0.0,
+          38.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": -29.999999999999996,
+        "upper": 29.999999999999996
+      },
+      {
+        "type": "joint",
+        "id": "j1",
+        "name": "tilt",
+        "kind": "revolute",
+        "parent": "l1",
+        "child": "l2",
+        "origin": [
+          0.0,
+          0.0,
+          61.0
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "lower": -20.0,
+        "upper": 20.0
       }
     ],
     "looks": {
@@ -844,7 +900,7 @@
       }
     },
     "studioMigration": {
-      "schema": "beitlab.bettercad-migration/1",
+      "schema": "beitlab.cad-migration/1",
       "source_schema": "beitlab.feature-cad/2",
       "source_sha256": "615d01a48b9dc5852c56fbc05a317fc9635f5fd548e8f8b12e91a6ba026dccca",
       "root": "base",

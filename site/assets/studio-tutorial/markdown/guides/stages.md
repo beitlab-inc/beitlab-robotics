@@ -27,7 +27,7 @@ A supported carrier uses its inspection. A custom board configuration uses its a
 
 <h2 id="cad">CAD</h2>
 
-Use **beitlab CAD** to create bodies, change features, and locate joints. Save the timeline, build CAD and use **Show built CAD** to inspect the resulting parts. To change the design again choose **Open CAD editor**. The native saved file is `cad/bettercad.json`. [Build the pen from an empty editor](../02-cad.md) · [Sketch and feature tools](../09-cad-recipes.md).
+Use **beitlab CAD** to create bodies, change features, and locate joints. Save the timeline, build CAD and use **Show built CAD** to inspect the resulting parts. To change the design again choose **Open CAD editor**. The native saved file is `cad/beitlab-cad.json`. [Build the pen from an empty editor](../02-cad.md) · [Sketch and feature tools](../09-cad-recipes.md).
 
 ![The three authored solids are visible together in the native CAD editor.](../assets/pan-tilt/current-native-three-solids.jpg)
 

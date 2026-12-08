@@ -38,13 +38,13 @@ Open a separate, empty beitlab CAD practice project. In [lesson 2](02-cad.md) yo
 
    ![The assistant input contains the dimensions and expected result for the separate plate exercise.](assets/pan-tilt/current-native-ai-plate.jpg)
 
-2. Send the brief when ready to use AI credits. In **Review**, inspect the sketch plane, rectangle, extrusion distance and **New body** operation in the proposed CAD source. After **Apply what I kept**, reopen CAD, inspect the dimensions and build the saved project. Compare the plate's bounds and volume with the manual result. The screenshot shows a scripted README proposal after it was applied. In this exercise, check the saved `cad/bettercad.json`.
+2. Send the brief when ready to use AI credits. In **Review**, inspect the sketch plane, rectangle, extrusion distance and **New body** operation in the proposed CAD source. After **Apply what I kept**, reopen CAD, inspect the dimensions and build the saved project. Compare the plate's bounds and volume with the manual result. The screenshot shows a scripted README proposal after it was applied. In this exercise, check the saved `cad/beitlab-cad.json`.
 
    ![The saved state of a scripted README proposal demonstrates the review control used for the CAD edit.](assets/pan-tilt/current-review-saved.jpg)
 
 ## Transfer the sketch method to the pen head
 
-The [sketch-and-extrusion parts reference](downloads/bettercad/parts.json) contains eight profile/extrusion pairs. Open it in a separate inspection project if you want to inspect the pen head this way. Double-click a timeline sketch to examine its plane and dimensions. Double-click the following extrusion to inspect its direction, operation and target.
+The [sketch-and-extrusion parts reference](downloads/beitlab-cad/parts.json) contains eight profile/extrusion pairs. Open it in a separate inspection project if you want to inspect the pen head this way. Double-click a timeline sketch to examine its plane and dimensions. Double-click the following extrusion to inspect its direction, operation and target.
 
 | Profile | Plane and offset along its normal | What the extrusion does |
 | --- | --- | --- |

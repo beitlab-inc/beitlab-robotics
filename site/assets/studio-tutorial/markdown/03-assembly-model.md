@@ -26,7 +26,7 @@ Use these **world coordinates at the CAD home pose**. The tilt hinge lies 23 mm 
 
    ![The holder is the moving component and the yoke is its parent, with a provisional snap on the ear.](assets/pan-tilt/current-native-joint-tilt.jpg)
 
-3. Open **Files → cad/bettercad.json**. Find the first record with `"type": "joint"` and name **Joint 1**. Set its `name` to `"pan"`, `origin` to `[0, 0, 38]`, and `axis` to `[0, 0, 1]`. In **Joint 2**, set `name` to `"tilt"`, `origin` to `[0, 0, 61]`, and `axis` to `[0, -1, 0]`. Keep the existing `id`, `child`, `parent`, limits and link records. The generated identifiers belong to your own project. These edits replace the provisional face points with the specified hinge centres. Enter **Set the pen head's two hinge frames** as the change note and click **Save (commit)**.
+3. Open **Files → cad/beitlab-cad.json**. Find the first record with `"type": "joint"` and name **Joint 1**. Set its `name` to `"pan"`, `origin` to `[0, 0, 38]`, and `axis` to `[0, 0, 1]`. In **Joint 2**, set `name` to `"tilt"`, `origin` to `[0, 0, 61]`, and `axis` to `[0, -1, 0]`. Keep the existing `id`, `child`, `parent`, limits and link records. The generated identifiers belong to your own project. These edits replace the provisional face points with the specified hinge centres. Enter **Set the pen head's two hinge frames** as the change note and click **Save (commit)**.
 
    ![The Files editor shows the numerical hinge records and the change note before saving the corrected world frames.](assets/pan-tilt/current-native-joint-source.jpg)
 
@@ -34,7 +34,7 @@ Use these **world coordinates at the CAD home pose**. The tilt hinge lies 23 mm 
 
    ![The reopened pan hinge shows the saved reference point and moving component.](assets/pan-tilt/current-native-final-pan.jpg)
 
-5. Double-click **tilt**. Check **Moves: pen_holder**, **Hangs from: pan_yoke**, the **0, 0, 61 mm** parent snap and the −20° / +20° limits. Close the panel. The [manual two-hinge checkpoint](downloads/bettercad/manual-mechanism.json) contains this assembly on the Library/Combine history. The [sketch-and-extrusion assembly](downloads/bettercad/mechanism.json) supplies a second editable reference.
+5. Double-click **tilt**. Check **Moves: pen_holder**, **Hangs from: pan_yoke**, the **0, 0, 61 mm** parent snap and the −20° / +20° limits. Close the panel. The [manual two-hinge checkpoint](downloads/beitlab-cad/manual-mechanism.json) contains this assembly on the Library/Combine history. The [sketch-and-extrusion assembly](downloads/beitlab-cad/mechanism.json) supplies a second editable reference.
 
    ![The saved tilt hinge connects the holder to the yoke at the centre of the pen axis.](assets/pan-tilt/current-native-final-tilt.jpg)
 
@@ -72,11 +72,11 @@ Use these **world coordinates at the CAD home pose**. The tilt hinge lies 23 mm 
 
 1. In the assisted project, start with the three solids you approved in lesson 2. Open the assistant and enter the brief below. Request the proposal when you want to spend AI credits. It should keep the existing bodies and their home locations.
 
-   > Read cad/bettercad.json and use cad_edit. Leave base fixed. Make pan_yoke and pen_holder separate components. Add pan from Base to pan_yoke at world (0,0,38) mm, axis (0,0,1), limits −30° to +30°. Add tilt from pan_yoke to pen_holder at (0,0,61) mm, axis (0,−1,0), limits −20° to +20°. Both hinges are passive. Check the proposed model tree. Show the diff, component names, origins and axes for my review.
+   > Read cad/beitlab-cad.json and use cad_edit. Leave base fixed. Make pan_yoke and pen_holder separate components. Add pan from Base to pan_yoke at world (0,0,38) mm, axis (0,0,1), limits −30° to +30°. Add tilt from pan_yoke to pen_holder at (0,0,61) mm, axis (0,−1,0), limits −20° to +20°. Both hinges are passive. Check the proposed model tree. Show the diff, component names, origins and axes for my review.
 
    ![The assistant input shows the two required relationships, limits, axes and request to review.](assets/pan-tilt/current-native-ai-joints.jpg)
 
-2. Open the proposed file in **Review**. Read `child` and `parent` together with their corresponding component names. Check that pan's parent is null (Base) and tilt's parent is the yoke's component ID. Keep the intended changes and choose **Apply what I kept**. Rebuild CAD and Model from the saved revision and repeat the same zero, pan-only and combined poses above. The screenshot shows a scripted README proposal using the same diff controls. Here, review your proposed `cad/bettercad.json`.
+2. Open the proposed file in **Review**. Read `child` and `parent` together with their corresponding component names. Check that pan's parent is null (Base) and tilt's parent is the yoke's component ID. Keep the intended changes and choose **Apply what I kept**. Rebuild CAD and Model from the saved revision and repeat the same zero, pan-only and combined poses above. The screenshot shows a scripted README proposal using the same diff controls. Here, review your proposed `cad/beitlab-cad.json`.
 
    ![A scripted README diff demonstrates the controls for reviewing the proposed CAD assembly.](assets/pan-tilt/current-review-diff.jpg)
 

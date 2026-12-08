@@ -32,8 +32,8 @@
   "01-start--open-your-first-project--1": {
     "image": "assets/pan-tilt/current-home.jpg",
     "caption": "My robots with the Build manually button outlined below the idea box.",
-    "sha256": "be13337f2b856eb3f8a22c6ba4b722751398a36718d8ecb535b87535a68a5466",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "4519b9b5068d0ea084891d544758617234d7c326edbfd564d76312342227ad62",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "01-start.md",
     "section": "Open your first project",
     "step": 1,
@@ -42,8 +42,8 @@
   "01-start--open-your-first-project--2": {
     "image": "assets/pan-tilt/current-new-manual.jpg",
     "caption": "New robot dialog with the manual pen project name and beitlab CAD selected.",
-    "sha256": "3265e48f1c4202d0e436ae678df6346dce3d50997dedee2d4599013a6e1b4493",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "5ff06c1196cee85822821f93302c073522b46f0bd3400dcccd3d976f9e4addaf",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "01-start.md",
     "section": "Open your first project",
     "step": 2,
@@ -52,8 +52,8 @@
   "01-start--open-your-first-project--3": {
     "image": "assets/pan-tilt/current-empty.jpg",
     "caption": "Empty beitlab CAD workspace with Sketch outlined and both levels of navigation visible.",
-    "sha256": "6d868e5664ef0e892c9bb9f887176797ad13ee3971a74bb1fcecd3a5c01ed7a1",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "18b5fc6e6da1b7f9ef4807f4cb7ff947ef46705642b7d4aa9c1f780254ef27d0",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "01-start.md",
     "section": "Open your first project",
     "step": 3,
@@ -62,8 +62,8 @@
   "01-start--start-the-assisted-copy--1": {
     "image": "assets/pan-tilt/current-new-assisted.jpg",
     "caption": "The second New robot dialog names the separate AI practice project.",
-    "sha256": "222b8ffb23a3a1505065ed3308aed600454aa577dff00e792e9bbead254ee64a",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "a8cded24ba0f15a29e6adba8a5f804a9784e0cc61b6c3989f6173c446f5848ba",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "01-start.md",
     "section": "Start the assisted copy",
     "step": 1,
@@ -72,8 +72,8 @@
   "01-start--start-the-assisted-copy--2": {
     "image": "assets/pan-tilt/current-brief.jpg",
     "caption": "The Beitlab AI panel contains a draft about the fixed base, yoke and holder.",
-    "sha256": "6bd6bf25c9e236d8240c50c62a09543de865b786c5f5fb6d2abe183ea47b2d4d",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "18cf594a80b64e3e874b6f2b807a99d70d7150402e368b6f8a960c57b1cc1ff5",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34. The input was enlarged as its resize handle allows, so the whole brief shows.",
     "chapter": "01-start.md",
     "section": "Start the assisted copy",
     "step": 2,
@@ -82,8 +82,8 @@
   "01-start--try-orbit-pan-and-zoom-on-a-visible-model--1": {
     "image": "assets/pan-tilt/current-camera-fit.jpg",
     "caption": "The complete pan\u2013tilt mechanism is framed on the grid, with the Fit control outlined.",
-    "sha256": "4fa0575628c77586276afafe2f5f0c00760fa007c37422e9b557a50a1e9bafcf",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "2c7d5cf3ce5530ec34a1c67d06b30f654b38eb5df7b5130faceb3944ca92d639",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "01-start.md",
     "section": "Try orbit, pan and zoom on a visible model",
     "step": 1,
@@ -92,8 +92,8 @@
   "01-start--try-orbit-pan-and-zoom-on-a-visible-model--2": {
     "image": "assets/pan-tilt/current-camera-orbit.jpg",
     "caption": "The pen mechanism from a rotated viewpoint with the changed orientation cube outlined.",
-    "sha256": "bf24627e2c450289ae99be137441f2ad557a943efd4ea53d93dc88cc789de3df",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "9f129e931f40bc9ec6c6b5be4f3a532b76f3d0c3dd72330616170baebfa03dd4",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "01-start.md",
     "section": "Try orbit, pan and zoom on a visible model",
     "step": 2,
@@ -102,8 +102,8 @@
   "01-start--try-orbit-pan-and-zoom-on-a-visible-model--3": {
     "image": "assets/pan-tilt/current-camera-pan.jpg",
     "caption": "The same faces remain visible after the pan shifted the mechanism across the grid.",
-    "sha256": "111bcbc4675670e31503d7d27a4aaeb16d11f9c23dd7718218db5955f4f44472",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "626937472e139c2806a4a5b711b7146c1ea2d6bcd1bb3c79276ed59174bd83da",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "01-start.md",
     "section": "Try orbit, pan and zoom on a visible model",
     "step": 3,
@@ -112,8 +112,8 @@
   "01-start--try-orbit-pan-and-zoom-on-a-visible-model--4": {
     "image": "assets/pan-tilt/current-camera-zoom.jpg",
     "caption": "The wheel zoom brings the pen sleeve closer while preserving the viewing direction.",
-    "sha256": "e8b5fb22542064b045f2b01ab8a97cc6a238c83aa3d4b49ad1ca9ed310891ca2",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "25c1fd02deb6aa3e17e53bcdd025950e220351c6c43bfb62af17f3d42ab72e45",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "01-start.md",
     "section": "Try orbit, pan and zoom on a visible model",
     "step": 4,
@@ -122,8 +122,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--1": {
     "image": "assets/pan-tilt/current-native-library.jpg",
     "caption": "Library shows the Box and Cylinder commands used to construct the pen head.",
-    "sha256": "1a899e2f8f4f31b8bfcdb6aabb42467bab6324b2613968d0001dc8d9e293df6a",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "15030f35214c65343f61f067a93f3d592dde6cfe986729c007ae8891e886f932",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 1,
@@ -132,8 +132,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--2": {
     "image": "assets/pan-tilt/current-native-base.jpg",
     "caption": "The selected base plate has a width of 64, a depth of 54 and a height of 4 mm.",
-    "sha256": "51bdc2335a089e6fee1bf4876b7b1183ad8d3782bc2daf7a0bad10b14eb66c1b",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "12b5538d9c3d0fa799b303948e332bd648ec5208ac5f734654dfa4fcb6f8e0fa",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 2,
@@ -142,8 +142,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--3": {
     "image": "assets/pan-tilt/current-native-floor.jpg",
     "caption": "The yoke starts as a separate floor positioned 38 mm above world zero.",
-    "sha256": "2c01643f386cd23f4cc56fe6ff3910b0889886a2f458c392069694e8ac8c8db1",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "52f1eb9279bff3717de64e978d5d4ed4bc001383ab41684e617b58ec2896652d",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 3,
@@ -152,8 +152,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--4": {
     "image": "assets/pan-tilt/current-native-ear-near.jpg",
     "caption": "The first upright ear meets the floor along its negative-Y edge.",
-    "sha256": "e5e672fdd3d69701a71e754a89017aad052966888dd0f15a348497818e67c59c",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "c5d6962e1e301be2737ed993d847c566b9554fa6162e206bddb740fbace7eb30",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 4,
@@ -162,8 +162,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--5": {
     "image": "assets/pan-tilt/current-native-ear-far.jpg",
     "caption": "The second upright has the same size, on the opposite edge of the floor.",
-    "sha256": "954fa6bd664e9d19fd2a6d737b3fb4450769576fdeed0681b2aee0e71eedd80a",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "3896a218448ab55db9cd3be56599439c046adf2100c9f7a5a3819bf9bcf7731b",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 5,
@@ -172,8 +172,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--6": {
     "image": "assets/pan-tilt/current-native-join-ears.jpg",
     "caption": "The Combine preview joins the two ears to the selected yoke floor.",
-    "sha256": "a122480a765e63fec0caef0980ba742e2a4fc16c45a4abeb490058037c1d8f3c",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "c4732b7709a1061e1bee7f0b032ad9007184d656e8e9a89973bb2fedb34ded1a",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 6,
@@ -182,8 +182,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--7": {
     "image": "assets/pan-tilt/current-native-ear-tool.jpg",
     "caption": "The \u00d812 cutter runs from Y +18 towards Y \u221218 at the tilt-axis height.",
-    "sha256": "c8b1bb727eccc69f21f7dbd6ff3443552d1bb784f7758804c5d9564bbcfa9fb1",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "b8e7819ac66264e3a1170fdbde3937bfbe7fcd083435ae0126247a66459bfd27",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 7,
@@ -192,8 +192,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--8": {
     "image": "assets/pan-tilt/current-native-cut-ears.jpg",
     "caption": "The cut preview uses the yoke as the target and the crosswise cylinder as its tool.",
-    "sha256": "6339a50518a80f4aeee529bb6a4f54a20adb051e5f4639f4997dfeb1e93bb4b3",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "32acb9cacb707fc342d587445a5792a31ea92c52a69430ce1c31336850671067",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 8,
@@ -202,8 +202,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--9": {
     "image": "assets/pan-tilt/current-native-holder.jpg",
     "caption": "The holder backing sits between the yoke ears and remains a separate body.",
-    "sha256": "7bed242141b4a0118961d464d86d518e7c49cfa1eb32d664ea1e66cd52d69b39",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "cfd811be01a9c28ba440cfae768d11e27815d83ad3084074eebd2b052dd5c223",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 9,
@@ -212,8 +212,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--10": {
     "image": "assets/pan-tilt/current-native-sleeve.jpg",
     "caption": "The outer sleeve points along positive X from the holder backing.",
-    "sha256": "a9411cd8a6c2d971d0b98a39e96bb48866e352c310ea2287eb5ab3423612b234",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "e2882cce69521939123ec7ac77d6c6c9c9a0dcdcee16182fc8ae0661d7630228",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 10,
@@ -222,8 +222,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--11": {
     "image": "assets/pan-tilt/current-native-join-sleeve.jpg",
     "caption": "Join makes the backing and its outer sleeve one moving body.",
-    "sha256": "366630589794053e1c852b3218e7e71f73f991e9805f2e1d2f0ee1fd0b9e282f",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "887c903d11997902eb08cadadfce2ed1fd30d8d05a4b503a1ce0bbbf07a27ac8",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 11,
@@ -232,8 +232,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--12": {
     "image": "assets/pan-tilt/current-native-pen-tool.jpg",
     "caption": "A \u00d812 cylinder spans the complete depth of both the backing and sleeve.",
-    "sha256": "154c96fda904076918c410c5abca17d2e6e5aaa708c00fb06bebf0a95d85ff35",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "80557843bc1b3199d305e1c0480fca549c21cc8cc177099be1f43618bf57e31a",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 12,
@@ -242,8 +242,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--13": {
     "image": "assets/pan-tilt/current-native-cut-sleeve.jpg",
     "caption": "The last Combine operation cuts the pen passage through the holder.",
-    "sha256": "c592a94f7c1fa05ed2ce79c6b96275d073a8bfe7932a84637398fce980326bb2",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "69f477e18ef1e264bbe9483fb5986a75607a065aa85227f66c6875abc1708039",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 13,
@@ -252,8 +252,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--14": {
     "image": "assets/pan-tilt/current-native-three-solids.jpg",
     "caption": "The manual project contains the three completed, independently selectable bodies.",
-    "sha256": "fa658b56df1af0d6a4b8c6e1023c9eac9da26ed7668ff6b4445e881a05205e04",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "6dc4c99815beb2d6d6d587b20c9fd6772f5e4fa2d059e7408edec6665d8cea4c",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 14,
@@ -261,29 +261,29 @@
   },
   "02-cad--build-the-same-solids-with-beitlab-ai--1": {
     "image": "assets/pan-tilt/current-native-ai-solids.jpg",
-    "caption": "The assisted project has the pan\u2013tilt design brief staged in its chat input.",
-    "sha256": "e83711122b879b527a413cc1c95e4ad2b310dce4172d2f072f386e5c13a2a7e7",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control. Brief staged in the real input, without sending a paid model request.",
+    "caption": "The assisted project has the complete pan\u2013tilt brief, with all eight dimensioned steps, staged in its chat input.",
+    "sha256": "8e4e3d4e426108ecaf3e9ee160cf3af23ef0161c43c172e30c3e180cc4a2d0d1",
+    "capture": "Actual Studio Chromium browser, empty assisted beitlab CAD project; orange outline identifies the relevant control. Brief copied from 02-cad.md and staged in the real input, without sending a paid model request; the input was enlarged as its resize handle allows; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "02-cad.md",
     "section": "Build the same solids with Beitlab AI",
     "step": 1,
-    "instruction": "Open your **separate, empty assisted project**. Open the Studio assistant and enter the brief below together with the eight rows from the dimensions table. The agent's CAD tool can create dimensioned sketches and extrusions. This gives you editable profiles and the same solid geometry as the Library and Combine procedure."
+    "instruction": "Open your **separate, empty assisted project**. Open the Studio assistant and paste the whole brief below, list included. The list repeats the eight rows of the dimensions table as sketch-and-extrude steps, so Beitlab AI has every size and position it needs. The agent's CAD tool can create dimensioned sketches and extrusions. This gives you editable profiles and the same solid geometry as the Library and Combine procedure."
   },
   "02-cad--build-the-same-solids-with-beitlab-ai--2": {
     "image": "assets/pan-tilt/current-review-proposal.jpg",
-    "caption": "Studio shows a scripted README proposal in the same panel used to review cad/bettercad.json.",
+    "caption": "Studio shows a scripted README proposal in the same panel used to review cad/beitlab-cad.json.",
     "sha256": "ee2ceea54f3652d82b0910c35e4244ed9f038c01d27bcfea340d8473defade2c",
     "capture": "Local Studio browser with scripted test-provider reply, real project review and save",
     "chapter": "02-cad.md",
     "section": "Build the same solids with Beitlab AI",
     "step": 2,
-    "instruction": "Send the brief when you want to use AI credits. Open its proposed `cad/bettercad.json`, read the summary and inspect the file changes. Check each target, plane, origin and distance against the table. A sketch on XZ at world Y +18 uses plane offset **\u221218**, since the XZ normal points towards \u2212Y. If a cut misses a solid or the pen bore stops short, ask for a correction. Choose **Apply what I kept** once the proposal matches, reopen CAD, and perform the three-body check above. The screenshot shows a scripted README proposal using the same review controls. In this exercise, inspect your proposed `cad/bettercad.json`."
+    "instruction": "Send the brief when you want to use AI credits. Open its proposed `cad/beitlab-cad.json`, read the summary and inspect the file changes. Check each target, plane, origin and distance against the table. A sketch on XZ at world Y +18 uses plane offset **\u221218**, since the XZ normal points towards \u2212Y. If a cut misses a solid or the pen bore stops short, ask for a correction. Choose **Apply what I kept** once the proposal matches, reopen CAD, and perform the three-body check above. The screenshot shows a scripted README proposal using the same review controls. In this exercise, inspect your proposed `cad/beitlab-cad.json`."
   },
   "03-assembly-model--join-the-bodies-by-hand--1": {
     "image": "assets/pan-tilt/current-native-joint-pan.jpg",
     "caption": "The Joint panel makes the yoke a component, keeps the base fixed, and shows the initial top-face snap and \u00b130-degree hinge.",
-    "sha256": "e22072d789472a112993a0e2f691731dcd2b01ef35a136c2f7abf19f565a5877",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "8c14ffa9e582851a37edccd1ffed2f17381c24a41b97a0c3d45c573a6c019510",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "03-assembly-model.md",
     "section": "Join the bodies by hand",
     "step": 1,
@@ -292,8 +292,8 @@
   "03-assembly-model--join-the-bodies-by-hand--2": {
     "image": "assets/pan-tilt/current-native-joint-tilt.jpg",
     "caption": "The holder is the moving component and the yoke is its parent, with a provisional snap on the ear.",
-    "sha256": "ced677f8156caf9abdead93a4deb3e4729dd50f1798bb68dcb1935c4c2b51411",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "f0fa4b7a554b0167008b0cf2173ab431ca8245c9eaa2de363d03b8634435f73c",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "03-assembly-model.md",
     "section": "Join the bodies by hand",
     "step": 2,
@@ -302,18 +302,18 @@
   "03-assembly-model--join-the-bodies-by-hand--3": {
     "image": "assets/pan-tilt/current-native-joint-source.jpg",
     "caption": "The Files editor shows the numerical hinge records and the change note before saving the corrected world frames.",
-    "sha256": "9e2e0415f0a51468ce0094c16c2f87c8ba77079fdc6955e0e435eeb5a5eb8427",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "ba70368cb4e86554e476f41ec64e6d362044e2d03ea4c24e124ddd2c33add880",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "03-assembly-model.md",
     "section": "Join the bodies by hand",
     "step": 3,
-    "instruction": "Open **Files \u2192 cad/bettercad.json**. Find the first record with `\"type\": \"joint\"` and name **Joint 1**. Set its `name` to `\"pan\"`, `origin` to `[0, 0, 38]`, and `axis` to `[0, 0, 1]`. In **Joint 2**, set `name` to `\"tilt\"`, `origin` to `[0, 0, 61]`, and `axis` to `[0, -1, 0]`. Keep the existing `id`, `child`, `parent`, limits and link records. The generated identifiers belong to your own project. These edits replace the provisional face points with the specified hinge centres. Enter **Set the pen head's two hinge frames** as the change note and click **Save (commit)**."
+    "instruction": "Open **Files \u2192 cad/beitlab-cad.json**. Find the first record with `\"type\": \"joint\"` and name **Joint 1**. Set its `name` to `\"pan\"`, `origin` to `[0, 0, 38]`, and `axis` to `[0, 0, 1]`. In **Joint 2**, set `name` to `\"tilt\"`, `origin` to `[0, 0, 61]`, and `axis` to `[0, -1, 0]`. Keep the existing `id`, `child`, `parent`, limits and link records. The generated identifiers belong to your own project. These edits replace the provisional face points with the specified hinge centres. Enter **Set the pen head's two hinge frames** as the change note and click **Save (commit)**."
   },
   "03-assembly-model--join-the-bodies-by-hand--4": {
     "image": "assets/pan-tilt/current-native-final-pan.jpg",
     "caption": "The reopened pan hinge shows the saved reference point and moving component.",
-    "sha256": "ba515a3d25a4dea753d26d5299e1bbcf64e769aedd9cfc379c00e1825e983ead",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "9631ce93d5541ec4fdd005aae62b34369b4ed85effe7ff23ac75f3e95185d16f",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "03-assembly-model.md",
     "section": "Join the bodies by hand",
     "step": 4,
@@ -322,12 +322,12 @@
   "03-assembly-model--join-the-bodies-by-hand--5": {
     "image": "assets/pan-tilt/current-native-final-tilt.jpg",
     "caption": "The saved tilt hinge connects the holder to the yoke at the centre of the pen axis.",
-    "sha256": "b21871337a46eeb756e50a2a3201cd6a97e945e272dd0959b0df807dfe02bec3",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "9be7a4494c03310d4ffeb9b235eb3d2b49cd78fa51ca78b085a9cce318c26c23",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "03-assembly-model.md",
     "section": "Join the bodies by hand",
     "step": 5,
-    "instruction": "Double-click **tilt**. Check **Moves: pen_holder**, **Hangs from: pan_yoke**, the **0, 0, 61 mm** parent snap and the \u221220\u00b0 / +20\u00b0 limits. Close the panel. The [manual two-hinge checkpoint](downloads/bettercad/manual-mechanism.json) contains this assembly on the Library/Combine history. The [sketch-and-extrusion assembly](downloads/bettercad/mechanism.json) supplies a second editable reference."
+    "instruction": "Double-click **tilt**. Check **Moves: pen_holder**, **Hangs from: pan_yoke**, the **0, 0, 61 mm** parent snap and the \u221220\u00b0 / +20\u00b0 limits. Close the panel. The [manual two-hinge checkpoint](downloads/beitlab-cad/manual-mechanism.json) contains this assembly on the Library/Combine history. The [sketch-and-extrusion assembly](downloads/beitlab-cad/mechanism.json) supplies a second editable reference."
   },
   "03-assembly-model--build-the-model-and-test-the-pen-direction--1": {
     "image": "assets/pan-tilt/current-native-cad-result.jpg",
@@ -402,8 +402,8 @@
   "03-assembly-model--repeat-with-beitlab-ai--1": {
     "image": "assets/pan-tilt/current-native-ai-joints.jpg",
     "caption": "The assistant input shows the two required relationships, limits, axes and request to review.",
-    "sha256": "c00307c0d1d744e16d1ff56851d8f5ae7bbc573563920baf5e60d27a88cdf59d",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control. Brief staged in the real input, without sending a paid model request.",
+    "sha256": "b770144993f50abf8ff8bde7d866e6a9a50c2278f3771f1f537a61eb66d07e18",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control. Brief staged in the real input, without sending a paid model request. The input was enlarged as its resize handle allows, so the whole brief shows.",
     "chapter": "03-assembly-model.md",
     "section": "Repeat with Beitlab AI",
     "step": 1,
@@ -417,13 +417,13 @@
     "chapter": "03-assembly-model.md",
     "section": "Repeat with Beitlab AI",
     "step": 2,
-    "instruction": "Open the proposed file in **Review**. Read `child` and `parent` together with their corresponding component names. Check that pan's parent is null (Base) and tilt's parent is the yoke's component ID. Keep the intended changes and choose **Apply what I kept**. Rebuild CAD and Model from the saved revision and repeat the same zero, pan-only and combined poses above. The screenshot shows a scripted README proposal using the same diff controls. Here, review your proposed `cad/bettercad.json`."
+    "instruction": "Open the proposed file in **Review**. Read `child` and `parent` together with their corresponding component names. Check that pan's parent is null (Base) and tilt's parent is the yoke's component ID. Keep the intended changes and choose **Apply what I kept**. Rebuild CAD and Model from the saved revision and repeat the same zero, pan-only and combined poses above. The screenshot shows a scripted README proposal using the same diff controls. Here, review your proposed `cad/beitlab-cad.json`."
   },
   "04-files--open-the-reference-and-inspect-the-purchased-parts--1": {
     "image": "assets/pan-tilt/current-new-viewer.jpg",
     "caption": "The start form identifies the inspection copy and native beitlab CAD starting point.",
-    "sha256": "56873e7307534e442e645fe73db6f7e5304f346e67a2b0254a44ef0c086d0f20",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "726ebaf4514a3b810441be735f79f19dacea9c96412c268df1665ad0d91d9578",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "04-files.md",
     "section": "Open the reference and inspect the purchased parts",
     "step": 1,
@@ -432,18 +432,18 @@
   "04-files--open-the-reference-and-inspect-the-purchased-parts--2": {
     "image": "assets/pan-tilt/current-checkpoint.jpg",
     "caption": "The inspection copy\u2019s Files editor contains the reference with its change note ready to save.",
-    "sha256": "68390a436d2032b71ec8928934926e9dabbb92b38594dd7dd12bf89ef9db92fa",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "34add178c1f079d73bc56a8a4243f62cf87ef64e988feb7167e86d4cef1b9fee",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "04-files.md",
     "section": "Open the reference and inspect the purchased parts",
     "step": 2,
-    "instruction": "Open the downloadable reference below and copy the **entire JSON document**. In the inspection copy, choose **All tools \u2192 Files** if Files is outside the stage row. Open **Options** to see the file tree, select `cad/bettercad.json`, click the text editor, select all its text and paste. Enter **Add purchased pan and tilt MG90S references** in **Change note** and choose **Save (commit)**. Wait for **Saved as commit**. Only this inspection copy's CAD file is replaced. [Download the five-body reference](downloads/bettercad/with-servos.json)"
+    "instruction": "Open the downloadable reference below and copy the **entire JSON document**. In the inspection copy, choose **All tools \u2192 Files** if Files is outside the stage row. Open **Options** to see the file tree, select `cad/beitlab-cad.json`, click the text editor, select all its text and paste. Enter **Add purchased pan and tilt MG90S references** in **Change note** and choose **Save (commit)**. Wait for **Saved as commit**. Only this inspection copy's CAD file is replaced. [Download the five-body reference](downloads/beitlab-cad/with-servos.json)"
   },
   "04-files--open-the-reference-and-inspect-the-purchased-parts--3": {
     "image": "assets/pan-tilt/current-servos.jpg",
     "caption": "The five-body model in beitlab CAD shows both purchased servo cases around the designed parts.",
-    "sha256": "3ddb71fb7a67d4851b048d8905877bc7ccbdb34f09af1b050b6c94282226018a",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "a45ee2ad0c2292e00ba2eded037fb85e259fda260eaecc6d006f6322a40195cd",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "04-files.md",
     "section": "Open the reference and inspect the purchased parts",
     "step": 3,
@@ -452,8 +452,8 @@
   "04-files--open-the-reference-and-inspect-the-purchased-parts--4": {
     "image": "assets/pan-tilt/current-bc-library.jpg",
     "caption": "The MG90S library record shows the manufacturer's part and nominal body envelope.",
-    "sha256": "1f8e104479342abaf96fa1e998003727315afe2cfcc7e696909f97ad9768f3b3",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "8ff92037219f61de450124aafacae1f9310a687e73fa6e9037be5e649e24b82d",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "04-files.md",
     "section": "Open the reference and inspect the purchased parts",
     "step": 4,
@@ -502,8 +502,8 @@
   "04-files--revise-the-sleeve-and-keep-its-bore-open--1": {
     "image": "assets/pan-tilt/current-sleeve.jpg",
     "caption": "The sleeve extrusion panel shows the new 34 mm distance.",
-    "sha256": "f74ae1f344148ac083ad3c2ffb1f40f484c391557b2c07fdf4c18141c5bb9059",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "38d1a4501e16b629c4ca41a932a07e42995ef86e6a46930772d929b9ba9bf94b",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "04-files.md",
     "section": "Revise the sleeve and keep its bore open",
     "step": 1,
@@ -512,8 +512,8 @@
   "04-files--revise-the-sleeve-and-keep-its-bore-open--2": {
     "image": "assets/pan-tilt/current-bore.jpg",
     "caption": "The cut extrusion has been lengthened to 42 mm so the bore reaches the sleeve end.",
-    "sha256": "286e980ca41e20e8cc4e5678ab2fd17ae8a103e2135c58fb1b03e8f2a7fdb5c8",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "3a9a33aa5fa4709a0c74fdbcb698d6bb813f6cc5e9eee2f8557b09ae576f56a2",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "04-files.md",
     "section": "Revise the sleeve and keep its bore open",
     "step": 2,
@@ -527,7 +527,7 @@
     "chapter": "04-files.md",
     "section": "Revise the sleeve and keep its bore open",
     "step": 3,
-    "instruction": "In **History**, select the latest **CAD: edit the beitlab CAD model** entry. Read the changed distances in `cad/bettercad.json`. Open older entries if you saved after each extrusion. The CAD timeline records how the geometry is constructed. History records what you saved and when."
+    "instruction": "In **History**, select the latest **CAD: edit the beitlab CAD model** entry. Read the changed distances in `cad/beitlab-cad.json`. Open older entries if you saved after each extrusion. The CAD timeline records how the geometry is constructed. History records what you saved and when."
   },
   "04-files--revise-the-sleeve-and-keep-its-bore-open--4": {
     "image": "assets/pan-tilt/current-saved-version.jpg",
@@ -552,8 +552,8 @@
   "04-files--repeat-the-same-edits-with-beitlab-ai--2": {
     "image": "assets/pan-tilt/current-revision-brief.jpg",
     "caption": "The two-distance modification is ready for review as a draft in Beitlab AI.",
-    "sha256": "065f5a4f9444d9fc0ee6bd58081c7617c513364d056cc85bb167d6c7c4a80bff",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "88505a7516ebb7c8655a7a7561a97e21a8e250026104b415b4ec8ccc46fa9498",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34. The input was enlarged as its resize handle allows, so the whole brief shows.",
     "chapter": "04-files.md",
     "section": "Repeat the same edits with Beitlab AI",
     "step": 2,
@@ -642,8 +642,8 @@
   "05-import--work-with-individual-parts--1": {
     "image": "assets/pan-tilt/current-editor-import.jpg",
     "caption": "The actual course base STL appears as a body and an Import feature in the editor.",
-    "sha256": "9a5f8afc49e630a773c72563bedf1fb3d667063a6fd2f5cd3098973b63801188",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "fb61ad094db1f95e9377440f15d195754f56195f38fce0373a350d6a444161b4",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "05-import.md",
     "section": "Work with individual parts",
     "step": 1,
@@ -1002,8 +1002,8 @@
   "09-cad-recipes--draw-and-constrain-the-outline--1": {
     "image": "assets/pan-tilt/current-native-sketch-plane.jpg",
     "caption": "The XY plane\u2019s context menu offers Sketch on the XY plane.",
-    "sha256": "1e77d3e3a4500235f5233ae1f62c33bb9790e509d50cf1947d7af0f2c36e9948",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "a77895db88413942745cc4a44dcd230f89ceaf710c280372393922ef1707c8db",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "09-cad-recipes.md",
     "section": "Draw and constrain the outline",
     "step": 1,
@@ -1012,8 +1012,8 @@
   "09-cad-recipes--draw-and-constrain-the-outline--2": {
     "image": "assets/pan-tilt/current-native-sketch-size.jpg",
     "caption": "After placing the first corner at the origin, the two fields set the width and height in millimetres.",
-    "sha256": "d4642530745d1dbae579732883f1c4d31d5ffcb4081ed2d331559ea0cdc7db7d",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "da2c0d53b3ae2db7af2033237afa80fb5af5f064a6c2b961d48f0e4627eef8ff",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "09-cad-recipes.md",
     "section": "Draw and constrain the outline",
     "step": 2,
@@ -1022,8 +1022,8 @@
   "09-cad-recipes--draw-and-constrain-the-outline--3": {
     "image": "assets/pan-tilt/current-native-sketch-dimensions.jpg",
     "caption": "The accepted rectangle shows both driving dimensions and the corner on the axes.",
-    "sha256": "207d72e3fa096ba5246911f57467e3277bb5e5fad04a69171e87707dca5d47be",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "2925d75d794bbf757f0ff1ed98268d7e6ea362477fdfd845c2404338f1bf84d6",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "09-cad-recipes.md",
     "section": "Draw and constrain the outline",
     "step": 3,
@@ -1032,8 +1032,8 @@
   "09-cad-recipes--draw-and-constrain-the-outline--4": {
     "image": "assets/pan-tilt/current-native-sketch-finished.jpg",
     "caption": "The finished XY profile is recorded as Sketch 1 in the timeline.",
-    "sha256": "97a18182713614321082344b8a0bfa49ad7a4aae311612964597617977809583",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "fd71c571559f5e60f99db46c0ef0c35832564fbf7dc1a048aa1b181e2ec7e10d",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "09-cad-recipes.md",
     "section": "Draw and constrain the outline",
     "step": 4,
@@ -1042,8 +1042,8 @@
   "09-cad-recipes--give-it-thickness-and-centre-it--1": {
     "image": "assets/pan-tilt/current-native-sketch-extrude.jpg",
     "caption": "The rectangle is selected for a 4 mm one-sided extrusion into a new body.",
-    "sha256": "ffeac45a09eb16d4a9cb50c8048310099031e4786098f94ac3bb3d99706e054e",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "7959cfed16a752dae2b766c660caf1f1c4edeebb09c8985817510e5b058390c1",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "09-cad-recipes.md",
     "section": "Give it thickness and centre it",
     "step": 1,
@@ -1052,8 +1052,8 @@
   "09-cad-recipes--give-it-thickness-and-centre-it--2": {
     "image": "assets/pan-tilt/current-native-sketch-centred.jpg",
     "caption": "The selected base is centred by its X and Y offsets after the 4 mm extrusion.",
-    "sha256": "b4fede193f573a7c63d6c8d07a33df0c670a13ecfa225d39cee7519d06bef7b9",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "4403395b8b1ce4d11d9298217165805d3292a08714c4e0c585850efc9282a2be",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
     "chapter": "09-cad-recipes.md",
     "section": "Give it thickness and centre it",
     "step": 2,
@@ -1062,8 +1062,8 @@
   "09-cad-recipes--repeat-with-beitlab-ai--1": {
     "image": "assets/pan-tilt/current-native-ai-plate.jpg",
     "caption": "The assistant input contains the dimensions and expected result for the separate plate exercise.",
-    "sha256": "41538af4517460726279be3b6e6078bd4533f535a35554dc6a91eaa75c5ccf44",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control. Brief staged in the real input, without sending a paid model request.",
+    "sha256": "af7bdbac703c8041687dba5f70937620603ce34e741e445a2606b06356c9f43c",
+    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control. Brief staged in the real input, without sending a paid model request. The input was enlarged as its resize handle allows, so the whole brief shows.",
     "chapter": "09-cad-recipes.md",
     "section": "Repeat with Beitlab AI",
     "step": 1,
@@ -1077,7 +1077,7 @@
     "chapter": "09-cad-recipes.md",
     "section": "Repeat with Beitlab AI",
     "step": 2,
-    "instruction": "Send the brief when ready to use AI credits. In **Review**, inspect the sketch plane, rectangle, extrusion distance and **New body** operation in the proposed CAD source. After **Apply what I kept**, reopen CAD, inspect the dimensions and build the saved project. Compare the plate's bounds and volume with the manual result. The screenshot shows a scripted README proposal after it was applied. In this exercise, check the saved `cad/bettercad.json`."
+    "instruction": "Send the brief when ready to use AI credits. In **Review**, inspect the sketch plane, rectangle, extrusion distance and **New body** operation in the proposed CAD source. After **Apply what I kept**, reopen CAD, inspect the dimensions and build the saved project. Compare the plate's bounds and volume with the manual result. The screenshot shows a scripted README proposal after it was applied. In this exercise, check the saved `cad/beitlab-cad.json`."
   },
   "11-hardware--document-the-physical-setup-in-studio--1": {
     "image": "assets/pan-tilt/current-hardware-requirements.jpg",
@@ -1102,8 +1102,8 @@
   "11-hardware--document-the-physical-setup-in-studio--3": {
     "image": "assets/pan-tilt/bc-library.jpg",
     "caption": "The MG90S library entry provides a reference envelope and component information for comparison.",
-    "sha256": "0488a08565d529fe64067ef46f02d9da03dcc7fa9871b2448cca99acac87636a",
-    "capture": "actual Studio browser; orange outline marks the control",
+    "sha256": "ce3ce26377729000c68191548f0ebd015ec7c878e2ea9d7a5c0a35236f06b9b7",
+    "capture": "actual Studio browser; orange outline marks the control; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "11-hardware.md",
     "section": "Document the physical setup in Studio",
     "step": 3,
