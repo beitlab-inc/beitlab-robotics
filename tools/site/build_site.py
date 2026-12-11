@@ -16,6 +16,8 @@ Inside a page or layout:
   {{size:PATH}}        that file's size, e.g. "4.2 MB"
   {{include:NAME}}     the shared fragment site/_layouts/NAME (header, footer)
   {{mdtable:PATH}}     the first Markdown table in repository file PATH, as HTML (generated lists)
+  {{studio_url}}       where the public pages send people into Studio: site.json's "studio_url"
+                       (absolute, because GitHub Pages does not serve Studio), else studio/index.html
   <!--optional--> ... <!--/optional-->
                        dropped, with a note, when a {{repo:}} file inside it does not exist
                        (large videos, for example, may not be checked in)
@@ -311,6 +313,7 @@ class Builder:
             "repo_link": repo_link,
             "linkedin": linkedin,
             "linkedin_link": linkedin_link,
+            "studio_url": html.escape(cfg.get("studio_url") or f"{root}studio/index.html"),
             "canonical": canonical,
             "og_type": html.escape(meta.get("og_type") or "website"),
             "og_image": html.escape(image_url),
