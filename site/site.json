@@ -102,6 +102,10 @@
           "label": "For teachers"
         },
         {
+          "page": "docs/studio/connect-your-ai.html",
+          "label": "Connect your own AI"
+        },
+        {
           "page": "docs/studio/how-it-works.html",
           "label": "How Studio works"
         }

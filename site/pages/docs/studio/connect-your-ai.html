@@ -1,0 +1,67 @@
+<!--meta
+title: Connect your own AI · Beitlab Studio
+description: Use an AI app you already have, such as Claude, with your Beitlab Studio robots. You keep or reject every change it proposes.
+layout: docs
+section: docs
+-->
+<h1>Connect your own AI</h1>
+<p>You can use an AI app you already have, such as Claude, to work on your Studio robots. The app reads your projects, runs checks and simulations on Studio's computers, and proposes changes. Each proposal opens in Studio, and you keep or reject it there. Nothing is saved until you choose.</p>
+<p>You pay for the AI app through your own subscription or account with its maker. Working this way does not use Beitlab credits. Beitlab AI stays available in the robot workspace as before.</p>
+
+<h2 id="who">Who can connect an AI</h2>
+<ul>
+<li><strong>Builder accounts:</strong> the owner and the members. The owner can turn this off for members on <strong>Connected AI</strong>.</li>
+<li><strong>School accounts:</strong> the teacher only. Students keep using Beitlab AI, which follows the class's learning rules.</li>
+</ul>
+<p>Use your own Studio account. The shared demo accounts work only in the lab, so they cannot connect an AI app from the internet.</p>
+
+<h2 id="address">Find Studio's address</h2>
+<p>Studio's address for AI apps is:</p>
+<pre><code>https://studio.beitlab.com/mcp</code></pre>
+<p>You can also copy it in Studio: open the account menu, choose <strong>Connected AI</strong>, then <strong>Copy address</strong>.</p>
+
+<h2 id="add">Add Studio to your AI app</h2>
+<h3 id="claude">Claude on the web or the desktop app</h3>
+<ol>
+<li>In Claude, open <strong>Settings → Connectors</strong>.</li>
+<li>Choose <strong>Add custom connector</strong>, give it a name such as Beitlab Studio, and paste the address.</li>
+<li>Claude opens a Studio page. Log in if Studio asks, read the request, and choose <strong>Allow</strong>.</li>
+</ol>
+<h3 id="claude-code">Claude Code</h3>
+<p>Run this in a terminal:</p>
+<pre><code>claude mcp add --transport http beitlab https://studio.beitlab.com/mcp</code></pre>
+<p>Then type <code>/mcp</code> in Claude Code and follow the sign-in. Studio opens in your browser for you to choose <strong>Allow</strong>.</p>
+<h3 id="other">Other AI apps</h3>
+<p>Any app that can add a remote MCP server works the same way: add a server with Studio's address, then allow it in the Studio page that opens.</p>
+
+<h3 id="keys">Apps that cannot sign in through the browser</h3>
+<p>Some apps can only send a fixed key with each request. For those, create a <strong>personal access key</strong> on <strong>Connected AI</strong>: give it a name, choose what it may do, and pick when it expires (7, 30 or 90 days). Studio shows the key once, so copy it straight into your app. In Claude Code that is:</p>
+<pre><code>claude mcp add --transport http beitlab &lt;Studio's address&gt; --header "Authorization: Bearer &lt;your key&gt;"</code></pre>
+<p>Treat a key like a password. Use the browser sign-in instead whenever your app offers it, and revoke a key on <strong>Connected AI</strong> as soon as you stop using it.</p>
+
+<h2 id="allow">What you allow</h2>
+<p>The Studio page names the app and lists what it asks for:</p>
+<ul>
+<li>Read your robots and their reports.</li>
+<li>Propose changes you keep or reject.</li>
+<li>Run checks and simulations on Studio's computers.</li>
+</ul>
+<p>A connected AI cannot touch your boards, deploy to a robot, or change billing. It works as you, so it sees only the robots your account can see. If the page says the app will return to a program on your own computer, allow it only if you started the connection yourself.</p>
+
+<h2 id="proposals">Keep or reject its changes</h2>
+<p>When your AI proposes a change, open the robot in Studio. The proposal shows in the chat panel as <strong>&lt;app name&gt; proposes changes</strong>, with one row per file. Open a file to read each change, choose <strong>Keep</strong> or <strong>Reject</strong>, then <strong>Apply what I kept</strong>, or <strong>Reject all</strong>.</p>
+<ul>
+<li>What you keep becomes a normal saved change. History shows which app it came from.</li>
+<li>If the project changed after the proposal was made, Studio says so and saves nothing. Ask your AI to propose it again.</li>
+<li>Proposals you do not answer expire after seven days.</li>
+</ul>
+<p>Before your AI proposes a change, it can try it in Studio's sandbox, which runs the same checks as a build without saving anything. Asking it to try first gives you a proposal that has already passed its checks.</p>
+
+<h2 id="logs">See what it did</h2>
+<p>Everything a connected AI does appears in the robot's <strong>Logs</strong>, marked <strong>Your AI (&lt;app name&gt;)</strong>.</p>
+
+<h2 id="disconnect">Disconnect an app</h2>
+<p>On <strong>Connected AI</strong>, each app you connected is listed with when you connected it and when it was last used. Choose <strong>Disconnect</strong> to remove its access at once. To use it again, connect it again from the app.</p>
+
+<h2 id="results">What the results mean</h2>
+<p>Checks and simulations your AI runs are the same as the ones you run yourself: they tell you how the design behaves under the model's assumptions. A real robot still needs your own build, calibration and the usual deploy steps, which only you can take in Studio.</p>
