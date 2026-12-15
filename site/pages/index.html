@@ -147,10 +147,18 @@ section: home
       <div class="block hot"><h3>On hardware</h3><p>First boards in bring-up. The robot has not balanced on a real floor yet: not verified on hardware.</p></div>
     </div>
     <!-- YouTube video ids: set data-youtube-id below to each film's 11-character id (the part after
-         "watch?v=" or "youtu.be/"). These two attributes are the only place the ids live. While an id is a
+         "watch?v=" or "youtu.be/"). These attributes are the only place the ids live. While an id is a
          placeholder, the poster shows with "Film coming soon". Nothing loads from YouTube until a visitor
          clicks play; the player then comes from youtube-nocookie.com (assets/js/site.js). -->
     <div class="films">
+      <div>
+        <div class="film yt" data-youtube-id="DXv-fFHhwWI" data-title="Beitlab Robotics Studio: Design, Simulate and Build Robots">
+          <img src="{{root}}assets/img/studio-balance-robot.jpg" width="1600" height="1067" loading="lazy" alt="Beitlab Robotics Studio showing a detailed balance robot design in the browser.">
+          <button class="yt-play" type="button" hidden aria-label="Play the Beitlab Robotics Studio trailer. It loads from YouTube."><svg viewBox="0 0 68 48" aria-hidden="true"><path class="yt-bg" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z"/><path class="yt-tri" d="M27 34V14l18 10-18 10Z"/></svg></button>
+          <span class="yt-soon">Film coming soon</span>
+        </div>
+        <div class="film-cap"><span>Studio trailer · 1 min 45 s · design, control, simulation and firmware in the browser.</span></div>
+      </div>
       <div>
         <div class="film yt" data-youtube-id="fuwUwTmv6lM" data-title="Balance Robot v1 promo film">
           <img src="{{root}}assets/img/promo-poster.jpg" width="1280" height="720" loading="lazy" alt="A still from the Balance Robot v1 promo film: the robot's OLED eyes and its menu.">
