@@ -1,0 +1,57 @@
+<!--meta
+title: The real cost of building a robot, and where AI helps
+description: Robot development is expensive because every change crosses mechanical, electrical and software boundaries. See how Beitlab AI reduces iteration cost without replacing engineering judgment.
+layout: blog
+section: blog
+og_type: article
+published: 2026-12-15
+image: assets/img/hero-robot.jpg
+image_alt: Balance Robot v1, a small wheeled biped used to explain robot development from mechanism to control.
+-->
+<p class="kicker"><span class="eyebrow">Building</span></p>
+<h1>The real cost of building a robot, and where AI helps</h1>
+<p class="byline"><time datetime="2026-12-15">15 December 2026</time><span>Beitlab Robotics</span></p>
+<p class="lead">A robot does not become expensive because one part is mysterious. It becomes expensive because every change has to travel through mechanics, electronics, control, firmware and testing. Beitlab AI helps reduce the cost of those iterations by keeping the work together in Studio, while the engineer remains responsible for the decisions and the evidence.</p>
+
+<div class="share-row">
+  <a class="btn primary" href="https://www.linkedin.com/sharing/share-offsite/?url={{share_url}}" target="_blank" rel="noopener">Share this article on LinkedIn</a>
+  <a class="btn" href="{{root}}studio/index.html">Open Beitlab Studio</a>
+</div>
+
+<h2 id="where-the-money-goes">Where the money goes</h2>
+<p>The visible bill is usually the easy part. Motors, sensors, boards, batteries and printed or machined parts all have prices you can put in a spreadsheet. The harder cost is the time around them: a designer changes a mounting hole, an engineer updates the model, a controller needs retuning, firmware changes, and somebody runs the robot again to find out whether the change helped.</p>
+<p>That loop repeats because robots are coupled systems. A heavier bracket changes inertia. A different gear ratio changes the controller's job. A sensor moved by a few millimetres changes calibration. If the CAD, simulation, controller and firmware live in separate tools, every handoff adds delay and another opportunity to lose context.</p>
+<p>For a small team, those delays compete directly with the work that makes the robot better. For a school or a new maker, they can make the first experiment feel impossibly expensive before any useful motion appears.</p>
+
+<h2 id="what-beitlab-ai-changes">What Beitlab AI changes</h2>
+<p>Beitlab AI works from the saved robot project in Studio. It can read the requirements, inspect the native CAD, propose a controlled edit, and help prepare analysis or control work. Studio shows the proposed changes for review. You keep or reject them, then run the same downstream checks you would run after a manual edit.</p>
+<p>That changes the economics in three practical ways:</p>
+<ul>
+  <li><strong>Less setup between ideas and tests.</strong> A brief can become a reviewed project change without rebuilding the same context in several applications.</li>
+  <li><strong>Cheaper early mistakes.</strong> A proposal can be tried in Studio's sandbox and checked before parts are ordered or a board is put on a bench.</li>
+  <li><strong>More value from each engineer.</strong> The assistant handles repetitive project work and explanations, leaving people to choose the design, judge trade-offs and verify the result.</li>
+</ul>
+<p>It is not magic, and it is not an autopilot. The useful saving is the time and compute that would otherwise be spent moving information around, writing a first draft, and discovering basic inconsistencies late.</p>
+
+<h2 id="an-example">A transparent example</h2>
+<p>We compared three representative design turns from an internal R15 evaluation using the same inputs and usage assumptions. The Opus-only path was estimated at <strong>US$10.7918</strong>. A mixed Beitlab AI profile, with smaller reviewed models handling suitable specialist stages, came in at approximately <strong>US$6.22–6.25</strong>. That is an estimated reduction of about <strong>41%</strong> for that sample, not a promise that every project will save the same amount.</p>
+<p>The comparison measures model usage, not the whole cost of making a robot. It does not make motors, machining, shipping, lab time or a failed physical test free. It also does not replace the quality review still required for a mechanical design. The point is narrower and more useful: when the assistant spends less on routine stages and the work stays in one checked project, more of the budget can go toward experiments and hardware.</p>
+
+<h2 id="the-cost-model">A better cost model for robot work</h2>
+<p>We think robot development is easier to manage when its costs are separated:</p>
+<ul>
+  <li><strong>Parts:</strong> the physical components and manufacturing needed to build the machine.</li>
+  <li><strong>People:</strong> engineering, teaching, integration, review and the time spent diagnosing failures.</li>
+  <li><strong>Compute:</strong> AI turns, simulation and the services needed to run them.</li>
+  <li><strong>Evidence:</strong> the tests, measurements and real-world checks that make a design trustworthy.</li>
+</ul>
+<p>Beitlab AI primarily targets the third line and helps compress parts of the second. It should never be used to hide the fourth. A green CAD build proves one thing. A model check, a controller experiment and a guarded hardware test prove other things. Keeping those stages visible is how a lower development cost stays compatible with responsible engineering.</p>
+
+<h2 id="start-small">Start small, then spend with confidence</h2>
+<p>The most economical workflow is not to ask AI for a complete robot and hope. Start with a constrained mechanism, give it measurable requirements, ask for one change, inspect the diff, and run the same check after every accepted edit. Use simulation to reject weak ideas before buying parts. Then use the physical robot to answer the questions simulation cannot.</p>
+<p>That is the role we want Beitlab AI to play: not a substitute for a robot team, but a faster path through the repetitive work that keeps a team from learning. If fewer hours disappear into setup and fewer parts are ordered before the design is understood, a smaller budget can support more meaningful robot development.</p>
+
+<div class="share-row">
+  <a class="btn primary" href="{{root}}studio/index.html">Try Beitlab Studio</a>
+  <a class="btn" href="{{root}}studio/credits.html">See Studio credits</a>
+</div>
