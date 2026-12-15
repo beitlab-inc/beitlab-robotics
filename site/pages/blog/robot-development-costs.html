@@ -13,6 +13,11 @@ image_alt: Balance Robot v1, a small wheeled biped used to explain robot develop
 <p class="byline"><time datetime="2026-12-15">15 December 2026</time><span>Beitlab Robotics</span></p>
 <p class="lead">A robot does not become expensive because one part is mysterious. It becomes expensive because every change has to travel through mechanics, electronics, control, firmware and testing. Beitlab AI helps reduce the cost of those iterations by keeping the work together in Studio, while the engineer remains responsible for the decisions and the evidence.</p>
 
+<figure class="study-fig">
+  <img src="{{root}}assets/img/studio-balance-robot.jpg" width="1600" height="1084" alt="Beitlab Studio showing a robot model, design stages and the Beitlab AI workspace." loading="lazy" decoding="async">
+  <figcaption>Studio keeps the robot model, project stages and assisted work in one browser workspace. The goal is fewer expensive handoffs before the next test.</figcaption>
+</figure>
+
 <div class="share-row">
   <a class="btn primary" href="https://www.linkedin.com/sharing/share-offsite/?url={{share_url}}" target="_blank" rel="noopener">Share this article on LinkedIn</a>
   <a class="btn" href="https://studio.beitlab.com/studio/">Open Beitlab Studio</a>
@@ -37,6 +42,11 @@ image_alt: Balance Robot v1, a small wheeled biped used to explain robot develop
 <p>We compared three representative design turns from an internal R15 evaluation using the same inputs and usage assumptions. The Opus-only path was estimated at <strong>US$10.7918</strong>. A mixed Beitlab AI profile, with smaller reviewed models handling suitable specialist stages, came in at approximately <strong>US$6.22–6.25</strong>. That is an estimated reduction of about <strong>41%</strong> for that sample, not a promise that every project will save the same amount.</p>
 <p>The comparison measures model usage, not the whole cost of making a robot. It does not make motors, machining, shipping, lab time or a failed physical test free. It also does not replace the quality review still required for a mechanical design. The point is narrower and more useful: when the assistant spends less on routine stages and the work stays in one checked project, more of the budget can go toward experiments and hardware.</p>
 
+<figure class="study-fig">
+  <img src="{{root}}assets/blog/robot-development-costs-costs.svg" width="1200" height="620" alt="Bar chart comparing estimated AI usage costs of 10 dollars and 79 cents for Opus only with 6 dollars and 22 to 25 cents for a mixed Beitlab AI profile." loading="lazy" decoding="async">
+  <figcaption><b>Estimated AI usage, not total robot cost.</b> The mixed profile is lower for this three-turn sample; parts, labor, physical tests and review remain separate costs.</figcaption>
+</figure>
+
 <h2 id="the-cost-model">A better cost model for robot work</h2>
 <p>We think robot development is easier to manage when its costs are separated:</p>
 <ul>
@@ -46,6 +56,17 @@ image_alt: Balance Robot v1, a small wheeled biped used to explain robot develop
   <li><strong>Evidence:</strong> the tests, measurements and real-world checks that make a design trustworthy.</li>
 </ul>
 <p>Beitlab AI primarily targets the third line and helps compress parts of the second. It should never be used to hide the fourth. A green CAD build proves one thing. A model check, a controller experiment and a guarded hardware test prove other things. Keeping those stages visible is how a lower development cost stays compatible with responsible engineering.</p>
+
+<h2 id="inside-studio">What the workflow looks like in Studio</h2>
+<p>The cost saving is easier to understand when the review points are visible. Start with a project, ask for one bounded change, inspect the proposal, and then compare the resulting experiment. These are ordinary Studio screens, not a black-box handoff.</p>
+<figure class="study-fig">
+  <img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-review-proposal.jpg" width="1400" height="980" alt="Beitlab Studio showing a proposed AI project change ready for review." loading="lazy" decoding="async">
+  <figcaption>Review the proposed change before keeping it. The person building the robot decides which edits become part of the saved project.</figcaption>
+</figure>
+<figure class="study-fig">
+  <img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-experiments-plot.jpg" width="2720" height="1960" alt="Beitlab Studio showing plotted experiment results for a robot controller." loading="lazy" decoding="async">
+  <figcaption>Run and compare an experiment after the edit. The plot is evidence about the controller, not a replacement for checking the physical robot.</figcaption>
+</figure>
 
 <h2 id="start-small">Start small, then spend with confidence</h2>
 <p>The most economical workflow is not to ask AI for a complete robot and hope. Start with a constrained mechanism, give it measurable requirements, ask for one change, inspect the diff, and run the same check after every accepted edit. Use simulation to reject weak ideas before buying parts. Then use the physical robot to answer the questions simulation cannot.</p>
