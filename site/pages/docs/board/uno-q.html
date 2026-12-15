@@ -1,0 +1,58 @@
+<!--meta
+title: Connect an Arduino UNO Q to Studio · Beitlab Robotics
+description: Install the Linux link on an Arduino UNO Q, claim the board, monitor Debian, run a saved Python program in Studio and use the optional lab terminal.
+layout: docs
+section: board
+-->
+<p class="kicker"><span class="eyebrow">Arduino UNO Q</span></p>
+<h1>Connect an Arduino UNO Q to Studio</h1>
+<p class="lead">Run a saved Python file on the UNO Q, see its output in your browser and check how much CPU, memory and disk space the board is using. The <a href="uno-q-shield.html">optional robot shield</a> is still in design. You can complete this guide with the UNO Q alone.</p>
+<div class="meta-row"><span class="badge">Debian Linux</span><span class="badge">Python 3.9+</span><span class="badge wip">Not verified on hardware</span></div>
+
+<div class="callout">
+  <span class="title">Which processor runs your code?</span>
+  <p>Studio’s Linux link runs Python on the Qualcomm QRB2210. The separate STM32U585 runs Arduino sketches. Use Arduino App Lab or the Arduino IDE to program that microcontroller. Studio’s Uno R3 build target is incompatible with the UNO Q.</p>
+</div>
+
+<div class="uno-q-guide">
+<h2 id="prepare">1. Open the UNO Q terminal</h2>
+<p>Complete <a href="https://docs.arduino.cc/tutorials/uno-q/user-manual/">Arduino’s initial setup</a> and connect the board to Wi-Fi. Open a terminal on its Debian desktop or <a href="https://docs.arduino.cc/tutorials/uno-q/ssh/">connect over SSH</a>. Run the installation commands on the UNO Q in a private folder. You need a Studio account to claim the board.</p>
+<p>The board connects out to Studio over HTTPS. It needs a working clock and trusted certificates. The installer uses curl, system Python with TLS, sudo with visudo and systemd 247 or newer for automatic startup.</p>
+
+<h2 id="install">2. Check and install the Linux link</h2>
+<p>Download the installer and check the board before making system changes. These commands use the public Studio address. For a separate lab Studio, use the address shown in its <strong>My boards</strong> guide.</p>
+<pre><code>curl -fsS https://studio.beitlab.com/v1/device/install/linux.pyz -o beitlab-linux-install.pyz &amp;&amp;
+  /usr/bin/python3 -I beitlab-linux-install.pyz --check</code></pre>
+<p>When the check reports <strong>Linux, Python and service tools found</strong>, run this command from the same folder. The installer checks the sudo policy, creates dedicated service accounts and starts the link.</p>
+<pre><code>sudo /usr/bin/python3 -I beitlab-linux-install.pyz \
+  --url https://studio.beitlab.com</code></pre>
+<p>Keep the printed hostname and claim code private. To display them again, run the following command on the board.</p>
+<pre><code>sudo /usr/bin/beitlab-linux-link --card</code></pre>
+
+<h2 id="claim">3. Claim and monitor your board</h2>
+<ol class="steps">
+  <li><strong>Sign in to Studio</strong>Open <a href="https://studio.beitlab.com/studio/boards.html#uno-q">My boards → Add an Arduino UNO Q</a>. Select <strong>Add board</strong> and enter the hostname and claim code.</li>
+  <li><strong>Check the connection</strong>Find the <strong>Linux computer</strong> card with your hostname. Wait for it to show <strong>Online</strong>. The link reports about every ten seconds.</li>
+  <li><strong>Read the measurements</strong>CPU usage needs two samples. The card also shows available memory and disk space. Temperature appears if Linux can read a suitable sensor.</li>
+</ol>
+
+<h2 id="python">4. Run a Python program</h2>
+<p>On the board card, select <strong>Run Python</strong>. Open a robot you can edit or create one. Under <strong>Firmware → Linux Python</strong>, select <strong>Create main.py</strong> or <strong>Open in Files</strong>. Try this example in a new <code>firmware/linux/main.py</code>.</p>
+<pre><code>import platform
+print("Hello from UNO Q!", platform.node(), platform.machine())</code></pre>
+<p>Choose <strong>Save (commit)</strong> in Files. Return to Firmware, confirm the hostname and saved revision, then choose <strong>Upload &amp; run</strong>. The output should show the greeting followed by your board’s hostname and CPU architecture.</p>
+<p>Studio sends only the saved <code>main.py</code>, up to 256 KiB. The program runs as a separate user without sudo for up to 60 seconds. Use <strong>Stop</strong> to end a running program early. Open <strong>Logs</strong> for recent jobs.</p>
+
+<h2 id="terminal">Optional terminal in the lab</h2>
+<p>The browser terminal is available only at the lab Studio address. Public Studio supports monitoring and Python runs. You can leave shell access off for both tasks.</p>
+<p>To enable a shell, the board owner reruns the install command on the UNO Q with <code>--terminal-user NAME</code> appended. Replace <code>NAME</code> with a dedicated, non-root login. The board owner and authorized teachers in the same organization can then choose <strong>My boards → Terminal → Connect</strong> in the lab.</p>
+<div class="callout warn">
+  <span class="title">Account permissions</span>
+  <p>Terminal users inherit the login’s permissions, including any sudo access. Choose an account with only the access you need. To turn off the terminal, rerun the installer with <code>--no-terminal</code> in place of the terminal user option.</p>
+</div>
+
+<h2 id="troubleshooting">If the board stays offline</h2>
+<p>Check the Wi-Fi connection, clock and Studio address. A printed claim code means the link has an identity. The card goes online only after Studio receives a heartbeat. Read recent service messages on the UNO Q with the following command.</p>
+<pre><code>sudo journalctl -u beitlab-linux-link -n 30 --no-pager</code></pre>
+<p>For help with the operating system, see <a href="https://docs.arduino.cc/tutorials/uno-q/debian-guide/">Arduino’s Debian guide</a>. For a Milk-V Duo S running Beitlab’s image, follow the <a href="sdk.html">Duo S SDK guide</a>.</p>
+</div>

@@ -1,12 +1,12 @@
 <!--meta
 title: Documentation · Beitlab Robotics
-description: Guides for Beitlab Studio, and product notes for Balance Robot v1 and the Robotics Board. Design files are not published. Connect on the Beitlab LinkedIn page.
+description: Find your board, connect an Arduino UNO Q to Studio, set up a Milk-V Duo S or explore the Balance Robot and the illustrated CAD course.
 layout: docs
 section: docs
 -->
 <p class="kicker"><span class="eyebrow">Documentation</span></p>
 <h1>Beitlab Robotics documentation</h1>
-<p class="lead">Learn beitlab CAD and Studio with a build-along pen project. Explore the product notes for Balance Robot v1 and the Robotics Board.</p>
+<p class="lead">Learn beitlab CAD and Studio with a build-along pen project. Explore Balance Robot v1 or choose a board for your project.</p>
 
 <h2 id="studio-course">Build a drawing pen in beitlab CAD</h2>
 <p>Design a head for two MG90S servos, assemble its pan and tilt hinges, and turn a circle or square on upright paper into a sequence of servo angles. The course shows each action in Studio and gives you the same checks for a manual project and a Beitlab AI project. <a href="studio/tutorial/index.html">Start the illustrated pen course →</a></p>
@@ -20,9 +20,17 @@ section: docs
     <img src="{{repo:design/body_v1/out/options/renders/3d/option_B_hip.png}}" alt="Close-up of the robot's hip: thigh on the servo clamp arm" loading="lazy">
     <div><h3>Balance Robot v1</h3><p>The wheeled biped: layout, specifications and kinematics.</p></div>
   </a>
+</div>
+
+<h2 id="boards">Choose your board</h2>
+<div class="docs-hero board-choices">
   <a href="board/index.html">
-    <img src="{{repo:hardware/kicad/balance_carrier/pcb_bottom.png}}" alt="Bottom side of the Robotics Board v0.11" loading="lazy">
-    <div><h3>Robotics Board v0.11</h3><p>The Milk-V Duo S carrier: connectors, power, safety chain and bring-up.</p></div>
+    <img src="{{repo:hardware/kicad/balance_carrier/pcb_top.png}}" alt="Beitlab Robotics Board v0.11 for the Milk-V Duo S" loading="lazy">
+    <div><h3>Milk-V Duo S</h3><p>Explore the Robotics Board v0.11, connect the Duo S to your PC and run a C906 example with the SDK.</p></div>
+  </a>
+  <a href="board/uno-q.html">
+    <img src="{{repo:hardware/kicad/unoq_shield/pcb_top.png}}" alt="Design render of the optional Arduino UNO Q robot shield, revision 0.1" loading="lazy">
+    <div><h3>Arduino UNO Q</h3><p>Install the Linux link, monitor your board in Studio and run Python on Debian. The optional shield pictured here is still in development.</p></div>
   </a>
 </div>
 
@@ -31,15 +39,15 @@ section: docs
 <ol class="steps">
   <li><strong>Get to know Studio</strong>Open beitlab CAD, make a private project and compare manual and assisted changes. <a href="studio/getting-started.html">Getting started →</a></li>
   <li><strong>Read the robot</strong>Layout, specifications, the four-bar legs, the head and the controller. <a href="robot/index.html">Robot overview →</a></li>
-  <li><strong>Read the board</strong>Power, the safety chain, connectors and what the Robotics Board drives. <a href="board/index.html">Board overview →</a></li>
-  <li><strong>Develop for it</strong>Get the open SDK, flash the Duo S over Wi-Fi, run the examples and write your own C906 code in plain C or beitlabduino. <a href="board/sdk.html">Development SDK →</a></li>
+  <li><strong>Choose your hardware</strong>Read the <a href="board/index.html">Milk-V Duo S carrier overview</a> or <a href="board/uno-q.html">connect an Arduino UNO Q to Studio</a>.</li>
+  <li><strong>Develop for the Duo S</strong>Get the open SDK, flash the Duo S over Wi-Fi, run the examples and write your own C906 code in plain C or beitlabduino. <a href="board/sdk.html">Development SDK →</a></li>
   <li><strong>Connect with Beitlab</strong>Ask about Balance Robot v1 on the Beitlab LinkedIn page. <a href="{{linkedin}}" target="_blank" rel="noopener">Connect on LinkedIn →</a></li>
 </ol>
 
 <h2 id="status">Project status</h2>
 <div class="callout warn">
   <span class="title">Prototype</span>
-  <p>The board is fully routed (v0.11 working revision; v0.10 frozen 2026-11-16), and the robot body is designed and interference-checked in CAD. Neither has been built and tested yet. Values in these guides come from the design files. Where a measurement on your hardware disagrees, trust the measurement and tell us.</p>
+  <p>The Milk-V Duo S carrier is fully routed (v0.11 working revision; v0.10 frozen 2026-11-16), and the robot body is designed and interference-checked in CAD. Neither has been built and tested yet. Values in these guides come from the design files. Where a measurement on your hardware disagrees, trust the measurement and tell us.</p>
 </div>
 <div class="table-wrap"><table>
   <thead><tr><th>Item</th><th>State</th><th>Notes</th></tr></thead>

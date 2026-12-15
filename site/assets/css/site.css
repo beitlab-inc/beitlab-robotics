@@ -256,6 +256,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .product-media { aspect-ratio: 16 / 10; background: #eef1f5; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
 .product-media img { width: 100%; height: 100%; object-fit: cover; }
 .product-media.contain img { object-fit: contain; padding: 18px; }
+.board-products .product-media { display: block; }
 .product-body { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .product-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .product h3 { font: 600 1.55rem/1.15 var(--display); margin: 0; letter-spacing: -0.01em; }
@@ -264,6 +265,10 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ticks li { padding-left: 24px; position: relative; }
 .ticks li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 10px; height: 2px; background: var(--accent); }
 .product .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 901px) {
+  .board-products > article { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .board-products > article .product-media { aspect-ratio: auto; border-bottom: 0; }
+}
 @media (max-width: 900px) { .products { grid-template-columns: 1fr; } }
 
 .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
@@ -670,3 +675,8 @@ ol.steps > li > strong:first-child { display: block; font-family: var(--display)
 .studio-offer-assembly .studio-offer-frame { background: #f7f7fa; }
 .studio-offer-assembly img { object-fit: contain; }
 .studio-offer-visual figcaption { margin-top: 8px; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+
+/* Keep board images uncropped and leave space for the Copy button on narrow screens. */
+.board-choices img { width: 100%; object-fit: contain; padding: 12px; }
+.uno-q-guide pre { padding-top: 42px; white-space: pre-wrap; }
+.uno-q-guide pre code { overflow-wrap: anywhere; }

@@ -231,19 +231,16 @@ section: home
 <section class="section" id="hardware">
   <div class="wrap">
     <div class="section-head" id="platform">
-      <span class="eyebrow">The hardware</span>
-      <h2>Robotics Board and Milk-V Duo S.</h2>
-      <p>Studio's first brain is the Milk-V Duo S: Linux on its Cortex-A53 and hard real-time control on its C906
-        RISC-V core. The Robotics Board carries it with motor drivers, power, IMU and a hardware safety chain.
-        Boards connect outbound to Studio; nothing to install on the PC.</p>
+      <span class="eyebrow">Boards</span>
+      <h2>Choose your board</h2>
+      <p>Explore the Milk-V Duo S carrier and development kit, or connect an Arduino UNO Q to Studio for Linux monitoring and Python.</p>
     </div>
-    <div class="products">
-      <article class="product">
+    <div class="products board-products">
+      <section class="product" id="milk-v-duo-s" aria-labelledby="duo-title">
         <div class="product-media contain"><img src="{{repo:hardware/kicad/balance_carrier/pcb_top.png}}" alt="Top view of the Robotics Board v0.11 PCB, with the rocker connector J26 at the bottom right" loading="lazy"></div>
         <div class="product-body">
-          <div class="product-top"><h3>Robotics Board v0.11</h3><span class="badge wip">Working revision</span></div>
-          <p>A carrier for the Milk-V Duo S that puts motor drivers, power conversion, IMU and the safety chain on one
-            4-layer PCB. No external microcontroller is needed. Designed in KiCad, outside Studio.</p>
+          <div class="product-top"><h3 id="duo-title">Milk-V Duo S</h3><span class="badge wip">Working revision</span></div>
+          <p>The Robotics Board v0.11 carries the Milk-V Duo S and combines motor drivers, power conversion, an IMU and a hardware safety chain on a four-layer PCB. No external microcontroller is needed. Designed in KiCad, outside Studio.</p>
           <ul class="ticks">
             <li>2 × DRV8313 three-phase drivers, 5.3 V / 5 A and 6 V / 8 A bucks</li>
             <li>BMI323 IMU, ADS1115 rail monitor, four SPI angle-sensor ports</li>
@@ -251,11 +248,28 @@ section: home
             <li>Master ON/OFF rocker on J26 and two aux servo ports, J27 and J28, for the head</li>
           </ul>
           <div class="links">
-            <a class="btn" href="docs/board/index.html">Board overview</a>
+            <a class="btn" href="docs/board/index.html">Robotics Board v0.11</a>
             <a class="btn" href="docs/board/sdk.html">Duo S SDK</a>
           </div>
         </div>
-      </article>
+      </section>
+      <section class="product" id="arduino-uno-q" aria-labelledby="uno-title">
+        <div class="product-media contain"><img src="{{repo:hardware/kicad/unoq_shield/pcb_top.png}}" alt="Design render of the optional Arduino UNO Q robot shield, revision 0.1" loading="lazy"></div>
+        <div class="product-body">
+          <div class="product-top"><h3 id="uno-title">Arduino UNO Q</h3><span class="badge wip">Shield in design</span></div>
+          <p>Connect the UNO Q to Studio and run Python on Debian from a robot project. The optional shield pictured here is still in development. You can use Studio without it.</p>
+          <ul class="ticks">
+            <li>Monitor CPU, memory and disk usage in My boards</li>
+            <li>Run a saved Python file and follow its output in Firmware</li>
+            <li>Program the separate STM32U585 with Arduino tools</li>
+            <li>Studio link on the UNO Q is not verified on hardware</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="docs/board/uno-q.html">Connect to Studio</a>
+            <a class="btn" href="docs/board/uno-q-shield.html">Robot shield design</a>
+          </div>
+        </div>
+      </section>
       <article class="product">
         <div class="product-media contain"><img src="{{repo:design/body_v1/out/options/renders/3d/option_B_heights.png}}" alt="Balance Robot v1 side view at three leg heights" loading="lazy"></div>
         <div class="product-body">
@@ -280,7 +294,7 @@ section: home
 <section class="section alt" id="architecture">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Where the firmware runs</span>
+      <span class="eyebrow">Milk-V Duo S firmware</span>
       <h2>Two cores, one board, no external MCU.</h2>
       <p>Balance never waits on Linux. Linux sends commands and reads state through fixed-size rings in shared memory;
         the real-time core owns every sensor and actuator.</p>

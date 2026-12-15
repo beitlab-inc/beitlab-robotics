@@ -12,12 +12,50 @@
           "label": "Documentation home"
         },
         {
-          "page": "docs/getting-started.html",
-          "label": "First steps: connect to your PC"
-        },
-        {
           "page": "docs/for-agents.html",
           "label": "For AI agents and crawlers"
+        }
+      ]
+    },
+    {
+      "title": "Milk-V Duo S",
+      "items": [
+        {
+          "page": "docs/board/index.html",
+          "label": "Robotics Board v0.11"
+        },
+        {
+          "page": "docs/getting-started.html",
+          "label": "Connect the Duo S to your PC"
+        },
+        {
+          "page": "docs/board/bring-up.html",
+          "label": "First power-on and bring-up"
+        },
+        {
+          "page": "docs/board/sdk.html",
+          "label": "Get the SDK and flash it"
+        },
+        {
+          "page": "docs/board/examples.html",
+          "label": "Examples and platforms"
+        },
+        {
+          "page": "docs/board/write-your-own.html",
+          "label": "Write your own code"
+        }
+      ]
+    },
+    {
+      "title": "Arduino UNO Q",
+      "items": [
+        {
+          "page": "docs/board/uno-q.html",
+          "label": "Connect to Studio and run Python"
+        },
+        {
+          "page": "docs/board/uno-q-shield.html",
+          "label": "Robot shield (design stage)"
         }
       ]
     },
@@ -108,36 +146,6 @@
         {
           "page": "docs/studio/how-it-works.html",
           "label": "How Studio works"
-        }
-      ]
-    },
-    {
-      "title": "Robotics Board",
-      "items": [
-        {
-          "page": "docs/board/index.html",
-          "label": "Board overview"
-        },
-        {
-          "page": "docs/board/bring-up.html",
-          "label": "First power-on and bring-up"
-        }
-      ]
-    },
-    {
-      "title": "Development SDK",
-      "items": [
-        {
-          "page": "docs/board/sdk.html",
-          "label": "Get the SDK and flash it"
-        },
-        {
-          "page": "docs/board/examples.html",
-          "label": "Examples and platforms"
-        },
-        {
-          "page": "docs/board/write-your-own.html",
-          "label": "Write your own code"
         }
       ]
     },
