@@ -60,6 +60,15 @@
       ]
     },
     {
+      "title": "Jetson Orin Nano",
+      "items": [
+        {
+          "page": "docs/board/jetson-shield.html",
+          "label": "Robot shield (design stage)"
+        }
+      ]
+    },
+    {
       "title": "Studio tutorials",
       "items": [
         {

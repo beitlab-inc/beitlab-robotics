@@ -233,7 +233,7 @@ section: home
     <div class="section-head" id="platform">
       <span class="eyebrow">Boards</span>
       <h2>Choose your board</h2>
-      <p>Explore the Milk-V Duo S carrier and development kit, or connect an Arduino UNO Q to Studio for Linux monitoring and Python.</p>
+      <p>Explore the Milk-V Duo S carrier and development kit, connect an Arduino UNO Q to Studio for Linux monitoring and Python, or follow the Jetson Orin Nano shield in design.</p>
     </div>
     <div class="products board-products">
       <section class="product" id="milk-v-duo-s" aria-labelledby="duo-title">
@@ -267,6 +267,22 @@ section: home
           <div class="links">
             <a class="btn" href="docs/board/uno-q.html">Connect to Studio</a>
             <a class="btn" href="docs/board/uno-q-shield.html">Robot shield design</a>
+          </div>
+        </div>
+      </section>
+      <section class="product" id="jetson-orin-nano" aria-labelledby="jetson-title">
+        <div class="product-media contain"><img src="{{repo:hardware/kicad/jetson_shield/pcb_top.png}}" alt="Design render of the Jetson Orin Nano robot shield, revision 0.1" loading="lazy"></div>
+        <div class="product-body">
+          <div class="product-top"><h3 id="jetson-title">Jetson Orin Nano</h3><span class="badge wip">Shield in design</span></div>
+          <p>A robot shield for the Jetson Orin Nano developer kit. The Jetson runs ROS 2, the camera and AI; an STM32U585 on the shield runs the motors and the balance loop.</p>
+          <ul class="ticks">
+            <li>Stands beside the kit: a 40-way ribbon cable and a power cable, nothing over the fan</li>
+            <li>12.1 V / 5 A buck-boost powers the kit from a 3S or 4S pack</li>
+            <li>Same drivers, sensors and hardware E-stop as the UNO Q shield</li>
+            <li>Routed and checked, not yet built or measured</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="docs/board/jetson-shield.html">Robot shield design</a>
           </div>
         </div>
       </section>
