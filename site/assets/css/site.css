@@ -542,6 +542,10 @@ ol.steps > li > strong:first-child { display: block; font-family: var(--display)
 .studio-hero h1 { font: 700 clamp(2.3rem, 4.4vw, 3.5rem)/1.04 var(--display); letter-spacing: -0.035em; margin: 18px 0 18px; }
 .studio-hero h1 .accent { color: var(--accent-ink); display: block; }
 .studio-hero .lead { color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; margin: 0 0 22px; max-width: 34em; }
+.studio-hero .play-robot svg { color: var(--accent-ink); }
+@media (max-width: 410px) {
+  .studio-hero .hero-cta .btn { width: 100%; justify-content: center; }
+}
 .hero-note { color: var(--faint); font-size: 0.88rem; margin: 18px 0 0; max-width: 34em; }
 .stage-chips { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: stage; }
 .stage-chips li {
