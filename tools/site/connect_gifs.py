@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the "how to connect" animations for the board pages (site/assets/img/boards/*.gif).
 
-  duo-s-connect.gif    Robotics Board v0.11 lowered onto a Milk-V Duo S (docs/board/index.html)
+  duo-s-connect.gif    Robotics Board lowered onto a Milk-V Duo S (docs/board/index.html)
   uno-q-connect.gif    UNO Q robot shield pressed onto an Arduino UNO Q (docs/board/uno-q-shield.html)
   jetson-connect.gif   Jetson shield beside an Orin Nano developer kit, ribbon and power cable
                        (docs/board/jetson-shield.html)
@@ -49,7 +49,7 @@ FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 SCENES = {
     "duo_s": {
         "gif": "duo-s-connect.gif", "board": "balance_carrier", "hold": 2600,
-        "title": "Robotics Board v0.11  +  Milk-V Duo S",
+        "title": "Robotics Board  +  Milk-V Duo S",
         "steps": [
             ("Start with the Duo S", "Pins up, with the RJ45 and USB-A end under the board's notch."),
             ("Fit the standoffs", "Four M2.5 standoffs, 11 mm, in H5-H8."),

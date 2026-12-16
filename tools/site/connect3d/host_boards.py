@@ -15,6 +15,7 @@ Run with KiCad's Python (needs pcbnew):  python3 tools/site/connect3d/host_board
 
 from __future__ import annotations
 
+import json
 import random
 import sys
 from pathlib import Path
@@ -147,19 +148,22 @@ def scatter(b, rnd, n, box, keep_out):
 def duo_s(out: Path):
     src = pcbnew.LoadBoard(str(board_root() / "hardware/kicad/balance_carrier/balance_carrier.kicad_pcb"))
     b = new_board()
-    x0, y0, x1, y1 = 101.6, 103.41, 144.6, 146.41
-    rect_outline(b, x0, y0, x1, y1, 1.5)
+    # Milk-V Duo S, as Robotics_board's generate_pcb.py has it (duo-files DUO_S_MB_V1_2-TOP.dxf):
+    # 43.18 mm square, top edge at DUO_TOP, centred on DUO_CX. scenes.py fits the RJ45 and the
+    # upright USB-A into their keep-out boxes from the same file.
+    cx, top = 123.1, 103.41
+    rect_outline(b, cx - 21.59, top, cx + 21.59, top + 43.18, 1.5)
     place_matching(b, "Connector_PinHeader_2.54mm", "PinHeader_2x13_P2.54mm_Vertical", src.FindFootprintByReference("J8"), "J3")
     place_matching(b, "Connector_PinHeader_2.54mm", "PinHeader_2x13_P2.54mm_Vertical", src.FindFootprintByReference("J9"), "J4")
     for ref in ("H5", "H6", "H7", "H8"):
         p = src.FindFootprintByReference(ref).GetPosition()
         place(b, "MountingHole", "MountingHole_2.7mm_M2.5_Pad", pcbnew.ToMM(p.x), pcbnew.ToMM(p.y), 0, ref)
-    place_c(b, "Connector_RJ", "RJ45_Molex_9346520x_Horizontal", 116.0, 114.5, 180, "J1")
-    place_c(b, "Connector_USB", "USB_A_TE_292303-7_Horizontal", 131.5, 111.5, 180, "J2")
+    place_c(b, "Connector_RJ", "RJ45_Molex_9346520x_Horizontal", 127.4, 112.0, 180, "J1")
+    place_c(b, "Connector_USB", "USB_A_TE_292303-7_Horizontal", 113.5, 110.0, 180, "J2")
     place_c(b, "Connector_USB", "USB_C_Receptacle_Amphenol_12401610E4-2A", 123.0, 142.0, 0, "J5")
     place(b, "Package_BGA", "BGA-256_11.0x11.0mm_Layout20x20_P0.5mm_Ball0.3mm_Pad0.25mm_NSMD", 117.0, 131.0, 0, "U1")
     place(b, "Package_BGA", "BGA-100_11.0x11.0mm_Layout10x10_P1.0mm_Ball0.5mm_Pad0.4mm_NSMD", 131.0, 130.5, 0, "U2")
-    keep = [(104, 108, 109, 143), (137.5, 108, 145, 143), (107, 103, 140, 124), (110, 125, 137, 137), (117, 139, 129, 147)]
+    keep = [(104, 108, 109, 143), (137.5, 108, 145, 143), (107, 103, 140, 124), (110, 125, 137, 137), (116, 136, 130, 147)]
     scatter(b, random.Random(1), 45, (104, 105, 142, 145), keep)
     b.Save(str(out / "duo_s.kicad_pcb"))
 
@@ -172,6 +176,10 @@ def uno_q(out: Path):
                       ("J6", "PinSocket_1x08_P2.54mm_Vertical"), ("J7", "PinSocket_1x06_P2.54mm_Vertical")):
         place_matching(b, "Connector_PinSocket_2.54mm", name, src.FindFootprintByReference(ref), ref)
     place_matching(b, "Connector_PinHeader_2.54mm", "PinHeader_2x03_P2.54mm_Vertical", src.FindFootprintByReference("J8"), "JSPI")
+    # The shield's J4-J7 are stacking headers: sockets on top, long male pins down into the UNO Q.
+    # Their library models only show the socket, so scenes.py adds the pins at these positions.
+    pins = [p for ref in ("J4", "J5", "J6", "J7") for p in pads_of(src.FindFootprintByReference(ref))]
+    (out / "unoq_stacking_pins.json").write_text(json.dumps(pins))
     for ref in ("H1", "H2", "H3", "H4"):
         p = src.FindFootprintByReference(ref).GetPosition()
         place(b, "MountingHole", "MountingHole_3.2mm_M3_Pad", pcbnew.ToMM(p.x), pcbnew.ToMM(p.y), 0, ref)

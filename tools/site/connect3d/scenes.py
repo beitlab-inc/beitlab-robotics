@@ -177,6 +177,49 @@ def beitlab_mask(objs):
     recolor(objs, "_PCB", (0.10, 0.10, 0.06), 0.6)
 
 
+def fit_part(objs, ref, lo, hi, turn=None):
+    """Fit a footprint's 3D model (the GLB node named after its reference) into the box lo..hi,
+    given in KiCad mm. turn=(axis, degrees) first stands the part up, e.g. ("Y", 90)."""
+    from mathutils import Matrix
+    node = next(o for o in objs if o.name.split(".")[0] == ref and o.type == "EMPTY")
+    bpy.context.view_layer.update()
+    if turn:
+        c = Vector(world_box(node)[0] + world_box(node)[1]) / 2
+        node.matrix_world = (Matrix.Translation(c) @ Matrix.Rotation(math.radians(turn[1]), 4, turn[0])
+                             @ Matrix.Translation(-c) @ node.matrix_world)
+        bpy.context.view_layer.update()
+    mn, mx = world_box(node)
+    lo, hi = K(lo[0], hi[1], lo[2]), K(hi[0], lo[1], hi[2])   # KiCad y runs the other way
+    scale = [(hi[i] - lo[i]) / (mx[i] - mn[i]) for i in range(3)]
+    m = Matrix.Diagonal((*scale, 1.0))
+    node.matrix_world = Matrix.Translation(lo - m @ Vector(mn)) @ m @ node.matrix_world
+    bpy.context.view_layer.update()
+
+
+def world_box(node):
+    pts = [o.matrix_world @ Vector(c) for o in node.children_recursive if o.type == "MESH" for c in o.bound_box]
+    return (Vector([min(p[i] for p in pts) for i in range(3)]), Vector([max(p[i] for p in pts) for i in range(3)]))
+
+
+def pins_mesh(name, xy, z0, z1, material, parent):
+    """Square 0.64 mm header pins at KiCad positions xy, from z0 to z1 mm."""
+    bm = bmesh.new()
+    for x, y in xy:
+        c = K(x, y)
+        r = 0.00032
+        res = bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.scale(bm, vec=(2 * r, 2 * r, (z1 - z0) / 1000), verts=res["verts"])
+        bmesh.ops.translate(bm, vec=(c.x, c.y, (z0 + z1) / 2000), verts=res["verts"])
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(material)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    o.parent = parent
+    return o
+
+
 def camera(sc, loc, target, lens):
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     sc.collection.objects.link(cam)
@@ -241,7 +284,7 @@ def render_all(sc, n, state):
 
 
 # ---------------------------------------------------------------------------------------------
-# 1. Robotics Board v0.11 lowered onto a Milk-V Duo S
+# 1. Robotics Board lowered onto a Milk-V Duo S
 # ---------------------------------------------------------------------------------------------
 
 def duo_s():
@@ -249,6 +292,10 @@ def duo_s():
     carrier, carrier_objs = load("balance_carrier")
     beitlab_mask(carrier_objs)
     duo, duo_objs = load("duo_s")
+    # RJ45 and upright USB-A in their keep-outs from Robotics_board generate_pcb.py (x from the Duo S
+    # left edge at 101.51 mm: RJ45 17.8..34, 16.3 mm deep; USB-A 9..15, 11.7 mm deep)
+    fit_part(duo_objs, "J1", (119.31, 103.0, 1.6), (135.51, 119.71, 15.0))
+    fit_part(duo_objs, "J2", (110.51, 103.0, 1.6), (116.51, 115.11, 15.6), turn=("Y", 90))
     recolor(duo_objs, "_soldermask", (0.008, 0.009, 0.012), 0.35, alpha=0.93)
     recolor(duo_objs, "_PCB", (0.08, 0.07, 0.05), 0.6)
     brass = mat("brass", (0.80, 0.62, 0.32), rough=0.3, metal=1.0)
@@ -276,7 +323,7 @@ def duo_s():
         if step == 2 and 0.15 < drop < 1:
             labels = [(K(104.05, 125, z), "J9", "accent", -30, -16), (K(142.15, 125, z), "J8", "accent", 30, -18)]
         if step == 3:
-            labels = [(K(116, 108, 26), "RJ45", "accent", -34, -26), (K(131.5, 106, 21), "USB-A", "accent", 30, -30),
+            labels = [(K(127.4, 108, 15.0), "RJ45", "accent", 30, -28), (K(113.5, 106, 15.6), "USB-A", "accent", -34, -26),
                       (K(195.5, 104.5, z + 1.6), "H1", "muted", 26, -10), (K(195.5, 155.5, z + 1.6), "H2", "muted", 26, 10)]
         return step, f >= 52, labels
 
@@ -292,6 +339,9 @@ def uno_q():
     shield, shield_objs = load("unoq_shield")
     beitlab_mask(shield_objs)
     uno, uno_objs = load("uno_q")
+    gold = mat("pin_gold", (0.85, 0.62, 0.28), rough=0.25, metal=1.0)
+    pins = json.loads((GLB / "unoq_stacking_pins.json").read_text())
+    pins_mesh("stacking_pins", pins, -10.5, 1.0, gold, shield)   # under the shield, into the UNO Q
     recolor(uno_objs, "_soldermask", (0.010, 0.040, 0.060), 0.35, alpha=0.92)
     recolor(uno_objs, "_PCB", (0.08, 0.07, 0.05), 0.6)
     lights(area, K(55, 47, 5))
@@ -310,10 +360,10 @@ def uno_q():
         z = shield.location.z * 1000
         labels = []
         if step == 1:
-            labels = [(K(40, 22.5, 10), "headers", "accent", -20, -26), (K(84.9, 42.9, 8), "JSPI", "accent", 26, -18)]
+            labels = [(K(58.1, 70.8, z - 10.5), "male pins", "accent", -60, 10), (K(84.91, 45.44, 8), "JSPI", "accent", 26, -18)]
         if step == 3:
-            labels = [(K(23.5, 25, z + 11), "J1 battery", "accent", -10, -30),
-                      (K(42.86, 70.8, z + 9), "5V pin", "ok", 22, 26)]
+            labels = [(K(25.95, 23.4, z + 11), "J1 battery", "accent", -10, -30),
+                      (K(58.1, 70.8, z + 9), "5V pin", "ok", 22, 26)]
         return step, f >= 50, labels
 
     render_all(sc, 58, state)
