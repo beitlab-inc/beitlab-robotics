@@ -9,6 +9,7 @@ board it meets, with its headers taken from that board's footprints, so the pins
   duo_s.kicad_pcb    in balance_carrier coordinates; J3/J4 under the carrier's J8/J9 sockets
   uno_q.kicad_pcb    in unoq_shield coordinates; female headers under J4-J7, JSPI under J8
   jetson_kit.kicad_pcb  own coordinates, 100 x 79 mm, 40-pin header along the back edge
+  pi5.kicad_pcb      in pi5_shield coordinates; 40-pin header under J30, holes under H1-H4
 
 Run with KiCad's Python (needs pcbnew):  python3 tools/site/connect3d/host_boards.py OUT_DIR
 """
@@ -217,10 +218,46 @@ def jetson_kit(out: Path):
     b.Save(str(out / "jetson_kit.kicad_pcb"))
 
 
+def pi5(out: Path):
+    """Raspberry Pi 5 (85 x 56 mm), ports to the right, as Robotics_board's PI5.md places it: its
+    top-left corner 3.0 mm right and 0.5 mm down from the shield's, holes on the shield's H1-H4."""
+    src = pcbnew.LoadBoard(str(board_root() / "hardware/kicad/pi5_shield/pi5_shield.kicad_pcb"))
+    h1 = src.FindFootprintByReference("H1").GetPosition()
+    x0, y0 = pcbnew.ToMM(h1.x) - 3.5, pcbnew.ToMM(h1.y) - 3.5
+    b = new_board(layers=6)
+    rect_outline(b, x0, y0, x0 + 85, y0 + 56, 3.0)
+    for ref in ("H1", "H2", "H3", "H4"):
+        p = src.FindFootprintByReference(ref).GetPosition()
+        place(b, "MountingHole", "MountingHole_2.7mm_M2.5_Pad", pcbnew.ToMM(p.x), pcbnew.ToMM(p.y), 0, ref)
+    place_matching(b, "Connector_PinHeader_2.54mm", "PinHeader_2x20_P2.54mm_Vertical", src.FindFootprintByReference("J30"), "J8")
+    P = lambda x, y: (x0 + x, y0 + y)   # Pi coordinates, from its top-left corner
+    # right edge, from the header side: two stacked USB-A pairs, then Ethernet (Pi 5 drawing)
+    place_c(b, "Connector_USB", "USB_A_TE_292303-7_Horizontal", *P(85 - 6.5, 9.0), 90, "J5", extra_z=(7.0,))
+    place_c(b, "Connector_USB", "USB_A_TE_292303-7_Horizontal", *P(85 - 6.5, 27.0), 90, "J6", extra_z=(7.0,))
+    place_c(b, "Connector_RJ", "RJ45_Molex_9346520x_Horizontal", *P(85 - 9.0, 45.75), 90, "J7")
+    # bottom edge: USB-C power, two micro HDMI; camera/display connectors inboard of them
+    place_c(b, "Connector_USB", "USB_C_Receptacle_Amphenol_12401610E4-2A", *P(11.2, 53.5), 0, "J1")
+    place_c(b, "Connector_Video", "HDMI_Micro-D_Molex_46765-0xxx", *P(25.8, 53.0), 0, "J2")
+    place_c(b, "Connector_Video", "HDMI_Micro-D_Molex_46765-0xxx", *P(39.2, 53.0), 0, "J3")
+    place(b, "Connector_FFC-FPC", "Hirose_FH12-22S-0.5SH_1x22-1MP_P0.50mm_Horizontal", *P(50.0, 49.0), 0, "J10")
+    place(b, "Connector_FFC-FPC", "Hirose_FH12-22S-0.5SH_1x22-1MP_P0.50mm_Horizontal", *P(63.0, 49.0), 0, "J11")
+    # PCIe flex connector on the left edge, fan connector by the header
+    place(b, "Connector_FFC-FPC", "Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal", *P(3.0, 26.0), 90, "J19")
+    place(b, "Connector_JST", "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", *P(68.0, 10.0), 0, "J17")
+    place(b, "Package_BGA", "BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD", *P(28.0, 28.0), 0, "U1")
+    place(b, "Package_BGA", "BGA-100_11.0x11.0mm_Layout10x10_P1.0mm_Ball0.5mm_Pad0.4mm_NSMD", *P(44.0, 28.0), 0, "U2")
+    place(b, "Package_DFN_QFN", "QFN-56-1EP_7x7mm_P0.4mm_EP5.6x5.6mm", *P(62.0, 30.0), 0, "U3")
+    keep = [(x0, y0, x0 + 85, y0 + 7), (x0 + 6, y0 + 7, x0 + 57, y0 + 47), (x0 + 70, y0, x0 + 87, y0 + 56),
+            (x0, y0 + 46, x0 + 70, y0 + 56), (x0, y0 + 20, x0 + 6, y0 + 33), (x0 + 57, y0 + 25, x0 + 67, y0 + 35)]
+    scatter(b, random.Random(4), 40, (x0 + 2, y0 + 6, x0 + 72, y0 + 50), keep)
+    b.Save(str(out / "pi5.kicad_pcb"))
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     duo_s(out)
     uno_q(out)
     jetson_kit(out)
+    pi5(out)
     print("host boards written to", out)

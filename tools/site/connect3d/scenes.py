@@ -566,4 +566,72 @@ def jetson():
     render_all(sc, 74, state)
 
 
-{"duo_s": duo_s, "uno_q": uno_q, "jetson": jetson}[SCENE]()
+# ---------------------------------------------------------------------------------------------
+# 4. Raspberry Pi 5 shield stacked on a Pi 5 with 22 mm standoffs
+# ---------------------------------------------------------------------------------------------
+
+def pi5():
+    sc, area = setup()
+    shield, shield_objs = load("pi5_shield")
+    beitlab_mask(shield_objs)
+    pi, pi_objs = load("pi5")
+    recolor(pi_objs, "_soldermask", (0.012, 0.050, 0.020), 0.35, alpha=0.93)
+    recolor(pi_objs, "_PCB", (0.08, 0.07, 0.05), 0.6)
+    bpy.context.view_layer.update()
+    # J30 is a Samtec ESQ-120-44-G-D with an 18.67 mm body (PI5.md). KiCad's socket model is 8.6 mm
+    # tall, so extend it down to the real body length.
+    j30_ext = box("J30 body", K(25.1, 14.54, -18.67), K(75.9, 9.46, -8.4),
+                  mat("socket", (0.012, 0.012, 0.014), rough=0.55), 0.0002)
+    j30_ext.parent = shield
+
+    # Pi 5 active cooler (Blender boxes): heatsink over the SoC, fan on top, clear of the header
+    x0, y0 = 18.0, 8.5
+    alu = mat("cooler", (0.55, 0.56, 0.58), rough=0.35, metal=1.0)
+    plastic = mat("plastic", (0.012, 0.012, 0.014), rough=0.55)
+    cooler = [box("sink_base", K(x0 + 8, y0 + 46, 1.6), K(x0 + 56, y0 + 8, 4.0), alu, 0.0005)]
+    for i in range(16):
+        x = x0 + 9 + i * 2.95
+        cooler.append(box(f"fin{i}", K(x, y0 + 46, 4.0), K(x + 1.0, y0 + 8, 10.5), alu))
+    cooler.append(box("fan_frame", K(x0 + 14, y0 + 42, 10.5), K(x0 + 46, y0 + 12, 14.0), plastic, 0.0015))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.0135, depth=0.0036, location=K(x0 + 30, y0 + 27, 12.6))
+    hole = bpy.context.object
+    hole.data.materials.append(mat("hole", (0.004, 0.004, 0.005), rough=0.8))
+    cooler.append(hole)
+    for o in cooler:
+        o.parent = pi
+
+    brass = mat("brass", (0.80, 0.62, 0.32), rough=0.3, metal=1.0)
+    posts = [hexpost(f"post{i}", K(x, y), 0.0016, 0.0236, brass)
+             for i, (x, y) in enumerate(((21.5, 12.0), (79.5, 12.0), (21.5, 61.0), (79.5, 61.0)))]
+    lights(area, K(60, 50, 8))
+    camera(sc, K(195, -120, 135), K(62, 48, 20), 48)
+
+    Z_FINAL, Z_TOP = 0.0236, 0.068
+
+    def state(f):
+        slide = ease_out(phase(f, 0, 9))
+        grow = ease_out(phase(f, 10, 18))
+        drop = ease_out(phase(f, 20, 44))
+        pi.location = (0.07 * (1 - slide), 0, 0)
+        for p in posts:
+            set_post(p, grow)
+        shield.location = (0, 0, Z_FINAL + (Z_TOP - Z_FINAL) * (1 - drop))
+        for o in [shield] + list(shield.children_recursive):
+            o.hide_render = f < 19
+        step = 0 if f < 10 else 1 if f < 19 else 2 if f < 46 else 3
+        z = shield.location.z * 1000
+        labels = []
+        if step == 1:
+            labels = [(K(21.5, 12.0, 14.0), "22 mm standoff", "accent", -70, -34)]
+        if step == 2 and 26 <= f:
+            labels = [(K(50.5, 12.0, 8.5), "40-pin header", "accent", 34, 26),
+                      (K(26.0, 12.0, z - 18.67), "J30 socket", "accent", -40, -26)]
+        if step == 3:
+            labels = [(K(18.45, 68.4, z + 11), "J1 battery", "ok", -40, -26),
+                      (K(50.5, 12.0, z - 9), "J30: 5 V to the Pi", "ok", 30, -30)]
+        return step, f >= 52, labels
+
+    render_all(sc, 60, state)
+
+
+{"duo_s": duo_s, "uno_q": uno_q, "jetson": jetson, "pi5": pi5}[SCENE]()

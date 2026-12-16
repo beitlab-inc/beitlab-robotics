@@ -5,11 +5,12 @@
   uno-q-connect.gif    UNO Q robot shield pressed onto an Arduino UNO Q (docs/board/uno-q-shield.html)
   jetson-connect.gif   Jetson shield beside an Orin Nano developer kit, ribbon and power cable
                        (docs/board/jetson-shield.html)
+  pi5-connect.gif      Raspberry Pi 5 shield stacked on a Pi 5 (docs/board/pi5-shield.html)
 
 Pipeline, all under build/connect3d/ (not committed):
   1. kicad-cli exports each Beitlab board, with its parts, copper and mask, to GLB from the sibling
      Robotics_board project (only when the .kicad_pcb is newer than the GLB).
-  2. connect3d/host_boards.py builds stand-ins for the Duo S, the UNO Q and the developer kit from
+  2. connect3d/host_boards.py builds stand-ins for the Duo S, the UNO Q, the developer kit and the Pi 5 from
      KiCad library parts, in the Beitlab board's coordinates, and exports them to GLB.
   3. Blender (Cycles) renders each scene with connect3d/scenes.py, frame by frame.
   4. This script adds the title, the step captions and the labels, and writes the GIF.
@@ -77,8 +78,18 @@ SCENES = {
             ("Connect the DC plug with power off", "Use J32 only. Keep J24 away from the kit. Connect the battery to J1 last."),
         ],
     },
+    "pi5": {
+        "gif": "pi5-connect.gif", "board": "pi5_shield", "hold": 2600,
+        "title": "Pi 5 robotics shield v0.2  +  Raspberry Pi 5",
+        "steps": [
+            ("Disconnect the Pi's USB-C power", "The shield feeds the Pi through header pins 2 and 4. Use one supply."),
+            ("Fit four 22 mm M2.5 standoffs", "In the Pi's mounting holes, under H1-H4. Fit any PCIe flex first."),
+            ("Lower the shield onto the 40-pin header", "J30, the socket on the shield's underside, takes every pin."),
+            ("Check the fit, then connect the battery to J1", "Leave USB-C unplugged. Check cooler and cable clearance."),
+        ],
+    },
 }
-HOSTS = ("duo_s", "uno_q", "jetson_kit")
+HOSTS = ("duo_s", "uno_q", "jetson_kit", "pi5")
 
 
 def run(cmd, **kw):
