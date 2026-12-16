@@ -135,6 +135,7 @@ class Builder:
         self.copied: dict[str, Path] = {}
         self.dropped: list[str] = []
         self.agent_pages: list[dict] = []
+        self.draft_pages: set[str] = set()
         self.nav = [item for group in config["docs_nav"] for item in group["items"]]
 
     # ---- repository files -------------------------------------------------------------------
@@ -247,8 +248,14 @@ class Builder:
         return "".join(out)
 
     def build_page(self, path: Path) -> None:
+        if not path.resolve().is_relative_to(SITE / "pages"):
+            sys.exit(f"Page outside the public pages directory: {path}")
         rel = path.relative_to(SITE / "pages").as_posix()
         meta, body = parse_meta(path.read_text(encoding="utf-8"), path)
+        is_draft = meta.get("draft", "").lower() == "yes"
+        if is_draft:
+            self.draft_pages.add(rel)
+        indexed = rel != "404.html" and not is_draft
         depth = rel.count("/")
         root = "../" * depth
         cfg = self.config
@@ -325,12 +332,13 @@ class Builder:
             "section": meta.get("section", ""),
             "page": rel,
             "md_alt": "",
+            "robots_meta": '<meta name="robots" content="noindex">' if is_draft else "",
         }
         md_rel = rel.removesuffix(".html") + ".md"
-        if rel != "404.html":
+        if indexed:
             values["md_alt"] = f'<link rel="alternate" type="text/markdown" href="{root}{md_rel}">'
         content = self.fill(body, values, root, rel)
-        if rel != "404.html":
+        if indexed:
             md = html_to_markdown(content, page_url or "", local_md=bool(page_url))
             if not md.startswith("# "):
                 md = f"# {meta['title']}\n\n" + md
@@ -412,6 +420,12 @@ class Builder:
             full += ["---", f"Source: {source}", "", page["md"].rstrip(), ""]
         (OUT / "llms-full.txt").write_text("\n".join(full).rstrip() + "\n", encoding="utf-8")
 
+    def sitemap_urls(self) -> list[str]:
+        return sorted(p.relative_to(OUT).as_posix().removesuffix("index.html")
+                      for p in OUT.rglob("*.html")
+                      if p.name != "404.html" and "files" not in p.relative_to(OUT).parts
+                      and p.relative_to(OUT).as_posix() not in self.draft_pages)
+
     # ---- checks -----------------------------------------------------------------------------
     def check_links(self) -> list[str]:
         errors = []
@@ -443,6 +457,10 @@ class Builder:
         return errors
 
     def run(self) -> None:
+        # Never include the app or staff console in the GitHub Pages deployment.
+        for path in ("pages/studio", "pages/ops", "assets/studio"):
+            if (SITE / path).exists():
+                sys.exit(f"Studio application files in the public site: {path}")
         if OUT.exists():
             shutil.rmtree(OUT)
         OUT.mkdir(parents=True)
@@ -453,8 +471,7 @@ class Builder:
         self.write_agent_files()
         if self.config.get("base_url"):
             base = self.config["base_url"].rstrip("/")
-            urls = sorted(p.relative_to(OUT).as_posix().removesuffix("index.html")
-                          for p in OUT.rglob("*.html") if p.name != "404.html" and "files" not in p.parts)
+            urls = self.sitemap_urls()
             (OUT / "sitemap.xml").write_text(
                 '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join(f"  <url><loc>{base}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")

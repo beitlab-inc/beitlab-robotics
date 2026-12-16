@@ -7,6 +7,16 @@ make site          # build into build/site/ and check every local link and #anch
 make site-serve    # the same, then serve it on http://localhost:8000
 ```
 
+## Public pages
+
+The homepage owns the Studio pricing preview and GPU cost calculator. The website
+links directly to [Studio](https://studio.beitlab.com/studio/) for invitations and
+sign-in. Application pages, Ops, session code and checkout stay in Studio.
+
+The terms and privacy policy live in `pages/docs/legal/`. Both are drafts and stay
+out of the sitemap, Markdown copies and agent feeds. Keep the document versions
+in sync with the versions Studio records at account setup.
+
 ## Layout
 
 | Path | What it is |

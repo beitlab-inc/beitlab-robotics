@@ -14,7 +14,7 @@ section: home
         <a class="btn primary" href="https://studio.beitlab.com/studio/">Open Studio</a>
         <a class="btn play-robot" href="{{root}}playground/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg>Play with the robot</a>
       </div>
-      <p class="hero-note"><a href="#services">Explore services</a> · <a href="{{linkedin}}" target="_blank" rel="noopener">Request a Studio demo</a></p>
+      <p class="hero-note"><a href="#services">Explore services</a> · <a href="#pricing">Studio pricing</a> · <a href="{{linkedin}}" target="_blank" rel="noopener">Request a Studio demo</a></p>
     </div>
     <figure class="shot studio-hero-shot">
       <img src="{{root}}assets/img/studio-balance-robot.jpg" width="1600" height="1084" alt="The Studio robot workspace with the Balance Robot v1 design imported from its STEP assembly: the Beitlab AI chat on the left, the robot's model in the 3D view (total mass 1.196 kg), the joints Studio proposed from the assembly on the right, and the stage tabs from Overview to Versions along the bottom.">
@@ -24,6 +24,68 @@ section: home
 </section>
 
 {{include:studio-offers.html}}
+
+<section class="section alt pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Early access · Pricing preview</span>
+      <h2 id="pricing-title">Studio pricing</h2>
+      <p>Build a model in the CAD editor and test it on the CPU without spending credits.
+        Use credits to ask Beitlab AI for help tuning a controller or to run GPU simulations.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>On-demand</h3>
+        <p class="plan-price">$0 <small>/ month</small></p>
+        <p class="plan-credits">No included credits</p>
+        <p>Model a gripper, adjust its joints and test how it opens on the CPU.</p>
+        <p class="plan-example"><strong>0 credits used</strong>Pay only when you use AI or GPU time.</p>
+      </article>
+      <article class="plan">
+        <h3>Maker</h3>
+        <p class="plan-price">$20 <small>/ month</small></p>
+        <p class="plan-credits">1,800 credits / month</p>
+        <p>Compare six ways to balance a two-wheel robot. Give each controller 30 minutes on the GPU.</p>
+        <p class="plan-example"><strong>900 credits used</strong>900 left for AI or more runs.</p>
+      </article>
+      <article class="plan">
+        <h3>Pro</h3>
+        <p class="plan-price">$50 <small>/ month</small></p>
+        <p class="plan-credits">4,650 credits / month</p>
+        <p>Test a rover on 20 different slopes. Run each simulation for 30 minutes on the GPU.</p>
+        <p class="plan-example"><strong>3,000 credits used</strong>1,650 left for AI or more runs.</p>
+      </article>
+      <article class="plan">
+        <h3>Lab</h3>
+        <p class="plan-price">$100 <small>/ month</small></p>
+        <p class="plan-credits">9,900 credits / month</p>
+        <p>Run a class experiment with 30 robot designs. Give each design one hour on the GPU.</p>
+        <p class="plan-example"><strong>9,000 credits used</strong>900 left for AI or more runs.</p>
+      </article>
+    </div>
+    <div class="gpu-estimate">
+      <div>
+        <h3>What does a GPU run cost?</h3>
+        <p>Each GPU minute uses 5 credits. Both AI and GPU time draw from the same balance. AI cost varies by task.</p>
+      </div>
+      <div class="gpu-control">
+        <label for="gpu-minutes">GPU time per run</label>
+        <input id="gpu-minutes" type="range" min="5" max="120" step="5" value="30">
+      </div>
+      <output for="gpu-minutes" id="gpu-cost">30 min = 150 credits<span>$1.50 pay as you go</span></output>
+    </div>
+    <div class="plan-details">
+      <p>On-demand lets you buy credits up front or pay as you go with a monthly limit.
+        Monthly credits reset at renewal. Extra packs never expire and cost $10 for 1,000 credits,
+        $25 for 2,500 or $50 for 5,000. Prices are in US dollars, plus applicable tax.</p>
+      <p>Studio is invitation only. Public checkout is still closed.</p>
+    </div>
+    <div class="hero-cta">
+      <a class="btn primary" href="https://studio.beitlab.com/studio/">Request an invitation in Studio</a>
+      <a class="btn" href="{{root}}docs/studio/index.html">Explore the Studio guide</a>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="workflow">
   <div class="wrap">

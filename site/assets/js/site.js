@@ -3,6 +3,21 @@
   "use strict";
   var root = document.documentElement;
 
+  var minutes = document.getElementById("gpu-minutes");
+  var cost = document.getElementById("gpu-cost");
+  if (minutes && cost) {
+    function updateCost() {
+      var time = minutes.valueAsNumber;
+      minutes.setAttribute("aria-valuetext", time + " minutes");
+      var credits = time * 5;
+      var price = document.createElement("span");
+      price.textContent = "$" + (credits / 100).toFixed(2) + " pay as you go";
+      cost.replaceChildren(time + " min = " + credits + " credits", price);
+    }
+    minutes.addEventListener("input", updateCost);
+    updateCost();
+  }
+
   function store(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } }
 
   var themeBtn = document.querySelector(".theme-toggle");
@@ -18,6 +33,12 @@
 
   function toggler(button, panel) {
     if (!button || !panel) return;
+    panel.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        panel.classList.remove("open");
+        button.setAttribute("aria-expanded", "false");
+      }
+    });
     button.addEventListener("click", function () {
       var open = panel.classList.toggle("open");
       button.setAttribute("aria-expanded", open ? "true" : "false");
