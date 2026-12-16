@@ -144,7 +144,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .bars, .bars::before, .bars::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; }
 .bars::before, .bars::after { content: ""; position: absolute; left: 0; }
 .bars::before { top: -6px; } .bars::after { top: 6px; }
-@media (max-width: 760px) {
+@media (min-width: 1041px) and (max-width: 1160px) {
+  .site-nav a { padding-inline: 8px; }
+}
+@media (max-width: 1040px) {
+  .site-nav { max-height: calc(100dvh - var(--header-h)); overflow-y: auto; }
   .nav-toggle { display: grid; }
   .site-nav {
     position: absolute; top: var(--header-h); left: 0; right: 0;
@@ -681,3 +685,25 @@ ol.steps > li > strong:first-child { display: block; font-family: var(--display)
 .board-choices img { width: 100%; object-fit: contain; padding: 12px; }
 .uno-q-guide pre { padding-top: 42px; white-space: pre-wrap; }
 .uno-q-guide pre code { overflow-wrap: anywhere; }
+
+/* The homepage loads the interactive course only when the visitor chooses Play. */
+.preview-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+.preview-heading .btn { flex: none; }
+.preview-heading p { max-width: 60ch; margin: 0; color: var(--muted); }
+.preview-heading .section-head { margin-bottom: 0; }
+.play-embed { position: relative; width: 100%; aspect-ratio: 1250 / 605; min-height: 360px; }
+.play-launch, .play-embed iframe {
+  display: block; position: absolute; inset: 0; height: 100%; width: 100%;
+  border: 1px solid var(--line-2); border-radius: 18px; overflow: hidden;
+}
+.play-launch img { width: 100%; height: 100%; object-fit: cover; }
+.play-launch .btn { position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%); box-shadow: 0 8px 26px #0e254947; white-space: nowrap; }
+.play-launch:hover .btn { transform: translateX(-50%) translateY(-2px); background-color: var(--accent-ink); }
+.play-embed iframe.play-max { position: fixed; z-index: 95; height: 100dvh; border-radius: 0; }
+@media (max-width: 760px) {
+  .preview-heading { display: block; }
+  .preview-heading .btn { margin-top: 16px; }
+  .play-embed:has(iframe) { height: min(76dvh, 630px); min-height: 310px; }
+  .play-preview .wrap { padding-inline: 12px; }
+  .preview-heading { padding-inline: 10px; }
+}

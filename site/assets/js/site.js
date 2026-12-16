@@ -612,3 +612,18 @@
     try { mount(fig, source); } catch (err) { if (window.console) console.warn("diagram not drawn", err); }
   });
 })();
+
+// A normal link works without scripting. Inline play owns its own window,
+// input state and render loop, independent of the homepage scroll animation.
+const launchCourse = document.querySelector(".play-launch");
+if (launchCourse) launchCourse.addEventListener("click", function (event) {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  const frame = document.createElement("iframe");
+  frame.title = "Balance Robot playground";
+  frame.allowFullscreen = true;
+  frame.src = launchCourse.href;
+  launchCourse.replaceWith(frame);
+  frame.scrollIntoView({ block: "center", behavior: "instant" });
+  frame.focus({ preventScroll: true });
+});

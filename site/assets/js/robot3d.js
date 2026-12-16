@@ -18,7 +18,7 @@ const FINISH = {
   pcb: { roughness: 0.6, metalness: 0.1 },
 };
 
-function environment(renderer) {
+export function environment(renderer) {
   // A small studio: gradient sky plus two soft boxes, baked once into a PMREM.
   const scene = new THREE.Scene();
   const sky = new THREE.Mesh(
@@ -53,7 +53,7 @@ function environment(renderer) {
   return tex;
 }
 
-function shadowTexture() {
+export function shadowTexture() {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const g = c.getContext("2d");
@@ -68,7 +68,7 @@ function shadowTexture() {
   return t;
 }
 
-function buildRobot(model, bin) {
+export function buildRobot(model, bin) {
   const mats = {};
   for (const [name, rgb] of Object.entries(model.materials)) {
     const f = FINISH[name] || { roughness: 0.55, metalness: 0.05 };

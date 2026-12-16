@@ -348,7 +348,7 @@ class Builder:
             "pager": self.fill(self.pager(rel), values, root, rel),
             "nav_" + meta.get("section", "none"): ' aria-current="page"',
         })
-        for key in ("nav_home", "nav_robot", "nav_board", "nav_docs", "nav_blog"):
+        for key in ("nav_home", "nav_playground", "nav_robot", "nav_board", "nav_docs", "nav_blog"):
             values.setdefault(key, "")
         page = self.fill(layout.replace("{{content}}", "\0CONTENT\0"), values, root, f"{rel} (layout)")
         page = page.replace("\0CONTENT\0", content)
