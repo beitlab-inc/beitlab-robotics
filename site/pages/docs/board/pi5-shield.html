@@ -1,0 +1,55 @@
+<!--meta
+title: Raspberry Pi 5 robotics shield · Beitlab Robotics
+description: How the Raspberry Pi 5 robotics shield v0.2 connects over GPIO, leaves PCIe free for storage and provides UART and SWD access to the STM32U585.
+layout: docs
+section: board
+-->
+<p class="kicker"><span class="eyebrow">Raspberry Pi 5</span></p>
+<h1>Raspberry Pi 5 robotics shield</h1>
+<p class="lead">The shield plugs into the Pi’s 40-pin GPIO header. The Pi handles Linux, cameras and planning. An STM32U585 on the shield handles the timing of the motors, encoders and servos. The Pi’s PCIe connector stays free for a separate NVMe adapter.</p>
+<div class="meta-row"><span class="badge">v0.2</span><span class="badge">75.5 × 110.34 mm</span><span class="badge wip">Prototype · bench tests pending</span></div>
+<figure class="board-view">
+  <img src="{{repo:hardware/kicad/pi5_shield/pcb_top.png}}" alt="Top of the Raspberry Pi 5 shield with the two-row GPIO connection and the robot connectors along the edges">
+  <figcaption>The Pi fits underneath. The extra length leaves room for the wheel drivers and the power connectors.</figcaption>
+</figure>
+
+<h2 id="fit">Fit and storage</h2>
+<p>J30 is a socket on the underside. The four M2.5 holes follow the Pi’s 58 × 49 mm mounting pattern. The proposed 22 mm spacers still need a fit check with the actual socket, cooler and cables. Two additional M3 holes support the overhang.</p>
+<p>For an SSD, fit a separate PCIe adapter and route its flex cable before stacking the shield. A base below the Pi can leave more room for the cooler. Check the fan inlet, cable bends, mounting hardware and the combined power draw. The shield has no SSD socket.</p>
+
+<h2 id="connections">Robot connections</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Connector</th><th>What connects here</th></tr></thead>
+  <tbody>
+    <tr><td>J1 and J26</td><td>Battery input and maintained master rocker. Shut Linux down before switching off.</td></tr>
+    <tr><td>J2 and J3</td><td>Left and right three-phase wheel motors.</td></tr>
+    <tr><td>J10</td><td>Normally closed E-stop loop. Leave open for initial checks.</td></tr>
+    <tr><td>J15–J18</td><td>Four angle encoders in order from left rotor to right rotor, left knee and right knee.</td></tr>
+    <tr><td>J20, J21, J27, J28</td><td>Left and right knee servos, then two auxiliary servos.</td></tr>
+    <tr><td>J22 and J23</td><td>3.3 V controller UART and I²C display port. J22 is separate from the programming UART.</td></tr>
+    <tr><td>J24 and J25</td><td>Battery-bus accessory output and 5 V accessory output. Both can stay live after an E-stop.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="power">Power and stopping</h2>
+<div class="callout warn"><span class="title">Use a single supply for the Pi</span>
+  <p>Disconnect USB-C power before fitting the shield. The shield feeds the Pi through physical pins 2 and 4. Test the supply with a dummy load before connecting a Pi. The 5.1 V, 5 A output is a design goal. The socket, contacts, heat rise and fault protection still need testing.</p>
+</div>
+<p>Use a current-limited bench supply with motors and servos unplugged. Keep initial tests below 5 A total at the battery input. The Pi, cooler, storage, wheels and servos share that input. The 10 A fuse cannot enforce the bench limit. With the <a href="charger.html">v0.4 charger</a>, use only a protected 3S pack and keep motion disabled while docked.</p>
+<p>Support the robot before testing. Opening J10 or losing the watchdog clears the run latch and disables wheel power and the servo converter. The knees can fold. Closing J10 or restarting the heartbeat still requires a fresh arm command. The Pi remains powered, and J24 stays live with the factory jumper setting. Disconnect all power before changing cables.</p>
+
+<h2 id="host">GPIO and host link</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Physical pins</th><th>Pi GPIO</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>8, 10</td><td>14, 15</td><td>UART0 transmit and receive to the controller’s USART3.</td></tr>
+    <tr><td>19, 21, 23, 24</td><td>10, 9, 11, 8</td><td>SPI0 MOSI, MISO, clock and CE0.</td></tr>
+    <tr><td>27, 28</td><td>0, 1</td><td>Board identification EEPROM at 0x50. Check for conflicts with other accessories.</td></tr>
+    <tr><td>32, 33</td><td>12, 13</td><td>Boot selection and reset. Reserve both pins, including at startup.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="programming">Programming the controller</h2>
+<p><strong>Studio support is planned.</strong> The intended route uses the Beitlab Playground SDK and a helper on the Pi to put the STM32 into its bootloader and transfer firmware over UART. The controller firmware and Studio uploader still need implementation and hardware testing. Connecting Linux to Studio does not flash the shield.</p>
+<p>For independent programming, the board provides a 3.3 V service UART on J33 and SWD on J31. J33 shares the Pi’s UART path. Its service cable must connect pin 4 to ground on pin 1 to isolate the host. Leave adapter power disconnected. Use firmware built specifically for the v0.2 Pi shield and disconnect all actuators before programming.</p>
+<p>The <a href="jetson-shield.html">Jetson Orin Nano shield</a> uses the same controller family with a different host link and power supply. The two boards need separate firmware builds.</p>

@@ -6,12 +6,13 @@ section: board
 -->
 <p class="kicker"><span class="eyebrow">Arduino UNO Q</span></p>
 <h1>Connect an Arduino UNO Q to Studio</h1>
-<p class="lead">Run a saved Python file on the UNO Q, see its output in your browser and check how much CPU, memory and disk space the board is using. The <a href="uno-q-shield.html">optional robot shield</a> is still in design. You can complete this guide with the UNO Q alone.</p>
+<p class="lead">Run a saved Python file on the UNO Q, see its output in your browser and check how much CPU, memory and disk space the board is using. The <a href="uno-q-shield.html">optional robot shield</a> (revision 0.2) is a routed prototype awaiting hardware tests. You can complete this guide with the UNO Q alone.</p>
 <div class="meta-row"><span class="badge">Debian Linux</span><span class="badge">Python 3.9+</span><span class="badge wip">Not verified on hardware</span></div>
 
 <div class="callout">
   <span class="title">Which processor runs your code?</span>
   <p>Studio’s Linux link runs Python on the Qualcomm QRB2210. The separate STM32U585 runs Arduino sketches. Use Arduino App Lab or the Arduino IDE to program that microcontroller. Studio’s Uno R3 build target is incompatible with the UNO Q.</p>
+  <p>Using the <a href="uno-q-shield.html">revision 0.2 robot shield</a>? Disconnect the robot battery for this guide. The shield needs a dedicated <a href="uno-q-shield.html#pins">SPI and timer configuration</a> before it can control actuators.</p>
 </div>
 
 <div class="uno-q-guide">

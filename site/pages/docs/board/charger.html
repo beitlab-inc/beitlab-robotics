@@ -1,0 +1,36 @@
+<!--meta
+title: 3S charger and power path · Beitlab Robotics
+description: Identify the v0.4 USB-C charger, choose a protected 3S battery, and understand the limits of charging, dock power and optional monitoring.
+layout: docs
+section: board
+-->
+<p class="kicker"><span class="eyebrow">Power and accessories</span></p>
+<h1>3S charger and power path</h1>
+<p class="lead">This separate board sits between the battery and the robot. On a dock, a USB-C Power Delivery adapter can supply the computer and charge the battery. The battery takes over when the adapter is removed.</p>
+<div class="meta-row"><span class="badge">v0.4</span><span class="badge">72 × 46 mm</span><span class="badge wip">Prototype · bench tests pending</span></div>
+<div class="callout warn"><span class="title">Check the revision before applying power</span>
+  <p>Keep v0.2 and v0.3 chargers unpowered. The monitor regulator can be damaged on those revisions. The earlier v0.2 charge setting is also incompatible with a 3S pack. The v0.4 correction requires new hardware.</p>
+</div>
+<figure class="board-view">
+  <img src="{{repo:hardware/kicad/charger/pcb_top.png}}" alt="Top of the v0.4 charger with the USB-C socket and the two power connectors">
+  <figcaption>J1 takes USB-C power. J2 connects to the battery and J3 supplies the robot.</figcaption>
+</figure>
+
+<h2 id="battery">Battery requirements</h2>
+<p>Use only a balanced, protected 3S lithium-ion pack rated for 4.2 V per cell. The pack needs its own cell protection, balancing and independent hot and cold charge cutoffs. The onboard sensor measures the circuit board’s temperature. It cannot detect an overheating cell. Never connect a 4S pack to this charger.</p>
+<p>The charger can continue charging after the robot’s master switch is off. Remove both sources before wiring. The first tests require a battery simulator, a current-limited setup and no actuators.</p>
+
+<h2 id="dock">What happens on the dock</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Design target</th><th>What to check</th></tr></thead>
+  <tbody>
+    <tr><td>USB-C PD at 20 V, at least 3 A</td><td>Verify the negotiated voltage and adapter and cable ratings. The system output can reach 21 V.</td></tr>
+    <tr><td>12.327 V pack target, 2 A charge current</td><td>Confirm the pack permits the proposed charging current and voltage. Verify charging and termination before connecting the robot.</td></tr>
+    <tr><td>Charge reduction near 2.52 A adapter input</td><td>Charging slows as the robot draws more. The computer and accessories can still overload the adapter even when charge current reaches zero.</td></tr>
+  </tbody>
+</table></div>
+<p>Keep motion disabled on the dock. Include the host computer, storage and accessories in the total power budget. Check the voltage rating of any device connected to a battery-bus output.</p>
+
+<h2 id="monitor">Optional monitoring</h2>
+<p>With the adapter connected, the controller sees the dock supply at its input. The optional monitor reads the battery separately. J4 and J5 share a ground with the power cable. If the main negative contact opens, robot current could pass through the small signal cable.</p>
+<p><strong>Leave J4 and J5 disconnected</strong> until the return path has independent fault protection or isolation. The <a href="knob.html">menu knob and displays</a> can connect directly to the controller’s J23 port instead.</p>

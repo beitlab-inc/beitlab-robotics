@@ -284,7 +284,7 @@ def render_all(sc, n, state):
 
 
 # ---------------------------------------------------------------------------------------------
-# 1. Robotics Board lowered onto a Milk-V Duo S
+# 1. Robotics Board v0.12 lowered onto a Milk-V Duo S
 # ---------------------------------------------------------------------------------------------
 
 def duo_s():
@@ -459,19 +459,44 @@ def jetson():
     grey = mat("ribbon", (0.62, 0.63, 0.66), rough=0.55)
     red = mat("ribbon_red", (0.55, 0.04, 0.04), rough=0.55)
     cable = mat("cable", (0.015, 0.015, 0.017), rough=0.45)
-    yellow = mat("xt30", (0.85, 0.62, 0.05), rough=0.4)
+    housing = mat("Micro-Fit 3.0", (0.035, 0.038, 0.045), rough=0.4)
     metal = mat("metal", (0.8, 0.8, 0.82), rough=0.25, metal=1.0)
 
     shield.rotation_euler.z = math.pi
     shield.location = SH_LOC
     hdr = K(50.0, 3.73, 0.0)                          # kit 40-pin header centre
     j30 = shield_point(shield, 49.29, 14.49)          # shield J30 centre
-    j32 = shield_point(shield, 46.3, 22.7)
+    j32 = shield_point(shield, 46.35, 22.7)
     jack = K(9.0, 81.0, 7.5)
 
     idc_kit = box("idc_kit", hdr + Vector((-0.0275, -0.0035, 0.0105)), hdr + Vector((0.0275, 0.0035, 0.0195)), plastic, 0.0004)
     idc_j30 = box("idc_j30", j30 + Vector((-0.0275, -0.0035, 0.0095)), j30 + Vector((0.0275, 0.0035, 0.0185)), plastic, 0.0004)
-    xt30 = box("xt30_plug", j32 + Vector((-0.005, -0.0026, 0.0095)), j32 + Vector((0.005, 0.0026, 0.0175)), yellow, 0.0005)
+    # Some KiCad installations omit the 43650-0215 STEP model. Keep the
+    # header and its keyed opening visible when the board export lacks it.
+    if not any("43650-0215" in o.name or "43650-0215" in getattr(o.data, "name", "")
+               for o in shield_objs):
+        def j32_box(name, lo, hi, material=housing):
+            part = box(name, j32 + K(*lo), j32 + K(*hi), material, 0.00012)
+            part.parent = shield
+            part.matrix_parent_inverse = shield.matrix_world.inverted()
+        j32_box("J32 base", (-4.2, 2.8, 1.6), (4.2, -2.8, 3.1))
+        for sign in (-1, 1):
+            j32_box("J32 end", (sign * 4.2, 2.8, 3.1), (sign * 3.5, -2.8, 9.5))
+            j32_box("J32 wall", (-3.5, sign * 2.8, 3.1), (3.5, sign * 2.2, 9.5))
+            j32_box("J32 contact", (sign * 1.5 - 0.3, 0.3, 3.1), (sign * 1.5 + 0.3, -0.3, 8.4), metal)
+
+    # The single-row two-circuit receptacle mates with J32. The shield
+    # rotates 180 degrees, putting pin 1 (ground) on the positive x side.
+    microfit = [
+        box("Micro-Fit receptacle", j32 + K(-3.35, 2.1, 8.5), j32 + K(3.35, -2.1, 17.5), housing, 0.0003),
+        box("locking tab", j32 + K(-1.5, 3.2, 6), j32 + K(1.5, 2.1, 17), housing, 0.0002),
+    ]
+    for x, material in ((-1.5, red), (1.5, cable)):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.001, depth=0.005,
+                                            location=j32 + K(x, 0, 20))
+        wire = bpy.context.object
+        wire.data.materials.append(material)
+        microfit.append(wire)
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.0045, depth=0.016, location=jack + Vector((0, -0.010, 0)),
                                         rotation=(math.pi / 2, 0, 0))
     plug = bpy.context.object
@@ -481,13 +506,13 @@ def jetson():
     barrel = bpy.context.object
     barrel.data.materials.append(metal)
 
-    # power cable: from the XT30 plug off the shield's side, along the kit's left edge to the jack
+    # power cable: from the Micro-Fit plug off the shield's side, along the kit's left edge to the jack
     curve = bpy.data.curves.new("power", "CURVE")
     curve.dimensions = "3D"
     curve.bevel_depth = 0.0018
     curve.bevel_resolution = 4
     spl = curve.splines.new("BEZIER")
-    path = [j32 + Vector((0, 0, 0.0175)), j32 + Vector((0, 0, 0.030)), K(-8, -14, 14), K(-9, 20, 2), K(-9, 60, 2),
+    path = [j32 + K(0, 0, 22), j32 + K(0, 0, 30), K(-8, -35, 14), K(-9, 20, 2), K(-9, 60, 2),
             K(-4, 92, 2), jack + Vector((0, -0.030, 0)), jack + Vector((0, -0.018, 0))]
     spl.bezier_points.add(len(path) - 1)
     for bp, p in zip(spl.bezier_points, path):
@@ -498,7 +523,7 @@ def jetson():
     power.data.materials.append(cable)
 
     lights(area, K(40, 0, 5), behind=-1)
-    camera(sc, K(-110, -225, 225), K(40, -14, 6), 50)
+    camera(sc, K(-110, -225, 225), K(40, -14, 6), 45)
 
     def ribbon_points(t):
         p0 = hdr + Vector((0, 0, 0.0195))
@@ -510,19 +535,18 @@ def jetson():
         return [bez(p0, p1, p2, p3, k / n) for k in range(m + 1)]
 
     def state(f):
-        kit_in = ease_out(phase(f, 0, 8))
         slide = ease_out(phase(f, 3, 16))
         rib = ease(phase(f, 20, 38))
         pw = ease(phase(f, 42, 58))
-        kit.location = (0, 0.04 * (1 - kit_in), 0)
         shield.location = SH_LOC + Vector((0, 0.07 * (1 - slide), 0))
-        fan.rotation_euler.z = f * 0.9
+        fan.rotation_euler.z = max(0, f - 67) * 0.9
         idc_kit.hide_render = rib <= 0
         idc_j30.hide_render = rib < 1
         ribbon(ribbon_points(max(rib, 0.02)), grey, red, rib > 0)
         power.data.bevel_factor_end = max(0.001, pw)
         power.hide_render = pw <= 0
-        xt30.hide_render = pw <= 0
+        for part in microfit:
+            part.hide_render = pw <= 0
         plug.hide_render = barrel.hide_render = pw < 1
         step = 0 if f < 19 else 1 if f < 41 else 2 if f < 61 else 3
         labels = []
@@ -532,7 +556,7 @@ def jetson():
             labels = [(j30 + Vector((0, 0, 0.0185)), "J30", "accent", -34, 24),
                       (ribbon_points(1.0)[24] + Vector((0.0243, 0, 0.001)), "red wire = pin 1", "red", 30, -26)]
         if step >= 2 and pw > 0.98:
-            labels = [(j32 + Vector((0, 0, 0.0175)), "J32  12.1 V", "yellow", -46, -34),
+            labels = [(j32 + Vector((0, 0, 0.0175)), "J32  Micro-Fit", "accent", -46, -34),
                       (jack, "DC jack", "accent", -30, 24)]
         if step == 3:
             labels += [(shield_point(shield, 20.95, 48.4, 10), "J1 battery", "ok", -40, 30),

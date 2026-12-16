@@ -22,7 +22,7 @@
       "items": [
         {
           "page": "docs/board/index.html",
-          "label": "Robotics Board v0.11"
+          "label": "Robotics Board v0.12"
         },
         {
           "page": "docs/getting-started.html",
@@ -55,7 +55,7 @@
         },
         {
           "page": "docs/board/uno-q-shield.html",
-          "label": "Robot shield (design stage)"
+          "label": "Robot shield v0.2"
         }
       ]
     },
@@ -64,7 +64,29 @@
       "items": [
         {
           "page": "docs/board/jetson-shield.html",
-          "label": "Robot shield (design stage)"
+          "label": "Robot shield v0.2"
+        }
+      ]
+    },
+    {
+      "title": "Raspberry Pi 5",
+      "items": [
+        {
+          "page": "docs/board/pi5-shield.html",
+          "label": "Robot shield v0.2"
+        }
+      ]
+    },
+    {
+      "title": "Power and accessories",
+      "items": [
+        {
+          "page": "docs/board/charger.html",
+          "label": "3S charger v0.4"
+        },
+        {
+          "page": "docs/board/knob.html",
+          "label": "Menu knob v0.1"
         }
       ]
     },
@@ -169,9 +191,9 @@
     }
   ],
   "agents": {
-    "summary": "Beitlab Robotics makes Beitlab Studio, a browser workspace where a robot goes from a conversation with Beitlab AI to CAD, a URDF and MuJoCo model, analysis, a controller tested in simulation (SIL) and generated firmware; today it is verified in simulation and on mock boards, not on hardware. Beitlab also builds Balance Robot v1, a wheeled biped, and the Robotics Board v0.11, a carrier for the Milk-V Duo S (SG2000: Cortex-A53 Linux + C906 real-time core). It also shares an open SDK, duo-s-playground, so makers can flash the Duo S with Wi-Fi preconfigured and write C906 programs in plain C (FreeRTOS) or in the Arduino-style beitlabduino library.",
+    "summary": "Beitlab Robotics makes Beitlab Studio, a browser workspace where a robot goes from a conversation with Beitlab AI to CAD, a URDF and MuJoCo model, analysis, a controller tested in simulation (SIL) and generated firmware; today it is verified in simulation and on mock boards, not on hardware. Beitlab also builds Balance Robot v1, a wheeled biped, the Robotics Board v0.12, a carrier for the Milk-V Duo S (SG2000: Cortex-A53 Linux + C906 real-time core). It also shares an open SDK, duo-s-playground, so makers can flash the Duo S with Wi-Fi preconfigured and write C906 programs in plain C (FreeRTOS) or in the Arduino-style beitlabduino library. Robot shields (v0.2) for the Arduino UNO Q, Jetson Orin Nano and Raspberry Pi 5, a 3S charger (v0.4) and a menu knob (v0.1) are routed designs awaiting bench tests.",
     "notes": [
-      "Every page below is available as Markdown at the same address with .md instead of .html. llms-full.txt contains all of them in one file. CAD, schematics, the hardware list and the engineering book are not published. Balance Robot v1 and the board are prototypes: values come from design files unless a page says it was measured."
+      "Every page below is available as Markdown at the same address with .md instead of .html. llms-full.txt contains all of them in one file. CAD, schematics, the hardware list and the engineering book are not published. The robot and all six boards are prototypes. Treat specifications as design targets unless a guide reports a measurement."
     ],
     "links": [
       {

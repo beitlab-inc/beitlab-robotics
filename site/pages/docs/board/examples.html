@@ -1,42 +1,42 @@
 <!--meta
 title: Examples and platforms · Robotics Board · Beitlab Robotics
-description: The two platforms the Beitlab SDK targets, the Robotics Board and a standalone Milk-V Duo S, and every example in duo-s-playground: what it does, which profile it uses, how to run it and what you should see.
+description: Choose a Milk-V Duo S example, run it on a standalone board, or build the carrier examples to inspect SDK profiles and IMU support.
 layout: docs
 section: board
 -->
 <p class="kicker"><span class="eyebrow">Robotics Board · Development SDK</span></p>
 <h1>Examples and platforms</h1>
-<p class="lead">One SDK, two hardware platforms. The same PlatformIO workflow builds a C906 program for the Robotics Board or for a Milk-V Duo S on its own. A <em>hardware profile</em> chosen in each example decides which pins your code may touch. Every example below lives in <code>examples/platformio/</code> of the <a href="https://github.com/beitlab-inc/beitlab-os-milkv-duo-sdk" target="_blank" rel="noopener"><code>duo-s-playground</code></a> repository.</p>
-<div class="meta-row"><span class="badge">Needs a flashed board: <a href="sdk.html">get it and flash it</a></span><span class="badge">pio run -t upload</span><span class="badge">pio run -t rtmonitor</span></div>
+<p class="lead">Start with the board in front of you. A standalone Milk-V Duo S can run the LED, mailbox and external sensor examples. For the v0.12 Robotics Board, use the carrier examples as build-only references. Find them in <code>examples/platformio/</code> in the <a href="https://github.com/beitlab-inc/beitlab-os-milkv-duo-sdk" target="_blank" rel="noopener">public SDK</a> at tag <code>v0.5.1</code>.</p>
+<div class="meta-row"><span class="badge"><a href="sdk.html">SDK setup</a></span><span class="badge">Build with pio run</span><span class="badge">Standalone uploads over SSH</span></div>
 
 <h2 id="platforms">The two platforms</h2>
 <div class="cards">
-  <div class="card"><span class="tag">Platform 1</span><h4>Robotics Board v0.11</h4><p>The Duo S fitted on the Beitlab carrier: motor drivers, IMU, angle sensors, servos and a latched E-stop. The C906 owns the real-time pins. Profile <code>beitlab_robotics_rev011</code>.</p></div>
+  <div class="card"><span class="tag">Platform 1</span><h4>Robotics Board v0.12</h4><p>The carrier connects the Duo S to the motor drivers, IMU, encoders, servos and E-stop. The SDK still ships v0.11 pin reservations. A v0.12 carrier image is pending.</p></div>
   <div class="card"><span class="tag">Platform 2</span><h4>Milk-V Duo S standalone</h4><p>The Duo S on its own, powered over USB-C, with the 3.3 V J3 header free for your own wiring. Profile <code>duos_bare</code>.</p></div>
 </div>
 <div class="table-wrap"><table>
   <thead><tr><th></th><th>Robotics Board</th><th>Milk-V Duo S standalone</th></tr></thead>
   <tbody>
-    <tr><td>Power</td><td>The board (12–16.8 V, bench supply first). <strong>Never also USB-C.</strong></td><td>USB-C</td></tr>
+    <tr><td>Power</td><td>J1 only. Begin with a <a href="bring-up.html">current-limited bench supply</a>. Use a protected, balanced 3S pack at 9.0–12.6 V under load after qualification. <strong>Never also power the Duo S over USB-C.</strong></td><td>USB-C</td></tr>
     <tr><td>Network</td><td>Preconfigured Wi-Fi, or the RJ45 in the board's notch</td><td>Preconfigured Wi-Fi or Ethernet</td></tr>
     <tr><td>Console</td><td>J22, 115200 8N1, 3.3 V</td><td>UART0 of the Duo S (3.3 V), same 115200 8N1 settings</td></tr>
     <tr><td>Profile</td><td><code>custom_profile = beitlab_robotics_rev011</code></td><td><code>custom_profile = duos_bare</code></td></tr>
     <tr><td>GPIO your code can drive</td><td>A29, the on-board blue LED. All 24 carrier pads, SPI3, I²C4 and PWM 0–2 are reserved</td><td>The on-board LED A29 and the four verified 3.3 V J3 outputs A18, A19, A20 and A28</td></tr>
     <tr><td>Sensors</td><td>BMI323 IMU on I²C4 (<code>0x68</code>) through a checked grant</td><td>BMI160 on J3: B20 = SCL, B21 = SDA</td></tr>
-    <tr><td>Safety</td><td>Lock the board, keep the E-stop open and wheels off the ground while testing. See <a href="sdk.html#carrier">the carrier note</a></td><td>No motors attached. Check the schematic for your board revision before wiring a header pad</td></tr>
-    <tr><td>Linux, SSH, upload</td><td colspan="2">Identical: <code>ssh beitlab@beitlab-milkv-duo.local</code>, <code>pio run -t upload</code>, <code>pio run -t rtmonitor</code></td></tr>
+    <tr><td>Safety</td><td>Support the body and open J10. A stop switches off wheel and servo supplies, so the knees can release. See <a href="sdk.html#carrier">the carrier note</a></td><td>No motors attached. Check the pad number, voltage and function for your Duo S revision before wiring</td></tr>
+    <tr><td>SDK v0.5.1</td><td>Compile only with <code>pio run</code> for profile review</td><td>Upload with <code>pio run -t upload</code> and watch with <code>pio run -t rtmonitor</code></td></tr>
   </tbody>
 </table></div>
 <div class="callout danger"><span class="title">Pick the right profile</span>
-  <p>The profile is chosen at build time. The first version of the SDK does not detect the carrier. Building with <code>duos_bare</code> while the Duo S sits on the Robotics Board can grant access to robot connections, so a program built for the bare board must never be uploaded to the carrier. When unsure, use the carrier profile: it refuses everything the robot owns. Direct SDK or MMIO calls bypass the checked API, so keep your code on the <code>pg_gpio</code> and beitlabduino functions.</p>
+  <p>The build selects a profile without detecting the physical carrier. Never upload a <code>duos_bare</code> or <code>duos_bare_bmi160_j3</code> program to a fitted Duo S. Some standalone pins connect to servos or sensor signals on the carrier. Keep the standalone card out of the carrier too.</p>
 </div>
 
-<h2 id="run">Run any example</h2>
-<p>With the board flashed, connected and unlocked, and the toolchain installed with <code>scripts/fetch-freertos.sh</code> (see <a href="sdk.html#upload">the SDK page</a>):</p>
-<pre><code><span class="p">$ </span>cd duo-s-playground/examples/platformio/&lt;example&gt;
-<span class="p">$ </span>pio run -t upload       <span class="c"># compile, upload over SSH, restart the C906; exits 0 on success</span>
-<span class="p">$ </span>pio run -t rtmonitor    <span class="c"># stream the C906 log; Ctrl-C leaves the program running</span></code></pre>
-<p>Each example selects its own profile in its <code>platformio.ini</code>. The shared settings in <code>examples/platformio/common/playground.ini</code> default to the carrier profile for projects that omit one. Uploading replaces whatever program is running on the C906.</p>
+<h2 id="run">Run a standalone example</h2>
+<p>Follow the <a href="sdk.html#upload">standalone SDK setup</a> first. Set <code>PIO_DUO_HOST</code> to the actual board hostname, then run these commands from the SDK root.</p>
+<pre><code><span class="p">$ </span>cd examples/platformio/hello
+<span class="p">$ </span>pio run -t upload       <span class="c"># replaces the C906 program over SSH</span>
+<span class="p">$ </span>pio run -t rtmonitor    <span class="c"># Ctrl-C leaves the program running</span></code></pre>
+<p>Each example sets its profile in <code>platformio.ini</code>. The shared configuration defaults to <code>beitlab_robotics_rev011</code> when a project omits its profile. Check the selected environment before every upload. The commands below each start at the SDK root.</p>
 
 <h2 id="catalog">Example catalog</h2>
 <div class="table-wrap"><table>
@@ -50,13 +50,13 @@ section: board
     <tr><td><a href="#bmi160"><code>beitlabduino_bmi160_j3</code></a></td><td>Standalone</td><td>beitlabduino</td><td>BMI160 IMU on the J3 header</td></tr>
     <tr><td><a href="#robotics-board"><code>robotics_board</code></a></td><td>Robotics Board</td><td>beitlabduino</td><td>Show carrier reservations, blink the on-board LED</td></tr>
     <tr><td><a href="#robotics-imu"><code>robotics_imu</code></a></td><td>Robotics Board</td><td>Plain C</td><td>Poll the carrier BMI323 over I²C4</td></tr>
-    <tr><td><a href="#bl-imu"><code>beitlabduino_imu</code></a></td><td>Robotics Board</td><td>beitlabduino</td><td>The same IMU through typed samples</td></tr>
+    <tr><td><a href="#bl-imu"><code>beitlabduino_imu</code></a></td><td>Carrier or standalone</td><td>beitlabduino</td><td>Typed BMI323 or BMI160 samples, selected by environment</td></tr>
   </tbody>
 </table></div>
-<p>Start with <code>hello</code>. Then move to the beitlabduino examples if you prefer an Arduino-style program, or to the plain C ones if you want FreeRTOS tasks and queues.</p>
+<p>On the standalone board, start with <code>hello</code>. Then move to the beitlabduino examples if you prefer an Arduino-style program, or to the plain C ones if you want FreeRTOS tasks and queues.</p>
 
 <h2 id="standalone">Standalone Milk-V Duo S</h2>
-<p>These use <code>custom_profile = duos_bare</code>. Do not upload them to a Duo S that is fitted on the Robotics Board.</p>
+<p>Most use <code>custom_profile = duos_bare</code>. An external BMI160 needs <code>duos_bare_bmi160_j3</code>. Do not upload them to a Duo S that is fitted on the Robotics Board.</p>
 
 <h3 id="hello"><code>hello</code></h3>
 <p>A FreeRTOS task prints <code>playground hello &lt;build-id&gt;</code> once a second. The build id is the compile date and time, so you can tell which build is running. It touches no GPIO and is the safest first upload.</p>
@@ -68,7 +68,7 @@ RTD: playground hello Nov 19 2026 16:42:07</code></pre>
 <p>Toggles one GPIO at 1 Hz, 500 ms each way. The pad comes from <code>pin.h</code>, and the shipped file uses the on-board LED:</p>
 <pre><code>#define PLAYGROUND_GPIO_ENABLE 1
 #define PLAYGROUND_GPIO_PAD "A29"</code></pre>
-<p>With <code>PLAYGROUND_GPIO_ENABLE 0</code> it prints <code>heartbeat idle</code> and touches nothing; that is how the sibling <code>heartbeat</code> example ships, with an empty pad. Edit <code>pin.h</code> for another pad only after checking the schematic: ports A to D are supported, the pad must already be muxed to GPIO, and the profile must allow it. A refused pad prints the profile and the reason.</p>
+<p>With <code>PLAYGROUND_GPIO_ENABLE 0</code> it prints <code>heartbeat idle</code> and touches nothing; that is how the sibling <code>heartbeat</code> example ships, with an empty pad. Edit <code>pin.h</code> for another pad only if the pad is on ports A–D, is configured for GPIO and has permission in the profile. A refused pad prints the profile and the reason.</p>
 
 <h3 id="mailbox-ping"><code>mailbox_ping</code></h3>
 <p>The C906 waits for mailbox command <code>0x40</code> and replies with the nonce plus one. It proves that Linux and the small core can talk.</p>
@@ -97,7 +97,7 @@ void loop(void)
 <p>Its <code>platformio.ini</code> adds one line, <code>custom_libs = beitlabduino</code>. Expect <code>beitlabduino blink on A29</code> in the monitor and a 1 Hz LED. The LED keeps blinking after you close the monitor.</p>
 
 <h3 id="bl-mailbox"><code>beitlabduino_mailbox</code></h3>
-<p>Linux controls the on-board LED through the mailbox between the two cores. The program starts blinking at 500 ms. Check in the Duo S schematic for your revision that A29 drives only the LED before running it.</p>
+<p>Linux controls the on-board LED through the mailbox between the two cores. The program starts blinking at 500 ms. Verify A29 is dedicated to the LED on your Duo S revision before running it.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Command</th><th>Value</th><th>Reply</th></tr></thead>
   <tbody>
@@ -110,7 +110,7 @@ void loop(void)
 <span class="p">$ </span>./bl_send.sh 0x41 1       <span class="c"># from the PC: LED on, prints 1</span>
 <span class="p">$ </span>./bl_send.sh 0x42 100     <span class="c"># fast blink, prints 100</span>
 <span class="p">$ </span>./bl_send.sh 0x41 2       <span class="c"># back to blinking</span></code></pre>
-<p>The mailbox is hardware inside the chip, so only Linux on the Duo S can reach it. <code>bl_send</code> always runs on the board: <code>bl_send.sh</code> opens an SSH session and runs it there, or you can log in and type <code>bl_send 0x41 1</code> directly, which is faster for scripts. It prints the reply value and its exit code says what happened. Image 0.4.1 includes <code>bl_send</code>.</p>
+<p>The mailbox is hardware inside the chip, so only Linux on the Duo S can reach it. <code>bl_send</code> always runs on the board: <code>bl_send.sh</code> opens an SSH session and runs it there, or you can log in and type <code>bl_send 0x41 1</code> directly, which is faster for scripts. It prints the reply value and its exit code says what happened. The v0.5.1 standalone image includes <code>bl_send</code>.</p>
 
 <h3 id="bmi160"><code>beitlabduino_bmi160_j3</code></h3>
 <p>A BMI160 accelerometer and gyro wired to the 3.3 V J3 header: <strong>J3-3 (B20) is SCL and J3-5 (B21) is SDA</strong>. It uses the <code>duos_bare_bmi160_j3</code> profile and <code>custom_libs = beitlabduino duos_i2c4 beitlabduino_bmi160</code>. The driver probes address <code>0x68</code> then <code>0x69</code> read-only and configures only a chip that answers with ID <code>0xD1</code>. It runs at 100 Hz and prints at 10 Hz:</p>
@@ -118,12 +118,15 @@ void loop(void)
 <p>Units are milli-g, milli-degrees per second and milli-degrees Celsius, all integers.</p>
 
 <h2 id="carrier">Robotics Board</h2>
-<p>These use the carrier profiles. Power through the carrier, lock and unlock as in <a href="sdk.html#carrier">the carrier note</a>, and keep the E-stop open while you run them. They do not compile the balance controller or any motor driver.</p>
+<p>The three carrier examples use the SDK’s existing <code>rev011</code> profiles. On v0.12, compile them on your PC and stop before upload. See <a href="sdk.html#carrier">carrier support</a> for image requirements. These examples leave the balance controller, motor drivers, watchdog and servo supply controls out of the build.</p>
+<pre><code><span class="p">$ </span>pio run -d examples/platformio/robotics_board
+<span class="p">$ </span>pio run -d examples/platformio/robotics_imu
+<span class="p">$ </span>pio run -d examples/platformio/beitlabduino_imu -e robotics_board</code></pre>
 
 <h3 id="robotics-board"><code>robotics_board</code></h3>
 <p>Prints the selected profile and the reservations the carrier places on the motor enable pad B19, the knee servo pad A18 and I²C4, then blinks the on-board LED A29 at 1 Hz. The reservation checks only read policy: the example never initializes or writes a carrier pad. Built with another profile, it stays idle.</p>
-<pre><code><span class="p">$ </span>cd examples/platformio/robotics_board &amp;&amp; pio run -t upload &amp;&amp; pio run -t rtmonitor
-robotics board profile beitlab_robotics_rev011
+<p>Expected log on a supported carrier image</p>
+<pre><code>robotics board profile beitlab_robotics_rev011
 B19 protected: MOT_EN_REQ motor enable request; reserved for robot firmware
 A18 protected: ...
 I2C4 reserved: robot IMU/ADC/accessory bus
@@ -133,7 +136,11 @@ robotics board heartbeat on A29</code></pre>
 <p>Reads the carrier's Bosch BMI323 (I²C4, address <code>0x68</code>) by polling and prints acceleration, angular rate and temperature. It is plain C and uses the <code>beitlab_robotics_rev011_imu</code> profile, which grants only that one address through a checked driver (<code>custom_libs = carrier_imu</code>). No GPIO output, SPI, PWM or LED is used. Output is also visible on J22 at 115200 8N1 with <code>RT:</code> prefixes.</p>
 
 <h3 id="bl-imu"><code>beitlabduino_imu</code></h3>
-<p>The same sensor through beitlabduino typed samples, at 10 Hz. <code>custom_libs = beitlabduino carrier_imu beitlabduino_imu</code> with the same IMU profile:</p>
+<p>The default <code>robotics_board</code> environment selects the carrier BMI323. For a standalone Duo S with the external BMI160 wired as above, select <code>milkv</code> explicitly. Both use <code>custom_libs = beitlabduino beitlabduino_imu</code>. The builder includes the sensor drivers and the profile selects the I²C route.</p>
+<pre><code><span class="p">$ </span>cd examples/platformio/beitlabduino_imu
+<span class="p">$ </span>pio run -e milkv -t upload
+<span class="p">$ </span>pio run -e milkv -t rtmonitor</code></pre>
+<p>The example configures the sensor at 100 Hz and prints fresh samples at 10 Hz.</p>
 <pre><code>#include "beitlabduino.h"
 #include "beitlabduino_imu.h"
 
@@ -148,7 +155,7 @@ void loop(void)
 			 (int)s.temperature_mc);
 	bl_delay(100);
 }</code></pre>
-<p>The full example calls <code>bl_imu_begin()</code> in <code>setup()</code> and retries if the sensor does not answer. With the board flat, about +1000 mg appears on the axis pointing up. Physical readings are still pending hardware qualification.</p>
+<p>The full example calls <code>bl_imu_begin()</code> in <code>setup()</code> and retries if the sensor does not answer. At rest, expect about +1000 mg on the axis pointing up. This polling example does not check the 800 Hz interrupt settings used in controller timing tests.</p>
 
 <h2 id="limits">Things to know before you write code</h2>
 <ul>

@@ -233,30 +233,30 @@ section: home
     <div class="section-head" id="platform">
       <span class="eyebrow">Boards</span>
       <h2>Choose your board</h2>
-      <p>Explore the Milk-V Duo S carrier and development kit, connect an Arduino UNO Q to Studio for Linux monitoring and Python, or follow the Jetson Orin Nano shield in design.</p>
+      <p>Compare the Milk-V Duo S carrier and the robot shields for the Arduino UNO Q, Jetson Orin Nano and Raspberry Pi 5, or connect an Arduino UNO Q to Studio for Linux monitoring and Python. See the <a href="docs/index.html#accessories">charger and menu knob</a> for power and display options.</p>
     </div>
     <div class="products board-products">
       <section class="product" id="milk-v-duo-s" aria-labelledby="duo-title">
-        <div class="product-media contain"><img src="{{repo:hardware/kicad/balance_carrier/pcb_top.png}}" alt="Top view of the Robotics Board v0.11 PCB, with the rocker connector J26 at the bottom right" loading="lazy"></div>
+        <div class="product-media contain"><img src="{{repo:hardware/kicad/balance_carrier/pcb_top.png}}" alt="Top view of the Robotics Board v0.12 PCB, with the rocker connector J26 at the bottom right" loading="lazy"></div>
         <div class="product-body">
           <div class="product-top"><h3 id="duo-title">Milk-V Duo S</h3><span class="badge wip">Working revision</span></div>
-          <p>The Robotics Board v0.11 carries the Milk-V Duo S and combines motor drivers, power conversion, an IMU and a hardware safety chain on a four-layer PCB. No external microcontroller is needed. Designed in KiCad, outside Studio.</p>
+          <p>The Robotics Board v0.12 carries the Milk-V Duo S and combines motor drivers, power conversion, an IMU and a hardware safety chain on a four-layer PCB. No external microcontroller is needed. Designed in KiCad, outside Studio.</p>
           <ul class="ticks">
-            <li>2 × DRV8313 three-phase drivers, 5.3 V / 5 A and 6 V / 8 A bucks</li>
+            <li>Two DRV8313 wheel drivers, 5.32 V logic and 6 V servo supplies</li>
             <li>BMI323 IMU, ADS1115 rail monitor, four SPI angle-sensor ports</li>
-            <li>Latched hardware E-stop and watchdog: motors stay off until armed</li>
+            <li>Hardware E-stop and watchdog with a fresh arm command required after each stop</li>
             <li>Master ON/OFF rocker on J26 and two aux servo ports, J27 and J28, for the head</li>
           </ul>
           <div class="links">
-            <a class="btn" href="docs/board/index.html">Robotics Board v0.11</a>
+            <a class="btn" href="docs/board/index.html">Robotics Board v0.12</a>
             <a class="btn" href="docs/board/sdk.html">Duo S SDK</a>
           </div>
         </div>
       </section>
       <section class="product" id="arduino-uno-q" aria-labelledby="uno-title">
-        <div class="product-media contain"><img src="{{repo:hardware/kicad/unoq_shield/pcb_top.png}}" alt="Design render of the optional Arduino UNO Q robot shield, revision 0.1" loading="lazy"></div>
+        <div class="product-media contain"><img src="{{repo:hardware/kicad/unoq_shield/pcb_top.png}}" alt="Design render of the optional Arduino UNO Q robot shield, revision 0.2" loading="lazy"></div>
         <div class="product-body">
-          <div class="product-top"><h3 id="uno-title">Arduino UNO Q</h3><span class="badge wip">Shield in design</span></div>
+          <div class="product-top"><h3 id="uno-title">Arduino UNO Q</h3><span class="badge wip">Shield v0.2</span></div>
           <p>Connect the UNO Q to Studio and run Python on Debian from a robot project. The optional shield pictured here is still in development. You can use Studio without it.</p>
           <ul class="ticks">
             <li>Monitor CPU, memory and disk usage in My boards</li>
@@ -271,18 +271,34 @@ section: home
         </div>
       </section>
       <section class="product" id="jetson-orin-nano" aria-labelledby="jetson-title">
-        <div class="product-media contain"><img src="{{repo:hardware/kicad/jetson_shield/pcb_top.png}}" alt="Design render of the Jetson Orin Nano robot shield, revision 0.1" loading="lazy"></div>
+        <div class="product-media contain"><img src="{{repo:hardware/kicad/jetson_shield/pcb_top.png}}" alt="Design render of the Jetson Orin Nano robot shield, revision 0.2" loading="lazy"></div>
         <div class="product-body">
-          <div class="product-top"><h3 id="jetson-title">Jetson Orin Nano</h3><span class="badge wip">Shield in design</span></div>
+          <div class="product-top"><h3 id="jetson-title">Jetson Orin Nano</h3><span class="badge wip">Shield v0.2</span></div>
           <p>A robot shield for the Jetson Orin Nano developer kit. The Jetson runs ROS 2, the camera and AI; an STM32U585 on the shield runs the motors and the balance loop.</p>
           <ul class="ticks">
             <li>Stands beside the kit: a 40-way ribbon cable and a power cable, nothing over the fan</li>
-            <li>12.1 V / 5 A buck-boost powers the kit from a 3S or 4S pack</li>
+            <li>Keyed 12.1 V output for the kit, separate from the battery-voltage accessory port</li>
             <li>Same drivers, sensors and hardware E-stop as the UNO Q shield</li>
             <li>Routed and checked, not yet built or measured</li>
           </ul>
           <div class="links">
             <a class="btn" href="docs/board/jetson-shield.html">Robot shield design</a>
+          </div>
+        </div>
+      </section>
+      <section class="product" id="raspberry-pi-5" aria-labelledby="pi5-title">
+        <div class="product-media contain"><img src="{{repo:hardware/kicad/pi5_shield/pcb_top.png}}" alt="Raspberry Pi 5 robotics shield v0.2 with the GPIO socket fitted underneath" loading="lazy"></div>
+        <div class="product-body">
+          <div class="product-top"><h3 id="pi5-title">Raspberry Pi 5</h3><span class="badge wip">Shield v0.2</span></div>
+          <p>Stack the shield on the Pi’s 40-pin header. The Pi handles Linux and cameras while an STM32U585 manages the motors and sensors.</p>
+          <ul class="ticks">
+            <li>PCIe stays free for an optional SSD adapter</li>
+            <li>Two wheel drivers, four encoder ports and four servo outputs</li>
+            <li>UART and SWD access for independent programming</li>
+            <li>Prototype awaiting fit, power and firmware tests</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="docs/board/pi5-shield.html">Robot shield design</a>
           </div>
         </div>
       </section>
@@ -295,7 +311,7 @@ section: home
           <ul class="ticks">
             <li>Four-bar leg: wheel within 0.8 mm of under the hip, 15–55° hip range</li>
             <li>GM4108H gimbal motors with field-oriented control, no gearbox backlash</li>
-            <li>3D-printed body (PLA/PETG), 4S LiPo, top-mounted E-stop</li>
+            <li>3D-printed body (PLA/PETG), protected 3S pack, top-mounted E-stop</li>
           </ul>
           <div class="links">
             <a class="btn" href="docs/robot/index.html">Robot overview</a>
@@ -332,7 +348,7 @@ section: home
       </div>
       <div class="arch-link"><span>PWM<br>SPI · I²C<br>GPIO</span></div>
       <div class="arch-col">
-        <p class="arch-label">Robotics Board v0.11</p>
+        <p class="arch-label">Robotics Board v0.12</p>
         <div class="block"><h4>Drive</h4><p>2 × DRV8313 → GM4108H wheels; 2 × DS3240 hip servos on 6 V / 8 A; head servos on J27 and J28.</p></div>
         <div class="block"><h4>Sensing</h4><p>4 × AS5048A (rotors and knees), BMI323 IMU, rail monitor.</p></div>
         <div class="block"><h4>Head chain on J23</h4><p>2 × OLED eye screens, the menu knob board and the charger's battery monitor, all on one I²C cable.</p></div>
@@ -392,6 +408,9 @@ section: home
       <li class="done"><span class="when">Nov 2026 · done</span><h3>Balance Robot and Robotics Board designed and checked</h3>
         <p>Board v0.11 routed with zero DRC errors (v0.10 frozen); the four-bar body interference-checked across the
           full leg sweep.</p></li>
+      <li class="done"><span class="when">Dec 2026 · done</span><h3>Six board designs checked</h3>
+        <p>The Milk-V carrier v0.12, the UNO Q, Jetson and Pi 5 shields, the 3S charger and the menu knob passed
+          electrical and layout checks. An E-stop or watchdog timeout now needs a fresh arm command.</p></li>
       <li class="now"><span class="when">Now</span><h3>First boards, first hardware run</h3>
         <p>Stage-by-stage bring-up of the first production boards, then the Balance Robot on a stand with a Studio
           controller, and a class demo.</p></li>

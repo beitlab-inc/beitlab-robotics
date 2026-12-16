@@ -1,6 +1,6 @@
 <!--meta
 title: Documentation · Beitlab Robotics
-description: Find your board, connect an Arduino UNO Q to Studio, set up a Milk-V Duo S or explore the Balance Robot and the illustrated CAD course.
+description: Compare the Milk-V Duo S, Arduino UNO Q, Jetson Orin Nano and Raspberry Pi 5 boards, connect an Arduino UNO Q to Studio, or explore the Balance Robot and the illustrated CAD course.
 layout: docs
 section: docs
 -->
@@ -25,16 +25,32 @@ section: docs
 <h2 id="boards">Choose your board</h2>
 <div class="docs-hero board-choices">
   <a href="board/index.html">
-    <img src="{{repo:hardware/kicad/balance_carrier/pcb_top.png}}" alt="Beitlab Robotics Board v0.11 for the Milk-V Duo S" loading="lazy">
-    <div><h3>Milk-V Duo S</h3><p>Explore the Robotics Board v0.11, connect the Duo S to your PC and run a C906 example with the SDK.</p></div>
+    <img src="{{repo:hardware/kicad/balance_carrier/pcb_top.png}}" alt="Beitlab Robotics Board v0.12 for the Milk-V Duo S" loading="lazy">
+    <div><h3>Milk-V Duo S</h3><p>Meet the v0.12 carrier. Start with the Playground SDK on a standalone Duo S, then check the carrier’s power and safety circuits.</p></div>
   </a>
   <a href="board/uno-q.html">
-    <img src="{{repo:hardware/kicad/unoq_shield/pcb_top.png}}" alt="Design render of the optional Arduino UNO Q robot shield, revision 0.1" loading="lazy">
-    <div><h3>Arduino UNO Q</h3><p>Install the Linux link, monitor your board in Studio and run Python on Debian. The optional shield pictured here is still in development.</p></div>
+    <img src="{{repo:hardware/kicad/unoq_shield/pcb_top.png}}" alt="Design render of the optional Arduino UNO Q robot shield, revision 0.2" loading="lazy">
+    <div><h3>Arduino UNO Q</h3><p>Install the Linux link, monitor your board in Studio and run Python on Debian. The optional v0.2 shield adds motor and sensor connections.</p></div>
   </a>
   <a href="board/jetson-shield.html">
-    <img src="{{repo:hardware/kicad/jetson_shield/pcb_top.png}}" alt="Design render of the Jetson Orin Nano robot shield, revision 0.1" loading="lazy">
-    <div><h3>Jetson Orin Nano</h3><p>A robot shield with its own STM32U585 for real-time control and a 12 V supply for the developer kit. Still in design.</p></div>
+    <img src="{{repo:hardware/kicad/jetson_shield/pcb_top.png}}" alt="Design render of the Jetson Orin Nano robot shield, revision 0.2" loading="lazy">
+    <div><h3>Jetson Orin Nano</h3><p>The v0.2 shield sits beside the developer kit. A ribbon carries data, and a keyed connector supplies the kit with 12.1 V.</p></div>
+  </a>
+  <a href="board/pi5-shield.html">
+    <img src="{{repo:hardware/kicad/pi5_shield/pcb_top.png}}" alt="Raspberry Pi 5 robotics shield v0.2" loading="lazy">
+    <div><h3>Raspberry Pi 5</h3><p>The v0.2 shield fits over the GPIO header. See how it controls motors and leaves PCIe free for a separate SSD adapter.</p></div>
+  </a>
+</div>
+
+<h2 id="accessories">Power and accessories</h2>
+<div class="docs-hero board-choices">
+  <a href="board/charger.html">
+    <img src="{{repo:hardware/kicad/charger/pcb_top.png}}" alt="USB-C charger v0.4 for a protected 3S pack" loading="lazy">
+    <div><h3>3S charger</h3><p>Identify v0.4 and check battery protection and dock power. Keep v0.2 and v0.3 chargers unpowered.</p></div>
+  </a>
+  <a href="board/knob.html">
+    <img src="{{repo:hardware/kicad/knob/pcb_top.png}}" alt="Menu knob board v0.1 with three vertical connectors" loading="lazy">
+    <div><h3>Menu knob and displays</h3><p>Connect both eye displays, select the knob’s I²C address and check each turn and press.</p></div>
   </a>
 </div>
 
@@ -43,21 +59,23 @@ section: docs
 <ol class="steps">
   <li><strong>Get to know Studio</strong>Open beitlab CAD, make a private project and compare manual and assisted changes. <a href="studio/getting-started.html">Getting started →</a></li>
   <li><strong>Read the robot</strong>Layout, specifications, the four-bar legs, the head and the controller. <a href="robot/index.html">Robot overview →</a></li>
-  <li><strong>Choose your hardware</strong>Read the <a href="board/index.html">Milk-V Duo S carrier overview</a> or <a href="board/uno-q.html">connect an Arduino UNO Q to Studio</a>. A <a href="board/jetson-shield.html">Jetson Orin Nano shield</a> is in design.</li>
-  <li><strong>Develop for the Duo S</strong>Get the open SDK, flash the Duo S over Wi-Fi, run the examples and write your own C906 code in plain C or beitlabduino. <a href="board/sdk.html">Development SDK →</a></li>
+  <li><strong>Choose your hardware</strong>Compare the <a href="#boards">four controllers</a> and check which connectors, power supplies and programming tools each uses.</li>
+  <li><strong>Develop for the Duo S</strong>Build the microSD image and run your first C906 example on a standalone board. <a href="board/sdk.html">Beitlab Playground SDK →</a></li>
   <li><strong>Connect with Beitlab</strong>Ask about Balance Robot v1 on the Beitlab LinkedIn page. <a href="{{linkedin}}" target="_blank" rel="noopener">Connect on LinkedIn →</a></li>
 </ol>
 
 <h2 id="status">Project status</h2>
 <div class="callout warn">
   <span class="title">Prototype</span>
-  <p>The Milk-V Duo S carrier is fully routed (v0.11 working revision; v0.10 frozen 2026-11-16), and the robot body is designed and interference-checked in CAD. Neither has been built and tested yet. Values in these guides come from the design files. Where a measurement on your hardware disagrees, trust the measurement and tell us.</p>
+  <p>All six boards have passed schematic and layout checks. Fit, heat, power delivery and stopping behavior still need bench tests. Keep actuators disconnected during initial checks and programming.</p>
 </div>
 <div class="table-wrap"><table>
   <thead><tr><th>Item</th><th>State</th><th>Notes</th></tr></thead>
   <tbody>
     <tr><td>Beitlab Studio</td><td><span class="badge ok">Working in sim</span></td><td>Demo accounts. Every stage from CAD to firmware works in simulation and against mock boards; firmware runs in shadow mode (motors off). Not verified on hardware.</td></tr>
-    <tr><td>Robotics Board v0.11</td><td><span class="badge wip">Working</span></td><td>239 footprints, 0 DRC errors, 0 schematic mismatches. The ON/OFF master switch is a rocker in the cover, on J26, and J27/J28 are aux servo ports for the head. The last frozen release is v0.10, with the switch on the board. Bench qualification pending.</td></tr>
+    <tr><td>Milk-V Duo S v0.12</td><td><span class="badge wip">Routed</span></td><td>An E-stop or watchdog timeout now disables wheel and servo power. Releasing the stop requires a fresh arm command.</td></tr>
+    <tr><td><a href="board/uno-q-shield.html">UNO Q shield v0.2</a></td><td><span class="badge wip">Routed</span></td><td>Check encoder and motor pin assignments before using the shield. Linux setup is separate.</td></tr>
+    <tr><td>Pi 5 and Jetson shields v0.2</td><td><span class="badge wip">Routed</span></td><td>Both expose UART and SWD for independent programming. Studio upload to their STM32 controllers is planned.</td></tr>
     <tr><td>Balance Robot v1 body</td><td><span class="badge wip">Designed</span></td><td>Four-bar legs (option B). A few dimensions still to be measured on the first physical build.</td></tr>
     <tr><td>Control firmware core</td><td><span class="badge wip">Host-tested</span></td><td>Unit tests and closed-loop plant simulation pass. The SG2000 SDK glue is still to be written.</td></tr>
     <tr><td>ROS 2 and simulation</td><td><span class="badge ok">Working in sim</span></td><td>URDF, RViz, mock ros2_control, Isaac Lab tasks, and policies exported to C.</td></tr>

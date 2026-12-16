@@ -1,57 +1,53 @@
 <!--meta
 title: First power-on and bring-up · Robotics Board · Beitlab Robotics
-description: Staged first power-on of the Robotics Board v0.11: inspection, rails, load test, safety chain, accessory outputs, Duo S, sensors, motors, servos and battery.
+description: Check the Milk-V Duo S carrier v0.12 on the bench, from its first 100 mA current limit to the watchdog, switched motor and servo rails, and 3S battery tests.
 layout: docs
 section: board
 -->
 <p class="kicker"><span class="eyebrow">Robotics Board</span></p>
 <h1>First power-on and bring-up</h1>
-<p class="lead">Check out a newly assembled Robotics Board in stages, from an unpowered inspection to a battery soak. Do not start a stage until the previous one passes, and record every measured value.</p>
-<div class="meta-row"><span class="badge">Board v0.11</span><span class="badge">Bench supply, multimeter, scope</span><span class="badge wip">Expected values are from the design</span></div>
+<p class="lead">Start with the Milk-V Duo S carrier alone. Measure the logic supply first, then verify that both actuator rails switch off when the stop loop opens or the watchdog expires. Record the readings at each stage and stop if a check fails.</p>
+<div class="meta-row"><span class="badge">Milk-V carrier v0.12</span><span class="badge">Bench supply, meter, scope, electronic load</span><span class="badge wip">Design targets · bench validation pending</span></div>
 
 <div class="callout danger">
-  <span class="title">Safety rules for every stage</span>
+  <span class="title">Support the robot before applying power</span>
   <ul>
-    <li>Use a <strong>current-limited bench supply</strong> until stage 7. Connect a LiPo only after stages 1–6 pass.</li>
-    <li>The E-stop (J10) cuts the motor drivers and VMOT. It does <strong>not</strong> cut the battery or the servo rail. Keep a physical battery disconnect within reach from the first motor test on.</li>
-    <li>Wheels stay <strong>off the ground</strong> and knees <strong>unloaded</strong> until stage 7.</li>
-    <li>Never power the Duo S from its USB-C port while the board also powers it.</li>
-    <li>Discharge C1 (220 µF) before reworking the board.</li>
-    <li>The ON/OFF switch (v0.11: the rocker on J26; v0.10: SW1) is not an emergency stop. Shut Ubuntu down and wait for it to halt before moving it to OFF: OFF cuts power to the Duo S at once.</li>
+    <li>Support the body independently, lift the wheels and keep the legs clear. On v0.12 an open J10 or watchdog timeout switches off both <code>VMOT</code> and <code>VSERVO</code>. <strong>The knees can lose holding torque.</strong></li>
+    <li>Start at <strong>100 mA</strong> with no actuators. Keep an external limit <strong>below 5 A total at J1</strong> throughout testing, or lower if the fixture requires it. Leave the battery and charger disconnected until <a href="#stage-7">stage 7</a>.</li>
+    <li>Keep a physical disconnect within reach. Logic and J25 stay powered after an E-stop. J24 can also stay live depending on the carrier jumper. Shut Linux down before opening the rocker on J26.</li>
+    <li>Remove all sources before changing wiring, jumpers or probes. Check VBUS, VMOT and VSERVO for residual voltage. Never power the Duo S from USB-C while the carrier supplies it.</li>
   </ul>
 </div>
-<p>The full procedure, with every measurement and the qualification record, is <code>hardware/BRINGUP.md</code> in the repository. This page follows the same stages. Where a measurement disagrees with a design value here, trust the measurement and find the cause.</p>
+<p>Check the revision printed on the carrier. Earlier versions can leave the servo supply live after a stop. The <a href="sdk.html#carrier">public SDK examples</a> do not operate the actuator controls. The later stages require a suitable bench fixture or commissioned test firmware.</p>
 
 <h2 id="stage-0">Stage 0 · Unpowered inspection</h2>
 <ol class="steps">
-  <li><strong>Polarity and orientation</strong>Under magnification, check the electrolytics C1, C17 and C18; diodes D1–D3, D5, D6 and the TVS D2 (band on VBUS); LEDs D4, D7, D8 and D16; D15 (band on VBUS_EXT); D18 and D19 (SS34 under J27 and J28, band toward the header); Q1–Q4 (Q4 on the bottom, below F1) and Q5 (BSS138, the aux-servo output-enable inverter); D17 beside F1, band on BAT_PRE_SW; J26 (v0.11) for the rocker lead, not J25; J27 and J28 for the head servos, not the hip headers; and the pin-1 mark of every IC, including U15, U16, U17 and U18 (PCA9685).</li>
-  <li><strong>Solder bridges</strong>On the 0.5 mm pitch parts (U4, U6, U7, U10, U14, U12's small pins) and the 0.65 mm parts (U3, U13, U8, U9, U18).</li>
-  <li><strong>Exposed pads</strong>U8 and U9 (DRV8313), U11 (TPS54560), U16's PowerPAD and U12's PGND, VIN and SW pads must be soldered. Use X-ray if you can; otherwise watch for abnormal heating in stages 2 and 5.</li>
+  <li><strong>Visual check</strong>Inspect polarized parts, connector orientation, solder bridges and exposed power pads. Check the rocker cable goes to J26. Leave the wheel, knee and auxiliary connectors empty.</li>
   <li><strong>Resistance to GND</strong>Each rail should read a value that rises as the capacitors charge, never a steady near-0 Ω: VBUS at C1 <code>+</code>, VMOT at C40 or C46, +5V at C3, VSERVO at J20 pin 2, +3V3 at C5, +1V8 at C6.</li>
   <li><strong>Connector polarity</strong>J1 (XT30): pin 2 <code>+</code>, pin 1 <code>−</code>, marked on the silkscreen. Check it against your battery lead with a meter. J24 and J25 likewise: pin 2 <code>+</code>.</li>
-  <li><strong>Master switch</strong>With the switch at OFF (v0.11: rocker OFF or unplugged from J26), the resistance from J1 pin 2 to VBUS must be high: Q4 and its body diode block. At ON it only reads near 0 Ω once Q4's gate is driven, so check that in stage 1.</li>
-  <li><strong>JP1</strong>On the bottom side, the factory bridge must join pads 1–2: J24 follows the E-stop, the safe default.</li>
+  <li><strong>Master switch</strong>With J26 disconnected or the rocker off, check for high resistance from J1 pin 2 to VBUS.</li>
+  <li><strong>Carrier JP1</strong>Confirm the default bridge connects pads 1–2. This makes J24 follow the run latch. The 2–3 position keeps J24 powered whenever the logic supply is on.</li>
 </ol>
 
 <h2 id="stage-1">Stage 1 · First power, board only</h2>
-<p>No Duo S, motors, servos, sensor cables or E-stop. Start with the switch at OFF (v0.11: also try it with nothing on J26). Supply on J1 at <strong>12.0 V with a 100 mA limit</strong>, raised slowly from 0 V: at OFF the supply current must be essentially zero and VBUS must stay at 0 V. Switch ON, and confirm which position conducts (v0.10: the datasheet does not state the slider mapping; v0.11: the rocker's I position must close J26). Q4's gate should then sit about −8.2 V from its source at 12 V and −11.4 V at 16.8 V on v0.10, and −8.0 V and −11.2 V on v0.11, where the rocker carries about 1 mA. Switch OFF and let VBUS fall before switching ON again. The 5 V buck starts at about 6.5 V and the 6 V buck at about 7.4 V. At 12 V the supply should settle at a few mA to a few tens of mA; if it sits in current limit, switch off and look for a short.</p>
+<p>Leave the Duo S, J10, J26 and all peripheral cables disconnected. Set a <strong>100 mA</strong> current limit at J1 and raise the voltage slowly to <strong>12.0 V</strong>. Expect negligible current and zero at VBUS. Power down, connect the rocker and repeat in OFF. Turn it on and check the following targets against GND at TP3 or TP4. Stop if the supply stays in current limit.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Rail</th><th>Expected</th><th>Where</th></tr></thead>
   <tbody>
-    <tr><td><code>VBUS</code></td><td>Supply voltage, minus a small drop across F1 and Q1</td><td>C1 <code>+</code>, TP5</td></tr>
+    <tr><td><code>VBUS</code></td><td>Supply voltage, minus a small drop across the fuse and switches</td><td>C1 <code>+</code>, TP5</td></tr>
     <tr><td><code>VMOT</code></td><td>0 V: the latch is held clear at startup; arming is explicit</td><td>C40, TP6</td></tr>
     <tr><td><code>+5V</code></td><td>5.32 V</td><td>C3, TP8</td></tr>
-    <tr><td><code>VSERVO</code></td><td>6.00 V</td><td>J20 pin 2, TP7</td></tr>
+    <tr><td><code>VSERVO</code></td><td>0 V until the run latch sets</td><td>J20 pin 2, TP7</td></tr>
     <tr><td><code>+3V3</code> / <code>+1V8</code></td><td>3.3 V / 1.8 V</td><td>C5 / C6</td></tr>
   </tbody>
 </table></div>
-<p>Green D4 is lit; yellow D7 (EN) and red D8 (FLT) are dark. With nothing driving them, <code>MOT_EN</code> (TP2), <code>WDT_OK</code> (TP1) and <code>ESTOP_RUN</code> (TP9) read low and <code>DRV_NFAULT</code> (TP10) reads 3.3 V. With a jumper or NC switch on J10, <code>ESTOP_OK</code> reads about 3.0 V. On v0.11, J27 and J28 pin 2 sit about 5.8–5.9 V with nothing plugged in (VSERVO minus the small SS34 drop) and pin 1 stays low. Repeat at 16.8 V (a full 4S pack): nothing may change.</p>
+<p>The green power LED should light. Expect TP1 (watchdog), TP2 (wheel enable) and TP9 (run latch) low, TP10 (driver fault input) near 3.3 V and J27/J28 pin 2 discharged. Repeat with the normally closed J10 switch fitted. Closing the loop alone must leave both actuator rails off. Check the logic rails again at 9.0, 11.1 and 12.6 V.</p>
 
-<h2 id="stage-2">Stage 2 · Rail load test</h2>
-<p>Still no Duo S. Load +5V to 1.5 A, then VSERVO to 4 A, then both, with the supply limit raised to 6 A. Each rail must stay within ±3 %, and the switch nodes must show no oscillation beyond light-load PFM. Step VSERVO to 7 A for a few seconds (two stalled servos). After 5 minutes, check U11, U12, D5, L1 and L2: stop if any part rises more than about 40 °C above ambient.</p>
+<h2 id="stage-2">Stage 2 · Logic supply load test</h2>
+<p>Open J10. With the Duo S and actuators disconnected, connect an electronic load directly to the +5V rail. J25 has its own 0.5 A limit. Raise the input limit within the fixture rating, then ramp the load to 1.5 A. Check for 5.32 V within ±3%, stable switching and normal temperatures at 12 V and 9 V input. Both switched rails should remain off.</p>
 
 <h2 id="stage-3">Stage 3 · Safety chain without the Duo S</h2>
-<p>Inject the Duo S signals into the empty sockets with header pins. <strong>J9 is the 1.8 V header: use 1.8 V logic there.</strong> J8 is 3.3 V.</p>
+<p>With power removed, attach a signal fixture to the empty sockets. Keep motors and servos disconnected and hold both <code>nSLEEP</code> and <code>nRESET</code> low throughout these tests. <strong>Use 1.8 V signals on J9 and 3.3 V logic on J8.</strong></p>
 <div class="table-wrap"><table>
   <thead><tr><th>Signal</th><th>Socket pin</th><th>Logic</th></tr></thead>
   <tbody>
@@ -63,39 +59,44 @@ section: board
   </tbody>
 </table></div>
 <ol class="steps">
-  <li><strong>Startup clear</strong>With the loop closed before power-up, VMOT stays off with no firmware. An ARM edge with <code>MOT_EN_REQ</code> low leaves <code>ESTOP_RUN</code> and VMOT at 0 V.</li>
-  <li><strong>Arm</strong><code>MOT_EN_REQ</code> high, one rising <code>ESTOP_ARM</code> edge: <code>ESTOP_RUN</code> goes high and VMOT ramps to VBUS in under 1 ms.</li>
-  <li><strong>Watchdog</strong>Without kicks, <code>MOT_EN</code> stays low. A 200 Hz, 1.8 V square wave on <code>WDT_KICK</code> brings <code>WDT_OK</code> and <code>MOT_EN</code> high and lights D7. Stop it at either level: <code>MOT_EN</code> drops after about 10 ms. Record that delay.</li>
-  <li><strong>E-stop</strong>Open the loop while kicking: <code>MOT_EN</code> drops at once and Q2's gate turns off in about 2 ms. Record VMOT's decay.</li>
-  <li><strong>No re-arm</strong>Close the loop again, bounce it: nothing re-enables until a new ARM edge with <code>MOT_EN_REQ</code> high. Unplugging J10 must also drop everything.</li>
+  <li><strong>Prove the startup inhibit</strong>Start with J10 closed and all control inputs low. With no watchdog pulses, raise <code>MOT_EN_REQ</code>, pulse <code>ESTOP_ARM</code> once and immediately lower the request. TP2 and TP9 must remain low and both supplies off.</li>
+  <li><strong>Start the watchdog first</strong>Pulse <code>WDT_KICK</code> high then low at 400 Hz, one rising edge every 2.5 ms. Verify TP1 high and TP9 low after startup. An arm edge with the request low must leave TP9 low.</li>
+  <li><strong>Arm once</strong>Keep the pulses running. Raise the request, pulse <code>ESTOP_ARM</code> once and immediately lower the request. TP2 may pulse briefly. TP9 should stay high, VMOT rise toward VBUS and VSERVO rise toward 6.0 V. Record inrush, droop and rise time.</li>
+  <li><strong>Distinguish wheel inhibit from disarm</strong>Raise the request and check TP2 high. Lowering it alone drops TP2 while TP9 and both supplies stay on. Pulse ARM with the request low to clear the latch. Check both rails decay.</li>
+  <li><strong>Test watchdog loss</strong>Re-arm, then stop the pulses. Test stuck low and stuck high separately. Record the time from the last rising edge to TP1 falling. TP2 and TP9 must fall, both supplies must switch off and auxiliary signals must go low. Resuming pulses must leave the latch clear.</li>
+  <li><strong>Test the E-stop</strong>Re-arm with pulses running and open J10. Repeat with its plug removed. Check TP1, TP2 and TP9 low and record VMOT and VSERVO decay. Closing the loop, switch bounce or power recovery after a controlled brownout must never restore the latch without a fresh arm edge.</li>
 </ol>
-<div class="callout warn"><span class="title">Gate</span><p>Do not continue to the motor stages until every row of stage 3 passes.</p></div>
+<div class="callout warn"><span class="title">Stop if either rail comes back on</span><p>Resolve any failure before attaching an actuator. A voltage reading soon after shutdown can include stored energy. Capture the decay on a scope.</p></div>
+
+<h2 id="stage-3a">Stage 3a · Servo and combined supply loads</h2>
+<p>Connect electronic loads with power off. Keep both drivers asleep and reset. At 12 V input use a 4 A input limit or a lower fixture limit. Arm as in stage 3, continue the watchdog pulses and leave the wheel request low. Ramp the 6 V rail to 4 A, then add 1.5 A on +5V. Watch both rails for droop, ripple and heating over five minutes. Stop at current limiting or instability. Repeat shutdown under load. The servo converter’s 8 A rating alone does not establish a sustained board load.</p>
 
 <h2 id="stage-3b">Stage 3b · Accessory outputs</h2>
-<p>With the latch clear, J24 reads 0 V and J25 about 5.3 V. Arm the latch: J24 rises to VBUS with a 1 V/ms soft start, and +5V must not dip. Check the J24 current limit (2.33–2.68 A, auto-retry), over-voltage shutdown near 20.1 V (never above 22 V), and the J25 limit (475–565 mA) and back-feed blocking. D16 lights on every fault.</p>
+<p>With carrier JP1 on 1–2, expect J24 off with the latch clear and J25 near 5.3 V. Once armed, J24 follows VBUS. Check its rise and shutdown with a controlled load. Stay within the total J1 limit while checking the nominal 2.5 A J24 and 0.5 A J25 limits individually. <strong>J24 is unregulated.</strong> Keep the assembled carrier within the test range. Its nominal 22.5 V accessory protection threshold is for a separate isolated fixture.</p>
 
 <h2 id="stage-4">Stage 4 · Duo S installed</h2>
-<p>Check the mechanical fit first: RJ45 and USB-A in the notch, the USB-C plug and cable bend under the lower extension, and the boot switch, recovery button and microSD slot reachable. Fit the Duo S on its four M2.5 standoffs. Power at 12 V with a 1 A limit; VSYS should stay near 4.9–5.0 V while Linux boots. Log in as in <a href="../getting-started.html#on-the-board">First steps</a>.</p>
-<p>For bring-up only, enable I²C4 and SPI3 in a Linux test device tree. With no display on J23, an I²C scan shows:</p>
+<p>Remove power and the signal fixture. Check connector clearance and use four M2.5 standoffs. Leave actuators disconnected and J10 open. Power J1 at 12 V with a 1 A limit. Expect about 4.9–5.0 V on VSYS while Linux boots. J22 is the 3.3 V console at 115200 8N1.</p>
+<p>Use a carrier-compatible test image with a single owner for I²C4 and SPI3. If Linux owns them for bench tests, keep C906 access disabled and release the buses before changing owners. With J23 empty, check these I²C devices.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Address</th><th>Device</th><th>Identity check</th></tr></thead>
   <tbody>
-    <tr><td><code>0x40</code></td><td>PCA9685 aux servo driver (v0.11)</td><td>Answers with the devices below. <code>0x70</code> also answers until firmware clears the All Call bit</td></tr>
+    <tr><td><code>0x40</code></td><td>PCA9685 auxiliary servo driver</td><td>Verify the mode registers. <code>0x70</code> also answers until firmware clears the All Call bit</td></tr>
     <tr><td><code>0x48</code></td><td>ADS1115 rail monitor</td><td>Read the config register, then the four channels below</td></tr>
     <tr><td><code>0x68</code></td><td>BMI323 IMU</td><td>Register 0x00, after the two dummy bytes: low byte <code>0x43</code></td></tr>
   </tbody>
 </table></div>
+<p>To test the optional knob, power down first and connect J23 to the knob’s J1 IN. Use 3.3 V and allow 50 mA initially for the whole branch. The knob reads its own JP1 on startup, choosing <code>0x36</code> open or <code>0x37</code> closed. Match the controller address and check one count per click. The two displays use <code>0x3C</code> and <code>0x3D</code>. Confirm that accessory traffic leaves enough time for fresh IMU samples.</p>
 <p>Read the ADS1115 at ±2.048 V full scale: volts = code × 2.048 / 32768 × gain. Compare each value with your meter.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Input</th><th>Rail</th><th class="num">Gain</th><th>At the input, nominal rail</th></tr></thead>
   <tbody>
     <tr><td>AIN0</td><td><code>VBUS</code></td><td class="num">11.0</td><td>about 1.09 V at 12 V</td></tr>
-    <tr><td>AIN1</td><td><code>VSERVO</code></td><td class="num">5.7</td><td>about 1.05 V</td></tr>
+    <tr><td>AIN1</td><td><code>VSERVO</code></td><td class="num">5.7</td><td>0 V while off, about 1.05 V once armed</td></tr>
     <tr><td>AIN2</td><td><code>+5V</code></td><td class="num">5.7</td><td>about 0.93 V</td></tr>
     <tr><td>AIN3</td><td><code>VMOT</code></td><td class="num">11.0</td><td>0 V with the E-stop open; about 1.09 V at 12 V when armed</td></tr>
   </tbody>
 </table></div>
-<p>The BMI323 powers up with both sensors off. A starting configuration (16-bit registers, low byte first):</p>
+<p>The BMI323 powers up with both sensors off. For a controller timing test, use these starting values with 16-bit registers, low byte first. The SDK polling examples use a different sample rate.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Register</th><th>Value</th><th>Meaning</th></tr></thead>
   <tbody>
@@ -108,29 +109,33 @@ section: board
 </table></div>
 <p>Read them back and check <code>ERR_REG</code> (0x01) is 0. With the board flat, about +1 g appears on the axis pointing up, and INT1 (J8-16) pulses at 800 Hz.</p>
 
+<p>Before attaching actuators, verify that the controller starts with a fresh disarm command and completes a healthy watchdog tick before a separate arm request. Require new VMOT and VSERVO conversions after the edge. Initial test settings allow 20 ms maximum sample age and 50 ms for startup, with VSERVO at least 5 V. A failed start or held arm command must never trigger an automatic retry.</p>
+
 <h2 id="stage-5">Stage 5 · One driver, one motor</h2>
-<p>One GM4108H on J2 with its AS5048A on J15, wheel lifted, supply at 12 V with a <strong>0.5 A</strong> limit.</p>
+<p>With power off, connect one GM4108H on J2 and its AS5048A on J15. Secure the wheel clear of the bench. Keep servos disconnected. At 12 V allow for the measured computer load and a conservative motor allowance. Verify stable logic power.</p>
 <ol class="steps">
-  <li><strong>Rotor sensor</strong>SPI3 mode 1, 16-bit frames, 1 MHz first. Read DIAG (<code>0x7FFD</code>, then any frame): OCF set, COF and COMP clear. Then <code>0xFFFF</code> frames must pass parity and change smoothly through a full turn. Raise to the 2–4 MHz you will run, with all four cables attached; the error count must stay at zero.</li>
-  <li><strong>Wake the drivers</strong>Arm the latch as in stage 3, set nSLEEP high, wait, then nRESET high. <code>DRV_NFAULT</code> stays high and D8 dark.</li>
-  <li><strong>Commission FOC</strong>Check the phase order (positive <code>uq</code> must increase counts; swap two phases if not), align and record <code>zero_electrical_angle</code>, measure phase resistance and back-EMF, and only then raise <code>current_limit</code> toward 1.5 A.</li>
-  <li><strong>Faults</strong>Watch the DRV8313 temperature and D8. After an over-current latch, pulse nRESET low while disarmed: a latched driver ignores EN.</li>
+  <li><strong>Rotor sensor</strong>SPI3 mode 1, 16-bit frames, 1 MHz first. Read DIAG (<code>0x7FFD</code>, then any frame): OCF set, COF and COMP clear. Each reply belongs to the previous command on that chip select. Discard the initial frame and replies to diagnostic or error-clear commands before reading angles. Repeated <code>0xFFFF</code> angle frames must pass parity and change smoothly through a full turn. Raise to the 2–4 MHz you will run, with all four cables attached; the error count must stay at zero.</li>
+  <li><strong>Wake the drivers</strong>Keep both drivers asleep and reset during the arm pulse. Return the request low. Verify fresh readings on both supplies, VMOT above the configured threshold and at least 8 V at the drivers. Release nSLEEP and nRESET, wait at least 1 ms, then verify <code>DRV_NFAULT</code> high and fresh feedback with drive outputs still disabled.</li>
+  <li><strong>Commission the wheel</strong>Use a qualified motor test program. Confirm phase order, sensor direction, alignment, phase resistance and back-EMF before increasing the current limit. Monitor driver temperature throughout.</li>
+  <li><strong>Faults</strong>On any fault, remove the enable request, assert sleep and reset, cancel wheel and knee commands and clock the latch clear. Resolve the cause before a fresh disarmed reset and a separate arm request.</li>
   <li><strong>Second motor</strong>Repeat on J3 with its sensor on J16.</li>
 </ol>
 
-<h2 id="stage-6">Stage 6 · Hip servos and knee sensors</h2>
-<p>One DS3240 on J20 or J21, its knee AS5048A on J17 (left) or J18 (right), the leg free to move. Check the knee sensor as in stage 5; with all four sensors connected, each chip select must give clean frames. Start the servo at mid pulse and sweep slowly: the knee angle must follow monotonically with DIAG good across the whole travel. Watch VSERVO on the scope during fast moves, and calibrate <code>knee_zero</code>, <code>knee_sign</code> and the servo map against the measured knee angle.</p>
+<h2 id="stage-6">Stage 6 · Knee servos and sensors</h2>
+<p>Disconnect wheel motors. Keep their drivers asleep and in reset. Connect one unloaded DS3240 on J20 or J21 and its knee encoder on J17 (left) or J18 (right). With the body supported, verify the sensor first, then arm the supply and leave the wheel request low. Start at a known safe pulse and move slowly within the joint limits. Verify a smooth angle change and record the pulse-to-angle calibration.</p>
+<p>Check that the knee can hold while the latch stays set. Repeat full disarm, E-stop and watchdog loss. Measure the supply decay and release of holding torque. Check for power feeding back through the PWM leads.</p>
 
-<h2 id="stage-6b">Stage 6b · Aux servo ports</h2>
-<p>v0.11 only. Duo S fitted, one MG90S on J27 or J28, its horn free to move. Motors stay disarmed.</p>
+<h2 id="stage-6b">Stage 6b · Auxiliary servo ports</h2>
 <ol class="steps">
-  <li><strong>Bus</strong>An I²C scan from the C906 shows <code>0x40</code> (U18) together with <code>0x48</code> and <code>0x68</code>, and <code>0x70</code> while the PCA9685 All Call bit is set. With the IMU streaming, the extra writes must not miss an IMU deadline.</li>
-  <li><strong>E-stop gate</strong>With the latch clear, J27 and J28 pin 1 stay low even if U18 is configured and running, and the servo is limp. Arm the latch: pulses appear. Open the loop: they stop at once.</li>
-  <li><strong>Pulse width</strong>Set 50 Hz and measure the period and a 1.5 ms pulse. Trim the prescaler, or the per-board pulse calibration, for the internal oscillator's spread.</li>
-  <li><strong>Supply</strong>Pin 2 reads about 5.55–5.7 V while the MG90S moves and during a one-second stall. Record the stall current. Repeat with a hip servo moving at the same time and watch VSERVO for the droop that latches <code>BAL_SUPPLY</code>.</li>
-  <li><strong>Diodes</strong>After a 5 s stall, check D18 and D19. An SS34 at 1 A dissipates about 0.45 W and runs warm.</li>
+  <li><strong>Scope first</strong>Leave the servos disconnected. Configure the PCA9685 with <code>MODE2 OUTNE = 00</code> and load safe values before every arm. Its logic can retain old commands during a stop.</li>
+  <li><strong>Outputs</strong>With the latch clear, verify J27/J28 pin 1 low and pin 2 discharged. After arming, check a 50 Hz waveform with a 1.5 ms pulse. Opening J10 or losing the watchdog must stop pulses and switch off both supplies.</li>
+  <li><strong>Load</strong>Power down before fitting one MG90S with its horn clear. Check for roughly 5.6 V on pin 2 during motion. Monitor temperatures and the shared servo supply when adding knee movement. Use electronic loads for heavier transients.</li>
 </ol>
 
 <h2 id="stage-7">Stage 7 · Battery and thermal soak</h2>
-<p>Connect the pack with the switch at OFF, then switch ON: the board's input capacitance charges at turn-on through Q4, and that current is not limited, so measure it on the bench first. On a v0.9 or earlier board, expect a spark at the battery connection instead: use an anti-spark lead, a pre-charge resistor or a battery switch closed last. Run both motors at a moderate held torque with both servos holding a crouch for 10 minutes. Log VBUS, VMOT, VSERVO and +5V, and check the DRV8313s, the bucks, D5, Q1, Q2 and F1. Capture peak VBUS and VMOT during deceleration and E-stop. Only then does the robot go on the floor.</p>
-<div class="callout ok"><span class="title">Done</span><p>A board that passes stage 7 is ready to go into Balance Robot v1, with supervised balancing.</p></div>
+<p>Use a protected, balanced <strong>3S Li-ion pack, 9.0–12.6 V under load</strong>. Disconnect the charger, open J10 and switch J26 off before connecting J1. Verify polarity, wiring, protection and inrush. Defer the test unless the fixture limits total J1 current below 5 A and can absorb regenerated energy.</p>
+<p>Keep the body supported and wheels lifted. Within the measured limits, log all four rails and temperatures for ten minutes. Capture VBUS and VMOT peaks during controlled deceleration and E-stop. Passing these bench checks still leaves floor commissioning and balance tuning to be verified.</p>
+<div class="callout danger"><span class="title">Test the charger separately</span>
+  <p>Use charger v0.4 only with a compatible 3S pack that has per-cell protection, balancing and independent hot and cold charge cutoffs at the cells. Do not power charger v0.2 or v0.3 assemblies. Never connect 4S to this charger.</p>
+  <p>Begin with a battery simulator and disconnect actuators and the J4/J5 monitor leads. Verify the 20 V USB-C PD contract and allow for up to 21 V at the carrier. Limit the robot load separately. Keep motion disabled on dock power. Charging can continue with J26 off. Before connecting the optional monitor, protect its signal ground against a failed main power return.</p>
+</div>

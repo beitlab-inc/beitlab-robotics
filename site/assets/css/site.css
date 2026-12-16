@@ -434,6 +434,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 figure { margin: 0 0 24px; }
 figure img, figure video { border-radius: var(--radius-sm); border: 1px solid var(--line); background: #f3f5f8; width: 100%; }
 figure video { background: #000; }
+.board-view img { display: block; height: clamp(260px, 54vh, 500px); object-fit: contain; padding: 16px; }
 figcaption { color: var(--faint); font-size: 0.85rem; margin-top: 10px; }
 .fig-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 640px) { .fig-pair { grid-template-columns: 1fr; } }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the "how to connect" animations for the board pages (site/assets/img/boards/*.gif).
 
-  duo-s-connect.gif    Robotics Board lowered onto a Milk-V Duo S (docs/board/index.html)
+  duo-s-connect.gif    Robotics Board v0.12 lowered onto a Milk-V Duo S (docs/board/index.html)
   uno-q-connect.gif    UNO Q robot shield pressed onto an Arduino UNO Q (docs/board/uno-q-shield.html)
   jetson-connect.gif   Jetson shield beside an Orin Nano developer kit, ribbon and power cable
                        (docs/board/jetson-shield.html)
@@ -49,32 +49,32 @@ FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 SCENES = {
     "duo_s": {
         "gif": "duo-s-connect.gif", "board": "balance_carrier", "hold": 2600,
-        "title": "Robotics Board  +  Milk-V Duo S",
+        "title": "Robotics Board v0.12  +  Milk-V Duo S",
         "steps": [
-            ("Start with the Duo S", "Pins up, with the RJ45 and USB-A end under the board's notch."),
+            ("Disconnect power and set the Duo S pins up", "Align the RJ45 and USB-A ports with the notch in the carrier."),
             ("Fit the standoffs", "Four M2.5 standoffs, 11 mm, in H5-H8."),
-            ("Lower the board onto the headers", "J8/J9 sockets on the board's bottom take the Duo S's J3/J4 headers."),
+            ("Lower the board onto the headers", "Match socket J8 to header J3 and J9 to J4. Check both rows before pressing."),
             ("RJ45 and USB-A come up through the notch", "Two M3 screws in H1/H2 fix the stack to the chassis."),
         ],
     },
     "uno_q": {
         "gif": "uno-q-connect.gif", "board": "unoq_shield", "hold": 2600,
-        "title": "UNO Q robot shield  +  Arduino UNO Q",
+        "title": "UNO Q robot shield v0.2  +  Arduino UNO Q",
         "steps": [
             ("Power off the UNO Q", "Unplug USB-C and the battery before stacking."),
-            ("Line up every header pin", "Four stacking headers, plus the 2x3 socket on the shield's bottom for JSPI."),
-            ("Press the shield straight down", "It sits about 11 mm above the UNO Q."),
-            ("Connected", "Battery on J1: the shield powers the UNO Q through its 5V pin."),
+            ("Line up every header pin", "Align the four stacking headers and the 2 × 3 socket for JSPI."),
+            ("Press the shield straight down", "Check clearance over JCTL. The gap between boards is about 11 mm."),
+            ("Check the power connections", "J1 takes the battery. The shield supplies the UNO Q through its 5V pin."),
         ],
     },
     "jetson": {
         "gif": "jetson-connect.gif", "board": "jetson_shield", "hold": 2800,
-        "title": "Jetson shield  +  Jetson Orin Nano developer kit",
+        "title": "Jetson shield v0.2  +  Jetson Orin Nano developer kit",
         "steps": [
-            ("Lay the shield beside the kit", "Nothing goes over the module's fan and heatsink."),
-            ("Fit the 40-way ribbon cable", "Kit 40-pin header to J30, power off. Red wire on pin 1 at both ends."),
-            ("Power cable: J32 to the DC jack", "XT30 to 5.5 x 2.5 mm barrel plug, centre positive. 12.1 V, 5 A."),
-            ("Battery on J1", "The rocker on J26 now switches the robot and the Jetson."),
+            ("Disconnect all power and set the boards side by side", "Set the J26 rocker to OFF. Leave the fan and heatsink clear."),
+            ("Fit the 40-way ribbon cable", "Connect the kit header to J30. Align the marked wire with pin 1 at both ends."),
+            ("Use the tested Micro-Fit 3.0 lead from J32", "Verify 12.1 V, centre positive, on the 5.5 × 2.5 mm plug before connecting."),
+            ("Connect the DC plug with power off", "Use J32 only. Keep J24 away from the kit. Connect the battery to J1 last."),
         ],
     },
 }

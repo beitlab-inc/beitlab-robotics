@@ -1,0 +1,36 @@
+<!--meta
+title: Menu knob and display hub · Beitlab Robotics
+description: Connect the menu knob and two eye displays to a 3.3 V I²C port, select the knob address and check encoder direction and button presses.
+layout: docs
+section: board
+-->
+<p class="kicker"><span class="eyebrow">Power and accessories</span></p>
+<h1>Menu knob and display hub</h1>
+<p class="lead">One cable from the controller carries the knob, its push button and both eye displays. An ATtiny1614 on the panel reads the encoder so the host can poll the menu over I²C.</p>
+<div class="meta-row"><span class="badge">v0.1</span><span class="badge">20 × 40 mm</span><span class="badge wip">Prototype · fit check pending</span></div>
+<figure class="board-view">
+  <img src="{{repo:hardware/kicad/knob/pcb_top.png}}" alt="Front of the knob board with its rotary encoder and three vertical display and input sockets">
+  <figcaption>The vertical sockets and programming pads are on the encoder side. Allow space for the cables behind the panel.</figcaption>
+</figure>
+
+<h2 id="connections">Connect the displays</h2>
+<p>Remove power before wiring. All three vertical JST-SH connectors use the same pin order, starting at pin 1 with ground, then 3.3 V, SDA and SCL. Check the markings on both ends. Use 3.3 V only.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Port</th><th>Connection</th><th>I²C address</th></tr></thead>
+  <tbody>
+    <tr><td>J1 · IN</td><td>Controller J23</td><td>Knob at 0x36 by default</td></tr>
+    <tr><td>J2 · EYE R</td><td>Right eye display</td><td>0x3D</td></tr>
+    <tr><td>J3 · EYE L</td><td>Left eye display</td><td>0x3C</td></tr>
+  </tbody>
+</table></div>
+<p>The displays share the controller’s bus with the IMU. Check their combined current draw and pull-ups before connecting both. Leave the optional <a href="charger.html#monitor">charger monitor</a> disconnected during initial tests.</p>
+
+<h2 id="address">Choose the knob address</h2>
+<p>Leave the knob board’s JP1 open for <code>0x36</code>. If another device uses that address, closing JP1 selects <code>0x37</code> at the next power-up. Set the host to the same address. This jumper is separate from the controller’s accessory power jumper.</p>
+
+<h2 id="checks">Check one click at a time</h2>
+<ol class="steps">
+  <li><strong>Before mounting</strong>Keep the front programming pads accessible. TP1, TP2 and TP3 carry UPDI, 3.3 V and ground respectively.</li>
+  <li><strong>Turn the knob</strong>Use an encoder with one complete quadrature cycle per detent and both contacts open at rest. Each physical click should move the menu exactly one step.</li>
+  <li><strong>Press and release</strong>Check the indicator and confirm the menu receives a single press. Repeat with both displays active.</li>
+</ol>

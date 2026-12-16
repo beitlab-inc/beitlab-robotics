@@ -26,10 +26,12 @@ section: docs
   <thead><tr><th>Topic</th><th>Answer</th></tr></thead>
   <tbody>
     <tr><td>Who</td><td>Beitlab Robotics (Beitlab). Contact is through the <a href="{{linkedin}}" target="_blank" rel="noopener">Beitlab LinkedIn page</a>.</td></tr>
-    <tr><td>Products</td><td><a href="{{root}}docs/robot/index.html">Balance Robot v1</a>, a wheeled biped with four-bar legs, and the <a href="{{root}}docs/board/index.html">Robotics Board v0.11</a>, a carrier for the Milk-V Duo S with two DRV8313 motor drivers, a BMI323 IMU, four SPI angle-sensor ports, aux servo ports and a latched hardware E-stop.</td></tr>
+    <tr><td>Products</td><td><a href="{{root}}docs/robot/index.html">Balance Robot v1</a>, a wheeled biped with four-bar legs, and the <a href="{{root}}docs/board/index.html">Robotics Board v0.12</a>, a carrier for the Milk-V Duo S with two DRV8313 motor drivers, a BMI323 IMU, four SPI angle-sensor ports, aux servo ports and a latched hardware E-stop.</td></tr>
     <tr><td>Processor</td><td>Milk-V Duo S (SG2000): a Cortex-A53 running Linux and a C906 RISC-V core running FreeRTOS.</td></tr>
-    <tr><td>Open SDK</td><td><a href="https://github.com/beitlab-inc/beitlab-os-milkv-duo-sdk" target="_blank" rel="noopener"><code>duo-s-playground</code></a>: a flashable Linux image with Wi-Fi, a PlatformIO platform for the C906, the beitlabduino <code>setup()</code>/<code>loop()</code> library, hardware profiles and examples. It works on the Robotics Board and on a standalone Milk-V Duo S.</td></tr>
-    <tr><td>Status</td><td>Prototype. The board is fully routed and the robot body is designed, but neither has completed bench qualification. Design values are not measurements.</td></tr>
+    <tr><td>Controllers</td><td>The <a href="board/uno-q-shield.html">UNO Q</a>, <a href="board/jetson-shield.html">Jetson Orin Nano</a> and <a href="board/pi5-shield.html">Raspberry Pi 5</a> shields are at v0.2. The Pi shield leaves PCIe free for a separate SSD adapter.</td></tr>
+    <tr><td>Accessories</td><td><a href="board/charger.html">3S charger v0.4</a> and <a href="board/knob.html">menu knob v0.1</a>. Keep charger v0.2 and v0.3 unpowered.</td></tr>
+    <tr><td>Open SDK</td><td>Use the <a href="board/sdk.html">Beitlab Playground SDK guide</a> for standalone Duo S examples. Studio upload to the STM32 on the Jetson and Pi shields is planned. Linux connectivity alone does not provide MCU programming.</td></tr>
+    <tr><td>Status</td><td>All six designs are prototypes. Electrical and layout checks passed. Physical testing is pending.</td></tr>
     <tr><td>Not published</td><td>STEP models, printed parts, the hardware list, schematics, circuit drawings and the engineering book. Do not invent them. Point people to LinkedIn.</td></tr>
   </tbody>
 </table></div>
@@ -51,8 +53,9 @@ section: docs
 <div class="callout warn"><span class="title">Safety</span>
   <ul>
     <li>Never tell someone to power the Duo S from USB-C while it is fitted on the Robotics Board.</li>
-    <li>Programs built with the <code>duos_bare</code> profile are for a standalone Duo S only. On the carrier, use <code>beitlab_robotics_rev011</code>.</li>
-    <li>On the carrier, lock the board, keep the E-stop open and the wheels off the ground while testing new code.</li>
+    <li>Use the standalone Duo S profile only with the carrier removed. The legacy rev011 profiles do not establish v0.12 compatibility.</li>
+    <li>On all four current controllers, opening the E-stop loop or losing the watchdog switches off wheel and servo power. Support the robot and disconnect actuators during programming.</li>
+    <li>Do not power the Pi through USB-C when the shield supplies its header. J24 can remain live after a stop on both the Pi and Jetson shields.</li>
     <li>The flashing steps erase the whole microSD card. Make the user confirm the device name.</li>
   </ul>
 </div>

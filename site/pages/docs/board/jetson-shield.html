@@ -1,51 +1,51 @@
 <!--meta
 title: Robot shield for the Jetson Orin Nano · Robotics Board · Beitlab Robotics
-description: The Beitlab robot shield for the Jetson Orin Nano developer kit (rev 0.1, design stage): the Robotics Board's motor drivers, IMU, angle sensors and hardware E-stop with their own STM32U585, plus a 12 V supply for the kit. It stands beside the kit and connects with a ribbon cable and a power cable.
+description: Explore the revision 0.2 robot shield for the Jetson Orin Nano developer kit. Check the J30 ribbon, keyed J32 power connection, STM32U585 pin map and actuator interlock.
 layout: docs
 section: board
 -->
 <p class="kicker"><span class="eyebrow">Jetson Orin Nano</span></p>
 <h1>Robot shield for the Jetson Orin Nano</h1>
-<p class="lead">This design brings the Robotics Board electronics to a Jetson Orin Nano developer kit. The Jetson runs ROS 2, the camera and AI. An STM32U585 on the shield runs everything with a deadline: field-oriented control of both wheels, the balance loop, the sensors, the servos and the watchdog. The shield also powers the kit from the robot's battery.</p>
-<div class="meta-row"><span class="badge wip">Revision 0.1 · design stage</span><span class="badge">4 layers · 68.58 × 89.34 mm</span><span class="badge">278 parts</span><span class="badge wip">Not ordered, not built, not measured</span></div>
+<p class="lead">The shield sits beside the Jetson Orin Nano developer kit. A 40-wire ribbon carries data and a separate cable supplies 12 V. The design leaves the Jetson free for cameras, ROS 2 and AI while a dedicated STM32U585 handles the wheels, balance loop, sensors and servos.</p>
+<div class="meta-row"><span class="badge wip">Revision 0.2 · prototype</span><span class="badge">4 layers · 68.58 × 89.34 mm</span><span class="badge wip">Awaiting hardware tests</span></div>
 
-<div class="callout warn"><span class="title">Design stage</span>
-  <p>Rev 0.1 passes the checks its build can make: schematic ERC with 0 errors, a fully routed board (0 unrouted connections) and board DRC with schematic parity (0 errors), within the fab's capability. Nobody has built it, measured it or tried it with a real developer kit, and no firmware has been written for it. Read the <a href="#open">open items</a> before evaluating this design.</p>
+<div class="callout warn"><span class="title">New power cable and control pins</span>
+  <p>Revision 0.2 uses a keyed Micro-Fit connector at J32 and a revised <a href="#pins">STM32 pin map</a>. The layout passes electrical and routing checks. The shield has yet to be built, and the control software and <a href="#open">hardware tests</a> are still outstanding.</p>
 </div>
 
 <figure>
-  <img src="{{repo:hardware/kicad/jetson_shield/pcb_top.png}}" alt="Top side of the Jetson Orin Nano robot shield rev 0.1" loading="lazy">
-  <figcaption>Top side. J30, the 40-pin box header for the ribbon cable, runs along the top edge with J32, the kit's 12 V output, under it. The STM32U585 and its SWD header are at the top right, the 12 V buck-boost at the top left. The lower 53.34 mm repeat the UNO Q shield's layout: battery input J1 on the left, wheel drivers, servo headers and sensor ports.</figcaption>
+  <img src="{{repo:hardware/kicad/jetson_shield/pcb_top.png}}" alt="Jetson shield revision 0.2, with the J30 ribbon connector along the top edge and J32 directly below it" loading="lazy">
+  <figcaption>J30 and J32 connect the kit. The 12 V converter is on the upper left and the STM32U585 and J31 debug header are on the upper right. J1 takes battery power on the left edge.</figcaption>
 </figure>
 
 <h2 id="glance">At a glance</h2>
 <dl class="specs">
-  <div><dt>Host</dt><dd>Jetson Orin Nano developer kit<small>Linux: ROS 2, camera, AI, the robot's behaviour</small></dd></div>
-  <div><dt>Real-time controller</dt><dd>STM32U585VIT6 on the shield<small>LQFP100, 16 MHz crystal, SWD on J31</small></dd></div>
-  <div><dt>Link to the Jetson</dt><dd>UART on the 40-pin header<small>SPI also wired, in case the UART proves too slow</small></dd></div>
-  <div><dt>Input</dt><dd>3S or 4S pack<small>XT30, 10 A fuse, reverse protection, 22 V TVS, ON/OFF rocker on J26</small></dd></div>
-  <div><dt>Power for the Jetson</dt><dd>12.1 V / 5 A buck-boost<small>TPS552892 on J32, from 9 to 21 V in; not cut by the E-stop</small></dd></div>
-  <div><dt>Wheel drivers</dt><dd>2 × DRV8313<small>3-phase, from the switched VMOT; one timer per wheel</small></dd></div>
-  <div><dt>Servo rail</dt><dd>6.0 V / 8 A<small>LM61480; knees on J20/J21, aux ports J27/J28</small></dd></div>
-  <div><dt>IMU</dt><dd>Bosch BMI323<small>I²C4, data-ready interrupt; bottom side, so axes need a firmware map</small></dd></div>
-  <div><dt>Angle sensors</dt><dd>4 × SPI ports<small>AS5048A, own chip selects, on SPI2</small></dd></div>
-  <div><dt>Safety</dt><dd>Latched E-stop<small>+ 10 ms watchdog, cuts VMOT; works without Linux</small></dd></div>
+  <div><dt>Host</dt><dd>Jetson Orin Nano developer kit<small>Linux, ROS 2, camera and AI workloads</small></dd></div>
+  <div><dt>Real-time controller</dt><dd>STM32U585VIT6 on the shield<small>16 MHz crystal and SWD on J31</small></dd></div>
+  <div><dt>Link to the Jetson</dt><dd>3.3 V UART on J30<small>Optional SPI on the same 40-pin header</small></dd></div>
+  <div><dt>Battery input</dt><dd>Protected 3S or 4S pack<small>J1 XT30, 10 A fuse and rocker on J26</small></dd></div>
+  <div><dt>Power for the Jetson</dt><dd>12.1 V on J32<small>5 A nominal current limit, shared battery budget</small></dd></div>
+  <div><dt>Wheel drivers</dt><dd>2 × DRV8313<small>Switched motor supply, one timer per wheel</small></dd></div>
+  <div><dt>Servo rail</dt><dd>6 V shared supply<small>8 A converter rating for J20, J21, J27 and J28 together</small></dd></div>
+  <div><dt>IMU</dt><dd>Bosch BMI323<small>I²C4 and a data-ready interrupt</small></dd></div>
+  <div><dt>Angle sensors</dt><dd>4 × AS5048A<small>SPI2 with individual chip selects</small></dd></div>
+  <div><dt>Safety</dt><dd>Latched E-stop and watchdog<small>Switch off wheel and servo power</small></dd></div>
 </dl>
 
 <h2 id="connect">Connect it to the kit</h2>
-<p>The shield does not sit on top of the kit. It stands beside it, because a board plugged straight onto the 40-pin header would cover the module's heatsink and fan. Two cables join them.</p>
+<p>Mount the shield clear of the kit’s heatsink and fan. Leave space to release the power connector latch and bend the ribbon without straining either header.</p>
 <figure>
   <img src="{{root}}assets/img/boards/jetson-connect.gif" alt="Animation: the shield is placed beside the Jetson developer kit, a 40-way ribbon cable joins the kit's 40-pin header to J30, and a power cable joins J32 to the kit's DC jack" loading="lazy" width="600" height="420">
-  <figcaption>The two cables. The shield is rendered from its design files; the developer kit is a stand-in, so check pin 1 and the jack on your kit.</figcaption>
+  <figcaption>The animation shows the two cable routes. Check the pin 1 marks and the DC jack on your kit before connecting either cable.</figcaption>
 </figure>
 <ol class="steps">
-  <li><strong>Place the shield beside the kit</strong>Keep the cables and the shield away from the fan's intake and from the side where the heatsink's air leaves. The kit's hot air should not blow over the wheel drivers, the three regulators (U11, U12, U21) or D5.</li>
-  <li><strong>Fit the ribbon cable with the power off</strong>A 40-way ribbon cable with a socket at each end, from the kit's 40-pin header to J30. J30's pin numbers are the kit's pin numbers. Put the cable's marked wire on pin 1 at both ends: J30 is shrouded, the kit's header is not.</li>
-  <li><strong>Fit the power cable</strong>An XT30 plug on J32 to a 5.5 mm barrel plug with a 2.5 mm pin, centre positive, into the kit's DC jack. J32 pin 2 is +12 V. Check your kit's jack before the first power-on.</li>
-  <li><strong>Connect the battery to J1</strong>The rocker on J26 switches the whole bus, the Jetson's 12 V included. Shut the Jetson down before switching off.</li>
+  <li><strong>Remove power</strong>Disconnect all sources from the kit and shield. Set the J26 rocker to OFF. For initial checks, leave motors and servos disconnected and the J10 stop loop open.</li>
+  <li><strong>Align the ribbon</strong>Use a straight-through 40-wire cable from the kit to J30. Align the marked wire with pin 1 at both ends. Check both rows carefully at the kit’s unshrouded header.</li>
+  <li><strong>Check the new power lead</strong>J32 takes a two-position, single-row Molex Micro-Fit 3.0 receptacle (43645-0200). Pin 1 goes to the outer barrel and pin 2 to the positive centre of a 5.5 × 2.5 mm DC plug.</li>
+  <li><strong>Test before connecting the kit</strong>Keep the DC plug out of the Jetson. Use a current-limited supply at J1 and check polarity, 12.1 V output and startup under a dummy load. Remove power again before fitting the DC plug. Use one source for the kit.</li>
 </ol>
-<div class="callout warn"><span class="title">J24 looks like J32</span>
-  <p>J24 is the accessory output at battery voltage, with the same XT30 connector. A Jetson cable in J24 gets the battery directly: inside the kit's 9–20 V range on a 3S or 4S pack, above it on the charger's 21 V. Both connectors are marked on the board.</p>
+<div class="callout warn"><span class="title">Use J32 for the Jetson</span>
+  <p>J24 is an XT30 accessory output. It can reach 21 V when docked, above the kit’s 20 V input limit. Never wire J24 to the DC jack. The older XT30 power lead cannot be reused at J32.</p>
 </div>
 
 <h3 id="j30">40-pin header (J30)</h3>
@@ -55,48 +55,48 @@ section: board
     <tr><td>8</td><td>UART1 TXD</td><td>Link to the microcontroller</td><td>PC11 (USART3 RX)</td></tr>
     <tr><td>10</td><td>UART1 RXD</td><td>Link from the microcontroller</td><td>PC10 (USART3 TX)</td></tr>
     <tr><td>19, 21, 23, 24</td><td>SPI0 MOSI, MISO, SCK, CS0</td><td>Optional fast link</td><td>PE15, PE14, PE13, PE12 (SPI1)</td></tr>
-    <tr><td>32</td><td>GPIO07</td><td>Bootloader select: high = ROM bootloader at the next reset</td><td>BOOT0</td></tr>
-    <tr><td>33</td><td>GPIO13</td><td>Microcontroller reset: high = reset</td><td>NRST, through a transistor</td></tr>
+    <tr><td>32</td><td>GPIO07</td><td>High at reset selects the ROM bootloader with factory settings</td><td>PH3 (BOOT0)</td></tr>
+    <tr><td>33</td><td>GPIO13</td><td>High asserts reset</td><td>NRST via Q6</td></tr>
     <tr><td>9, 14, 20, 25, 30, 34</td><td>GND</td><td>GND</td><td></td></tr>
     <tr><td>All others</td><td></td><td>Not connected</td><td></td></tr>
   </tbody>
 </table></div>
 <ul>
-  <li>Every signal has a series resistor: 330 Ω on the UART and SPI lines, 10 kΩ on pins 32 and 33.</li>
-  <li>The kit pulls pins 32 and 33 down by default, so the microcontroller runs normally while the Jetson boots, with the Jetson off and with the cable unplugged.</li>
-  <li>The reset input ignores pulses shorter than about 5 ms. Hold pin 33 high for at least 50 ms.</li>
-  <li>The kit's 3.3 V and 5 V pins (1, 2, 4, 17) are not connected. A cable that is reversed, or shifted by one pin along or across the header, puts no kit supply pin on a shield ground. Shifted along <em>and</em> across at once, the kit's 3.3 V can meet a ground: plug the cable in with the power off.</li>
-  <li>The kit's header signals pass through level shifters that need loads above 50 kΩ. The shield's pull-downs are 100 kΩ.</li>
+  <li>The kit’s 3.3 V and 5 V pins are disconnected. The ribbon carries signals and common ground only.</li>
+  <li>Pins 32 and 33 should idle low. Check the kit’s pin configuration during startup, shutdown and reboot before relying on the reset filter.</li>
+  <li>UART and SPI use 330 Ω series resistors. The boot and reset lines use 10 kΩ series resistors and 100 kΩ pull-downs. Verify signal levels with the actual ribbon, especially when the bootloader enables the MCU’s internal UART pull-up.</li>
 </ul>
 
 <h2 id="power">Power</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Rail</th><th>Source</th><th>Notes</th></tr></thead>
   <tbody>
-    <tr><td>VBUS</td><td>J1 (XT30): 3S or 4S Li-ion, 9.0 to 16.8 V, or the charger board's 20 to 21 V</td><td>10 A fuse, master switch on the J26 rocker, reverse-polarity FET, 22 V TVS</td></tr>
-    <tr><td>Jetson 12 V</td><td>TPS552892 buck-boost on J32</td><td>12.1 V, limited to 5 A; not cut by the E-stop</td></tr>
-    <tr><td>+5V</td><td>TPS54560 buck, 5.1 V</td><td>Logic; J25 (0.5 A) through a load switch</td></tr>
-    <tr><td>+3V3</td><td>LDO from +5V</td><td>Microcontroller, sensors and safety chain. The microcontroller needs the battery, also for SWD</td></tr>
-    <tr><td>VSERVO</td><td>LM61480 buck, 6.0 V / 8 A</td><td>Knee servos J20, J21; aux servos J27, J28 through diodes</td></tr>
-    <tr><td>VMOT</td><td>VBUS through a FET</td><td>Both wheel drivers, on only while the E-stop latch is armed</td></tr>
-    <tr><td>J24 (XT30)</td><td>VBUS through an eFuse</td><td>Accessory output at battery voltage, 2.5 A, off above 22.5 V. Always on as made; a jumper (JP1) ties it to the E-stop instead</td></tr>
+    <tr><td>VBUS</td><td>J1, 9–12.6 V on 3S or 12–16.8 V on 4S</td><td>J26 switches the entire shield, including the Jetson supply</td></tr>
+    <tr><td>Jetson 12 V</td><td>TPS552892 buck-boost at J32</td><td>12.1 V nominal. Stays on during an E-stop</td></tr>
+    <tr><td>+5V</td><td>TPS54560 buck, 5.1 V</td><td>Logic and J25, with a 0.5 A limit on J25</td></tr>
+    <tr><td>+3V3</td><td>Regulator from +5V</td><td>MCU, sensors and safety logic. Power the shield for SWD</td></tr>
+    <tr><td>VSERVO</td><td>Switched 6 V converter</td><td>J20/J21 knees and diode-fed J27/J28 auxiliary servos</td></tr>
+    <tr><td>VMOT</td><td>VBUS through Q2</td><td>Both wheel drivers while the run latch is set</td></tr>
+    <tr><td>J24 (XT30)</td><td>VBUS through a 2.5 A eFuse</td><td>Live by default with JP1 on 1–2. Selecting 2–3 makes it follow the run latch</td></tr>
   </tbody>
 </table></div>
-<p>The kit takes 9 to 20 V at its DC jack. The robot's bus runs from 9 V on a nearly empty 3S pack to 21 V with the charger plugged in, so the shield cannot feed it directly: the buck-boost makes 12.1 V from all of these.</p>
+<p>All loads share the same input. The 10 A fuse gives a preliminary continuous ceiling of 7.5 A at room temperature before further limits. Start below 5 A total input on the bench, using a lower limit if required by the wiring, supply or pack.</p>
 <ul>
-  <li><strong>Turning the Jetson off:</strong> microcontroller pin PD0 high switches the 12 V off. With the microcontroller in reset or not yet programmed, the 12 V stays on. PD2 reads high while the 12 V is in regulation, and a green LED shows it.</li>
-  <li><strong>Low battery:</strong> the regulator stops below 6.9 V, below a 3S pack's 9 V floor on purpose, so that a sag under motor load cannot switch the Jetson off. That threshold does not protect the battery. The firmware has to read the bus voltage, ask the Jetson to shut down, then switch the 12 V off.</li>
-  <li><strong>Do not feed J32 from outside.</strong> The regulator can push current back into the battery bus if J32 is held above 12.1 V.</li>
-  <li><strong>Budget:</strong> the kit normally takes 10 to 25 W. At 9 V in, 45 W out is 5.4 A from the battery, on top of the motors and servos, against the same 10 A fuse.</li>
+  <li><strong>Size the load together.</strong> At 9 V and 90% assumed efficiency, 45 W for the Jetson alone needs about 5.6 A. Loading both the Jetson and servo outputs to their nominal limits would need about 13.4 A before wheels, logic or accessories.</li>
+  <li><strong>Protect the computer.</strong> The converter’s own overvoltage cutoff is above the kit’s 20 V maximum. The transient suppressor handles short spikes. Independent protection against a sustained fault still needs validation. Never feed power into J32.</li>
+  <li><strong>Shut down cleanly.</strong> Monitor the pack and shut Linux down before switching off J26. Driving PD0 high turns off the 12 V converter. PD2 reports regulation. An MCU reset restores the default power-on request and can restart the kit.</li>
+  <li><strong>Keep motion disabled while charging.</strong> The optional <a href="charger.html">v0.4 charger</a> requires a protected 3S pack with balancing and cell-temperature cutoffs. Its input control reduces charging as loads rise. The computer and accessories can still overload the adapter.</li>
 </ul>
 
 <h2 id="safety">Safety chain</h2>
-<p>As on the carrier and the UNO Q shield, motor enable is decided in hardware:</p>
+<p><strong>Support the robot before testing.</strong> Losing servo power can let the knees fold. The hardware combines three signals to enable both wheel drivers.</p>
 <pre><code>MOT_EN = MOT_EN_REQ  AND  WDT_OK  AND  ESTOP_RUN</code></pre>
-<p>The microcontroller must toggle the watchdog pin every balance tick; a hung loop drops the drivers' enable within about 10 ms. Opening the E-stop loop on J10 clears the latch at once and removes motor power. Only a rising edge on the arm pin, with the enable request high and the loop closed, re-arms it. The E-stop cuts the motors and the aux servo signals, not the Jetson. The hardware proves only that the microcontroller's loop is alive, not that Linux is: treat a missing set-point from ROS 2 as "hold and decelerate" on the microcontroller.</p>
+<p>Opening the normally closed stop loop at J10 or missing watchdog pulses clears the run latch. The wheel drivers lose their enable signal, VMOT switches off, the servo converter shuts down and auxiliary PWM stops. The Jetson, J25 and the default J24 stay powered. Allow the switched rails to discharge and disconnect all supplies before handling wiring.</p>
+<p>Closing J10 or resuming watchdog pulses alone cannot re-arm the latch. Lowering the wheel request alone while the latch stays set allows the knees to keep holding. A full stop also clears the latch and drives knee PWM low. Firmware needs a separate timeout for stale commands from Linux.</p>
+<p>During reset, PD8 holds the latch clear. After self-test and a fresh disarm command, the controller should pulse PB3 high then low every healthy 2.5 ms tick. Verify the watchdog before releasing the inhibit. For a new arm request, keep PB2 low and pulse PD10 high around one rising edge on PD9. Lower PD10 and verify fresh VMOT and VSERVO readings before waking the drivers. Check PD11 and the sensor feedback before allowing torque.</p>
 
 <h2 id="pins">Microcontroller pins</h2>
-<p>The motor, sensor, servo, safety and PWM pins are those of the UNO Q shield, so firmware for one ports to the other. The sensor I²C bus moves to I²C4, because the LQFP100 package has no PB11. Every output that can start motion has a pull-down, so nothing moves while the microcontroller boots or is being flashed.</p>
+<p>Use the revision 0.2 assignments below. Arming, driver fault and knee control have moved away from pins used by the ROM bootloader. Keep JTAG and SWO trace off because PB3 and PB4 serve the control loop.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>STM32U585</th><th>Function</th><th>Goes to</th></tr></thead>
   <tbody>
@@ -104,15 +104,16 @@ section: board
     <tr><td>PE15, PE14, PE13, PE12</td><td>SPI1 MOSI, MISO, SCK, NSS</td><td>Jetson pins 19, 21, 23, 24</td></tr>
     <tr><td>PB7 / PB6</td><td>USART1 RX / TX</td><td>J22, debug serial</td></tr>
     <tr><td>PB3</td><td>Watchdog kick (GPIO out)</td><td>One-shot trigger</td></tr>
-    <tr><td>PA12</td><td>Motor enable request</td><td>AND gate and the E-stop latch</td></tr>
-    <tr><td>PA11</td><td>Driver fault (EXTI11)</td><td>Both DRV8313 nFAULT, wired-OR</td></tr>
+    <tr><td>PD8</td><td>Arm inhibit</td><td>High or floating holds the latch clear</td></tr>
+    <tr><td>PD10</td><td>Motor enable request</td><td>Enable gate and run latch</td></tr>
+    <tr><td>PD11</td><td>Driver fault (EXTI11)</td><td>Shared active-low fault input</td></tr>
     <tr><td>PB2</td><td>Driver sleep and reset</td><td>Both DRV8313</td></tr>
     <tr><td>PB4, PB1, PB0</td><td>TIM3 CH1, CH4, CH3</td><td>Left wheel inputs 1–3</td></tr>
     <tr><td>PB13, PB14, PB15</td><td>TIM1 CH1N, CH2N, CH3N</td><td>Right wheel inputs 1–3</td></tr>
-    <tr><td>PB8 / PB9</td><td>TIM4 CH3 / CH4</td><td>Knee servos J20 / J21</td></tr>
+    <tr><td>PD14 / PD15</td><td>TIM4 CH3 / CH4</td><td>Knee servos J20 / J21</td></tr>
     <tr><td>PD13 / PD12</td><td>I²C4 SDA / SCL</td><td>BMI323, ADS1115, PCA9685, J23</td></tr>
     <tr><td>PA4</td><td>IMU data-ready (EXTI4)</td><td>BMI323 INT1</td></tr>
-    <tr><td>PA5</td><td>E-stop arm edge</td><td>Latch clock</td></tr>
+    <tr><td>PD9</td><td>Arm clock</td><td>Run latch</td></tr>
     <tr><td>PC0, PC1, PA7, PA6</td><td>Chip selects</td><td>Rotor L, rotor R, knee L, knee R (J15–J18)</td></tr>
     <tr><td>PC2 / PD1 / PC3</td><td>SPI2 MISO / SCK / MOSI</td><td>All four AS5048A</td></tr>
     <tr><td>PD0 / PD2</td><td>Jetson 12 V off / power good</td><td>The 12 V buck-boost</td></tr>
@@ -120,24 +121,25 @@ section: board
 </table></div>
 
 <h2 id="flash">Flashing the microcontroller from the Jetson</h2>
-<div class="callout"><span class="title">Not tested</span>
-  <p>The STM32U585's ROM bootloader listens on USART3, which is the link to the Jetson, so the Jetson can flash it without a programmer. SWD on J31 is the alternative.</p>
+<p>The planned Studio uploader will use the Beitlab Playground SDK and a helper on the Jetson. Browser uploads to this shield are not available yet. You can also use a compatible UART programmer or SWD independently of Studio.</p>
+<div class="callout warn"><span class="title">Bench validation pending</span>
+  <p>The shield routes USART3 and the two boot controls to J30. This is a proposed programming interface. No end-to-end upload from the Jetson has been verified. Disconnect motors and servos with power off and leave J10 open.</p>
 </div>
 <ol class="steps">
-  <li><strong>Make pins 32 and 33 outputs</strong>Use NVIDIA's Jetson-IO tool or a pinmux change. On JetPack 6 the header's GPIO pins are inputs until you do this.</li>
-  <li><strong>Enter the bootloader</strong>Pin 32 high, pin 33 high for 100 ms, then pin 33 low.</li>
-  <li><strong>Write the firmware</strong><code>stm32flash -w firmware.bin -v /dev/ttyTHS1</code>. Check the port of pins 8 and 10 with <code>ls /dev/ttyTHS*</code>, and make sure no login console uses it.</li>
-  <li><strong>Start the new firmware</strong>Pin 32 low, pin 33 high for 100 ms, then pin 33 low.</li>
+  <li><strong>Identify the UART</strong>Confirm which Linux serial device serves pins 8 and 10. Stop the serial console and any application using it. Reserve pins 32 and 33 as GPIO outputs, initially low.</li>
+  <li><strong>Check boot selection</strong>With factory boot settings, raise pin 32, raise pin 33 for 100 ms and lower pin 33. Hold pin 32 high for at least another 100 ms. Verify BOOT0 and reset timing on the actual board.</li>
+  <li><strong>Identify the target before writing</strong>Use a UART programmer supporting STM32U575/U585 device ID <code>0x482</code>. Start at 115200 baud, eight data bits, even parity and one stop bit. Confirm the target and board revision before using a compatible image.</li>
+  <li><strong>Return to normal boot</strong>After verification, lower pin 32 and pulse pin 33 high for 100 ms. Leave both low. Confirm a disarmed startup before reconnecting actuators with power off.</li>
 </ol>
-<p>In the bootloader the motors stay off: nothing kicks the watchdog, so the drivers' enable stays low.</p>
+<p>For independent recovery, J31 provides SWD. Its pins in order are 3.3 V target reference, SWDIO, SWCLK, NRST and ground. Power the shield separately and use the reference pin for sensing only.</p>
 
 <h2 id="vs-uno-q">Compared with the UNO Q shield</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Topic</th><th><a href="uno-q-shield.html">UNO Q shield</a></th><th>Jetson shield</th></tr></thead>
   <tbody>
     <tr><td>Real-time controller</td><td>The UNO Q's own STM32U585</td><td>An STM32U585 on the shield, with crystal, SWD header and run LED</td></tr>
-    <tr><td>Mounting</td><td>On top of the UNO Q, on stacking headers</td><td>Beside the kit, with a ribbon cable and a power cable; four M3 holes</td></tr>
-    <tr><td>Host power</td><td>5.32 V buck into the UNO Q's 5V pin</td><td>12.1 V buck-boost into the kit's DC jack</td></tr>
+    <tr><td>Mounting</td><td>On top of the UNO Q, on stacking headers</td><td>Beside the kit, with a ribbon cable, a power cable and four M3 holes</td></tr>
+    <tr><td>Host power</td><td>5.32 V buck through a diode to the 5V pin</td><td>12.1 V buck-boost through J32 to the DC jack</td></tr>
     <tr><td>5 V rail</td><td>5.32 V</td><td>5.1 V</td></tr>
     <tr><td>Sensor I²C</td><td>I²C2</td><td>I²C4</td></tr>
     <tr><td>E-stop loop supply</td><td>Battery-side 5 V</td><td>+3V3 through 1 kΩ, as on the carrier</td></tr>
@@ -148,13 +150,11 @@ section: board
 
 <h2 id="open">Open items</h2>
 <ol>
-  <li><strong>The 12 V stage first.</strong> Measure it on a bench supply before connecting a kit: output voltage, start and stop thresholds, a load step to 4 A at 9 V and at 21 V in, and the temperature of the regulator and its inductor.</li>
-  <li><strong>On a real kit:</strong> jack polarity and plug size, that pins 32 and 33 read low after boot, the UART device name, and SPI speed through the kit's level shifters with the chosen cable length.</li>
-  <li><strong>Power budget:</strong> the Jetson with your camera and USB devices against the 5 A limit, and the 10 A battery fuse with motors and servos running.</li>
-  <li><strong>Airflow:</strong> compare module temperature and fan speed under load with and without the shield in place.</li>
-  <li><strong>Parts:</strong> some BOM lines, the microcontroller and crystal among them, still need sourcing.</li>
-  <li><strong>Not started:</strong> the firmware, including the low-battery shutdown of the Jetson.</li>
+  <li><strong>Power and fit.</strong> Verify jack polarity, cable clearance, connector heating, voltage drop and converter transients under the intended load.</li>
+  <li><strong>Cooling.</strong> Compare fan speed and module temperature with both cables in place.</li>
+  <li><strong>Communication.</strong> Check pin states through a host reboot and validate UART, boot selection and SPI with the final ribbon length.</li>
+  <li><strong>Control software.</strong> Implement the controller and host protocol. Check low-battery shutdown, loss of commands, reset, E-stop, watchdog timeout and deliberate re-arm with the robot supported.</li>
 </ol>
 
 <h2 id="product">The product</h2>
-<p>Schematics, circuit drawings and the subsystems report are not published. <a href="{{linkedin}}" target="_blank" rel="noopener">Connect on the Beitlab LinkedIn page</a> to ask about the shield or the Robotics Board. For the Milk-V Duo S carrier, see the <a href="index.html">Robotics Board overview</a>.</p>
+<p>Compare the <a href="index.html">Robotics Board</a> and the <a href="uno-q-shield.html">UNO Q shield</a>. For questions about the Jetson prototype, <a href="{{linkedin}}" target="_blank" rel="noopener">contact Beitlab Robotics</a>.</p>

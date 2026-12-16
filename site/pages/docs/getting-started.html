@@ -7,12 +7,12 @@ section: board
 <p class="kicker"><span class="eyebrow">Milk-V Duo S</span></p>
 <h1>First steps: connect to your PC</h1>
 <p class="lead">Set up the development computer, give the Milk-V Duo S a working image, and open a shell on it. First on its own over USB, then mounted on the Robotics Board.</p>
-<div class="meta-row"><span class="badge">About 45 minutes</span><span class="badge">Linux, macOS or Windows</span><span class="badge wip">Before board bring-up</span></div>
+<div class="meta-row"><span class="badge">Duo S setup</span><span class="badge">Linux, macOS or Windows</span><span class="badge wip">Before board bring-up</span></div>
 
 <h2 id="overview">How the pieces connect</h2>
 <p>There are three links to get working, in this order:</p>
 <div class="cards">
-  <div class="card"><span class="tag">Link 1</span><h4>PC ↔ repository</h4><p>Build and test the control core on your PC. No hardware is needed.</p></div>
+  <div class="card"><span class="tag">Link 1</span><h4>PC setup</h4><p>Prepare a microSD card reader, an SSH client and a serial terminal.</p></div>
   <div class="card"><span class="tag">Link 2</span><h4>PC ↔ Duo S (alone)</h4><p>USB-C networking and SSH, with the Duo S powered from your PC.</p></div>
   <div class="card"><span class="tag">Link 3</span><h4>PC ↔ Duo S on the board</h4><p>Ethernet or the J22 serial console, with the board powering the Duo S.</p></div>
 </div>
@@ -31,25 +31,13 @@ section: board
     <tr><td>USB-C <em>data</em> cable</td><td>Power and networking for the Duo S on its own. Charge-only cables will not work.</td></tr>
     <tr><td>3.3 V USB-to-UART adapter (CP2102, CH340, FT232…) and a JST-SH 3-pin lead</td><td>The Linux console on the board's J22. It must be 3.3 V logic, not 5 V.</td></tr>
     <tr><td>Ethernet cable and a router with DHCP (optional)</td><td>Network access once the Duo S is on the board.</td></tr>
-    <tr><td>Current-limited bench supply, 12–16.8 V</td><td>For powering the board in <a href="#on-the-board">step 4</a>. Never a LiPo for first power-on.</td></tr>
+    <tr><td>Current-limited 12 V bench supply</td><td>For powering the board in <a href="#on-the-board">step 4</a>. Never a LiPo for first power-on.</td></tr>
   </tbody>
 </table></div>
 
 <h2 id="dev-pc">1. Set up the development computer</h2>
-<p>The control core is plain C11 and builds and tests on your PC with no robot attached. Start here: if these tests fail, nothing on the hardware will be meaningful.</p>
-<pre><code><span class="c"># Ubuntu 24.04: compilers, CMake, Python and the RISC-V cross toolchain</span>
-<span class="p">$ </span>sudo apt install build-essential cmake git python3-pip \
-      gcc-riscv64-unknown-elf picolibc-riscv64-unknown-elf
-
-<span class="c"># Get the repository (use your clone URL), then the pinned host tools</span>
-<span class="p">$ </span>git clone &lt;repository-url&gt; balance-robot &amp;&amp; cd balance-robot
-<span class="p">$ </span>python3 -m pip install -r tools/requirements.txt</code></pre>
-<p>Then run the same checks the CI runs:</p>
-<pre><code><span class="p">$ </span>make test     <span class="c"># host build, unit tests and the closed-loop plant simulation</span>
-<span class="p">$ </span>make asan     <span class="c"># the same with address and undefined-behaviour sanitizers</span>
-<span class="p">$ </span>make cross    <span class="c"># core + SG2000 port for the C906 core (RV64GC)</span></code></pre>
-<p><code>make test</code> runs two programs. <code>balance_tests</code> holds the unit tests. <code>balance_closed_loop</code> drives the real runtime, the 10 kHz drive loop and FOC against a simulated wheel-pendulum built from the robot's CAD mass properties. It must recover from a lean at 14.8 V and 12.2 V and drive at a commanded speed.</p>
-<div class="callout"><span class="title">Note</span><p>Passing host tests shows that signs, units, frames and limits are consistent end to end. It does not prove that the physical robot is stable: that needs measured motors and mass properties.</p></div>
+<p>Use a computer with a microSD card reader, an SSH client and a serial terminal. To check that OpenSSH is installed, run <code>ssh -V</code> in a terminal. On Windows you can also use PuTTY.</p>
+<p>For standalone C906 examples, follow the <a href="board/sdk.html">Beitlab Playground SDK guide</a> to build the matching image. For a first Linux login, use the vendor image below. Network settings and credentials can differ between images.</p>
 
 <h2 id="flash">2. Prepare the Duo S</h2>
 <ol class="steps">
@@ -114,9 +102,9 @@ section: board
 
 <h3 id="power-up">Power up through the board</h3>
 <ol class="steps">
-  <li><strong>Set the bench supply</strong>12.0 V with a <strong>1 A</strong> current limit, connected to J1 (XT30: pin 2 is <code>+</code>, pin 1 is <code>−</code>; check your lead with a meter). No motors, servos or battery yet. On a v0.10 or later board, leave the ON/OFF switch at OFF for now (on v0.11, leave the rocker unplugged).</li>
-  <li><strong>Start the console first</strong>Open the serial terminal before switching on, so you see the whole boot log.</li>
-  <li><strong>Switch on</strong>Turn the supply on (on a v0.10 or later board, switch ON; on v0.11, plug in the rocker first). The green power LED lights. The yellow EN and red FLT LEDs stay dark: the motors are disabled until firmware explicitly arms them. Linux boots and the console offers a login prompt.</li>
+  <li><strong>Check the unpowered assembly</strong>Complete the <a href="board/bring-up.html#stage-1">bare carrier checks</a> first. Connect the J26 rocker in the off position on v0.12. Leave J10 open and unplug USB-C, the motors, servos, battery and charger.</li>
+  <li><strong>Set the bench supply</strong>For the Duo S boot test after those checks, set 12 V and a 1 A current limit. Verify J1 pin 2 is positive and pin 1 is ground before connecting the supply with its output off.</li>
+  <li><strong>Start the console</strong>Open the serial terminal, enable the bench supply and turn on the rocker. Look for the green power LED and a Linux login prompt. Stop if the supply limits current or the yellow motor enable LED lights.</li>
   <li><strong>Log in</strong>As <code>root</code> with your new password, either on the console or by SSH over Ethernet.</li>
 </ol>
 <div class="callout warn"><span class="title">The real-time buses belong to the C906</span>
@@ -125,20 +113,14 @@ section: board
 <p>With a test device tree loaded, a scan of the board's I²C bus should show the three devices below (bus numbers depend on the image). Address 0x70 also answers until firmware clears the PCA9685 All Call bit:</p>
 <pre><code><span class="p">[root@milkv-duo]~# </span>i2cdetect -l              <span class="c"># find the I2C4 bus number</span>
 <span class="p">[root@milkv-duo]~# </span>i2cdetect -y &lt;bus&gt;
-<span class="c">#   0x40  PCA9685 aux servo driver (v0.11)</span>
+<span class="c">#   0x40  PCA9685 aux servo driver</span>
 <span class="c">#   0x48  ADS1115 rail monitor</span>
 <span class="c">#   0x68  BMI323 IMU (chip ID 0x43)</span>
 <span class="c">#   0x70  PCA9685 All Call, until firmware clears it</span></code></pre>
 <p>The full sensor checks, with expected register values and rail readings, are in <a href="board/bring-up.html#stage-4">bring-up stage 4</a>.</p>
 
-<h2 id="ros2">5. See the robot on your PC</h2>
-<p>The robot's description package is generated from the CAD and runs on your PC today. Install <a href="https://docs.ros.org/en/jazzy/Installation.html">ROS 2 Jazzy</a> (Ubuntu 24.04), then:</p>
-<pre><code><span class="p">$ </span>cd ros2
-<span class="p">$ </span>colcon build --packages-select balance_robot_description
-<span class="p">$ </span>source install/setup.bash
-<span class="p">$ </span>ros2 launch balance_robot_description display.launch.py   <span class="c"># RViz with joint sliders</span>
-<span class="p">$ </span>ros2 launch balance_robot_description mock.launch.py      <span class="c"># ros2_control with mock hardware</span></code></pre>
-<p>You drive two hip joints (<code>r_hip_joint</code>, <code>l_hip_joint</code>, 15–55°) and two wheel joints. The knees and four-bar links follow the hips as mimic joints. Keep RViz, simulation and heavy navigation on the PC: the Duo S has 512 MB of RAM.</p>
+<h2 id="ros2">5. Choose the next test</h2>
+<p>For a standalone Duo S, try a <a href="board/examples.html">Playground SDK example</a>. For the assembled carrier, keep the actuators disconnected and follow the <a href="board/bring-up.html#stage-4">sensor checks</a>. Use the <a href="robot/index.html">robot overview</a> to explore the leg mechanism and planned ROS 2 integration.</p>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 <div class="table-wrap"><table>
