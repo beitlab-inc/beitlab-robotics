@@ -1,6 +1,6 @@
 <!--meta
 title: 6. Build a position controller for the pan–tilt pen · Beitlab Studio
-description: 6. Build a position controller for the pan–tilt pen. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
+description: 6. Build a position controller for the pan–tilt pen. Illustrated documentation for the two-MG90S pan–tilt pen in Beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -34,7 +34,7 @@ section: docs
 </style>
 <div class="studio-course">
 <h1>6. Build a position controller for the pan–tilt pen</h1>
-<p>Start with your assembled <strong>beitlab CAD</strong> pen project. In Model, the <code>pan</code> hinge turns the yoke and holder together around +Z. The <code>tilt</code> hinge raises the holder around −Y. In this lesson you will ask for +15° pan and +10° tilt and measure how a model of each servo follows. The same controller will later receive a sequence of positions for a drawing.</p>
+<p>Start with your assembled <strong>Beitlab CAD</strong> pen project. In <strong>CAD → Built model</strong>, the <code>pan</code> hinge turns the yoke and holder together around +Z. The <code>tilt</code> hinge raises the holder around −Y. In this lesson you will ask for +15° pan and +10° tilt and measure how a model of each servo follows. The same controller will later receive a sequence of positions for a drawing.</p>
 <p>An MG90S accepts a position request through its driver. The servo closes a position loop internally. The ordinary three-wire connection carries power, ground and an input signal. Studio gets no shaft-angle measurement through that connector. Here the two feedback signals come from mathematical models running in the experiment.</p>
 <h2 id="build-the-function-manually">Build the function manually</h2>
 <ol>
@@ -47,7 +47,7 @@ section: docs
 <li><p>Find the component <code>id: target</code> and its output port. Both channels are in radians in <code>joint_space</code>. Channel 0 is pan and channel 1 is tilt. Find <code>velocity_limits</code> under <code>path</code>. Each value is approximately 0.349066 rad/s, which is 20°/s. At a 50 Hz update rate, each command can move by up to 0.4° per update.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-target.jpg" aria-label="Open screenshot: The two-axis target component defines the position reference used by the path generator."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-target.jpg" alt="The two-axis target component defines the position reference used by the path generator." loading="lazy" decoding="async"></a><figcaption>The two-axis target component defines the position reference used by the path generator.</figcaption></figure>
 </li>
-<li><p>Find <code>pan_axis</code> and <code>tilt_axis</code> under <code>resources</code>. Both accept <code>position</code>. Convert the ranges to degrees and compare them with Model. Pan runs from −30° to +30°, tilt from −20° to +20°. The blank joint bindings keep this experiment independent of the project's passive CAD hinges.</p>
+<li><p>Find <code>pan_axis</code> and <code>tilt_axis</code> under <code>resources</code>. Both accept <code>position</code>. Convert the ranges to degrees and compare them with the joint ranges in <strong>Built model</strong>. Pan runs from −30° to +30°, tilt from −20° to +20°. The blank joint bindings keep this experiment independent of the project's passive CAD hinges.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-resources.jpg" aria-label="Open screenshot: The pan and tilt resources list radian limits and the unbound model assumption."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-control-resources.jpg" alt="The pan and tilt resources list radian limits and the unbound model assumption." loading="lazy" decoding="async"></a><figcaption>The pan and tilt resources list radian limits and the unbound model assumption.</figcaption></figure>
 </li>
 <li><p>Find the <code>simulation</code> block inside each drive. Both use <code>frequency_hz: 4.0</code> and <code>damping_ratio: 1.0</code>. These are teaching assumptions about response to motion. Enter a change note such as “Add the two-axis pen position bench” and choose <strong>Save (commit)</strong>. Wait for the saved-commit message.</p>
@@ -65,8 +65,8 @@ section: docs
 </ol>
 <h2 id="repeat-with-beitlab-ai">Repeat with Beitlab AI</h2>
 <ol>
-<li><p>Open your second pen project. Use <strong>Files → New file</strong> to save the same downloaded YAML as <code>docs/pen-control-reference.yaml</code>. This gives the agent the complete source inside your project. Enter the prompt below in project chat. When it proposes changes, open the proposed file, compare the full version with the reference, keep the intended change and select <strong>Apply what I kept</strong>. Open <strong>Move the pen → Tests</strong> and perform the same step test.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-control.jpg" aria-label="Open screenshot: The control brief is typed in the Studio project chat. Sending it uses the account’s AI allowance."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-control.jpg" alt="The control brief is typed in the Studio project chat. Sending it uses the account’s AI allowance." loading="lazy" decoding="async"></a><figcaption>The control brief is typed in the Studio project chat. Sending it uses the account’s AI allowance.</figcaption></figure>
+<li><p>Open your assisted pen project. Use <strong>Files → New file</strong> to save the same downloaded YAML as <code>docs/pen-control-reference.yaml</code>. This gives the agent the complete source inside your project. Enter the prompt below in project chat. When it proposes changes, open the proposed file, compare the full version with the reference, keep the intended change and select <strong>Apply what I kept</strong>. Open <strong>Move the pen → Tests</strong> and perform the same step test.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-control.jpg" aria-label="Open screenshot: The control brief is typed in the Studio project chat. Sending it uses shared credits."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-ai-control.jpg" alt="The control brief is typed in the Studio project chat. Sending it uses shared credits." loading="lazy" decoding="async"></a><figcaption>The control brief is typed in the Studio project chat. Sending it uses shared credits.</figcaption></figure>
 </li>
 </ol>
 <blockquote>

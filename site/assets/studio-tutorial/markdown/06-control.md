@@ -1,6 +1,6 @@
 # 6. Build a position controller for the pan–tilt pen
 
-Start with your assembled **beitlab CAD** pen project. In Model, the `pan` hinge turns the yoke and holder together around +Z. The `tilt` hinge raises the holder around −Y. In this lesson you will ask for +15° pan and +10° tilt and measure how a model of each servo follows. The same controller will later receive a sequence of positions for a drawing.
+Start with your assembled **Beitlab CAD** pen project. In **CAD → Built model**, the `pan` hinge turns the yoke and holder together around +Z. The `tilt` hinge raises the holder around −Y. In this lesson you will ask for +15° pan and +10° tilt and measure how a model of each servo follows. The same controller will later receive a sequence of positions for a drawing.
 
 An MG90S accepts a position request through its driver. The servo closes a position loop internally. The ordinary three-wire connection carries power, ground and an input signal. Studio gets no shaft-angle measurement through that connector. Here the two feedback signals come from mathematical models running in the experiment.
 
@@ -18,7 +18,7 @@ An MG90S accepts a position request through its driver. The servo closes a posit
 
    ![The two-axis target component defines the position reference used by the path generator.](assets/pan-tilt/current-control-target.jpg)
 
-4. Find `pan_axis` and `tilt_axis` under `resources`. Both accept `position`. Convert the ranges to degrees and compare them with Model. Pan runs from −30° to +30°, tilt from −20° to +20°. The blank joint bindings keep this experiment independent of the project's passive CAD hinges.
+4. Find `pan_axis` and `tilt_axis` under `resources`. Both accept `position`. Convert the ranges to degrees and compare them with the joint ranges in **Built model**. Pan runs from −30° to +30°, tilt from −20° to +20°. The blank joint bindings keep this experiment independent of the project's passive CAD hinges.
 
    ![The pan and tilt resources list radian limits and the unbound model assumption.](assets/pan-tilt/current-control-resources.jpg)
 
@@ -40,9 +40,9 @@ An MG90S accepts a position request through its driver. The servo closes a posit
 
 ## Repeat with Beitlab AI
 
-1. Open your second pen project. Use **Files → New file** to save the same downloaded YAML as `docs/pen-control-reference.yaml`. This gives the agent the complete source inside your project. Enter the prompt below in project chat. When it proposes changes, open the proposed file, compare the full version with the reference, keep the intended change and select **Apply what I kept**. Open **Move the pen → Tests** and perform the same step test.
+1. Open your assisted pen project. Use **Files → New file** to save the same downloaded YAML as `docs/pen-control-reference.yaml`. This gives the agent the complete source inside your project. Enter the prompt below in project chat. When it proposes changes, open the proposed file, compare the full version with the reference, keep the intended change and select **Apply what I kept**. Open **Move the pen → Tests** and perform the same step test.
 
-   ![The control brief is typed in the Studio project chat. Sending it uses the account’s AI allowance.](assets/pan-tilt/current-ai-control.jpg)
+   ![The control brief is typed in the Studio project chat. Sending it uses shared credits.](assets/pan-tilt/current-ai-control.jpg)
 
 > Read docs/pen-control-reference.yaml and propose its complete contents as control/architecture.yaml. Preserve the ordered pan and tilt channels, radian units, ranges, velocity limits, assumed 4 Hz drive responses and all three tests. Leave cad/beitlab-cad.json alone. Identify where the two position signals come from so I can review the proposal.
 

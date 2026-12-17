@@ -1,6 +1,6 @@
 <!--meta
 title: Beitlab Studio · Beitlab Studio
-description: Beitlab Studio. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
+description: Beitlab Studio. Illustrated documentation for the two-MG90S pan–tilt pen in Beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -34,9 +34,9 @@ section: docs
 </style>
 <div class="studio-course">
 <h1>Beitlab Studio</h1>
-<p>Start with a drawing you can describe on paper. In the Studio course a two-servo head aims a pen at a small circle or square. You design its three parts in <strong>beitlab CAD</strong>, assemble the hinges, generate a model, and run a control experiment. A second project lets you try the same task with Beitlab AI. <a href="{{root}}docs/studio/tutorial/index.html">Open the illustrated course</a>.</p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-servos.jpg" aria-label="Open screenshot: The assembled pen and two purchased reference servos in the beitlab CAD workspace."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-servos.jpg" alt="The assembled pen and two purchased reference servos in the beitlab CAD workspace." loading="lazy" decoding="async"></a><figcaption>The assembled pen and two purchased reference servos in the beitlab CAD workspace.</figcaption></figure>
-<h2 id="current-tutorials">Your first session</h2><p>Open the Studio address in your class invitation and choose <strong>My robots → Build manually → beitlab CAD</strong>. The <strong>CAD</strong> stage holds the model you can change. Leave this guide open alongside your project. <a href="{{root}}docs/studio/tutorial/01-start.html">Create the two course projects</a>.</p>
+<p><a href="{{root}}docs/studio/getting-started.html">Build your first robot</a> with a pen and two small servos. Design it <a href="{{root}}docs/studio/getting-started.html#my-robots">without AI</a> or <a href="{{root}}docs/studio/getting-started.html#chat">with Beitlab AI</a>. Both routes use the same dimensions and motion checks. You can start in a browser before buying any parts.</p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-servos.jpg" aria-label="Open screenshot: The assembled pen and two purchased reference servos in the Beitlab CAD workspace."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-servos.jpg" alt="The assembled pen and two purchased reference servos in the Beitlab CAD workspace." loading="lazy" decoding="async"></a><figcaption>The assembled pen and two purchased reference servos in the Beitlab CAD workspace.</figcaption></figure>
+<h2 id="current-tutorials">Your first session</h2><p><a href="{{root}}docs/studio/tutorial/shape-lab.html">Try a square in the public shape lab</a> while you wait for an invitation. In <a href="https://studio.beitlab.com/studio/">Studio</a>, start with a single base plate. Follow the <a href="{{root}}docs/studio/tutorial/index.html">illustrated course</a> to add a turning bracket and a tilting pen holder, then compare the simulated stroke with your target.</p>
 <h2 id="guides">Find your starting point</h2><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -46,7 +46,7 @@ section: docs
 </thead>
 <tbody><tr>
 <td>An empty workspace</td>
-<td><a href="{{root}}docs/studio/getting-started.html">Getting started</a></td>
+<td><a href="{{root}}docs/studio/getting-started.html">Make your first part</a></td>
 </tr>
 <tr>
 <td>A part to sketch, extrude or assemble</td>
@@ -65,17 +65,16 @@ section: docs
 <td><a href="{{root}}docs/studio/teachers.html">Teacher guide</a> and <a href="{{root}}docs/studio/tutorial/12-teaching.html">assessment exercise</a></td>
 </tr>
 <tr>
-<td>An AI app of your own, such as Claude</td>
+<td>An AI app of your own</td>
 <td><a href="{{root}}docs/studio/connect-your-ai.html">Connect your own AI</a></td>
 </tr>
 </tbody></table></div>
 <h2 id="project">What stays with the robot</h2><p>The project keeps its editable CAD, files, build records, control definitions and versions together. A copy has its own history. That makes two copies a practical way to compare approaches and return to an earlier design decision. <a href="{{root}}docs/studio/tutorial/04-files.html">Edit files and make a version</a>.</p>
-<h2 id="stages">Move through the stages</h2><p>Use <strong>CAD</strong> for geometry and joints, <strong>Model</strong> for the generated links and motion, and <strong>Control</strong> for commands and experiment results. The other stages hold requirements, electronics, analysis, simulation and deployment. <a href="{{root}}docs/studio/stages.html">Stage reference</a>.</p>
+<h2 id="stages">Move through the stages</h2><p>Use <strong>CAD → Design</strong> for geometry and joints. After <strong>Build CAD</strong>, inspect solids in <strong>Parts</strong> and move the joints in <strong>Built model</strong>. Use <strong>Control</strong> for commands and experiment results. The other stages hold requirements, electronics, analysis, simulation and deployment. <a href="{{root}}docs/studio/stages.html">Stage reference</a>.</p>
 <h2 id="ways">Work by hand or with Beitlab AI</h2><p>A manual save and an accepted AI proposal both update the project. For assisted work, ask for one change, read its proposed file changes, and apply what you want to keep. Run the same downstream check after either route. <a href="{{root}}docs/studio/tutorial/index.html#review-an-ai-proposal">Illustrated review example</a>.</p>
 <h2 id="principles">What the result establishes</h2><p>A successful model run tells you how the assumptions in that run behaved. The drawing lesson saves the requested path and simulated servo positions. The physical build needs calibration and a pen that can slide into contact with the paper. <a href="{{root}}docs/studio/tutorial/11-hardware.html">Physical setup</a>.</p>
-<h2 id="boards">Connect a board</h2>
-<p>For the <a href="{{root}}docs/board/index.html">Milk-V Duo S</a>, start with the Robotics Board overview or <a href="{{root}}docs/board/sdk.html">set up its SDK</a>. For an <a href="{{root}}docs/board/uno-q.html">Arduino UNO Q</a>, install the Linux link, claim the board and run a saved Python file from Firmware.</p>
-<h2 id="credits">Credits</h2><p>beitlab CAD, the editor in Studio's CAD stage, is based on <a href="https://github.com/kevinmcaleer/BetterCad">BetterCad</a> by Kevin McAleer, an open-source CAD tool that runs in the browser. BetterCad is released under the MIT License. Beitlab modified it for Studio and renamed it beitlab CAD, as the MIT License allows. The original copyright and licence notice ships with the editor.</p>
+<h2 id="boards">Connect a board</h2><p>For the <a href="{{root}}docs/board/index.html">Milk-V Duo S</a>, start with the Robotics Board overview or <a href="{{root}}docs/board/sdk.html">set up its SDK</a>. For an <a href="{{root}}docs/board/uno-q.html">Arduino UNO Q</a>, install the Linux link, claim the board and run a saved Python file from Firmware.</p>
+<h2 id="credits">Credits</h2><p>Beitlab CAD, the editor in Studio's CAD stage, is based on <a href="https://github.com/kevinmcaleer/BetterCad">BetterCad</a> by Kevin McAleer, an open-source CAD tool that runs in the browser. BetterCad is released under the MIT License. Beitlab modified it for Studio and renamed it Beitlab CAD, as the MIT License allows. The original copyright and licence notice ships with the editor.</p>
 
 <nav class="course-nav" aria-label="Documentation"><a href="{{root}}docs/studio/tutorial/index.html">Illustrated pen course</a><a href="{{root}}assets/studio-tutorial/markdown/guides/index.md">Markdown source</a></nav>
 </div>

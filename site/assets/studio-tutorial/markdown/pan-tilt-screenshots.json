@@ -80,14 +80,14 @@
   "current-brief": {
     "image": "assets/pan-tilt/current-brief.jpg",
     "caption": "The Beitlab AI panel contains a draft about the fixed base, yoke and holder.",
-    "sha256": "18cf594a80b64e3e874b6f2b807a99d70d7150402e368b6f8a960c57b1cc1ff5",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34. The input was enlarged as its resize handle allows, so the whole brief shows."
+    "sha256": "12dd8a71ec80221efa81a720c9c77e919114d92b25ea0c7d4df274595e2cf380",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request."
   },
   "current-built-cad": {
     "image": "assets/pan-tilt/current-built-cad.jpg",
     "caption": "The built result for the saved inspection model and the CAD check status are visible.",
-    "sha256": "266125e4eda17b23939d37909c06c151580c45dcc4f8d01d5d9d9c45e2c7e128",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+    "sha256": "ce97227062a20e47af54a9e16f3b717d48db30cedfabf12bce5f0d5f60b60cb9",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course with-servos checkpoint."
   },
   "current-camera-fit": {
     "image": "assets/pan-tilt/current-camera-fit.jpg",
@@ -181,9 +181,9 @@
   },
   "current-credit-dialog": {
     "image": "assets/pan-tilt/current-credit-dialog.png",
-    "caption": "The refused spending action opens the credit choices over the pen project.",
-    "capture": "Local Studio browser, repeated credit prompt acceptance test",
-    "sha256": "a44182409900013ce12e0e5b846ff27cae5302912a48548942ab4ef985ad26ff"
+    "caption": "The credit message offers Continue manually or View credits.",
+    "sha256": "8748155f0d052b59e5eccb7ca8c55411609118e4df768c90c55575e142b4b94a",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request."
   },
   "current-diff": {
     "image": "assets/pan-tilt/current-diff.jpg",
@@ -205,9 +205,9 @@
   },
   "current-empty": {
     "image": "assets/pan-tilt/current-empty.jpg",
-    "caption": "Empty beitlab CAD workspace with Sketch outlined and both levels of navigation visible.",
-    "sha256": "18b5fc6e6da1b7f9ef4807f4cb7ff947ef46705642b7d4aa9c1f780254ef27d0",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34."
+    "caption": "Empty Beitlab CAD workspace with Sketch outlined and both levels of navigation visible.",
+    "sha256": "fa8c733121c48fe0350ac02a3870d220bde6a9e10d390598693dce915a0747ce",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request."
   },
   "current-experiment-compare": {
     "image": "assets/pan-tilt/current-experiment-compare.jpg",
@@ -253,9 +253,9 @@
   },
   "current-export-urdf": {
     "image": "assets/pan-tilt/current-export-urdf.jpg",
-    "caption": "Download URDF ZIP is available in Model after the build.",
-    "sha256": "ab637fd321395337b61f2a71759be6473746dfaf5247b9d616febfe490726d32",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+    "caption": "Download URDF ZIP is available in the Built model toolbar after the build.",
+    "sha256": "3f35e69602dab64b578ec9ac155d386917ab8b8e057cb732d69d6e06b350f83d",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course with-servos checkpoint."
   },
   "current-hardware-blockers": {
     "image": "assets/pan-tilt/current-hardware-blockers.jpg",
@@ -290,8 +290,14 @@
   "current-home": {
     "image": "assets/pan-tilt/current-home.jpg",
     "caption": "My robots with the Build manually button outlined below the idea box.",
-    "sha256": "4519b9b5068d0ea084891d544758617234d7c326edbfd564d76312342227ad62",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34."
+    "sha256": "440c58c3675b44b76d7154849b5fc270af5633adb5805fd98fc9786e24cdc3d3",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request."
+  },
+  "current-home-brief": {
+    "image": "assets/pan-tilt/current-home-brief.jpg",
+    "caption": "The example brief on My robots, ready to review before sending.",
+    "sha256": "81a4aa94ddf2f3ca1fc6e7db1aef8eb011eb3303dfe39b40054dca4b1d633958",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request."
   },
   "current-import-brief": {
     "image": "assets/pan-tilt/current-import-brief.jpg",
@@ -317,16 +323,16 @@
     "sha256": "a5aaaebfe0bfb059391480554f0c38760d284eaf6a3bda72832472f50b2a3098",
     "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
   },
-  "current-import-step-review": {
-    "image": "assets/pan-tilt/current-import-step-review.jpg",
-    "caption": "The STEP copy's joint source shows the inferred arrangement that requires review.",
-    "sha256": "0e8d3da472ef9f7dc54931cddba727eb9a96ee4797ae92d1f149c02993a22e83",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
-  },
   "current-import-step": {
     "image": "assets/pan-tilt/current-import-step.jpg",
     "caption": "The STEP import panel reports what Studio could infer from the supplied solids.",
     "sha256": "6e072c67ae83467093d23c24e65caea3165172c5fc8fae5099c067a56a37cedc",
+    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+  },
+  "current-import-step-review": {
+    "image": "assets/pan-tilt/current-import-step-review.jpg",
+    "caption": "The STEP copy's joint source shows the inferred arrangement that requires review.",
+    "sha256": "0e8d3da472ef9f7dc54931cddba727eb9a96ee4797ae92d1f149c02993a22e83",
     "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
   },
   "current-import-urdf": {
@@ -350,20 +356,20 @@
   "current-native-ai-solids": {
     "image": "assets/pan-tilt/current-native-ai-solids.jpg",
     "caption": "The assisted project has the complete pan\u2013tilt brief, with all eight dimensioned steps, staged in its chat input.",
-    "sha256": "8e4e3d4e426108ecaf3e9ee160cf3af23ef0161c43c172e30c3e180cc4a2d0d1",
-    "capture": "Actual Studio Chromium browser, empty assisted beitlab CAD project; orange outline identifies the relevant control. Brief copied from 02-cad.md and staged in the real input, without sending a paid model request; the input was enlarged as its resize handle allows; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34."
+    "sha256": "98b07dcdbb8fb4eee8ac01aaab6b95a1af836db2c9130abd663b8bf8279d3fc0",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request."
   },
   "current-native-base": {
     "image": "assets/pan-tilt/current-native-base.jpg",
     "caption": "The selected base plate has a width of 64, a depth of 54 and a height of 4 mm.",
-    "sha256": "12b5538d9c3d0fa799b303948e332bd648ec5208ac5f734654dfa4fcb6f8e0fa",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control."
+    "sha256": "e6fb00cba81b1276222c407b51b691bc4501be965f12b3ef290f5cf82e4c1f75",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request."
   },
   "current-native-cad-result": {
     "image": "assets/pan-tilt/current-native-cad-result.jpg",
     "caption": "Studio\u2019s completed CAD build shows the three-body manual design and its check status.",
-    "sha256": "b816a54b73145af25e526d746304e9c6a913a538575a135a53405feb492aba9c",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+    "sha256": "e766406e4de71cb77da1ce93913121d8abcb65e540c70a13ab9d888438f4f4d0",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint."
   },
   "current-native-cut-ears": {
     "image": "assets/pan-tilt/current-native-cut-ears.jpg",
@@ -452,38 +458,38 @@
   "current-native-library": {
     "image": "assets/pan-tilt/current-native-library.jpg",
     "caption": "Library shows the Box and Cylinder commands used to construct the pen head.",
-    "sha256": "15030f35214c65343f61f067a93f3d592dde6cfe986729c007ae8891e886f932",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control."
+    "sha256": "8ba82712c08c3db30cc520b5fee8600d954854a53efd6aeedc9d98a509d8fd6e",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request."
+  },
+  "current-native-model": {
+    "image": "assets/pan-tilt/current-native-model.jpg",
+    "caption": "The built three-link model exposes the pan and tilt joints.",
+    "sha256": "14de31c98f78f68bce60465b89df21fad90794c6721eb4d9c91bd192305d20bc",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint."
   },
   "current-native-model-both": {
     "image": "assets/pan-tilt/current-native-model-both.jpg",
     "caption": "Both joint sliders are at +10 degrees and the sleeve has elevated relative to the ears.",
-    "sha256": "c0c08a3b3231e51106c0c2739807c1116719ebaf3bb8febd5137f1824b35d4e4",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+    "sha256": "aa9412a358e1ac2fa8aebbc455340f2b701a25dc28f1fc94dd4650920543e719",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint."
   },
   "current-native-model-guard": {
     "image": "assets/pan-tilt/current-native-model-guard.jpg",
-    "caption": "The collision control sits beside the Model pose settings.",
-    "sha256": "6193d4a0a6f2433625e1d1c58f586cf7e5cb0ff79f4336112e43d45120666e4c",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+    "caption": "Stop at collisions is in Options above the joint sliders.",
+    "sha256": "c7390700a7bfd84f3cf0e6c65c8d5ce8f8b89a0176984386299c34d6833f7669",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint."
   },
   "current-native-model-pan": {
     "image": "assets/pan-tilt/current-native-model-pan.jpg",
     "caption": "With pan at +10 degrees, the yoke and holder turn as one assembly.",
-    "sha256": "412fd924a5506e7322dc1fb89658b1c99e1e1c9b55335246a4efda732a177504",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+    "sha256": "6ad16d31cd49189337778d608dc5420d5b92bf1cbf8244ed0678af87a106f928",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint."
   },
   "current-native-model-zero": {
     "image": "assets/pan-tilt/current-native-model-zero.jpg",
     "caption": "Returning both sliders to zero restores the horizontal home pose.",
-    "sha256": "485f15d63dc501e0fbd0eee820f196bfa25e7eaef3cfde6a5c18fac63ffd2bb7",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
-  },
-  "current-native-model": {
-    "image": "assets/pan-tilt/current-native-model.jpg",
-    "caption": "The built three-link Model exposes the pan and tilt joints.",
-    "sha256": "25793cef4a3adf48d86f2e2e0835fe8538a12978f6311c40b823b2218a134d36",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+    "sha256": "fbad1a9a97245f70acfd65bbafcd8aefff2d88f4186fb6409fb1267e306d3e0a",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint."
   },
   "current-native-pen-tool": {
     "image": "assets/pan-tilt/current-native-pen-tool.jpg",
@@ -541,21 +547,21 @@
   },
   "current-native-urdf": {
     "image": "assets/pan-tilt/current-native-urdf.jpg",
-    "caption": "The Model export control downloads the verified CAD-derived URDF and meshes.",
-    "sha256": "ff4f9516d3da55ce1629dde519d6248ae0ec1ffe6eb0391d4f90bbe03bb2961b",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control."
+    "caption": "Download URDF ZIP is in the Built model toolbar.",
+    "sha256": "236de3f411a2bf0bfc7b2de374c2aa5a148988be10f6a8ff3232918e961b6972",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint."
   },
   "current-new-assisted": {
     "image": "assets/pan-tilt/current-new-assisted.jpg",
     "caption": "The second New robot dialog names the separate AI practice project.",
-    "sha256": "a8cded24ba0f15a29e6adba8a5f804a9784e0cc61b6c3989f6173c446f5848ba",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34."
+    "sha256": "4973ed80342be8a30bd4acf4b136ffe36bdab70e83dc545b21390a611aee8692",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request."
   },
   "current-new-manual": {
     "image": "assets/pan-tilt/current-new-manual.jpg",
-    "caption": "New robot dialog with the manual pen project name and beitlab CAD selected.",
-    "sha256": "5ff06c1196cee85822821f93302c073522b46f0bd3400dcccd3d976f9e4addaf",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34."
+    "caption": "New robot dialog with the manual pen project name and Beitlab CAD selected.",
+    "sha256": "3139c7138c73cbd02db9006acdd8ab013175e605c1f0ac8455c554668115185e",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request."
   },
   "current-new-viewer": {
     "image": "assets/pan-tilt/current-new-viewer.jpg",
@@ -566,8 +572,8 @@
   "current-ownership": {
     "image": "assets/pan-tilt/current-ownership.jpg",
     "caption": "Both joint controls and the five-body assembly at a positive pan and tilt pose.",
-    "sha256": "2ecadeb4fe02ab338d6a2a612ca2ab95b8914a9e2c83106417c2ac45a44407d4",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present."
+    "sha256": "0be6b812add78a105cd1d596fa27e4d521e376a35c3c224a8ff4f9c434d74ae7",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course with-servos checkpoint."
   },
   "current-paper-fixture": {
     "image": "assets/pan-tilt/current-paper-fixture.jpg",

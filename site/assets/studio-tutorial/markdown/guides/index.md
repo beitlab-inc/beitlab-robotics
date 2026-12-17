@@ -1,22 +1,23 @@
 # Beitlab Studio
 
-Start with a drawing you can describe on paper. In the Studio course a two-servo head aims a pen at a small circle or square. You design its three parts in **beitlab CAD**, assemble the hinges, generate a model, and run a control experiment. A second project lets you try the same task with Beitlab AI. [Open the illustrated course](../README.md).
+[Build your first robot](getting-started.md) with a pen and two small servos. Design it [without AI](getting-started.md#my-robots) or [with Beitlab AI](getting-started.md#chat). Both routes use the same dimensions and motion checks. You can start in a browser before buying any parts.
 
-![The assembled pen and two purchased reference servos in the beitlab CAD workspace.](../assets/pan-tilt/current-servos.jpg)
+![The assembled pen and two purchased reference servos in the Beitlab CAD workspace.](../assets/pan-tilt/current-servos.jpg)
 
 <h2 id="current-tutorials">Your first session</h2>
 
-Open the Studio address in your class invitation and choose **My robots → Build manually → beitlab CAD**. The **CAD** stage holds the model you can change. Leave this guide open alongside your project. [Create the two course projects](../01-start.md).
+[Try a square in the public shape lab](../shape-lab.html) while you wait for an invitation. In [Studio](https://studio.beitlab.com/studio/), start with a single base plate. Follow the [illustrated course](../README.md) to add a turning bracket and a tilting pen holder, then compare the simulated stroke with your target.
 
 <h2 id="guides">Find your starting point</h2>
 
 | You already have | Where to go |
 | --- | --- |
-| An empty workspace | [Getting started](getting-started.md) |
+| An empty workspace | [Make your first part](getting-started.md) |
 | A part to sketch, extrude or assemble | [Design the pen parts](../02-cad.md) and [assemble two hinges](../03-assembly-model.md) |
 | A STEP assembly, an STL part or a URDF package | [Choose an import route](import-cad.md) |
 | A model and a motion to try | [Create the two-axis control](../06-control.md) and [draw in two dimensions](../08-analysis-simulation.md) |
 | A class comparing manual and AI work | [Teacher guide](teachers.md) and [assessment exercise](../12-teaching.md) |
+| An AI app of your own | [Connect your own AI](https://robotics.beitlab.com/docs/studio/connect-your-ai.html) |
 
 <h2 id="project">What stays with the robot</h2>
 
@@ -24,7 +25,7 @@ The project keeps its editable CAD, files, build records, control definitions an
 
 <h2 id="stages">Move through the stages</h2>
 
-Use **CAD** for geometry and joints, **Model** for the generated links and motion, and **Control** for commands and experiment results. The other stages hold requirements, electronics, analysis, simulation and deployment. [Stage reference](stages.md).
+Use **CAD → Design** for geometry and joints. After **Build CAD**, inspect solids in **Parts** and move the joints in **Built model**. Use **Control** for commands and experiment results. The other stages hold requirements, electronics, analysis, simulation and deployment. [Stage reference](stages.md).
 
 <h2 id="ways">Work by hand or with Beitlab AI</h2>
 
@@ -34,6 +35,10 @@ A manual save and an accepted AI proposal both update the project. For assisted 
 
 A successful model run tells you how the assumptions in that run behaved. The drawing lesson saves the requested path and simulated servo positions. The physical build needs calibration and a pen that can slide into contact with the paper. [Physical setup](../11-hardware.md).
 
+<h2 id="boards">Connect a board</h2>
+
+For the [Milk-V Duo S](https://robotics.beitlab.com/docs/board/index.html), start with the Robotics Board overview or [set up its SDK](https://robotics.beitlab.com/docs/board/sdk.html). For an [Arduino UNO Q](https://robotics.beitlab.com/docs/board/uno-q.html), install the Linux link, claim the board and run a saved Python file from Firmware.
+
 <h2 id="credits">Credits</h2>
 
-beitlab CAD, the editor in Studio's CAD stage, is based on [BetterCad](https://github.com/kevinmcaleer/BetterCad) by Kevin McAleer, an open-source CAD tool that runs in the browser. BetterCad is released under the MIT License. Beitlab modified it for Studio and renamed it beitlab CAD, as the MIT License allows. The original copyright and licence notice ships with the editor.
+Beitlab CAD, the editor in Studio's CAD stage, is based on [BetterCad](https://github.com/kevinmcaleer/BetterCad) by Kevin McAleer, an open-source CAD tool that runs in the browser. BetterCad is released under the MIT License. Beitlab modified it for Studio and renamed it Beitlab CAD, as the MIT License allows. The original copyright and licence notice ships with the editor.

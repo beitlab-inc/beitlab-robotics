@@ -1,6 +1,6 @@
 # 10. Find the right Studio tool
 
-Begin with the result you want. To make the pen sleeve longer, edit a feature **inside beitlab CAD**. To check the robot built from that saved feature, run **Build CAD** or **Build model** **in Studio**. To see whether the new model follows a square, open its **Control** experiment. Each works on a different part of the same private project.
+Begin with the result you want. To make the pen sleeve longer, edit a feature **inside Beitlab CAD**. To check the robot built from that saved feature, choose **CAD → Parts → Build CAD** and inspect **Built model**. To see whether the new model follows a square, open its **Control** experiment. Each works on a different part of the same private project.
 
 | I want to… | Start here |
 | --- | --- |
@@ -62,7 +62,7 @@ The inner **Model**, **Assemble**, **Inspect**, **Drawing**, **Render** and **El
 | Electronics in the editor | Opens the editor's electronics design workspace. Use the outer Studio **Electronics** stage for the robot's declared board, sensors, actuators and resources. |
 | Import STL, STEP or 3MF | Drag a supported geometry file onto the editor or use its import command. Look for the resulting **Import** step and body in the Browser. |
 | Import as a reference | Add geometry for positioning or checking another part. Inspect the owning component and the result of a Studio CAD build when classifying course hardware. |
-| Editor Export | Choose the bodies, format and available resolution. The dialog offers STL, 3MF, STEP, GLB/glTF and URDF according to the selection. Use the course's **Studio Model → Download URDF ZIP** for the tested robot-tree round trip. |
+| Editor Export | Choose the bodies, format and available resolution. The dialog offers STL, 3MF, STEP, GLB/glTF and URDF according to the selection. Use the course's **CAD → Built model → Download URDF ZIP** for the tested robot-tree round trip. |
 
 ## Studio home, project stages and results
 
@@ -70,18 +70,18 @@ The outer Studio stage bar changes the project task. **Options** changes with th
 
 | Where | How to use it |
 | --- | --- |
-| My robots, Build manually | Name a private project with **beitlab CAD** and resume it from this page. An idea typed into the home input goes to AI when you send it. |
+| My robots, Build manually | Name a private project with **Beitlab CAD** and resume it from this page. An idea typed into the home input goes to AI when you send it. |
 | Example preview, Create | Inspect a reference example, then create your own editable copy. Read the description and source licence for the chosen balance, arm, humanoid, vehicle or simulator example. |
 | Import a design | Start a new robot from a STEP assembly, a URDF ZIP or loose parts. Review units, warnings, orientation, base type and source rights at the importer. |
 | Getting started, account menu | Replay the Studio tour, find the documentation, return to projects or boards and manage account preferences. |
 | Overview, design loop | Read project status, inspect affected stages and find the next saved input or check. |
 | Requirements, Electronics | Record the task and limits, then choose an actual brain, sensors, actuators and resources. The device library provides evidence. A custom device needs its own identification and checks. |
-| CAD, Show built CAD, Build CAD | Switch from the live editor to server-built results. Rebuild the saved source and read the terminal check status and run output. |
+| CAD → Design, Parts, Build CAD | Edit and save in Design. Build CAD generates the parts and then the robot model. Inspect the result in Parts and read the checks in Run output. |
 | Built CAD Options | Inspect designed and purchased parts. Explode the view, select an X/Y/Z section, toggle standard parts or change available detail settings. |
 | Built CAD exports | **Download STEP** exports the full solids. **Download printable parts (ZIP)** packages designed parts. Use individual STL downloads where shown. |
 | Imported loose-parts Assemble | Work with detected faces, axes, links and residual placement. Concentric mates align axes, coincident/offset mates position faces and angular mates set orientation. Save the placement and review joint intent. |
-| Model, Build model | Build the connected tree and inspect its root, joints, transforms and mass data. Use the pose sliders, frames, zero pose or sweep. **Stop at collisions** is a browser pose guard with exclusions for adjacent or rigid parts. |
-| Model export | **Download URDF ZIP** includes the robot description and meshes relative to it. Read the warnings and units before using it elsewhere. |
+| CAD → Built model | Build the connected tree and inspect its root, joints, transforms and mass data. Use the pose sliders, frames, zero pose or sweep. **Stop at collisions** is a browser pose guard with exclusions for adjacent or rigid parts. |
+| Built model export | **Download URDF ZIP** includes the robot description and meshes relative to it. Read the warnings and units before using it elsewhere. |
 | Files, Save (commit) | Open an editable relative path or choose **New file**. Add a change note and save. Generated results and imported originals can be inspected at their permitted locations. Keep edits across a conflict by copying your draft, reopening the latest source and reconciling it. |
 | History, Versions | Expand a History entry for the exact diff. In **Versions → Options**, enter a name and notes and choose **Make version** to identify a complete project checkpoint. |
 | Project ZIP, Git bundle | Download the current project snapshot or its Git history when those export choices are offered. These are project backups. The model importer expects its own STEP, URDF or loose-parts input. |
@@ -97,12 +97,14 @@ The outer Studio stage bar changes the project task. **Options** changes with th
 
 | Action | What you do |
 | --- | --- |
+| Enhance prompt | Review an optional draft before you send it. Generating or revising a draft uses AI credits. |
+| Use answers | Review the answers in the message box and choose Send. For a new Build for me project, agree on the task, first version and acceptance criteria, clear blocking questions and apply the reviewed requirements. |
 | Choose Learn, Build for me or Expert | Ask for one hint, a complete reviewable proposal or a narrow technical question. Attach the relevant project stage or saved file context. |
 | Add reference images | Paste or attach supported PNG/JPEG references. Inspect the thumbnails, remove unintended images and state the dimensions in your message. |
 | Sessions and summary | Switch conversations within the project. Review and update a compacted summary when a long exchange needs corrected context. |
 | Watch tool activity | Read the actual try/check outcome and the resulting proposed files. A CAD try uses typed edits and the kernel before the reviewed candidate reaches your saved source. |
 | Review, Keep/Reject, Apply what I kept | Read each file and its diff. Keep or reject individual changes or the whole file. Apply the set you chose and run the same checks as on the manual route. |
 | Ask Beitlab AI on a diagnostic | Open the failed run, read its output and use the help action to attach the relevant context. Read suggested messages before sending them. |
-| Usage, credits and billing | Inspect your allowance and account environment. Each refused AI spending attempt brings back the credit-options dialog. **Continue manually** keeps the project available. A sandbox checkout uses test payments. |
+| Usage, credits and billing | AI and GPU jobs share one balance. Owners can check **Credits left**. If a request is declined, choose **Continue manually**. [Keep costs down](guides/getting-started.md#limits). |
 
 The illustrated review covers proposed files, individual changes, applying and finding the saved commit. [Review an AI proposal](README.md#review-an-ai-proposal)

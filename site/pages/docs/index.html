@@ -6,14 +6,15 @@ section: docs
 -->
 <p class="kicker"><span class="eyebrow">Documentation</span></p>
 <h1>Beitlab Robotics documentation</h1>
-<p class="lead">Learn beitlab CAD and Studio with a build-along pen project. Explore Balance Robot v1 or choose a board for your project.</p>
+<p class="lead">Start with a drawing robot in your browser. You can also explore Balance Robot v1 or choose a board for your project.</p>
 
-<h2 id="studio-course">Build a drawing pen in beitlab CAD</h2>
-<p>Design a head for two MG90S servos, assemble its pan and tilt hinges, and turn a circle or square on upright paper into a sequence of servo angles. The course shows each action in Studio and gives you the same checks for a manual project and a Beitlab AI project. <a href="studio/tutorial/index.html">Start the illustrated pen course →</a></p>
+<h2 id="studio-course">Your first robot in Beitlab CAD</h2>
+<p>Try a two-servo pen before buying any parts. <a href="studio/tutorial/shape-lab.html">Trace a square without signing in</a>, then make the base and test both joints in Studio. You can build by hand without spending AI credits or use a sample prompt with Beitlab AI.</p>
+<p><strong><a href="studio/getting-started.html">Get started with or without AI →</a></strong> · <a href="studio/tutorial/index.html">Illustrated pen course</a></p>
 
 <div class="docs-hero">
   <a href="studio/index.html">
-    <img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-servos.jpg" alt="The pen holder, yoke and two MG90S reference servos in beitlab CAD" loading="lazy">
+    <img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-servos.jpg" alt="The pen holder, yoke and two MG90S reference servos in Beitlab CAD" loading="lazy">
     <div><h3>Beitlab Studio</h3><p>Design parts, build a model and compare control experiments in the browser.</p></div>
   </a>
   <a href="robot/index.html">
@@ -57,7 +58,7 @@ section: docs
 <h2 id="path">Where to start</h2>
 <p>These pages describe the platform. They do not include the files to manufacture it.</p>
 <ol class="steps">
-  <li><strong>Get to know Studio</strong>Open beitlab CAD, make a private project and compare manual and assisted changes. <a href="studio/getting-started.html">Getting started →</a></li>
+  <li><strong>Get to know Studio</strong>Design your first part in Beitlab CAD and check its dimensions. <a href="studio/getting-started.html">Getting started →</a></li>
   <li><strong>Read the robot</strong>Layout, specifications, the four-bar legs, the head and the controller. <a href="robot/index.html">Robot overview →</a></li>
   <li><strong>Choose your hardware</strong>Compare the <a href="#boards">four controllers</a> and check which connectors, power supplies and programming tools each uses.</li>
   <li><strong>Develop for the Duo S</strong>Build the microSD image and run your first C906 example on a standalone board. <a href="board/sdk.html">Beitlab Playground SDK →</a></li>
@@ -72,7 +73,7 @@ section: docs
 <div class="table-wrap"><table>
   <thead><tr><th>Item</th><th>State</th><th>Notes</th></tr></thead>
   <tbody>
-    <tr><td>Beitlab Studio</td><td><span class="badge ok">Working in sim</span></td><td>Demo accounts. Every stage from CAD to firmware works in simulation and against mock boards; firmware runs in shadow mode (motors off). Not verified on hardware.</td></tr>
+    <tr><td>Beitlab Studio</td><td><span class="badge ok">Working in sim</span></td><td>Studio access is by invitation. The pen course runs in the browser. Physical motion and pen contact are not verified on hardware.</td></tr>
     <tr><td>Milk-V Duo S v0.12</td><td><span class="badge wip">Routed</span></td><td>An E-stop or watchdog timeout now disables wheel and servo power. Releasing the stop requires a fresh arm command.</td></tr>
     <tr><td><a href="board/uno-q-shield.html">UNO Q shield v0.2</a></td><td><span class="badge wip">Routed</span></td><td>Check encoder and motor pin assignments before using the shield. Linux setup is separate.</td></tr>
     <tr><td>Pi 5 and Jetson shields v0.2</td><td><span class="badge wip">Routed</span></td><td>Both expose UART and SWD for independent programming. Studio upload to their STM32 controllers is planned.</td></tr>

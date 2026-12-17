@@ -1,6 +1,6 @@
 <!--meta
 title: Studio stage reference · Beitlab Studio
-description: Studio stage reference. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
+description: Studio stage reference. Illustrated documentation for the two-MG90S pan–tilt pen in Beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -48,7 +48,7 @@ section: docs
 </tr>
 <tr>
 <td>Does the pen tilt independently of pan?</td>
-<td>Build <strong>Model</strong>, then move one joint at a time</td>
+<td>Open <strong>CAD → Built model</strong> and move one joint at a time</td>
 </tr>
 <tr>
 <td>Does the servo model follow a given target?</td>
@@ -62,9 +62,9 @@ section: docs
 <h2 id="requirements">Requirements</h2><p>Write down the intended drawing size, paper position, zero pose and two servo channels. Leave physical measurements open until you can take them. The pen project uses a 20 mm-wide reference drawing. <a href="{{root}}docs/studio/tutorial/01-start.html">Start the drawing brief</a>.</p>
 <h2 id="electronics">Electronics</h2><p>Use the inventory, brain, pin map and power views to document the hardware you actually have. A purchased MG90S body in CAD is a mechanical reference. It does not assign a physical channel or validate the supply. <a href="{{root}}docs/studio/tutorial/11-hardware.html">Prepare the pen hardware</a>.</p>
 <h2 id="self-test">Board checks</h2><p>A supported carrier uses its inspection. A custom board configuration uses its applicable generated self-test and operator confirmations. A test that reads an ID or sensor does not calibrate the servos. Check the results for the actual board and configuration.</p>
-<h2 id="cad">CAD</h2><p>Use <strong>beitlab CAD</strong> to create bodies, change features, and locate joints. Save the timeline, build CAD and use <strong>Show built CAD</strong> to inspect the resulting parts. To change the design again choose <strong>Open CAD editor</strong>. The native saved file is <code>cad/beitlab-cad.json</code>. <a href="{{root}}docs/studio/tutorial/02-cad.html">Build the pen from an empty editor</a> · <a href="{{root}}docs/studio/tutorial/09-cad-recipes.html">Sketch and feature tools</a>.</p>
+<h2 id="cad">CAD</h2><p>Use <strong>Beitlab CAD</strong> to create bodies, change features, and locate joints. Save in <strong>Design</strong> and choose <strong>Build CAD</strong>. Inspect the resulting solids in <strong>Parts</strong>. Return to <strong>Design</strong> to make changes. The native saved file is <code>cad/beitlab-cad.json</code>. <a href="{{root}}docs/studio/tutorial/02-cad.html">Build the pen from an empty editor</a> · <a href="{{root}}docs/studio/tutorial/09-cad-recipes.html">Sketch and feature tools</a>.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-three-solids.jpg" aria-label="Open screenshot: The three authored solids are visible together in the native CAD editor."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-native-three-solids.jpg" alt="The three authored solids are visible together in the native CAD editor." loading="lazy" decoding="async"></a><figcaption>The three authored solids are visible together in the native CAD editor.</figcaption></figure>
-<h2 id="model">Model</h2><p>Generate the robot model, inspect its parent/child tree and frames, then try a positive pan and a positive tilt separately. Return both to zero. An initial pose that looks right can still hide a reversed axis. <a href="{{root}}docs/studio/tutorial/03-assembly-model.html">Assemble and inspect both joints</a>.</p>
+<h2 id="model">Built model in CAD</h2><p>Studio builds the robot model after the parts. Open <strong>CAD → Built model</strong>, inspect the links and frames, then try a positive pan and a positive tilt separately. Return both to zero. An initial pose that looks right can still hide a reversed axis. <a href="{{root}}docs/studio/tutorial/03-assembly-model.html">Assemble and inspect both joints</a>.</p>
 <h2 id="analysis">Analysis</h2><p>Inspect the quantities the generated model can support. Check units and the reference frame. The pen lesson also calculates the two required angles from a point on a flat sheet. <a href="{{root}}docs/studio/tutorial/08-analysis-simulation.html">Drawing geometry and model comparison</a>.</p>
 <h2 id="simulate">Simulate</h2><p>Open the simulation tools to inspect motion and model setup. The browser preview is a separate activity from the saved control experiments that produce the pen's tracking traces. Record which tool produced an observation. <a href="{{root}}docs/studio/tutorial/08-analysis-simulation.html">Simulation and the shape lab</a>.</p>
 <h2 id="control">Control and Experiments</h2><p>Create the control architecture, declare the two targets and run the named tests. In <strong>Experiments</strong>, compare the baseline against one deliberate change to tilt response. Read the units and criteria on both results. <a href="{{root}}docs/studio/tutorial/06-control.html">Create the control</a> · <a href="{{root}}docs/studio/tutorial/07-experiments.html">Run the comparison</a>.</p>

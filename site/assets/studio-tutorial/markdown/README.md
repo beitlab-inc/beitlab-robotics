@@ -1,18 +1,20 @@
-# Learn beitlab CAD with a two-servo drawing pen
+# Learn Beitlab CAD with a two-servo drawing pen
 
 Build a little head that points a pen at a sheet of upright paper. One MG90S servo turns the head left and right. The other tips the pen up and down. By the end of the course you can turn a circle or square on paper into a sequence of angles, run it in Studio, and see how closely the simulated pen follows the outline.
 
-![The pen holder sits between the yoke ears, with two MG90S reference bodies visible in beitlab CAD.](assets/pan-tilt/current-servos.jpg)
+**[Get started without AI](guides/getting-started.md#my-robots)** · **[Get started with Beitlab AI](guides/getting-started.md#chat)** · **[Try the shape lab without an account](shape-lab.html)**
 
-**Start with [Create your two projects](01-start.md).** Use the Studio address in your invitation. The documentation is public. Project work happens in your signed-in browser. You can finish the design, control and experiment lessons without buying parts or sending an AI message.
+![The pen holder sits between the yoke ears, with two MG90S reference bodies visible in Beitlab CAD.](assets/pan-tilt/current-servos.jpg)
+
+[Open your first project](01-start.md) in your signed-in browser. You can finish the design, control and experiment lessons without buying parts or sending an AI message.
 
 ## Follow the same project two ways
 
-In **My robots → Build manually**, choose **beitlab CAD** for both copies. Name one `Pan–tilt pen — manual` and the other `Pan–tilt pen — AI`. In the first, follow the illustrated controls. In the second, give Beitlab AI the brief in the same lesson, inspect what it proposes, then perform the same build or test. Compare bodies, joint motion and the saved experiment results. Equivalent shapes can have different feature histories.
+Choose one route. Follow the illustrated controls by hand, or give Beitlab AI the brief in each lesson and review its proposals. Both routes end with the same checks for bodies, joint motion and saved experiments. To compare methods in class, make a second project and label the copies `Pan–tilt pen — manual` and `Pan–tilt pen — AI`.
 
 | Lesson | What to look for when you finish |
 | --- | --- |
-| [1. Open beitlab CAD](01-start.md) | Two independent projects, the editable timeline, and a prepared drawing brief |
+| [1. Open Beitlab CAD](01-start.md) | One private project, the editable timeline and an optional AI brief |
 | [2. Design the three parts](02-cad.md) | A 64 × 54 mm base, a yoke with a bore through both ears, and a hollow pen holder |
 | [3. Assemble and generate the model](03-assembly-model.md) | A grounded base, pan and tilt hinges, and a generated model that moves at both joints |
 | [4. Edit project files and add two MG90S references](04-files.md) | A measurable edit, its history diff and a named baseline |
@@ -37,11 +39,11 @@ This short example adds a sentence to the pen project's README. The screenshots 
 
    ![Whole file highlights the new sentence about the two servos and shows the Keep and Reject controls.](assets/pan-tilt/current-review-diff.jpg)
 
-3. Select **Apply what I kept**. Look for the saved-change entry in the conversation, then open `README.md` in **Files** to read the saved sentence. For a geometry edit, reopen **CAD** and run the lesson's CAD or Model check as well.
+3. Select **Apply what I kept**. Look for the saved-change entry in the conversation, then open `README.md` in **Files** to read the saved sentence. For a geometry edit, reopen **CAD** and check the saved result in **Parts** or **Built model**.
 
    ![Studio records the accepted change in the pen project's conversation after Apply.](assets/pan-tilt/current-review-saved.jpg)
 
-If Studio opens the credit-options dialog, you can inspect the available purchase options or dismiss it and continue manually. Each later spending attempt checks the allowance again. [Account and credit controls](01-start.md).
+AI requests and follow-up turns use shared credits. If Studio declines a request, choose **Continue manually** and work from the last saved change. [How credits work](guides/getting-started.md#limits).
 
 ## How the pen reaches the paper
 
@@ -82,4 +84,4 @@ The downloadable model and control results are reproducible software exercises. 
 
 ## Credits
 
-beitlab CAD, the editor in Studio's CAD stage, is based on [BetterCad](https://github.com/kevinmcaleer/BetterCad) by Kevin McAleer, an open-source CAD tool that runs in the browser. BetterCad is released under the MIT License. Beitlab modified it for Studio and renamed it beitlab CAD, as the MIT License allows. The original copyright and licence notice ships with the editor.
+Beitlab CAD, the editor in Studio's CAD stage, is based on [BetterCad](https://github.com/kevinmcaleer/BetterCad) by Kevin McAleer, an open-source CAD tool that runs in the browser. BetterCad is released under the MIT License. Beitlab modified it for Studio and renamed it Beitlab CAD, as the MIT License allows. The original copyright and licence notice ships with the editor.

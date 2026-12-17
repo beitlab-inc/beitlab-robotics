@@ -4,7 +4,7 @@ Give each learner the same brief. “Make a two-servo head point a sliding pen a
 
 ## Run two comparable projects
 
-In the **manual** project, learners build the parts in beitlab CAD, assemble the mechanism, create the control source and run the tests. In the **AI-assisted** project they give Beitlab AI the same dimensions and targets, review each proposed edit and run the same checks. Use the manual route whenever a paid allowance is unavailable. Label a typed or discussed prompt as practice until it has actually been sent, reviewed and applied.
+In the **manual** project, learners build the parts in Beitlab CAD, assemble the mechanism, create the control source and run the tests. In the **AI-assisted** project they give Beitlab AI the same dimensions and targets, review each proposed edit and run the same checks. Use the manual route whenever AI credits are unavailable. Label a typed or discussed prompt as practice until it has actually been sent, reviewed and applied.
 
 | Session | What learners do | What to collect |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ In the **manual** project, learners build the parts in beitlab CAD, assemble the
 
 ## Check the work in each project
 
-1. Open the assembly in **Model**. From zero, set pan +10° and watch the yoke and holder turn together. Add tilt +10° and watch the holder rise. Return both to zero. Ask the learner which body stays fixed and which direction the pen points. The same geometry and motion can come from different editable feature sequences in beitlab CAD.
+1. Open the assembly in **CAD → Built model**. From zero, set pan +10° and watch the yoke and holder turn together. Add tilt +10° and watch the holder rise. Return both to zero. Ask the learner which body stays fixed and which direction the pen points. The same geometry and motion can come from different editable feature sequences in Beitlab CAD.
 
    ![The course model shows the combined pan and tilt pose used for the mechanical check.](assets/pan-tilt/bc-model-both.jpg)
 
@@ -52,7 +52,7 @@ In the **manual** project, learners build the parts in beitlab CAD, assemble the
 | Check | Evidence that meets it |
 | --- | --- |
 | Geometry | Three designed solids with the specified dimensions and through bores. Two purchased references belong to the correct moving or fixed bodies. |
-| Articulation | Fixed base → yoke → holder. Pan +Z, ±30°. Tilt −Y, ±20°. Pen points +X at zero in the beitlab CAD world frame. |
+| Articulation | Fixed base → yoke → holder. Pan +Z, ±30°. Tilt −Y, ±20°. Pen points +X at zero in the Beitlab CAD world frame. |
 | Files and interchange | A saved revision and a recoverable baseline. Export/import keeps units and the inspected articulation. |
 | Controller | `[pan, tilt]` in radians, 20°/s reference limits, 50 Hz component updates, explicit assumptions and four criteria per experiment. |
 | Drawing | Matching 25 targets per shape, closed path, correct first point and corner, recorded model response displayed with matching paper distance. |

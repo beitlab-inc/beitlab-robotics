@@ -9,7 +9,7 @@ The pen course uses the same parts, axes and paper for every stage. Open the sta
 | Question | Stage or tool |
 | --- | --- |
 | Does the bore pass through both ears? | Edit or inspect **CAD**, then build the saved design |
-| Does the pen tilt independently of pan? | Build **Model**, then move one joint at a time |
+| Does the pen tilt independently of pan? | Open **CAD → Built model** and move one joint at a time |
 | Does the servo model follow a given target? | Run the named test in **Control**, then inspect **Experiments** |
 | What was different last time? | Compare the saved run inputs, the source in **Files** and the project **History** |
 
@@ -27,13 +27,13 @@ A supported carrier uses its inspection. A custom board configuration uses its a
 
 <h2 id="cad">CAD</h2>
 
-Use **beitlab CAD** to create bodies, change features, and locate joints. Save the timeline, build CAD and use **Show built CAD** to inspect the resulting parts. To change the design again choose **Open CAD editor**. The native saved file is `cad/beitlab-cad.json`. [Build the pen from an empty editor](../02-cad.md) · [Sketch and feature tools](../09-cad-recipes.md).
+Use **Beitlab CAD** to create bodies, change features, and locate joints. Save in **Design** and choose **Build CAD**. Inspect the resulting solids in **Parts**. Return to **Design** to make changes. The native saved file is `cad/beitlab-cad.json`. [Build the pen from an empty editor](../02-cad.md) · [Sketch and feature tools](../09-cad-recipes.md).
 
 ![The three authored solids are visible together in the native CAD editor.](../assets/pan-tilt/current-native-three-solids.jpg)
 
-<h2 id="model">Model</h2>
+<h2 id="model">Built model in CAD</h2>
 
-Generate the robot model, inspect its parent/child tree and frames, then try a positive pan and a positive tilt separately. Return both to zero. An initial pose that looks right can still hide a reversed axis. [Assemble and inspect both joints](../03-assembly-model.md).
+Studio builds the robot model after the parts. Open **CAD → Built model**, inspect the links and frames, then try a positive pan and a positive tilt separately. Return both to zero. An initial pose that looks right can still hide a reversed axis. [Assemble and inspect both joints](../03-assembly-model.md).
 
 <h2 id="analysis">Analysis</h2>
 

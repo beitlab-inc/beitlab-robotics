@@ -1,6 +1,6 @@
 <!--meta
 title: 5. Export the pen, import it again and check what travelled · Beitlab Studio
-description: 5. Export the pen, import it again and check what travelled. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
+description: 5. Export the pen, import it again and check what travelled. Illustrated documentation for the two-MG90S pan–tilt pen in Beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -67,14 +67,14 @@ section: docs
 <p>Follow the round trip with the <strong>inspection copy</strong> from chapter 4 at the 30/38 mm baseline. Each import starts a <strong>new</strong> robot project. The course downloads are available alongside the export steps.</p>
 <h2 id="export-the-three-representations">Export the three representations</h2>
 <ol>
-<li><p>In the outer <strong>CAD</strong> stage choose <strong>Show built CAD → Build CAD</strong>. After the checks finish, open <strong>Options</strong> and choose <strong>Download STEP</strong>. Keep the original native project for future dimension changes. <a href="{{root}}assets/studio-tutorial/downloads/pan-tilt.step">Course STEP assembly</a></p>
+<li><p>Choose <strong>CAD → Parts → Build CAD</strong>. After the checks finish, choose <strong>Download STEP</strong> in the toolbar. Keep the original native project for future dimension changes. <a href="{{root}}assets/studio-tutorial/downloads/pan-tilt.step">Course STEP assembly</a></p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-export-step.jpg" aria-label="Open screenshot: The Download STEP action is available on the completed CAD build."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-export-step.jpg" alt="The Download STEP action is available on the completed CAD build." loading="lazy" decoding="async"></a><figcaption>The Download STEP action is available on the completed CAD build.</figcaption></figure>
 </li>
 <li><p>From the same result choose <strong>Download printable parts (ZIP)</strong>. Open the ZIP in your system's file viewer. You will find <code>base.stl</code>, <code>pan_yoke.stl</code>, <code>pen_holder.stl</code> and a README. The purchased servo cases belong in the complete STEP assembly. <a href="{{root}}assets/studio-tutorial/downloads/pan-tilt-parts.zip">Course printable parts</a></p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-export-parts.jpg" aria-label="Open screenshot: Download printable parts (ZIP) is outlined beside the designed-part results."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-export-parts.jpg" alt="Download printable parts (ZIP) is outlined beside the designed-part results." loading="lazy" decoding="async"></a><figcaption>Download printable parts (ZIP) is outlined beside the designed-part results.</figcaption></figure>
 </li>
-<li><p>In the outer <strong>Model</strong> stage, build the model and choose <strong>Download URDF ZIP</strong>. Keep this ZIP intact for Studio import. Inside it, <code>robot.urdf</code> refers to meshes under <code>meshes/</code>. The README identifies the source build and its check status. <a href="{{root}}assets/studio-tutorial/downloads/pan-tilt-urdf.zip">Course URDF and meshes</a></p>
-<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-export-urdf.jpg" aria-label="Open screenshot: Download URDF ZIP is available in Model after the build."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-export-urdf.jpg" alt="Download URDF ZIP is available in Model after the build." loading="lazy" decoding="async"></a><figcaption>Download URDF ZIP is available in Model after the build.</figcaption></figure>
+<li><p>In <strong>CAD → Built model</strong>, choose <strong>Download URDF ZIP</strong>. Keep this ZIP intact for Studio import. Inside it, <code>robot.urdf</code> refers to meshes under <code>meshes/</code>. The README identifies the source build and its check status. <a href="{{root}}assets/studio-tutorial/downloads/pan-tilt-urdf.zip">Course URDF and meshes</a></p>
+<figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-export-urdf.jpg" aria-label="Open screenshot: Download URDF ZIP is available in the Built model toolbar after the build."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-export-urdf.jpg" alt="Download URDF ZIP is available in the Built model toolbar after the build." loading="lazy" decoding="async"></a><figcaption>Download URDF ZIP is available in the Built model toolbar after the build.</figcaption></figure>
 </li>
 </ol>
 <h2 id="import-the-articulated-robot">Import the articulated robot</h2>
@@ -85,7 +85,7 @@ section: docs
 <li><p>Name it <strong>Pan–tilt pen — URDF copy</strong>. Choose <strong>Fixed base</strong> because the mechanism is attached to a table. Read the rights statement and confirm only when you are entitled to use and change the files. Choose <strong>Create robot</strong>.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-import-create.jpg" aria-label="Open screenshot: URDF creation form showing the independent name, fixed base and source-rights declaration."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-import-create.jpg" alt="URDF creation form showing the independent name, fixed base and source-rights declaration." loading="lazy" decoding="async"></a><figcaption>URDF creation form showing the independent name, fixed base and source-rights declaration.</figcaption></figure>
 </li>
-<li><p>In the new <strong>Model</strong> project open <strong>Options</strong>. Move pan alone, return it to zero, then move tilt and try both together. The yoke carries the holder while panning. Tilt rotates only the holder relative to the yoke. Compare the model with the measurements below.</p>
+<li><p>In the new project, open <strong>CAD → Built model → Options</strong>. Move pan alone, return it to zero, then move tilt and try both together. The yoke carries the holder while panning. Tilt rotates only the holder relative to the yoke. Compare the model with the measurements below.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-import-model.jpg" aria-label="Open screenshot: The reimported robot exposes both joint sliders and a nonzero test pose."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-import-model.jpg" alt="The reimported robot exposes both joint sliders and a nonzero test pose." loading="lazy" decoding="async"></a><figcaption>The reimported robot exposes both joint sliders and a nonzero test pose.</figcaption></figure>
 </li>
 </ol>
@@ -126,7 +126,7 @@ section: docs
 </ol>
 <h2 id="work-with-individual-parts">Work with individual parts</h2>
 <ol>
-<li><p>To study one mesh <strong>inside beitlab CAD</strong>, create a spare empty CAD project. Extract <strong>base.stl</strong> from the printable ZIP. Drag it onto the inner editor canvas and choose <strong>Fit</strong>. The Browser gains a body and the timeline gains an <strong>Import</strong> feature. The source mesh gives you triangles, while the native reference in chapter 4 gives you the dimensioned features.</p>
+<li><p>To study one mesh <strong>inside Beitlab CAD</strong>, create a spare empty CAD project. Extract <strong>base.stl</strong> from the printable ZIP. Drag it onto the inner editor canvas and choose <strong>Fit</strong>. The Browser gains a body and the timeline gains an <strong>Import</strong> feature. The source mesh gives you triangles, while the native reference in chapter 4 gives you the dimensioned features.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-editor-import.jpg" aria-label="Open screenshot: The actual course base STL appears as a body and an Import feature in the editor."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-editor-import.jpg" alt="The actual course base STL appears as a body and an Import feature in the editor." loading="lazy" decoding="async"></a><figcaption>The actual course base STL appears as a body and an Import feature in the editor.</figcaption></figure>
 </li>
 <li><p>To assemble all three files as a <strong>Studio loose-parts project</strong>, start again at <strong>My robots → Import a design</strong>, select <strong>Loose parts</strong> and choose the whole printable ZIP. The importer accepts STEP, STL or OBJ parts. For these STLs check <strong>mm</strong> and read the density used for the mass estimate. Choose <strong>Fixed base</strong>, give the copy a separate name, complete the rights declaration and choose <strong>Create robot</strong>.</p>
@@ -141,7 +141,7 @@ section: docs
 </ol>
 <h2 id="repeat-the-import-review-with-beitlab-ai">Repeat the import review with Beitlab AI</h2>
 <ol>
-<li><p>Repeat the same file import in a separately named project and open <strong>Beitlab AI</strong> in the imported copy. Use the prompt below. Compare the reply with the actual report, source and sliders. If the agent proposes a correction, inspect the diff, keep only verified changes, apply and rebuild <strong>Model</strong>. As the file owner, make the source-rights declaration and joint-confirmation decisions yourself. <a href="{{root}}docs/studio/tutorial/index.html#review-an-ai-proposal">Review an AI proposal</a></p>
+<li><p>Repeat the same file import in a separately named project and open <strong>Beitlab AI</strong> in the imported copy. Use the prompt below. Compare the reply with the actual report, source and sliders. If the agent proposes a correction, inspect the diff, keep only verified changes, apply and rebuild in <strong>CAD → Built model</strong>. As the file owner, make the source-rights declaration and joint-confirmation decisions yourself. <a href="{{root}}docs/studio/tutorial/index.html#review-an-ai-proposal">Review an AI proposal</a></p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-import-brief.jpg" aria-label="Open screenshot: A draft asks the agent to audit the URDF copy's saved joints and mark inferred values."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-import-brief.jpg" alt="A draft asks the agent to audit the URDF copy's saved joints and mark inferred values." loading="lazy" decoding="async"></a><figcaption>A draft asks the agent to audit the URDF copy's saved joints and mark inferred values.</figcaption></figure>
 </li>
 </ol>

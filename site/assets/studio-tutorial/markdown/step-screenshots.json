@@ -27,57 +27,57 @@
     "chapter": "README.md",
     "section": "Review an AI proposal",
     "step": 3,
-    "instruction": "Select **Apply what I kept**. Look for the saved-change entry in the conversation, then open `README.md` in **Files** to read the saved sentence. For a geometry edit, reopen **CAD** and run the lesson's CAD or Model check as well."
+    "instruction": "Select **Apply what I kept**. Look for the saved-change entry in the conversation, then open `README.md` in **Files** to read the saved sentence. For a geometry edit, reopen **CAD** and check the saved result in **Parts** or **Built model**."
   },
   "01-start--open-your-first-project--1": {
     "image": "assets/pan-tilt/current-home.jpg",
     "caption": "My robots with the Build manually button outlined below the idea box.",
-    "sha256": "4519b9b5068d0ea084891d544758617234d7c326edbfd564d76312342227ad62",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
+    "sha256": "440c58c3675b44b76d7154849b5fc270af5633adb5805fd98fc9786e24cdc3d3",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request.",
     "chapter": "01-start.md",
     "section": "Open your first project",
     "step": 1,
-    "instruction": "Sign in to your Studio invitation and open **My robots**. Choose **Build manually**, below the idea box. This begins a project without sending an AI message."
+    "instruction": "[Log in to Studio](https://studio.beitlab.com/studio/) and open **My robots**. If you need an invitation, [follow the account setup steps](guides/getting-started.md#sign-in). Choose **Build manually**, below the idea box. This begins a project without sending an AI message."
   },
   "01-start--open-your-first-project--2": {
     "image": "assets/pan-tilt/current-new-manual.jpg",
-    "caption": "New robot dialog with the manual pen project name and beitlab CAD selected.",
-    "sha256": "5ff06c1196cee85822821f93302c073522b46f0bd3400dcccd3d976f9e4addaf",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
+    "caption": "New robot dialog with the manual pen project name and Beitlab CAD selected.",
+    "sha256": "3139c7138c73cbd02db9006acdd8ab013175e605c1f0ac8455c554668115185e",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request.",
     "chapter": "01-start.md",
     "section": "Open your first project",
     "step": 2,
-    "instruction": "Enter **Pan\u2013tilt pen \u2014 manual** under **Robot name**. Leave **Start from** set to **beitlab CAD** and choose **Create**. Use this project for the parts that you design yourself."
+    "instruction": "Enter **Pan\u2013tilt pen \u2014 manual** under **Robot name**. Leave **Start from** set to **Beitlab CAD** and choose **Create**. Use this project for the parts that you design yourself."
   },
   "01-start--open-your-first-project--3": {
     "image": "assets/pan-tilt/current-empty.jpg",
-    "caption": "Empty beitlab CAD workspace with Sketch outlined and both levels of navigation visible.",
-    "sha256": "18b5fc6e6da1b7f9ef4807f4cb7ff947ef46705642b7d4aa9c1f780254ef27d0",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
+    "caption": "Empty Beitlab CAD workspace with Sketch outlined and both levels of navigation visible.",
+    "sha256": "fa8c733121c48fe0350ac02a3870d220bde6a9e10d390598693dce915a0747ce",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request.",
     "chapter": "01-start.md",
     "section": "Open your first project",
     "step": 3,
-    "instruction": "Find **Sketch** and **Extrude** above the grid and the timeline below it. The surrounding Studio stage is **CAD**. Inside the editor, **Model** is the toolset for making solids. The outer Studio **Model** stage builds the robot description and exposes its joints."
+    "instruction": "Find **Sketch** and **Extrude** above the grid and the timeline below it. You\u2019re in **CAD \u2192 Design**. The editor\u2019s **Model** ribbon contains the tools for making solids. After a build, stay in **CAD** and choose **Parts** to inspect solids or **Built model** to move the joints."
   },
   "01-start--start-the-assisted-copy--1": {
     "image": "assets/pan-tilt/current-new-assisted.jpg",
     "caption": "The second New robot dialog names the separate AI practice project.",
-    "sha256": "a8cded24ba0f15a29e6adba8a5f804a9784e0cc61b6c3989f6173c446f5848ba",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
+    "sha256": "4973ed80342be8a30bd4acf4b136ffe36bdab70e83dc545b21390a611aee8692",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request.",
     "chapter": "01-start.md",
     "section": "Start the assisted copy",
     "step": 1,
-    "instruction": "Return to **My robots**, choose **Build manually** again and create **Pan\u2013tilt pen \u2014 AI** with the same **beitlab CAD** starting point. This gives you two independent project histories and the same empty workspace in each."
+    "instruction": "If you\u2019re comparing both methods, return to **My robots**, choose **Build manually** and create **Pan\u2013tilt pen \u2014 AI** with **Beitlab CAD** selected. Otherwise, stay in your project."
   },
   "01-start--start-the-assisted-copy--2": {
     "image": "assets/pan-tilt/current-brief.jpg",
     "caption": "The Beitlab AI panel contains a draft about the fixed base, yoke and holder.",
-    "sha256": "18cf594a80b64e3e874b6f2b807a99d70d7150402e368b6f8a960c57b1cc1ff5",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34. The input was enlarged as its resize handle allows, so the whole brief shows.",
+    "sha256": "12dd8a71ec80221efa81a720c9c77e919114d92b25ea0c7d4df274595e2cf380",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request.",
     "chapter": "01-start.md",
     "section": "Start the assisted copy",
     "step": 2,
-    "instruction": "In the AI copy, open **Beitlab AI**. Enter the brief below. Read the project name and the draft before choosing **Send**. Use **Learn** for guided explanations or **Build for me** when you want to inspect a proposed edit. The screenshot shows the unsent draft."
+    "instruction": "Open **Beitlab AI** in the project toolbar. Enter the brief below. Read the project name and the draft before choosing **Send**. Use **Learn** for guided explanations or **Build for me** when you want to inspect a proposed edit. The screenshot shows the unsent draft."
   },
   "01-start--try-orbit-pan-and-zoom-on-a-visible-model--1": {
     "image": "assets/pan-tilt/current-camera-fit.jpg",
@@ -87,7 +87,7 @@
     "chapter": "01-start.md",
     "section": "Try orbit, pan and zoom on a visible model",
     "step": 1,
-    "instruction": "In the **beitlab CAD** editor, finish any open sketch, close the outer chat or Options panel if it covers the model, and choose **Fit**. Look for the flanges of the yoke and the circular end of the pen sleeve. Use these landmarks to see what the camera does."
+    "instruction": "In the **Beitlab CAD** editor, finish any open sketch, close the outer chat or Options panel if it covers the model, and choose **Fit**. Look for the flanges of the yoke and the circular end of the pen sleeve. Use these landmarks to see what the camera does."
   },
   "01-start--try-orbit-pan-and-zoom-on-a-visible-model--2": {
     "image": "assets/pan-tilt/current-camera-orbit.jpg",
@@ -122,8 +122,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--1": {
     "image": "assets/pan-tilt/current-native-library.jpg",
     "caption": "Library shows the Box and Cylinder commands used to construct the pen head.",
-    "sha256": "15030f35214c65343f61f067a93f3d592dde6cfe986729c007ae8891e886f932",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
+    "sha256": "8ba82712c08c3db30cc520b5fee8600d954854a53efd6aeedc9d98a509d8fd6e",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 1,
@@ -132,8 +132,8 @@
   "02-cad--build-by-hand-from-an-empty-editor--2": {
     "image": "assets/pan-tilt/current-native-base.jpg",
     "caption": "The selected base plate has a width of 64, a depth of 54 and a height of 4 mm.",
-    "sha256": "12b5538d9c3d0fa799b303948e332bd648ec5208ac5f734654dfa4fcb6f8e0fa",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34; orange outline identifies the relevant control.",
+    "sha256": "e6fb00cba81b1276222c407b51b691bc4501be965f12b3ef290f5cf82e4c1f75",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request.",
     "chapter": "02-cad.md",
     "section": "Build by hand from an empty editor",
     "step": 2,
@@ -262,12 +262,12 @@
   "02-cad--build-the-same-solids-with-beitlab-ai--1": {
     "image": "assets/pan-tilt/current-native-ai-solids.jpg",
     "caption": "The assisted project has the complete pan\u2013tilt brief, with all eight dimensioned steps, staged in its chat input.",
-    "sha256": "8e4e3d4e426108ecaf3e9ee160cf3af23ef0161c43c172e30c3e180cc4a2d0d1",
-    "capture": "Actual Studio Chromium browser, empty assisted beitlab CAD project; orange outline identifies the relevant control. Brief copied from 02-cad.md and staged in the real input, without sending a paid model request; the input was enlarged as its resize handle allows; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
+    "sha256": "98b07dcdbb8fb4eee8ac01aaab6b95a1af836db2c9130abd663b8bf8279d3fc0",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. No paid AI request.",
     "chapter": "02-cad.md",
     "section": "Build the same solids with Beitlab AI",
     "step": 1,
-    "instruction": "Open your **separate, empty assisted project**. Open the Studio assistant and paste the whole brief below, list included. The list repeats the eight rows of the dimensions table as sketch-and-extrude steps, so Beitlab AI has every size and position it needs. The agent's CAD tool can create dimensioned sketches and extrusions. This gives you editable profiles and the same solid geometry as the Library and Combine procedure."
+    "instruction": "Open **Beitlab AI \u2192 Build for me**. Paste the brief below, including the dimensions. If you already have a base, keep it and check that the proposal adds only the yoke and holder. Review any changes to the [requirements](guides/getting-started.md#chat) before starting the new parts."
   },
   "02-cad--build-the-same-solids-with-beitlab-ai--2": {
     "image": "assets/pan-tilt/current-review-proposal.jpg",
@@ -277,7 +277,7 @@
     "chapter": "02-cad.md",
     "section": "Build the same solids with Beitlab AI",
     "step": 2,
-    "instruction": "Send the brief when you want to use AI credits. Open its proposed `cad/beitlab-cad.json`, read the summary and inspect the file changes. Check each target, plane, origin and distance against the table. A sketch on XZ at world Y +18 uses plane offset **\u221218**, since the XZ normal points towards \u2212Y. If a cut misses a solid or the pen bore stops short, ask for a correction. Choose **Apply what I kept** once the proposal matches, reopen CAD, and perform the three-body check above. The screenshot shows a scripted README proposal using the same review controls. In this exercise, inspect your proposed `cad/beitlab-cad.json`."
+    "instruction": "Send the brief when you want to use AI credits. When the CAD proposal is ready, open `cad/beitlab-cad.json`, read the summary and inspect the file changes. Check each target, plane, origin and distance against the table. A sketch on XZ at world Y +18 uses plane offset **\u221218**, since the XZ normal points towards \u2212Y. If a cut misses a solid or the pen bore stops short, ask for a correction. Choose **Apply what I kept** once the proposal matches, reopen CAD, and perform the three-body check above. The screenshot shows a scripted README proposal using the same review controls. In this exercise, inspect your proposed `cad/beitlab-cad.json`."
   },
   "03-assembly-model--join-the-bodies-by-hand--1": {
     "image": "assets/pan-tilt/current-native-joint-pan.jpg",
@@ -332,28 +332,28 @@
   "03-assembly-model--build-the-model-and-test-the-pen-direction--1": {
     "image": "assets/pan-tilt/current-native-cad-result.jpg",
     "caption": "Studio\u2019s completed CAD build shows the three-body manual design and its check status.",
-    "sha256": "b816a54b73145af25e526d746304e9c6a913a538575a135a53405feb492aba9c",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "e766406e4de71cb77da1ce93913121d8abcb65e540c70a13ab9d888438f4f4d0",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint.",
     "chapter": "03-assembly-model.md",
     "section": "Build the model and test the pen direction",
     "step": 1,
-    "instruction": "Choose **Show built CAD**, open **Options** if it is collapsed and select **Build CAD**. Wait for the saved build to finish. Read its checks and inspect the three designed solids. The base is 64 \u00d7 54 \u00d7 4 mm, giving **13,824 mm\u00b3**. Expect approximately **8,321 mm\u00b3** for the bored yoke and **6,792 mm\u00b3** for the bored holder. The two bore cylinders are tools consumed by the cuts."
+    "instruction": "In **CAD**, choose **Parts \u2192 Build CAD**. Wait for the parts and robot model to finish building. Read its checks and inspect the three designed solids. The base is 64 \u00d7 54 \u00d7 4 mm, giving **13,824 mm\u00b3**. Expect approximately **8,321 mm\u00b3** for the bored yoke and **6,792 mm\u00b3** for the bored holder. The two bore cylinders are tools consumed by the cuts."
   },
   "03-assembly-model--build-the-model-and-test-the-pen-direction--2": {
     "image": "assets/pan-tilt/current-native-model.jpg",
-    "caption": "The built three-link Model exposes the pan and tilt joints.",
-    "sha256": "25793cef4a3adf48d86f2e2e0835fe8538a12978f6311c40b823b2218a134d36",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "caption": "The built three-link model exposes the pan and tilt joints.",
+    "sha256": "14de31c98f78f68bce60465b89df21fad90794c6721eb4d9c91bd192305d20bc",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint.",
     "chapter": "03-assembly-model.md",
     "section": "Build the model and test the pen direction",
     "step": 2,
-    "instruction": "Open **Model**, then choose **Build model**. Find two independent joint sliders in **Options** and check the chain **base \u2192 pan_yoke \u2192 pen_holder**. A passive-joint warning is expected at this stage. The sliders articulate a model before motor drivers or a controller have been added."
+    "instruction": "Choose **Built model** in the same **CAD** tab. Find two sliders under **Options \u2192 Passive joints** and check the chain **base \u2192 pan_yoke \u2192 pen_holder**. The course model uses placeholder actuator limits. Read the warnings before interpreting any results. The sliders articulate a model before motor drivers or a controller have been added."
   },
   "03-assembly-model--build-the-model-and-test-the-pen-direction--3": {
     "image": "assets/pan-tilt/current-native-model-pan.jpg",
     "caption": "With pan at +10 degrees, the yoke and holder turn as one assembly.",
-    "sha256": "412fd924a5506e7322dc1fb89658b1c99e1e1c9b55335246a4efda732a177504",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "6ad16d31cd49189337778d608dc5420d5b92bf1cbf8244ed0678af87a106f928",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint.",
     "chapter": "03-assembly-model.md",
     "section": "Build the model and test the pen direction",
     "step": 3,
@@ -362,8 +362,8 @@
   "03-assembly-model--build-the-model-and-test-the-pen-direction--4": {
     "image": "assets/pan-tilt/current-native-model-both.jpg",
     "caption": "Both joint sliders are at +10 degrees and the sleeve has elevated relative to the ears.",
-    "sha256": "c0c08a3b3231e51106c0c2739807c1116719ebaf3bb8febd5137f1824b35d4e4",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "aa9412a358e1ac2fa8aebbc455340f2b701a25dc28f1fc94dd4650920543e719",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint.",
     "chapter": "03-assembly-model.md",
     "section": "Build the model and test the pen direction",
     "step": 4,
@@ -372,8 +372,8 @@
   "03-assembly-model--build-the-model-and-test-the-pen-direction--5": {
     "image": "assets/pan-tilt/current-native-model-zero.jpg",
     "caption": "Returning both sliders to zero restores the horizontal home pose.",
-    "sha256": "485f15d63dc501e0fbd0eee820f196bfa25e7eaef3cfde6a5c18fac63ffd2bb7",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "sha256": "fbad1a9a97245f70acfd65bbafcd8aefff2d88f4186fb6409fb1267e306d3e0a",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint.",
     "chapter": "03-assembly-model.md",
     "section": "Build the model and test the pen direction",
     "step": 5,
@@ -381,9 +381,9 @@
   },
   "03-assembly-model--build-the-model-and-test-the-pen-direction--6": {
     "image": "assets/pan-tilt/current-native-model-guard.jpg",
-    "caption": "The collision control sits beside the Model pose settings.",
-    "sha256": "6193d4a0a6f2433625e1d1c58f586cf7e5cb0ff79f4336112e43d45120666e4c",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "caption": "Stop at collisions is in Options above the joint sliders.",
+    "sha256": "c7390700a7bfd84f3cf0e6c65c8d5ce8f8b89a0176984386299c34d6833f7669",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint.",
     "chapter": "03-assembly-model.md",
     "section": "Build the model and test the pen direction",
     "step": 6,
@@ -391,9 +391,9 @@
   },
   "03-assembly-model--build-the-model-and-test-the-pen-direction--7": {
     "image": "assets/pan-tilt/current-native-urdf.jpg",
-    "caption": "The Model export control downloads the verified CAD-derived URDF and meshes.",
-    "sha256": "ff4f9516d3da55ce1629dde519d6248ae0ec1ffe6eb0391d4f90bbe03bb2961b",
-    "capture": "Actual Studio Chromium browser on the local production beitlab CAD build cb476885c62251cdef9e2968bfbbb725b893e8ba; orange outline identifies the relevant control.",
+    "caption": "Download URDF ZIP is in the Built model toolbar.",
+    "sha256": "236de3f411a2bf0bfc7b2de374c2aa5a148988be10f6a8ff3232918e961b6972",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course manual-mechanism checkpoint.",
     "chapter": "03-assembly-model.md",
     "section": "Build the model and test the pen direction",
     "step": 7,
@@ -417,17 +417,17 @@
     "chapter": "03-assembly-model.md",
     "section": "Repeat with Beitlab AI",
     "step": 2,
-    "instruction": "Open the proposed file in **Review**. Read `child` and `parent` together with their corresponding component names. Check that pan's parent is null (Base) and tilt's parent is the yoke's component ID. Keep the intended changes and choose **Apply what I kept**. Rebuild CAD and Model from the saved revision and repeat the same zero, pan-only and combined poses above. The screenshot shows a scripted README proposal using the same diff controls. Here, review your proposed `cad/beitlab-cad.json`."
+    "instruction": "Open the proposed file in **Review**. Read `child` and `parent` together with their corresponding component names. Check that pan's parent is null (Base) and tilt's parent is the yoke's component ID. Keep the intended changes and choose **Apply what I kept**. [Build the saved design and test all three poses](#build-the-model-and-test-the-pen-direction). The screenshot shows a scripted README proposal using the same diff controls. Here, review your proposed `cad/beitlab-cad.json`."
   },
   "04-files--open-the-reference-and-inspect-the-purchased-parts--1": {
     "image": "assets/pan-tilt/current-new-viewer.jpg",
-    "caption": "The start form identifies the inspection copy and native beitlab CAD starting point.",
+    "caption": "The start form identifies the inspection copy and native Beitlab CAD starting point.",
     "sha256": "726ebaf4514a3b810441be735f79f19dacea9c96412c268df1665ad0d91d9578",
     "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "04-files.md",
     "section": "Open the reference and inspect the purchased parts",
     "step": 1,
-    "instruction": "From **My robots \u2192 Build manually**, create **Pan\u2013tilt pen \u2014 inspection copy** with **beitlab CAD** selected. For the assisted repeat, create another copy named **Pan\u2013tilt pen \u2014 AI inspection**. Use these copies for the remainder of this chapter."
+    "instruction": "From **My robots \u2192 Build manually**, create **Pan\u2013tilt pen \u2014 inspection copy** with **Beitlab CAD** selected. For the assisted repeat, create another copy named **Pan\u2013tilt pen \u2014 AI inspection**. Use these copies for the remainder of this chapter."
   },
   "04-files--open-the-reference-and-inspect-the-purchased-parts--2": {
     "image": "assets/pan-tilt/current-checkpoint.jpg",
@@ -437,11 +437,11 @@
     "chapter": "04-files.md",
     "section": "Open the reference and inspect the purchased parts",
     "step": 2,
-    "instruction": "Open the downloadable reference below and copy the **entire JSON document**. In the inspection copy, choose **All tools \u2192 Files** if Files is outside the stage row. Open **Options** to see the file tree, select `cad/beitlab-cad.json`, click the text editor, select all its text and paste. Enter **Add purchased pan and tilt MG90S references** in **Change note** and choose **Save (commit)**. Wait for **Saved as commit**. Only this inspection copy's CAD file is replaced. [Download the five-body reference](downloads/beitlab-cad/with-servos.json)"
+    "instruction": "In this new project, save the empty design first if `cad/beitlab-cad.json` is missing. Open the downloadable reference below and copy the **entire JSON document**. In the inspection copy, choose **All tools \u2192 Files** if Files is outside the stage row. Open **Options** to see the file tree, select `cad/beitlab-cad.json`, click the text editor, select all its text and paste. Enter **Add purchased pan and tilt MG90S references** in **Change note** and choose **Save (commit)**. Wait for **Saved as commit**. Only this inspection copy's CAD file is replaced. [Download the five-body reference](downloads/beitlab-cad/with-servos.json)"
   },
   "04-files--open-the-reference-and-inspect-the-purchased-parts--3": {
     "image": "assets/pan-tilt/current-servos.jpg",
-    "caption": "The five-body model in beitlab CAD shows both purchased servo cases around the designed parts.",
+    "caption": "The five-body model in Beitlab CAD shows both purchased servo cases around the designed parts.",
     "sha256": "a45ee2ad0c2292e00ba2eded037fb85e259fda260eaecc6d006f6322a40195cd",
     "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present; beitlab CAD build 04b647b831c71ae6e13250d11eeb96f5decdfd34.",
     "chapter": "04-files.md",
@@ -462,22 +462,22 @@
   "04-files--open-the-reference-and-inspect-the-purchased-parts--5": {
     "image": "assets/pan-tilt/current-built-cad.jpg",
     "caption": "The built result for the saved inspection model and the CAD check status are visible.",
-    "sha256": "266125e4eda17b23939d37909c06c151580c45dcc4f8d01d5d9d9c45e2c7e128",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "ce97227062a20e47af54a9e16f3b717d48db30cedfabf12bce5f0d5f60b60cb9",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course with-servos checkpoint.",
     "chapter": "04-files.md",
     "section": "Open the reference and inspect the purchased parts",
     "step": 5,
-    "instruction": "Choose **Show built CAD**, then **Build CAD**. When the run finishes, inspect **Options** for the designed and purchased parts. The complete reference should resolve to **three printable bodies and two purchased servo references**. The CAD check reads the source that you saved."
+    "instruction": "Choose **CAD \u2192 Parts \u2192 Build CAD**. When the run finishes, inspect **Options** for the designed and purchased parts. The complete reference should resolve to **three printable bodies and two purchased servo references**. The CAD check reads the source that you saved."
   },
   "04-files--open-the-reference-and-inspect-the-purchased-parts--6": {
     "image": "assets/pan-tilt/current-ownership.jpg",
     "caption": "Both joint controls and the five-body assembly at a positive pan and tilt pose.",
-    "sha256": "2ecadeb4fe02ab338d6a2a612ca2ab95b8914a9e2c83106417c2ac45a44407d4",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "sha256": "0be6b812add78a105cd1d596fa27e4d521e376a35c3c224a8ff4f9c434d74ae7",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course with-servos checkpoint.",
     "chapter": "04-files.md",
     "section": "Open the reference and inspect the purchased parts",
     "step": 6,
-    "instruction": "Open the outer **Model** stage and choose **Build model**. In **Options**, set **pan** and **tilt** to approximately **+10\u00b0**. The base and its servo case stay still, the yoke carries the other case, and the sleeve changes elevation. Restore both sliders to zero before comparing another build."
+    "instruction": "Choose **CAD \u2192 Built model**. In **Options \u2192 Passive joints**, set **pan** and **tilt** to approximately **+10\u00b0**. The base and its servo case stay still, the yoke carries the other case, and the sleeve changes elevation. Restore both sliders to zero before comparing another build. The five-body reference flags both hinges as proposed. Check their parent, child, axis and limits against [lesson 3](03-assembly-model.md#place-the-two-hinge-frames)."
   },
   "04-files--save-a-file-and-read-its-history--1": {
     "image": "assets/pan-tilt/current-edit-readme.jpg",
@@ -527,7 +527,7 @@
     "chapter": "04-files.md",
     "section": "Revise the sleeve and keep its bore open",
     "step": 3,
-    "instruction": "In **History**, select the latest **CAD: edit the beitlab CAD model** entry. Read the changed distances in `cad/beitlab-cad.json`. Open older entries if you saved after each extrusion. The CAD timeline records how the geometry is constructed. History records what you saved and when."
+    "instruction": "In **History**, select the latest saved CAD edit. Read the changed distances in `cad/beitlab-cad.json`. Open older entries if you saved after each extrusion. The CAD timeline records how the geometry is constructed. History records what you saved and when."
   },
   "04-files--revise-the-sleeve-and-keep-its-bore-open--4": {
     "image": "assets/pan-tilt/current-saved-version.jpg",
@@ -537,7 +537,7 @@
     "chapter": "04-files.md",
     "section": "Revise the sleeve and keep its bore open",
     "step": 4,
-    "instruction": "Return the two distances to **30 mm** and **38 mm** in the editor, save, then rebuild **CAD** and **Model**. Open **Versions \u2192 Options**, name the checkpoint **Five-body pen baseline**, enter a short note and choose **Make version**. The new entry identifies a revision you can cite alongside a later experiment."
+    "instruction": "Return the two distances to **30 mm** and **38 mm** in the editor, save, then choose **Build CAD** and check **Built model**. Open **Versions \u2192 Options**, name the checkpoint **Five-body pen baseline**, enter a short note and choose **Make version**. The new entry identifies a revision you can cite alongside a later experiment."
   },
   "04-files--repeat-the-same-edits-with-beitlab-ai--1": {
     "image": "assets/pan-tilt/current-review-diff.jpg",
@@ -567,7 +567,7 @@
     "chapter": "05-import.md",
     "section": "Export the three representations",
     "step": 1,
-    "instruction": "In the outer **CAD** stage choose **Show built CAD \u2192 Build CAD**. After the checks finish, open **Options** and choose **Download STEP**. Keep the original native project for future dimension changes. [Course STEP assembly](downloads/pan-tilt.step)"
+    "instruction": "Choose **CAD \u2192 Parts \u2192 Build CAD**. After the checks finish, choose **Download STEP** in the toolbar. Keep the original native project for future dimension changes. [Course STEP assembly](downloads/pan-tilt.step)"
   },
   "05-import--export-the-three-representations--2": {
     "image": "assets/pan-tilt/current-export-parts.jpg",
@@ -581,13 +581,13 @@
   },
   "05-import--export-the-three-representations--3": {
     "image": "assets/pan-tilt/current-export-urdf.jpg",
-    "caption": "Download URDF ZIP is available in Model after the build.",
-    "sha256": "ab637fd321395337b61f2a71759be6473746dfaf5247b9d616febfe490726d32",
-    "capture": "Actual local Studio in Chromium with isolated learner-owned projects. Orange outlines identify controls where present.",
+    "caption": "Download URDF ZIP is available in the Built model toolbar after the build.",
+    "sha256": "3f35e69602dab64b578ec9ac155d386917ab8b8e057cb732d69d6e06b350f83d",
+    "capture": "Local Studio in Chromium, simulated services, 2026-12-17. Current SDK build of the course with-servos checkpoint.",
     "chapter": "05-import.md",
     "section": "Export the three representations",
     "step": 3,
-    "instruction": "In the outer **Model** stage, build the model and choose **Download URDF ZIP**. Keep this ZIP intact for Studio import. Inside it, `robot.urdf` refers to meshes under `meshes/`. The README identifies the source build and its check status. [Course URDF and meshes](downloads/pan-tilt-urdf.zip)"
+    "instruction": "In **CAD \u2192 Built model**, choose **Download URDF ZIP**. Keep this ZIP intact for Studio import. Inside it, `robot.urdf` refers to meshes under `meshes/`. The README identifies the source build and its check status. [Course URDF and meshes](downloads/pan-tilt-urdf.zip)"
   },
   "05-import--import-the-articulated-robot--1": {
     "image": "assets/pan-tilt/current-import-urdf.jpg",
@@ -617,7 +617,7 @@
     "chapter": "05-import.md",
     "section": "Import the articulated robot",
     "step": 3,
-    "instruction": "In the new **Model** project open **Options**. Move pan alone, return it to zero, then move tilt and try both together. The yoke carries the holder while panning. Tilt rotates only the holder relative to the yoke. Compare the model with the measurements below."
+    "instruction": "In the new project, open **CAD \u2192 Built model \u2192 Options**. Move pan alone, return it to zero, then move tilt and try both together. The yoke carries the holder while panning. Tilt rotates only the holder relative to the yoke. Compare the model with the measurements below."
   },
   "05-import--import-the-step-assembly--1": {
     "image": "assets/pan-tilt/current-import-step.jpg",
@@ -647,7 +647,7 @@
     "chapter": "05-import.md",
     "section": "Work with individual parts",
     "step": 1,
-    "instruction": "To study one mesh **inside beitlab CAD**, create a spare empty CAD project. Extract **base.stl** from the printable ZIP. Drag it onto the inner editor canvas and choose **Fit**. The Browser gains a body and the timeline gains an **Import** feature. The source mesh gives you triangles, while the native reference in chapter 4 gives you the dimensioned features."
+    "instruction": "To study one mesh **inside Beitlab CAD**, create a spare empty CAD project. Extract **base.stl** from the printable ZIP. Drag it onto the inner editor canvas and choose **Fit**. The Browser gains a body and the timeline gains an **Import** feature. The source mesh gives you triangles, while the native reference in chapter 4 gives you the dimensioned features."
   },
   "05-import--work-with-individual-parts--2": {
     "image": "assets/pan-tilt/current-import-loose.jpg",
@@ -687,7 +687,7 @@
     "chapter": "05-import.md",
     "section": "Repeat the import review with Beitlab AI",
     "step": 1,
-    "instruction": "Repeat the same file import in a separately named project and open **Beitlab AI** in the imported copy. Use the prompt below. Compare the reply with the actual report, source and sliders. If the agent proposes a correction, inspect the diff, keep only verified changes, apply and rebuild **Model**. As the file owner, make the source-rights declaration and joint-confirmation decisions yourself. [Review an AI proposal](README.md#review-an-ai-proposal)"
+    "instruction": "Repeat the same file import in a separately named project and open **Beitlab AI** in the imported copy. Use the prompt below. Compare the reply with the actual report, source and sliders. If the agent proposes a correction, inspect the diff, keep only verified changes, apply and rebuild in **CAD \u2192 Built model**. As the file owner, make the source-rights declaration and joint-confirmation decisions yourself. [Review an AI proposal](README.md#review-an-ai-proposal)"
   },
   "06-control--build-the-function-manually--1": {
     "image": "assets/pan-tilt/current-control-source.jpg",
@@ -727,7 +727,7 @@
     "chapter": "06-control.md",
     "section": "Build the function manually",
     "step": 4,
-    "instruction": "Find `pan_axis` and `tilt_axis` under `resources`. Both accept `position`. Convert the ranges to degrees and compare them with Model. Pan runs from \u221230\u00b0 to +30\u00b0, tilt from \u221220\u00b0 to +20\u00b0. The blank joint bindings keep this experiment independent of the project's passive CAD hinges."
+    "instruction": "Find `pan_axis` and `tilt_axis` under `resources`. Both accept `position`. Convert the ranges to degrees and compare them with the joint ranges in **Built model**. Pan runs from \u221230\u00b0 to +30\u00b0, tilt from \u221220\u00b0 to +20\u00b0. The blank joint bindings keep this experiment independent of the project's passive CAD hinges."
   },
   "06-control--build-the-function-manually--5": {
     "image": "assets/pan-tilt/current-control-model.jpg",
@@ -771,13 +771,13 @@
   },
   "06-control--repeat-with-beitlab-ai--1": {
     "image": "assets/pan-tilt/current-ai-control.jpg",
-    "caption": "The control brief is typed in the Studio project chat. Sending it uses the account\u2019s AI allowance.",
+    "caption": "The control brief is typed in the Studio project chat. Sending it uses shared credits.",
     "sha256": "daf909204b5529bf7f1930d1ec322ae95101815b7f7af4ed1f02a43cb6546780",
     "capture": "actual Studio browser; orange outline marks the control",
     "chapter": "06-control.md",
     "section": "Repeat with Beitlab AI",
     "step": 1,
-    "instruction": "Open your second pen project. Use **Files \u2192 New file** to save the same downloaded YAML as `docs/pen-control-reference.yaml`. This gives the agent the complete source inside your project. Enter the prompt below in project chat. When it proposes changes, open the proposed file, compare the full version with the reference, keep the intended change and select **Apply what I kept**. Open **Move the pen \u2192 Tests** and perform the same step test."
+    "instruction": "Open your assisted pen project. Use **Files \u2192 New file** to save the same downloaded YAML as `docs/pen-control-reference.yaml`. This gives the agent the complete source inside your project. Enter the prompt below in project chat. When it proposes changes, open the proposed file, compare the full version with the reference, keep the intended change and select **Apply what I kept**. Open **Move the pen \u2192 Tests** and perform the same step test."
   },
   "07-experiments--read-the-baseline--1": {
     "image": "assets/pan-tilt/current-experiments-list.jpg",
@@ -977,7 +977,7 @@
     "chapter": "08-analysis-simulation.md",
     "section": "Inspect the robot behind those commands",
     "step": 1,
-    "instruction": "From the built **Model**, open **Analysis \u2192 Build analysis**. Read the individual checks. The fixed-base reference with two purchased servo envelopes produced seven **N/A** checks. For example, it has no declared actuator torque limit for the recovery check. A displayed **PASS** for the analysis job cannot supply a missing torque measurement."
+    "instruction": "After checking **CAD \u2192 Built model**, open **Analysis \u2192 Build analysis**. Read the individual checks. The fixed-base reference with two purchased servo envelopes produced seven **N/A** checks. For example, it has no declared actuator torque limit for the recovery check. A displayed **PASS** for the analysis job cannot supply a missing torque measurement."
   },
   "08-analysis-simulation--inspect-the-robot-behind-those-commands--2": {
     "image": "assets/pan-tilt/current-sim-preview.jpg",
@@ -1097,7 +1097,7 @@
     "chapter": "11-hardware.md",
     "section": "Document the physical setup in Studio",
     "step": 2,
-    "instruction": "Open **Electronics \u2192 Build electronics**. Read the first actionable check and its source path. In a fresh beitlab CAD project with only the course files, the build reports that `electronics/brain.yaml` lacks a required controller node. A real board profile and two supported channels must be selected for the physical build. The two MG90S bodies in CAD describe their position and size."
+    "instruction": "Open **Electronics \u2192 Build electronics**. Read the first actionable check and its source path. In a fresh Beitlab CAD project with only the course files, the build reports that `electronics/brain.yaml` lacks a required controller node. A real board profile and two supported channels must be selected for the physical build. The two MG90S bodies in CAD describe their position and size."
   },
   "11-hardware--document-the-physical-setup-in-studio--3": {
     "image": "assets/pan-tilt/bc-library.jpg",
@@ -1177,7 +1177,7 @@
     "chapter": "12-teaching.md",
     "section": "Check the work in each project",
     "step": 1,
-    "instruction": "Open the assembly in **Model**. From zero, set pan +10\u00b0 and watch the yoke and holder turn together. Add tilt +10\u00b0 and watch the holder rise. Return both to zero. Ask the learner which body stays fixed and which direction the pen points. The same geometry and motion can come from different editable feature sequences in beitlab CAD."
+    "instruction": "Open the assembly in **CAD \u2192 Built model**. From zero, set pan +10\u00b0 and watch the yoke and holder turn together. Add tilt +10\u00b0 and watch the holder rise. Return both to zero. Ask the learner which body stays fixed and which direction the pen points. The same geometry and motion can come from different editable feature sequences in Beitlab CAD."
   },
   "12-teaching--check-the-work-in-each-project--2": {
     "image": "assets/pan-tilt/bc-history.jpg",

@@ -8,9 +8,9 @@ Suppose you enlarge the bore in a pen holder. The editable CAD changes first. Bu
 
 | Place | What it contains |
 | --- | --- |
-| beitlab CAD | The editable feature timeline, component relationships and joint definitions |
+| Beitlab CAD | The editable feature timeline, component relationships and joint definitions |
 | CAD build | Built geometry, part checks and exportable solids for a saved revision |
-| Model | Generated robot links, frames, joint limits and model checks |
+| CAD → Built model | Generated robot links, frames, joint limits and model checks |
 | Control and Experiments | The controller definition, test inputs, criteria, saved samples and comparisons |
 | Files, History and Versions | Sources, individual changes and named project revisions |
 
@@ -22,7 +22,7 @@ The Studio browser stores a save in your private project. For native CAD the sou
 
 <h2 id="pipeline">What a build proves</h2>
 
-After saving, build the stage that consumes the change. Inspect its result and the revision it used. A green CAD result establishes that the parts built. Move each joint in **Model** to check its axis and parent. A saved controller step test adds evidence about the specified response. These are separate observations. [Assemble and generate a model](../03-assembly-model.md) · [Compare experiments](../07-experiments.md).
+After saving, build the stage that consumes the change. Inspect its result and the revision it used. A green CAD result establishes that the parts built. Move each joint in **CAD → Built model** to check its axis and parent. A saved controller step test adds evidence about the specified response. These are separate observations. [Assemble and generate a model](../03-assembly-model.md) · [Compare experiments](../07-experiments.md).
 
 <h2 id="contract">Inputs and outputs of a controller</h2>
 

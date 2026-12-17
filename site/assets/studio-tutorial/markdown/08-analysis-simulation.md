@@ -4,7 +4,7 @@ Take a sheet of upright paper and mark a point 10 mm to the right of its centre.
 
 ## Locate the page relative to the pen
 
-In the home pose of the beitlab CAD model, the pen sleeve points along +X. Its tilt axis crosses the vertical pan axis at **O = (0, 0, 61) mm**. Measure the paper distance **D from O** along +X. At D = 100 mm, the paper centre is at world (100, 0, 61) mm. On the sheet, U runs toward world +Y and V runs upward toward +Z. Mark the positive directions as seen from the mechanism to avoid mirroring the drawing when viewing the back of the sheet.
+In the home pose of the Beitlab CAD model, the pen sleeve points along +X. Its tilt axis crosses the vertical pan axis at **O = (0, 0, 61) mm**. Measure the paper distance **D from O** along +X. At D = 100 mm, the paper centre is at world (100, 0, 61) mm. On the sheet, U runs toward world +Y and V runs upward toward +Z. Mark the positive directions as seen from the mechanism to avoid mirroring the drawing when viewing the back of the sheet.
 
 ![Side view of the guided sliding pen, the intersecting axes and the upright paper plane.](assets/pan-tilt/pen-plane.svg)
 
@@ -68,7 +68,7 @@ Both shapes contain 25 targets including the repeated closing point. The circle 
 
 ## Inspect the robot behind those commands
 
-1. From the built **Model**, open **Analysis → Build analysis**. Read the individual checks. The fixed-base reference with two purchased servo envelopes produced seven **N/A** checks. For example, it has no declared actuator torque limit for the recovery check. A displayed **PASS** for the analysis job cannot supply a missing torque measurement.
+1. After checking **CAD → Built model**, open **Analysis → Build analysis**. Read the individual checks. The fixed-base reference with two purchased servo envelopes produced seven **N/A** checks. For example, it has no declared actuator torque limit for the recovery check. A displayed **PASS** for the analysis job cannot supply a missing torque measurement.
 
    ![The actual fixed-base pen analysis identifies the inapplicable checks and why they were skipped.](assets/pan-tilt/current-analysis.jpg)
 

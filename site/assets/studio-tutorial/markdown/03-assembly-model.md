@@ -1,6 +1,6 @@
 # 3. Give the pen head its pan and tilt motions
 
-Open the three-body manual project you saved in [lesson 2](02-cad.md). The base stays on the table. The yoke and everything it carries turn together when pan changes. The pen holder can also tilt relative to that yoke. You will connect the bodies at their existing home positions, set two precise hinge frames, then build and move the exported model. You can repeat the same checks in your assisted project.
+Open the three-body project you saved in [lesson 2](02-cad.md). The base stays on the table. The yoke and everything it carries turn together when pan changes. The pen holder can also tilt relative to that yoke. You will connect the bodies at their existing home positions, set two precise hinge frames, then build and move the exported model. [Using Beitlab AI? Start with the hinge brief](#repeat-with-beitlab-ai), then come back to the same pose checks.
 
 ## Place the two hinge frames
 
@@ -40,13 +40,13 @@ Use these **world coordinates at the CAD home pose**. The tilt hinge lies 23 mm 
 
 ## Build the model and test the pen direction
 
-1. Choose **Show built CAD**, open **Options** if it is collapsed and select **Build CAD**. Wait for the saved build to finish. Read its checks and inspect the three designed solids. The base is 64 × 54 × 4 mm, giving **13,824 mm³**. Expect approximately **8,321 mm³** for the bored yoke and **6,792 mm³** for the bored holder. The two bore cylinders are tools consumed by the cuts.
+1. In **CAD**, choose **Parts → Build CAD**. Wait for the parts and robot model to finish building. Read its checks and inspect the three designed solids. The base is 64 × 54 × 4 mm, giving **13,824 mm³**. Expect approximately **8,321 mm³** for the bored yoke and **6,792 mm³** for the bored holder. The two bore cylinders are tools consumed by the cuts.
 
    ![Studio’s completed CAD build shows the three-body manual design and its check status.](assets/pan-tilt/current-native-cad-result.jpg)
 
-2. Open **Model**, then choose **Build model**. Find two independent joint sliders in **Options** and check the chain **base → pan_yoke → pen_holder**. A passive-joint warning is expected at this stage. The sliders articulate a model before motor drivers or a controller have been added.
+2. Choose **Built model** in the same **CAD** tab. Find two sliders under **Options → Passive joints** and check the chain **base → pan_yoke → pen_holder**. The course model uses placeholder actuator limits. Read the warnings before interpreting any results. The sliders articulate a model before motor drivers or a controller have been added.
 
-   ![The built three-link Model exposes the pan and tilt joints.](assets/pan-tilt/current-native-model.jpg)
+   ![The built three-link model exposes the pan and tilt joints.](assets/pan-tilt/current-native-model.jpg)
 
 3. Set **pan** to **+10°** and leave **tilt** at **0°**. Look down on the base. Both yoke ears and the sleeve sweep together while the base holds still.
 
@@ -62,11 +62,11 @@ Use these **world coordinates at the CAD home pose**. The tilt hinge lies 23 mm 
 
 6. Keep **Stop at collisions** enabled when exploring other poses. Studio checks the displayed meshes of nonadjacent links. The yoke and holder share a hinge, so inspect their clearance visually and later measure it on the physical assembly.
 
-   ![The collision control sits beside the Model pose settings.](assets/pan-tilt/current-native-model-guard.jpg)
+   ![Stop at collisions is in Options above the joint sliders.](assets/pan-tilt/current-native-model-guard.jpg)
 
 7. Choose **Download URDF ZIP**. It includes `robot.urdf` and three link meshes. In this export the CAD world coordinates **(X, Y, Z)** become **(Y, −X, Z)** about the base origin. The mesh for a pen pointing along CAD +X therefore points along exported −Y. The exported tilt axis **−X** still raises this pen. The URDF uses metres and parent-relative origins: pan is **0.038 m** above the base and tilt is another **0.023 m** above pan.
 
-   ![The Model export control downloads the verified CAD-derived URDF and meshes.](assets/pan-tilt/current-native-urdf.jpg)
+   ![Download URDF ZIP is in the Built model toolbar.](assets/pan-tilt/current-native-urdf.jpg)
 
 ## Repeat with Beitlab AI
 
@@ -76,10 +76,10 @@ Use these **world coordinates at the CAD home pose**. The tilt hinge lies 23 mm 
 
    ![The assistant input shows the two required relationships, limits, axes and request to review.](assets/pan-tilt/current-native-ai-joints.jpg)
 
-2. Open the proposed file in **Review**. Read `child` and `parent` together with their corresponding component names. Check that pan's parent is null (Base) and tilt's parent is the yoke's component ID. Keep the intended changes and choose **Apply what I kept**. Rebuild CAD and Model from the saved revision and repeat the same zero, pan-only and combined poses above. The screenshot shows a scripted README proposal using the same diff controls. Here, review your proposed `cad/beitlab-cad.json`.
+2. Open the proposed file in **Review**. Read `child` and `parent` together with their corresponding component names. Check that pan's parent is null (Base) and tilt's parent is the yoke's component ID. Keep the intended changes and choose **Apply what I kept**. [Build the saved design and test all three poses](#build-the-model-and-test-the-pen-direction). The screenshot shows a scripted README proposal using the same diff controls. Here, review your proposed `cad/beitlab-cad.json`.
 
    ![A scripted README diff demonstrates the controls for reviewing the proposed CAD assembly.](assets/pan-tilt/current-review-diff.jpg)
 
-If the base turns, check parent and child selection. If the pen dips at positive tilt, check the sign of the axis in the CAD frame. If Studio reports a disconnected model, check that each moving component contains a body and has exactly one incoming joint. Neither the CAD nor Model build drives an MG90S.
+If the base turns, check parent and child selection. If the pen dips at positive tilt, check the sign of the axis in the CAD frame. If Studio reports a disconnected model, check that each moving component contains a body and has exactly one incoming joint. Building a model does not drive an MG90S.
 
 Next: [inspect the purchased servos and revise a file](04-files.md).

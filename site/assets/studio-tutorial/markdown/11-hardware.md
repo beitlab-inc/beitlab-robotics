@@ -1,6 +1,6 @@
 # 11. Prepare the real pen and measure a drawing
 
-The beitlab CAD project gives you a base, a rotating yoke, a holder with a through bore and two MG90S reference bodies. The controller supplies two angles. To make ink on paper you still need working horn couplings, support for both pivots, a retained sliding pen insert, an upright paper holder and a board with two qualified position-servo outputs. The course mechanism and physical drawing are **not verified on hardware**. You can complete all of the preparation in Studio with the board disconnected.
+The Beitlab CAD project gives you a base, a rotating yoke, a holder with a through bore and two MG90S reference bodies. The controller supplies two angles. To make ink on paper you still need working horn couplings, support for both pivots, a retained sliding pen insert, an upright paper holder and a board with two qualified position-servo outputs. The course mechanism and physical drawing are **not verified on hardware**. You can complete all of the preparation in Studio with the board disconnected.
 
 ## Document the physical setup in Studio
 
@@ -8,7 +8,7 @@ The beitlab CAD project gives you a base, a rotating yoke, a holder with a throu
 
    ![The saved task describes the two-servo pen and identifies measurements still needed.](assets/pan-tilt/current-hardware-requirements.jpg)
 
-2. Open **Electronics → Build electronics**. Read the first actionable check and its source path. In a fresh beitlab CAD project with only the course files, the build reports that `electronics/brain.yaml` lacks a required controller node. A real board profile and two supported channels must be selected for the physical build. The two MG90S bodies in CAD describe their position and size.
+2. Open **Electronics → Build electronics**. Read the first actionable check and its source path. In a fresh Beitlab CAD project with only the course files, the build reports that `electronics/brain.yaml` lacks a required controller node. A real board profile and two supported channels must be selected for the physical build. The two MG90S bodies in CAD describe their position and size.
 
    ![The course electronics build identifies the missing controller declaration and links to its source.](assets/pan-tilt/current-hardware-electronics.jpg)
 

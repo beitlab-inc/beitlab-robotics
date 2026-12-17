@@ -1,6 +1,6 @@
 # 9. Make the same base with a sketch and an extrusion
 
-Open a separate, empty beitlab CAD practice project. In [lesson 2](02-cad.md) you sized a Library box. Here you will draw and constrain the outline yourself, extrude it and centre the result at the same home position. The finished plate spans **X −32 to +32**, **Y −27 to +27** and **Z 0 to 4 mm**.
+Open a separate, empty Beitlab CAD practice project. In [lesson 2](02-cad.md) you sized a Library box. Here you will draw and constrain the outline yourself, extrude it and centre the result at the same home position. The finished plate spans **X −32 to +32**, **Y −27 to +27** and **Z 0 to 4 mm**.
 
 ## Draw and constrain the outline
 

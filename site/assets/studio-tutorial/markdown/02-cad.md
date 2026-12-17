@@ -1,6 +1,8 @@
 # 2. Build the three parts of a pan–tilt pen head
 
-Start with the empty manual project from [lesson 1](01-start.md). You will make a stationary base, a turning yoke with two ears, and a tilting holder for a sliding pen. Each moving part needs its own solid. At the home pose the pen points along +X, the ears sit on either side of it along Y, and Z points up. Save the assisted project for the second pass.
+Open your pen project from [lesson 1](01-start.md) or the [first robot guide](guides/getting-started.md). You will make a stationary base, a turning yoke with two ears, and a tilting holder for a sliding pen. Each moving part needs its own solid. At the home pose the pen points along +X, the ears sit on either side of it along Y, and Z points up.
+
+**Already have a base?** Check its size against the first row below. Continue at step 3 under [Build by hand](#build-by-hand-from-an-empty-editor), or [ask Beitlab AI to add the other parts](#build-the-same-solids-with-beitlab-ai).
 
 ## Read the planes first
 
@@ -77,9 +79,9 @@ All lengths are in millimetres. A Library box starts with its bottom face centre
 
 ## Build the same solids with Beitlab AI
 
-1. Open your **separate, empty assisted project**. Open the Studio assistant and paste the whole brief below, list included. The list repeats the eight rows of the dimensions table as sketch-and-extrude steps, so Beitlab AI has every size and position it needs. The agent's CAD tool can create dimensioned sketches and extrusions. This gives you editable profiles and the same solid geometry as the Library and Combine procedure.
+1. Open **Beitlab AI → Build for me**. Paste the brief below, including the dimensions. If you already have a base, keep it and check that the proposal adds only the yoke and holder. Review any changes to the [requirements](guides/getting-started.md#chat) before starting the new parts.
 
-   > Read my empty cad/beitlab-cad.json and use cad_edit to build the pan–tilt pen head from these eight steps. All lengths are in mm and all points are world X, Y, Z.
+   > Build the three parts of my pan–tilt pen in Beitlab CAD. If a matching base exists, reuse it and skip the first step. If it differs, ask me before changing it. All lengths are in mm and all points are world X, Y, Z.
    >
    > - base: XY rectangle 64 × 54 centred at (0, 0, 0), extruded 4 along +Z (Z 0 to 4). New body base.
    > - Yoke floor: XY rectangle 40 × 36 centred at (0, 0, 38), extruded 3 along +Z (Z 38 to 41). New body pan_yoke.
@@ -94,7 +96,7 @@ All lengths are in millimetres. A Library box starts with its bottom face centre
 
    ![The assisted project has the complete pan–tilt brief, with all eight dimensioned steps, staged in its chat input.](assets/pan-tilt/current-native-ai-solids.jpg)
 
-2. Send the brief when you want to use AI credits. Open its proposed `cad/beitlab-cad.json`, read the summary and inspect the file changes. Check each target, plane, origin and distance against the table. A sketch on XZ at world Y +18 uses plane offset **−18**, since the XZ normal points towards −Y. If a cut misses a solid or the pen bore stops short, ask for a correction. Choose **Apply what I kept** once the proposal matches, reopen CAD, and perform the three-body check above. The screenshot shows a scripted README proposal using the same review controls. In this exercise, inspect your proposed `cad/beitlab-cad.json`.
+2. Send the brief when you want to use AI credits. When the CAD proposal is ready, open `cad/beitlab-cad.json`, read the summary and inspect the file changes. Check each target, plane, origin and distance against the table. A sketch on XZ at world Y +18 uses plane offset **−18**, since the XZ normal points towards −Y. If a cut misses a solid or the pen bore stops short, ask for a correction. Choose **Apply what I kept** once the proposal matches, reopen CAD, and perform the three-body check above. The screenshot shows a scripted README proposal using the same review controls. In this exercise, inspect your proposed `cad/beitlab-cad.json`.
 
    ![Studio shows a scripted README proposal in the same panel used to review cad/beitlab-cad.json.](assets/pan-tilt/current-review-proposal.jpg)
 

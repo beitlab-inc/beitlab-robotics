@@ -12,7 +12,7 @@ Use the teacher's project list to open the student's copy in read-only mode. Com
 
 | Ask the learner | Evidence to inspect |
 | --- | --- |
-| Which body moves when pan changes? What stays fixed? | CAD relationships and the generated Model with only pan displaced |
+| Which body moves when pan changes? What stays fixed? | CAD relationships and the built model in CAD with only pan displaced |
 | What is different between the STEP and URDF imports? | The import report, proposed or declared joints and the zero pose |
 | Why did the slower case miss the path? | The single changed response parameter and the two saved traces under the same test |
 | How can a flat sheet stay in contact with a rotating pen? | The paper distance, extra reach at a square corner, and a method for checking spring preload |

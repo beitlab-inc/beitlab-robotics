@@ -1,6 +1,6 @@
 <!--meta
 title: 10. Find the right Studio tool · Beitlab Studio
-description: 10. Find the right Studio tool. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
+description: 10. Find the right Studio tool. Illustrated documentation for the two-MG90S pan–tilt pen in Beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -34,7 +34,7 @@ section: docs
 </style>
 <div class="studio-course">
 <h1>10. Find the right Studio tool</h1>
-<p>Begin with the result you want. To make the pen sleeve longer, edit a feature <strong>inside beitlab CAD</strong>. To check the robot built from that saved feature, run <strong>Build CAD</strong> or <strong>Build model</strong> <strong>in Studio</strong>. To see whether the new model follows a square, open its <strong>Control</strong> experiment. Each works on a different part of the same private project.</p>
+<p>Begin with the result you want. To make the pen sleeve longer, edit a feature <strong>inside Beitlab CAD</strong>. To check the robot built from that saved feature, choose <strong>CAD → Parts → Build CAD</strong> and inspect <strong>Built model</strong>. To see whether the new model follows a square, open its <strong>Control</strong> experiment. Each works on a different part of the same private project.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -208,7 +208,7 @@ section: docs
 </tr>
 <tr>
 <td>Editor Export</td>
-<td>Choose the bodies, format and available resolution. The dialog offers STL, 3MF, STEP, GLB/glTF and URDF according to the selection. Use the course's <strong>Studio Model → Download URDF ZIP</strong> for the tested robot-tree round trip.</td>
+<td>Choose the bodies, format and available resolution. The dialog offers STL, 3MF, STEP, GLB/glTF and URDF according to the selection. Use the course's <strong>CAD → Built model → Download URDF ZIP</strong> for the tested robot-tree round trip.</td>
 </tr>
 </tbody></table></div>
 <h2 id="studio-home-project-stages-and-results">Studio home, project stages and results</h2>
@@ -222,7 +222,7 @@ section: docs
 </thead>
 <tbody><tr>
 <td>My robots, Build manually</td>
-<td>Name a private project with <strong>beitlab CAD</strong> and resume it from this page. An idea typed into the home input goes to AI when you send it.</td>
+<td>Name a private project with <strong>Beitlab CAD</strong> and resume it from this page. An idea typed into the home input goes to AI when you send it.</td>
 </tr>
 <tr>
 <td>Example preview, Create</td>
@@ -245,8 +245,8 @@ section: docs
 <td>Record the task and limits, then choose an actual brain, sensors, actuators and resources. The device library provides evidence. A custom device needs its own identification and checks.</td>
 </tr>
 <tr>
-<td>CAD, Show built CAD, Build CAD</td>
-<td>Switch from the live editor to server-built results. Rebuild the saved source and read the terminal check status and run output.</td>
+<td>CAD → Design, Parts, Build CAD</td>
+<td>Edit and save in Design. Build CAD generates the parts and then the robot model. Inspect the result in Parts and read the checks in Run output.</td>
 </tr>
 <tr>
 <td>Built CAD Options</td>
@@ -261,11 +261,11 @@ section: docs
 <td>Work with detected faces, axes, links and residual placement. Concentric mates align axes, coincident/offset mates position faces and angular mates set orientation. Save the placement and review joint intent.</td>
 </tr>
 <tr>
-<td>Model, Build model</td>
+<td>CAD → Built model</td>
 <td>Build the connected tree and inspect its root, joints, transforms and mass data. Use the pose sliders, frames, zero pose or sweep. <strong>Stop at collisions</strong> is a browser pose guard with exclusions for adjacent or rigid parts.</td>
 </tr>
 <tr>
-<td>Model export</td>
+<td>Built model export</td>
 <td><strong>Download URDF ZIP</strong> includes the robot description and meshes relative to it. Read the warnings and units before using it elsewhere.</td>
 </tr>
 <tr>
@@ -318,6 +318,14 @@ section: docs
 </tr>
 </thead>
 <tbody><tr>
+<td>Enhance prompt</td>
+<td>Review an optional draft before you send it. Generating or revising a draft uses AI credits.</td>
+</tr>
+<tr>
+<td>Use answers</td>
+<td>Review the answers in the message box and choose Send. For a new Build for me project, agree on the task, first version and acceptance criteria, clear blocking questions and apply the reviewed requirements.</td>
+</tr>
+<tr>
 <td>Choose Learn, Build for me or Expert</td>
 <td>Ask for one hint, a complete reviewable proposal or a narrow technical question. Attach the relevant project stage or saved file context.</td>
 </tr>
@@ -343,7 +351,7 @@ section: docs
 </tr>
 <tr>
 <td>Usage, credits and billing</td>
-<td>Inspect your allowance and account environment. Each refused AI spending attempt brings back the credit-options dialog. <strong>Continue manually</strong> keeps the project available. A sandbox checkout uses test payments.</td>
+<td>AI and GPU jobs share one balance. Owners can check <strong>Credits left</strong>. If a request is declined, choose <strong>Continue manually</strong>. <a href="{{root}}docs/studio/getting-started.html#limits">Keep costs down</a>.</td>
 </tr>
 </tbody></table></div>
 <p>The illustrated review covers proposed files, individual changes, applying and finding the saved commit. <a href="{{root}}docs/studio/tutorial/index.html#review-an-ai-proposal">Review an AI proposal</a></p>

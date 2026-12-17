@@ -1,6 +1,6 @@
 <!--meta
 title: 11. Prepare the real pen and measure a drawing · Beitlab Studio
-description: 11. Prepare the real pen and measure a drawing. Illustrated documentation for the two-MG90S pan–tilt pen in beitlab CAD.
+description: 11. Prepare the real pen and measure a drawing. Illustrated documentation for the two-MG90S pan–tilt pen in Beitlab CAD.
 layout: docs
 section: docs
 -->
@@ -34,13 +34,13 @@ section: docs
 </style>
 <div class="studio-course">
 <h1>11. Prepare the real pen and measure a drawing</h1>
-<p>The beitlab CAD project gives you a base, a rotating yoke, a holder with a through bore and two MG90S reference bodies. The controller supplies two angles. To make ink on paper you still need working horn couplings, support for both pivots, a retained sliding pen insert, an upright paper holder and a board with two qualified position-servo outputs. The course mechanism and physical drawing are <strong>not verified on hardware</strong>. You can complete all of the preparation in Studio with the board disconnected.</p>
+<p>The Beitlab CAD project gives you a base, a rotating yoke, a holder with a through bore and two MG90S reference bodies. The controller supplies two angles. To make ink on paper you still need working horn couplings, support for both pivots, a retained sliding pen insert, an upright paper holder and a board with two qualified position-servo outputs. The course mechanism and physical drawing are <strong>not verified on hardware</strong>. You can complete all of the preparation in Studio with the board disconnected.</p>
 <h2 id="document-the-physical-setup-in-studio">Document the physical setup in Studio</h2>
 <ol>
 <li><p>Open <strong>Requirements</strong>. Under <strong>The job → Task</strong>, enter “Draw one 20 mm circle or square on upright paper with two MG90S servos, a guided sliding pen and manual pen lift”. Choose <strong>Save</strong>. Leave unmeasured values such as payload or runtime unknown. Add your actual servo labels and fixture dimensions to the project notes when you have them.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-hardware-requirements.jpg" aria-label="Open screenshot: The saved task describes the two-servo pen and identifies measurements still needed."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-hardware-requirements.jpg" alt="The saved task describes the two-servo pen and identifies measurements still needed." loading="lazy" decoding="async"></a><figcaption>The saved task describes the two-servo pen and identifies measurements still needed.</figcaption></figure>
 </li>
-<li><p>Open <strong>Electronics → Build electronics</strong>. Read the first actionable check and its source path. In a fresh beitlab CAD project with only the course files, the build reports that <code>electronics/brain.yaml</code> lacks a required controller node. A real board profile and two supported channels must be selected for the physical build. The two MG90S bodies in CAD describe their position and size.</p>
+<li><p>Open <strong>Electronics → Build electronics</strong>. Read the first actionable check and its source path. In a fresh Beitlab CAD project with only the course files, the build reports that <code>electronics/brain.yaml</code> lacks a required controller node. A real board profile and two supported channels must be selected for the physical build. The two MG90S bodies in CAD describe their position and size.</p>
 <figure><a href="{{root}}assets/studio-tutorial/assets/pan-tilt/current-hardware-electronics.jpg" aria-label="Open screenshot: The course electronics build identifies the missing controller declaration and links to its source."><img src="{{root}}assets/studio-tutorial/assets/pan-tilt/current-hardware-electronics.jpg" alt="The course electronics build identifies the missing controller declaration and links to its source." loading="lazy" decoding="async"></a><figcaption>The course electronics build identifies the missing controller declaration and links to its source.</figcaption></figure>
 </li>
 <li><p>Check the library’s MG90S entry against the labels and data for your own units. TowerPro lists a 4.8 V operating entry and an external adapter. Verify the supply, connector polarity, logic level, available current for two moving servos and signal timing against the actual controller and servo documentation. Write down the source for each value. <a href="https://towerpro.com.tw/product/mg90s-3/">TowerPro MG90S specifications</a></p>

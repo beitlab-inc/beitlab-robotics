@@ -4,27 +4,27 @@ The assembly you made in chapters 2–3 and the supplied sketch-based reference 
 
 ## Open the reference and inspect the purchased parts
 
-1. From **My robots → Build manually**, create **Pan–tilt pen — inspection copy** with **beitlab CAD** selected. For the assisted repeat, create another copy named **Pan–tilt pen — AI inspection**. Use these copies for the remainder of this chapter.
+1. From **My robots → Build manually**, create **Pan–tilt pen — inspection copy** with **Beitlab CAD** selected. For the assisted repeat, create another copy named **Pan–tilt pen — AI inspection**. Use these copies for the remainder of this chapter.
 
-   ![The start form identifies the inspection copy and native beitlab CAD starting point.](assets/pan-tilt/current-new-viewer.jpg)
+   ![The start form identifies the inspection copy and native Beitlab CAD starting point.](assets/pan-tilt/current-new-viewer.jpg)
 
-2. Open the downloadable reference below and copy the **entire JSON document**. In the inspection copy, choose **All tools → Files** if Files is outside the stage row. Open **Options** to see the file tree, select `cad/beitlab-cad.json`, click the text editor, select all its text and paste. Enter **Add purchased pan and tilt MG90S references** in **Change note** and choose **Save (commit)**. Wait for **Saved as commit**. Only this inspection copy's CAD file is replaced. [Download the five-body reference](downloads/beitlab-cad/with-servos.json)
+2. In this new project, save the empty design first if `cad/beitlab-cad.json` is missing. Open the downloadable reference below and copy the **entire JSON document**. In the inspection copy, choose **All tools → Files** if Files is outside the stage row. Open **Options** to see the file tree, select `cad/beitlab-cad.json`, click the text editor, select all its text and paste. Enter **Add purchased pan and tilt MG90S references** in **Change note** and choose **Save (commit)**. Wait for **Saved as commit**. Only this inspection copy's CAD file is replaced. [Download the five-body reference](downloads/beitlab-cad/with-servos.json)
 
    ![The inspection copy’s Files editor contains the reference with its change note ready to save.](assets/pan-tilt/current-checkpoint.jpg)
 
 3. Return to the outer **CAD** stage. In the inner **Browser**, look for `base`, `pan_yoke`, `pen_holder`, `pan_servo` and `tilt_servo`. Expand the component entries as needed. The pan servo case belongs to the fixed base. The tilt servo case travels with the yoke. Click inside the editor and use **Ctrl+S** (or **⌘S**) to save the native model and the referenced part data.
 
-   ![The five-body model in beitlab CAD shows both purchased servo cases around the designed parts.](assets/pan-tilt/current-servos.jpg)
+   ![The five-body model in Beitlab CAD shows both purchased servo cases around the designed parts.](assets/pan-tilt/current-servos.jpg)
 
 4. Open outer **Options → Parts library**, search for **MG90S** and select the result. Read the maker, nominal envelope and source notes. Use this record to identify the purchased part. Measure the actual spline, horn, mounting holes and fasteners before cutting or printing hardware.
 
    ![The MG90S library record shows the manufacturer's part and nominal body envelope.](assets/pan-tilt/current-bc-library.jpg)
 
-5. Choose **Show built CAD**, then **Build CAD**. When the run finishes, inspect **Options** for the designed and purchased parts. The complete reference should resolve to **three printable bodies and two purchased servo references**. The CAD check reads the source that you saved.
+5. Choose **CAD → Parts → Build CAD**. When the run finishes, inspect **Options** for the designed and purchased parts. The complete reference should resolve to **three printable bodies and two purchased servo references**. The CAD check reads the source that you saved.
 
    ![The built result for the saved inspection model and the CAD check status are visible.](assets/pan-tilt/current-built-cad.jpg)
 
-6. Open the outer **Model** stage and choose **Build model**. In **Options**, set **pan** and **tilt** to approximately **+10°**. The base and its servo case stay still, the yoke carries the other case, and the sleeve changes elevation. Restore both sliders to zero before comparing another build.
+6. Choose **CAD → Built model**. In **Options → Passive joints**, set **pan** and **tilt** to approximately **+10°**. The base and its servo case stay still, the yoke carries the other case, and the sleeve changes elevation. Restore both sliders to zero before comparing another build. The five-body reference flags both hinges as proposed. Check their parent, child, axis and limits against [lesson 3](03-assembly-model.md#place-the-two-hinge-frames).
 
    ![Both joint controls and the five-body assembly at a positive pan and tilt pose.](assets/pan-tilt/current-ownership.jpg)
 
@@ -48,11 +48,11 @@ The assembly you made in chapters 2–3 and the supplied sketch-based reference 
 
    ![The cut extrusion has been lengthened to 42 mm so the bore reaches the sleeve end.](assets/pan-tilt/current-bore.jpg)
 
-3. In **History**, select the latest **CAD: edit the beitlab CAD model** entry. Read the changed distances in `cad/beitlab-cad.json`. Open older entries if you saved after each extrusion. The CAD timeline records how the geometry is constructed. History records what you saved and when.
+3. In **History**, select the latest saved CAD edit. Read the changed distances in `cad/beitlab-cad.json`. Open older entries if you saved after each extrusion. The CAD timeline records how the geometry is constructed. History records what you saved and when.
 
    ![The expanded CAD revision shows the two extrusion distance changes in the saved source.](assets/pan-tilt/current-diff.jpg)
 
-4. Return the two distances to **30 mm** and **38 mm** in the editor, save, then rebuild **CAD** and **Model**. Open **Versions → Options**, name the checkpoint **Five-body pen baseline**, enter a short note and choose **Make version**. The new entry identifies a revision you can cite alongside a later experiment.
+4. Return the two distances to **30 mm** and **38 mm** in the editor, save, then choose **Build CAD** and check **Built model**. Open **Versions → Options**, name the checkpoint **Five-body pen baseline**, enter a short note and choose **Make version**. The new entry identifies a revision you can cite alongside a later experiment.
 
    ![The named Five-body pen baseline appears in the project’s Versions list.](assets/pan-tilt/current-saved-version.jpg)
 

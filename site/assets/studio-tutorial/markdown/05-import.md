@@ -13,7 +13,7 @@ Follow the round trip with the **inspection copy** from chapter 4 at the 30/38 m
 
 ## Export the three representations
 
-1. In the outer **CAD** stage choose **Show built CAD → Build CAD**. After the checks finish, open **Options** and choose **Download STEP**. Keep the original native project for future dimension changes. [Course STEP assembly](downloads/pan-tilt.step)
+1. Choose **CAD → Parts → Build CAD**. After the checks finish, choose **Download STEP** in the toolbar. Keep the original native project for future dimension changes. [Course STEP assembly](downloads/pan-tilt.step)
 
    ![The Download STEP action is available on the completed CAD build.](assets/pan-tilt/current-export-step.jpg)
 
@@ -21,9 +21,9 @@ Follow the round trip with the **inspection copy** from chapter 4 at the 30/38 m
 
    ![Download printable parts (ZIP) is outlined beside the designed-part results.](assets/pan-tilt/current-export-parts.jpg)
 
-3. In the outer **Model** stage, build the model and choose **Download URDF ZIP**. Keep this ZIP intact for Studio import. Inside it, `robot.urdf` refers to meshes under `meshes/`. The README identifies the source build and its check status. [Course URDF and meshes](downloads/pan-tilt-urdf.zip)
+3. In **CAD → Built model**, choose **Download URDF ZIP**. Keep this ZIP intact for Studio import. Inside it, `robot.urdf` refers to meshes under `meshes/`. The README identifies the source build and its check status. [Course URDF and meshes](downloads/pan-tilt-urdf.zip)
 
-   ![Download URDF ZIP is available in Model after the build.](assets/pan-tilt/current-export-urdf.jpg)
+   ![Download URDF ZIP is available in the Built model toolbar after the build.](assets/pan-tilt/current-export-urdf.jpg)
 
 ## Import the articulated robot
 
@@ -35,7 +35,7 @@ Follow the round trip with the **inspection copy** from chapter 4 at the 30/38 m
 
    ![URDF creation form showing the independent name, fixed base and source-rights declaration.](assets/pan-tilt/current-import-create.jpg)
 
-3. In the new **Model** project open **Options**. Move pan alone, return it to zero, then move tilt and try both together. The yoke carries the holder while panning. Tilt rotates only the holder relative to the yoke. Compare the model with the measurements below.
+3. In the new project, open **CAD → Built model → Options**. Move pan alone, return it to zero, then move tilt and try both together. The yoke carries the holder while panning. Tilt rotates only the holder relative to the yoke. Compare the model with the measurements below.
 
    ![The reimported robot exposes both joint sliders and a nonzero test pose.](assets/pan-tilt/current-import-model.jpg)
 
@@ -58,7 +58,7 @@ The second origin is **23 mm above its parent**, giving 38 + 23 = 61 mm in the a
 
 ## Work with individual parts
 
-1. To study one mesh **inside beitlab CAD**, create a spare empty CAD project. Extract **base.stl** from the printable ZIP. Drag it onto the inner editor canvas and choose **Fit**. The Browser gains a body and the timeline gains an **Import** feature. The source mesh gives you triangles, while the native reference in chapter 4 gives you the dimensioned features.
+1. To study one mesh **inside Beitlab CAD**, create a spare empty CAD project. Extract **base.stl** from the printable ZIP. Drag it onto the inner editor canvas and choose **Fit**. The Browser gains a body and the timeline gains an **Import** feature. The source mesh gives you triangles, while the native reference in chapter 4 gives you the dimensioned features.
 
    ![The actual course base STL appears as a body and an Import feature in the editor.](assets/pan-tilt/current-editor-import.jpg)
 
@@ -76,7 +76,7 @@ The second origin is **23 mm above its parent**, giving 38 + 23 = 61 mm in the a
 
 ## Repeat the import review with Beitlab AI
 
-1. Repeat the same file import in a separately named project and open **Beitlab AI** in the imported copy. Use the prompt below. Compare the reply with the actual report, source and sliders. If the agent proposes a correction, inspect the diff, keep only verified changes, apply and rebuild **Model**. As the file owner, make the source-rights declaration and joint-confirmation decisions yourself. [Review an AI proposal](README.md#review-an-ai-proposal)
+1. Repeat the same file import in a separately named project and open **Beitlab AI** in the imported copy. Use the prompt below. Compare the reply with the actual report, source and sliders. If the agent proposes a correction, inspect the diff, keep only verified changes, apply and rebuild in **CAD → Built model**. As the file owner, make the source-rights declaration and joint-confirmation decisions yourself. [Review an AI proposal](README.md#review-an-ai-proposal)
 
    ![A draft asks the agent to audit the URDF copy's saved joints and mark inferred values.](assets/pan-tilt/current-import-brief.jpg)
 
