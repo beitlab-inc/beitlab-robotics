@@ -1,0 +1,238 @@
+<!--meta
+title: What does it cost to design a robot arm with AI?
+description: A two-joint robot arm, one redesign and three ways to do the CAD. Compare manual design, standalone AI and Beitlab AI with an interactive time and cost model.
+layout: blog
+section: blog
+og_type: article
+published: 2026-12-17
+image: assets/blog/robot-arm-design-cost/arm.png
+image_alt: Render of the two-joint Beitlab arm showing the pedestal, yaw turret, shoulder pivot and extended upper arm.
+-->
+<link rel="stylesheet" href="{{root}}assets/blog/robot-arm-design-cost/study.css">
+<script defer src="{{root}}assets/blog/robot-arm-design-cost/study.js"></script>
+<p class="kicker"><span class="eyebrow">Engineering economics</span></p>
+<h1>What does it cost to design a robot arm with AI?</h1>
+<p class="byline"><time datetime="2026-12-17">17 December 2026</time> <span>Beitlab Robotics</span></p>
+<p class="lead">We asked Beitlab AI to design the first two joints of a desktop robot, then make the upper arm 20% longer and 15% lighter. After 50 minutes of live testing, we had an editable draft and no revision. Could an engineer still save time and money by finishing the work by hand?</p>
+
+<figure class="study-fig arm-hero">
+  <img src="{{root}}assets/blog/robot-arm-design-cost/arm.png" width="1800" height="945" fetchpriority="high" alt="The revised upper arm rotates on a shoulder supported by a turret above a fixed circular base.">
+  <figcaption>Our test assembly has three bodies and two moving joints. The blue link is the revised upper arm. We rendered the three CAD solids in an illustrative pose.</figcaption>
+</figure>
+
+<p>In our base case, one engineer could take the design from a written brief through one revision for <strong>$349 with manual CAD, $336 with standalone AI or $289 with Beitlab AI</strong>. Those are estimates in U.S. dollars. We have yet to time engineers completing all three workflows.</p>
+<p>The $289 case saves about $60 over manual CAD if an engineer can fix the draft in half an hour. If that half hour ends in a full redraw, the total rises to <strong>$451 and 5 hours 43 minutes</strong>. You can <a href="#calculator">change the assumptions</a> below.</p>
+
+<h2 id="arm">The lighter arm put more load on the shoulder</h2>
+<p>The pedestal stays fixed. The turret turns left and right. The shoulder raises and lowers a tapered link with two pivot bores, a reinforcing web and a curved cable guide. We stopped there so that we could check the design before adding an elbow, wrist or gripper.</p>
+<p>In a separate, scripted test, we moved the far pivot 32 mm outward and removed material around both pivots. That kept the original 43 modeling steps, added four features and left the mounting holes and nominal 8.5 mm bore diameters unchanged. The link met both targets. Then we checked what the shoulder had to carry.</p>
+
+<figure class="study-fig arm-fig">
+  <div class="arm-card">
+    <div class="arm-tag">Geometry checks &nbsp; / &nbsp; Original to revised</div>
+    <div class="arm-figure-title">Where the weight acts</div>
+    <svg class="arm-levers" viewBox="0 0 580 216" role="img" aria-labelledby="lever-title lever-desc">
+      <title id="lever-title">The upper arm’s center of mass moved away from the shoulder</title>
+      <desc id="lever-desc">Pivot spacing went from 160 to 192 millimeters. The center of mass moved from 56.75 to 76.02 millimeters along the link, increasing the shoulder moment.</desc>
+      <g stroke="var(--line-2)" stroke-width="1.5" stroke-dasharray="4 5"><path d="M55 24V202 M439 24V202 M516 116V202"/></g>
+      <g stroke="var(--line-2)" stroke-width="22" stroke-linecap="round"><path d="M55 60H439"/></g>
+      <g stroke="var(--accent)" stroke-width="22" stroke-linecap="round"><path d="M55 157H515.8"/></g>
+      <g stroke="var(--text)" stroke-width="2.5" fill="var(--surface)">
+        <circle cx="55" cy="60" r="12"/><circle cx="439" cy="60" r="12"/>
+        <circle cx="55" cy="157" r="12"/><circle cx="515.8" cy="157" r="12"/>
+      </g>
+      <g fill="var(--warn)" stroke="var(--surface)" stroke-width="3"><circle cx="191.2" cy="60" r="9"/><circle cx="237.45" cy="157" r="9"/></g>
+      <g fill="var(--text)" font-size="19" font-weight="600">
+        <text x="55" y="30">Original</text><text x="439" y="30" text-anchor="end">160 mm</text>
+        <text x="55" y="127">Revised</text><text x="516" y="127" text-anchor="end">192 mm</text>
+        <text x="191.2" y="97" text-anchor="middle" fill="var(--warn)">56.75 mm</text>
+        <text x="237.45" y="195" text-anchor="middle" fill="var(--warn)">76.02 mm</text>
+      </g>
+    </svg>
+    <p class="arm-note">The left pivot is the shoulder. The gold dot marks the estimated center of mass along the link. Pivot distances are to scale.</p>
+    <div class="arm-metrics">
+      <div><span>Pivot spacing</span> <b>+20%</b> <span>160 → 192 mm</span></div>
+      <div><span>Upper-arm mass</span> <b>−15.4%</b> <span>110.02 → 93.08 g</span></div>
+      <div><span>Shoulder moment</span> <b>+13.3%</b> <span>0.0612 → 0.0694 N·m</span></div>
+    </div>
+  </div>
+  <figcaption>Figure 1. We estimated mass using PLA with a 2.26 mm shell and 15% infill, and calculated the center of mass assuming uniform density. Mass and gravity moment are estimates for the upper arm alone, with the link horizontal.</figcaption>
+</figure>
+
+<p>Gravity has a longer lever now. The link weighs less, but its center of mass is about a third farther from the shoulder. The result is <strong>13.3% more torque</strong> just to hold the arm level. A designer still has to decide whether the extra reach is worth that load.</p>
+
+<h2 id="trial">What happened during the live test?</h2>
+<p>About 21 minutes in, Beitlab AI produced an editable draft. It included a bearing seat, a pin hole and an opening for the servo horn, all centered on the same axis. Our checker could see several diameters on that axis but couldn’t reliably tell which one applied at each depth. Studio blocked the proposal. Four builds produced valid solids, yet none cleared all the required checks.</p>
+<p>We copied the first draft into a separate test project and asked for the longer, lighter arm. The agent spent its remaining calls inspecting the model and never submitted a revision. Here’s where the model budget went.</p>
+
+<figure class="study-fig arm-fig">
+  <div class="arm-card">
+    <div class="arm-tag">Live trial &nbsp; / &nbsp; 95 model calls</div>
+    <div class="arm-figure-title">Estimated provider cost by task</div>
+    <div class="arm-bars arm-log">
+      <div><p>First requirements draft <span>25 calls</span></p><div class="arm-track" aria-hidden="true"><i style="width:40.19%"></i></div><b>$2.42</b></div>
+      <div><p>Correct the requirements <span>18 calls</span></p><div class="arm-track" aria-hidden="true"><i style="width:18.02%"></i></div><b>$1.08</b></div>
+      <div><p>Build the initial assembly <span>17 calls</span></p><div class="arm-track" aria-hidden="true"><i style="width:100%"></i></div><b>$6.02</b></div>
+      <div><p>First revision attempt <span>18 calls</span></p><div class="arm-track" aria-hidden="true"><i style="width:11.80%"></i></div><b>$0.71</b></div>
+      <div><p>Retry with clarification <span>17 calls</span></p><div class="arm-track" aria-hidden="true"><i style="width:21.84%"></i></div><b>$1.31</b></div>
+    </div>
+    <p class="arm-note">Total provider estimate <strong>$11.55</strong>. Each row is rounded separately. The test account was never charged.</p>
+  </div>
+  <figcaption>Figure 2. The two live sessions used a real model and simulated supporting services. The initial assembly took just 17 of 95 calls but accounted for 52% of the estimated provider cost.</figcaption>
+</figure>
+
+<p>We changed how Studio measures stepped bores, linked dimensions to editable sketch geometry and allowed the agent to read related features together. In a separate replay, four grouped reads covered the information sought in 61 earlier requests.</p>
+<p>We then replayed the first build and supplied 38 edit operations ourselves for the revision. Both designs passed 12 measured checks and reached proposal review. <strong>The replay established that the CAD operations worked.</strong> It left open how long a live AI session would take to produce them.</p>
+
+<figure class="study-fig arm-views">
+  <div class="arm-gallery">
+    <a href="{{root}}assets/blog/robot-arm-design-cost/arm-home.png"><img src="{{root}}assets/blog/robot-arm-design-cost/arm-home.png" alt="The revised arm upright in the Beitlab CAD editor at its home pose." width="2400" height="1278" loading="lazy" decoding="async"></a>
+    <a href="{{root}}assets/blog/robot-arm-design-cost/arm-posed.png"><img src="{{root}}assets/blog/robot-arm-design-cost/arm-posed.png" alt="The arm tilted in the editor with yaw at 12 degrees and shoulder pitch at 48 degrees." width="2400" height="1278" loading="lazy" decoding="async"></a>
+  </div>
+  <figcaption>Figure 3. The revised arm in Studio at home and at 12° yaw and 48° shoulder pitch. The project name refers to the planned six-axis robot. We modeled the first two joints and checked clearances one joint at a time.</figcaption>
+</figure>
+
+<p>The smallest gap we measured across nine poses was 1 mm. That leaves unanswered questions about combined motion, stiffness and motor fit. The new recesses reduce the contact area. The axial span of the far bore changed by about 0.044 mm. The actuator effort and speed limits are placeholders. <strong>Not verified on hardware.</strong></p>
+
+<h2 id="compare">Three ways to deliver the same design</h2>
+<p>For a fair comparison, give one proficient engineer the same written brief, CAD editor and checking tools each time. The deliverable is an editable assembly, a checked revision, a STEP export and an explanation of the trade-offs. Manufacturing, software development and the remaining robot joints are outside this estimate.</p>
+<ul>
+  <li><strong>Manual CAD.</strong> The engineer sizes the parts, creates the geometry, defines the joints and verifies both versions.</li>
+  <li><strong>Standalone AI.</strong> A chat assistant can suggest dimensions, calculations or code. The engineer transfers that advice into CAD and checks the result. We assume the advice saves 15 minutes of planning and reporting, with five minutes spent waiting for replies.</li>
+  <li><strong>Beitlab AI.</strong> The assistant can inspect the project, create features in the editor and ask Studio to check them. We assume the engineer can recover the initial geometry in 30 minutes. The engineer still owns all 55 minutes of revision work in every case.</li>
+</ul>
+
+<figure class="study-fig arm-fig">
+  <div class="arm-card">
+    <div class="arm-tag">Base estimate &nbsp; / &nbsp; Elapsed time</div>
+    <div class="arm-figure-title">How much time does the engineer spend?</div>
+    <p class="arm-key"><span>Hands-on work</span> <span>Waiting for AI</span></p>
+    <div class="arm-times">
+      <div><p>Manual CAD <b>4h 40m</b></p><div class="arm-track" aria-hidden="true"><i style="width:100%"></i></div><small>4h 40m active</small></div>
+      <div><p>Standalone AI <b>4h 30m</b></p><div class="arm-track" aria-hidden="true"><i style="width:94.64%"></i><i style="width:1.79%"></i></div><small>4h 25m active + 5m waiting</small></div>
+      <div><p>Beitlab AI <b>3h 33m</b></p><div class="arm-track" aria-hidden="true"><i style="width:58.93%"></i><i style="width:17.26%"></i></div><small>2h 45m active + 48m waiting</small></div>
+    </div>
+  </div>
+  <figcaption>Figure 4. With a reusable draft, Beitlab could free 115 minutes of hands-on work compared with manual CAD. Once we count waiting, the elapsed time difference is about 67 minutes.</figcaption>
+</figure>
+
+<p>The base case saves about 24% of elapsed time and 17% of cost against manual CAD. Compared with standalone AI, it saves about 57 minutes and $47. We counted all 95 model calls and four separate CAD jobs, including failed attempts. Their non-overlapping durations add up to about 48 minutes and 20 seconds. We used that figure for waiting time because the full 50 minutes also included operator actions and service overhead.</p>
+<details class="arm-details">
+  <summary>See the eight task estimates in active minutes</summary>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Task</th><th scope="col" class="num">Manual</th><th scope="col" class="num">Chat</th><th scope="col" class="num">Beitlab</th></tr></thead>
+      <tbody>
+        <tr><td>Brief and sizing</td><td>35</td><td>25</td><td>25</td></tr>
+        <tr><td>Pedestal</td><td>20</td><td>20</td><td>5</td></tr>
+        <tr><td>Turret and bearings</td><td>40</td><td>40</td><td>10</td></tr>
+        <tr><td>Upper arm and guide</td><td>55</td><td>55</td><td>10</td></tr>
+        <tr><td>Assembly and joints</td><td>15</td><td>15</td><td>5</td></tr>
+        <tr><td>Baseline checks</td><td>25</td><td>25</td><td>25</td></tr>
+        <tr><td>Length and mass revision</td><td>55</td><td>55</td><td>55</td></tr>
+        <tr><td>Final checks and handoff</td><td>35</td><td>30</td><td>30</td></tr>
+        <tr><td><strong>Total</strong></td><td>280</td><td>265</td><td>165</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The four geometry and assembly rows include either initial authoring or inspection and repair of the generated draft. The turret and arm carry most of the work because of the bearing seats, loft, intersecting cuts and cable guide.</p>
+</details>
+
+<h2 id="calculator">What would this cost your team?</h2>
+<p>We used <a href="https://www.bls.gov/news.release/ecec.t04.htm">$74.74 per hour</a> for U.S. professional labor including benefits. The base case charges all waiting time to this project and assumes the engineer already has CAD and chat access. We budgeted $23.10 for Beitlab usage by applying our proposed 2× rate to the $11.55 provider estimate. Actual charges may differ.</p>
+
+<figure class="study-fig arm-fig" id="arm-cost">
+  <div class="arm-card">
+    <div class="arm-tag">Interactive estimate &nbsp; / &nbsp; USD per design</div>
+    <div class="arm-figure-title">Labor and added tool costs</div>
+    <p class="arm-key"><span>Paid labor</span> <span>Tool fees</span></p>
+    <div class="arm-times" data-results>
+      <div><p>Manual CAD <b>$349</b></p><div class="arm-track" aria-hidden="true"><i style="width:100%"></i><i></i></div><small>4h 40m elapsed · $348.79 labor · $0.00 tools</small></div>
+      <div><p>Standalone AI <b>$336</b></p><div class="arm-track" aria-hidden="true"><i style="width:96.43%"></i><i></i></div><small>4h 30m elapsed · $336.33 labor · $0.00 tools</small></div>
+      <div><p>Beitlab AI <b>$289</b></p><div class="arm-track" aria-hidden="true"><i style="width:76.19%"></i><i style="width:6.62%"></i></div><small>3h 33m elapsed · $265.75 labor · $23.10 tools</small></div>
+    </div>
+    <form class="arm-controls" hidden>
+      <div class="arm-pair">
+        <label for="arm-rate">Labor cost per hour ($)<input id="arm-rate" name="rate" type="number" value="74.74" min="1" max="9999" step="0.01"></label>
+        <label for="arm-fee">Extra chat fee ($)<input id="arm-fee" name="fee" type="number" value="0" min="0" max="9999" step="0.01"></label>
+      </div>
+      <div class="arm-pair">
+        <label for="arm-modeling">Chat-assisted CAD <output for="arm-modeling">130 min</output><input id="arm-modeling" name="modeling" type="range" min="30" max="200" value="130"></label>
+        <label for="arm-repair">Beitlab draft repair <output for="arm-repair">30 min</output><input id="arm-repair" name="repair" type="range" min="0" max="160" value="30"></label>
+        <label for="arm-usage">Beitlab usage vs. trial <output for="arm-usage">1.00×</output><input id="arm-usage" name="usage" type="range" min="25" max="300" value="100" step="5"></label>
+        <label for="arm-paid">Billable wait <output for="arm-paid">100%</output><input id="arm-paid" name="paid" type="range" min="0" max="100" value="100" step="5"></label>
+      </div>
+      <label for="arm-redraw">Chance of a full redraw <output for="arm-redraw">0%</output><input id="arm-redraw" name="redraw" type="range" min="0" max="100" value="0" step="5"></label>
+      <div class="arm-live" role="status" aria-live="polite" aria-atomic="true"></div>
+      <button class="btn" type="reset">Reset estimates</button>
+    </form>
+  </div>
+  <figcaption>Figure 5. The cost for each workflow includes active work, the paid share of waiting and tool fees. A redraw adds 130 minutes after the repair attempt. The two CAD time controls replace the geometry and assembly rows above. Usage scales Beitlab’s waiting time and fee together. All calculations run in your browser.</figcaption>
+</figure>
+
+<p>Try setting chat-assisted CAD to 90 minutes. If an engineer can adapt generated code that quickly, standalone AI comes in at <strong>$287</strong>, slightly below Beitlab’s base case. Or try setting billable waiting to zero if your team can use that time for other projects. Beitlab’s estimated cost drops to <strong>$229</strong> while the clock still runs for 3 hours and 33 minutes.</p>
+
+<h2 id="reuse">When does a first draft pay for itself?</h2>
+<p>In the base case, the engineer has about <strong>68 minutes</strong> to recover the first draft before Beitlab costs as much as standalone AI. We budgeted 30. That leaves room for about 38 extra minutes of repairs.</p>
+<p>Now imagine a team doing many similar designs. Some drafts take 30 minutes to bring up to standard. The rest take that same 30 minutes before the engineer gives up and spends another 130 minutes rebuilding the geometry and joints. How often does the draft have to work?</p>
+
+<figure class="study-fig arm-fig">
+  <div class="arm-card">
+    <div class="arm-tag">Sensitivity &nbsp; / &nbsp; Base assumptions</div>
+    <div class="arm-figure-title">Expected cost as more drafts survive review</div>
+    <svg class="arm-lines" viewBox="0 0 600 319" role="img" aria-labelledby="reuse-title reuse-desc">
+      <title id="reuse-title">Cost per design as the percentage of reusable drafts rises</title>
+      <desc id="reuse-desc">At zero reuse Beitlab costs 451 dollars. At full reuse it costs 289 dollars. The cost crosses manual at 63 percent reuse and standalone chat at 71 percent.</desc>
+      <g stroke="var(--line)" stroke-width="1"><path d="M64 40H548 M64 94H548 M64 148H548 M64 202H548 M64 256H548 M64 28V256"/></g>
+      <g font-size="16" fill="var(--muted)" text-anchor="end"><text x="54" y="46">$450</text><text x="54" y="100">$400</text><text x="54" y="154">$350</text><text x="54" y="208">$300</text><text x="54" y="262">$250</text></g>
+      <g font-size="16" fill="var(--muted)" text-anchor="middle"><text x="64" y="279">0%</text><text x="185" y="279">25%</text><text x="306" y="279">50%</text><text x="427" y="279">75%</text><text x="548" y="279">100%</text><text x="306" y="308">Share of drafts that avoid a full redraw</text></g>
+      <path d="M64 149.31H548" stroke="var(--text)" stroke-width="2" stroke-dasharray="8 5"/>
+      <path d="M64 162.76H548" stroke="var(--warn)" stroke-width="2" stroke-dasharray="3 4"/>
+      <path d="M64 39.15L548 214.04" stroke="var(--accent)" stroke-width="4" fill="none"/>
+      <path d="M368.86 149.31V256 M406.1 162.76V256" stroke="var(--line-2)" stroke-dasharray="5 5" stroke-width="1.5"/>
+      <g fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><circle cx="64" cy="39.15" r="6"/><circle cx="548" cy="214.04" r="6"/><circle cx="368.86" cy="149.31" r="6"/><circle cx="406.1" cy="162.76" r="6"/></g>
+      <g font-size="17" font-weight="600">
+        <text x="72" y="26" fill="var(--accent-ink)">Beitlab $451</text><text x="548" y="239" text-anchor="end" fill="var(--accent-ink)">$289</text>
+        <text x="75" y="139" fill="var(--text)">Manual $349</text><text x="75" y="186" fill="var(--warn)">Chat $336</text>
+        <text x="368.86" y="127" text-anchor="middle" fill="var(--text)">63%</text>
+        <text x="429" y="127" fill="var(--warn)">71%</text>
+      </g>
+      <path d="M369 131V140 M427 131L409 154" stroke="var(--muted)" fill="none"/>
+    </svg>
+  </div>
+  <figcaption>Figure 6. In this two-outcome model, roughly 63% of first drafts must be reusable to match manual CAD, or 71% to match standalone AI. These are break-even thresholds. We haven’t measured the actual reuse rate.</figcaption>
+</figure>
+
+<details class="arm-details">
+  <summary>Compare quick, base and slow scenarios</summary>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Workflow</th><th scope="col">Quick</th><th scope="col">Base</th><th scope="col">Slow</th></tr></thead>
+      <tbody>
+        <tr><td>Manual CAD</td><td>3h 20m · $249</td><td>4h 40m · $349</td><td>6h 25m · $480</td></tr>
+        <tr><td>Standalone AI</td><td>3h 12m · $239</td><td>4h 30m · $336</td><td>6h 35m · $492</td></tr>
+        <tr><td>Beitlab AI</td><td>2h 14m · $179</td><td>3h 33m · $289</td><td>6h 07m · $503</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These planning scenarios vary the time allowed for each task. The quick and slow cases also use half or twice the recorded Beitlab machine time and provider spend. They assume a recoverable draft. In the slow case, Beitlab finishes sooner but costs more.</p>
+</details>
+
+<h2 id="next-test">What we would measure next</h2>
+<p>Our <a href="robot-development-costs.html">earlier article on robot development costs</a> looked at the price of AI calls. For this arm, the $23.10 usage allowance buys about 19 minutes of engineering time at our assumed rate. A single troublesome bearing seat could take longer to fix.</p>
+<p>For the next test, we would give similarly experienced designers the same brief and randomly assign each one a workflow. We’d reveal the length and mass revision after the first build. An independent reviewer would check the models without knowing how they were made.</p>
+<p>For workflows with at least one accepted design, we’d report <strong>total spend across all attempts divided by the number of accepted designs</strong>. That counts the redraws, the unfinished attempts and the time someone spent checking the new shoulder load and clearances.</p>
+
+<h2 id="sources">Sources and assumptions</h2>
+<ul>
+  <li><a href="https://www.bls.gov/news.release/ecec.t04.htm">U.S. Bureau of Labor Statistics, Table 4</a>. In September 2026, private-sector professional and related occupations averaged $51.75 in wages and $22.99 in benefits per hour. This is a labor-cost proxy. The <a href="https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm">mechanical engineer median wage</a> was $50.05 before benefits in May 2025.</li>
+  <li><a href="https://www.cad-journal.net/files/vol_14/CAD_14%285%29_2017_610-621.pdf#page=5">Stone and colleagues, Table 1</a>. Two different arm parts took student NX users about 35 minutes each after adjustments for skill and software delays. We used that as a scale check for individual parts.</li>
+  <li><a href="https://www.cambridge.org/core/journals/design-science/article/artificial-intelligence-support-in-synchronous-collaborative-cad-activities-taskdependent-effects-and-methodological-implications/D76B42D6EC05ED6137F0F2030C440A3A">Design Science study of 44 students working in pairs</a>. Mandatory chat use reduced efficiency on two of three CAD tasks. Our estimate assumes people choose when to ask for help.</li>
+  <li><a href="https://arxiv.org/html/2612.05143v1">COMICA, Table 2</a>, and <a href="https://arxiv.org/html/2604.16170v1">neuralCAD-Edit</a>. These preprints examine editing effort and whether an edit satisfies the request. Neither supplies a productivity multiplier for this arm.</li>
+</ul>
+<p>Our December 2026 live trial and scripted replay supplied the geometry, call counts and cost inputs. The estimates of designer effort are ours. Any labor saved represents time available for other work. Payroll may stay the same.</p>
+<p>The <a href="{{root}}assets/blog/robot-arm-design-cost/arm-cost-model.xlsx" download>editable cost workbook</a> includes the task estimates, the anonymized timing and cost records, and formulas for all three scenarios.</p>
+<div class="share-row">
+  <a class="btn primary" href="{{root}}assets/blog/robot-arm-design-cost/arm-cost-model.xlsx" download>Download the cost workbook</a>
+  <a class="btn" href="index.html">More from the lab</a>
+</div>
