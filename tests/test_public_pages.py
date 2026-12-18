@@ -9,7 +9,7 @@ from tools.site import build_site as site
 
 
 class PublicPages(unittest.TestCase):
-    def test_legal_drafts_are_readable_and_excluded_from_indexes(self):
+    def test_legal_documents_are_bilingual_and_indexed(self):
         config = json.loads((site.SITE / 'site.json').read_text())
         builder = site.Builder(config)
         with tempfile.TemporaryDirectory() as temp, patch.object(site, 'OUT', Path(temp)):
@@ -20,20 +20,23 @@ class PublicPages(unittest.TestCase):
             self.assertIn('docs/', urls)
             docs = (site.OUT / 'docs/index.html').read_text()
             self.assertIn('href="https://studio.beitlab.com/studio/', docs)
-            for name in ('terms', 'privacy'):
+            for name, title in (('terms', 'Terms of Use'), ('privacy', 'Privacy Policy')):
                 with self.subTest(page=name):
                     rel = f'docs/legal/{name}.html'
-                    self.assertIn(f'href="../{rel}"', docs)
+                    self.assertIn(f'href="../{rel}">{title}</a>', docs)
                     page = (site.OUT / rel).read_text()
-                    self.assertIn('<code>draft-2026-12-11</code>', page)
-                    self.assertIn('<meta name="robots" content="noindex">', page)
-                    self.assertNotIn('text/markdown', page)
-                    self.assertFalse((site.OUT / rel).with_suffix('.md').exists())
-                    self.assertNotIn(rel, urls)
-            for feed in ('llms.txt', 'llms-full.txt'):
-                content = (site.OUT / feed).read_text()
-                self.assertNotIn('docs/legal/', content)
-                self.assertNotIn('draft-2026-12-11', content)
+                    self.assertIn(f'<h1>{title}</h1>', page)
+                    self.assertIn('<time datetime="2026-12-18">', page)
+                    self.assertEqual(page.count('<code>2026-12-17</code>'), 2)
+                    self.assertIn('<section id="es" lang="es"', page)
+                    self.assertNotIn('<meta name="robots" content="noindex">', page)
+                    self.assertIn(rel, urls)
+                    self.assertTrue((site.OUT / rel).with_suffix('.md').is_file())
+            terms = (site.OUT / 'docs/legal/terms.html').read_text()
+            privacy = (site.OUT / 'docs/legal/privacy.html').read_text()
+            self.assertIn('You retain ownership of the work you bring to or create in Studio.', terms)
+            self.assertIn('href="privacy.html#es"', terms)
+            self.assertIn('href="mailto:studio@beitlab.com"', privacy)
 
     def test_pricing_preview_includes_examples_and_an_external_studio_link(self):
         home = (site.SITE / 'pages/index.html').read_text()
